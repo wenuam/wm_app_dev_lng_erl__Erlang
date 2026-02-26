@@ -8,11 +8,11 @@
 -asn1_info([{vsn,'5.0.8'},
             {module,'megaco_ber_media_gateway_control_v2'},
             {options,[warnings,ber,errors,
- {cwd,"/net/isildur/ldisk/daily_build/21_prebuild_opu_o.2018-12-10_21/otp_src_21/lib/megaco/src/binary"},
- {outdir,"/net/isildur/ldisk/daily_build/21_prebuild_opu_o.2018-12-10_21/otp_src_21/lib/megaco/src/binary"},
+ {cwd,"/net/isildur/ldisk/daily_build/21_prebuild_opu_o.2019-03-11_21/otp_src_21/lib/megaco/src/binary"},
+ {outdir,"/net/isildur/ldisk/daily_build/21_prebuild_opu_o.2019-03-11_21/otp_src_21/lib/megaco/src/binary"},
  asn1config,legacy_erlang_types,noobj,
  {i,"."},
- {i,"/net/isildur/ldisk/daily_build/21_prebuild_opu_o.2018-12-10_21/otp_src_21/lib/megaco/src/binary"}]}]).
+ {i,"/net/isildur/ldisk/daily_build/21_prebuild_opu_o.2019-03-11_21/otp_src_21/lib/megaco/src/binary"}]}]).
 
 -export([encoding_rule/0,maps/0,bit_string_format/0,
          legacy_erlang_types/0]).
