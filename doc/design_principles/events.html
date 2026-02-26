@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.3</p>
+<p class="section-version">Version 10.4</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.3.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.4.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -92,16 +92,17 @@
 <li title="When to use gen_statem"><a href="statem.html#when-to-use-gen_statem">When to use gen_statem</a></li>
 <li title="Callback Module"><a href="statem.html#callback-module">Callback Module</a></li>
 <li title="Callback Modes"><a href="statem.html#callback-modes">Callback Modes</a></li>
-<li title="Event Handler"><a href="statem.html#event-handler">Event Handler</a></li>
-<li title="State Transition Actions"><a href="statem.html#state-transition-actions">State Transition Actions</a></li>
+<li title="State Callback"><a href="statem.html#state-callback">State Callback</a></li>
+<li title="Transition Actions"><a href="statem.html#transition-actions">Transition Actions</a></li>
 <li title="Event Types"><a href="statem.html#event-types">Event Types</a></li>
 <li title="State Enter Calls"><a href="statem.html#state-enter-calls">State Enter Calls</a></li>
+<li title="Time-outs"><a href="statem.html#time-outs">Time-outs</a></li>
 <li title="Example"><a href="statem.html#example">Example</a></li>
 <li title="Starting gen_statem"><a href="statem.html#starting-gen_statem">Starting gen_statem</a></li>
 <li title="Handling Events"><a href="statem.html#handling-events">Handling Events</a></li>
 <li title="State Time-Outs"><a href="statem.html#state-time-outs">State Time-Outs</a></li>
 <li title="All State Events"><a href="statem.html#all-state-events">All State Events</a></li>
-<li title="One Event Handler"><a href="statem.html#one-event-handler">One Event Handler</a></li>
+<li title="One State Callback"><a href="statem.html#one-state-callback">One State Callback</a></li>
 <li title="Stopping"><a href="statem.html#stopping">Stopping</a></li>
 <li title="Event Time-Outs"><a href="statem.html#event-time-outs">Event Time-Outs</a></li>
 <li title="Generic Time-Outs"><a href="statem.html#generic-time-outs">Generic Time-Outs</a></li>
@@ -249,7 +250,7 @@
   page in STDLIB, where all interface functions and callback
   functions are described in detail.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-event-handling-principles-id82328').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-event-handling-principles-id82328').style.visibility = 'hidden';"><span id="ghlink-event-handling-principles-id82328" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="event-handling-principles" href="#event-handling-principles">4.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-event-handling-principles-id84268').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-event-handling-principles-id84268').style.visibility = 'hidden';"><span id="ghlink-event-handling-principles-id84268" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="event-handling-principles" href="#event-handling-principles">4.1 
           Event Handling Principles</a></span></h3>
     
     <p>In OTP, an <strong>event manager</strong> is a named object to which
@@ -272,7 +273,7 @@
       event handler.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-example-id82383').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-id82383').style.visibility = 'hidden';"><span id="ghlink-example-id82383" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L59" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example" href="#example">4.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-example-id84322').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-id84322').style.visibility = 'hidden';"><span id="ghlink-example-id84322" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L59" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example" href="#example">4.2 
           Example</a></span></h3>
     
     <p>The callback module for the event handler writing error messages
@@ -312,7 +313,7 @@ terminate(_Args, Fd) -&gt;
   
 
   <h3>
-<a name="mgr"></a><span onMouseOver="document.getElementById('ghlink-starting-an-event-manager-id82422').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-an-event-manager-id82422').style.visibility = 'hidden';"><span id="ghlink-starting-an-event-manager-id82422" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-an-event-manager" href="#starting-an-event-manager">4.3 
+<a name="mgr"></a><span onMouseOver="document.getElementById('ghlink-starting-an-event-manager-id84362').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-an-event-manager-id84362').style.visibility = 'hidden';"><span id="ghlink-starting-an-event-manager-id84362" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-an-event-manager" href="#starting-an-event-manager">4.3 
           Starting an Event Manager</a></span>
 </h3>
     
@@ -335,7 +336,7 @@ terminate(_Args, Fd) -&gt;
       part of a supervision tree.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-adding-an-event-handler-id82488').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-an-event-handler-id82488').style.visibility = 'hidden';"><span id="ghlink-adding-an-event-handler-id82488" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L121" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-an-event-handler" href="#adding-an-event-handler">4.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-adding-an-event-handler-id84428').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-an-event-handler-id84428').style.visibility = 'hidden';"><span id="ghlink-adding-an-event-handler-id84428" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L121" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-an-event-handler" href="#adding-an-event-handler">4.4 
           Adding an Event Handler</a></span></h3>
     
     <p>The following example shows how to start an event manager and
@@ -363,7 +364,7 @@ ok</pre></div>
     {ok, Fd}.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-notifying-about-events-id82578').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-notifying-about-events-id82578').style.visibility = 'hidden';"><span id="ghlink-notifying-about-events-id82578" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L150" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="notifying-about-events" href="#notifying-about-events">4.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-notifying-about-events-id84518').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-notifying-about-events-id84518').style.visibility = 'hidden';"><span id="ghlink-notifying-about-events-id84518" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L150" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="notifying-about-events" href="#notifying-about-events">4.5 
           Notifying about Events</a></span></h3>
     
     <div class="example"><pre>
@@ -388,7 +389,7 @@ ok</pre></div>
     {ok, Fd}.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-deleting-an-event-handler-id82652').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-deleting-an-event-handler-id82652').style.visibility = 'hidden';"><span id="ghlink-deleting-an-event-handler-id82652" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L176" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="deleting-an-event-handler" href="#deleting-an-event-handler">4.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-deleting-an-event-handler-id84591').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-deleting-an-event-handler-id84591').style.visibility = 'hidden';"><span id="ghlink-deleting-an-event-handler-id84591" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L176" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="deleting-an-event-handler" href="#deleting-an-event-handler">4.6 
           Deleting an Event Handler</a></span></h3>
     
     <div class="example"><pre>
@@ -410,14 +411,14 @@ ok</pre></div>
     file:close(Fd).</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-stopping-id82733').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-id82733').style.visibility = 'hidden';"><span id="ghlink-stopping-id82733" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L199" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping" href="#stopping">4.7 
+  <h3><span onMouseOver="document.getElementById('ghlink-stopping-id84672').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-id84672').style.visibility = 'hidden';"><span id="ghlink-stopping-id84672" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L199" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping" href="#stopping">4.7 
           Stopping</a></span></h3>
     
     <p>When an event manager is stopped, it gives each of
       the installed event handlers the chance to clean up by calling
       <span class="code">terminate/2</span>, the same way as when deleting a handler.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-in-a-supervision-tree-id82750').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-in-a-supervision-tree-id82750').style.visibility = 'hidden';"><span id="ghlink-in-a-supervision-tree-id82750" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L205" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="in-a-supervision-tree" href="#in-a-supervision-tree">In a Supervision Tree</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-in-a-supervision-tree-id84689').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-in-a-supervision-tree-id84689').style.visibility = 'hidden';"><span id="ghlink-in-a-supervision-tree-id84689" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L205" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="in-a-supervision-tree" href="#in-a-supervision-tree">In a Supervision Tree</a></span></h4>
       
       <p>If the event manager is part of a supervision tree, no stop
         function is needed. The event manager is automatically
@@ -427,7 +428,7 @@ ok</pre></div>
         set in the supervisor.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-standalone-event-managers-id82772').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standalone-event-managers-id82772').style.visibility = 'hidden';"><span id="ghlink-standalone-event-managers-id82772" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L215" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="standalone-event-managers" href="#standalone-event-managers">Standalone Event Managers</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-standalone-event-managers-id84711').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standalone-event-managers-id84711').style.visibility = 'hidden';"><span id="ghlink-standalone-event-managers-id84711" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L215" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="standalone-event-managers" href="#standalone-event-managers">Standalone Event Managers</a></span></h4>
       
       <p>An event manager can also be stopped by calling:</p>
       <div class="example"><pre>
@@ -435,7 +436,7 @@ ok</pre></div>
 ok</pre></div>
     
   
-  <h3><span onMouseOver="document.getElementById('ghlink-handling-other-messages-id82795').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-other-messages-id82795').style.visibility = 'hidden';"><span id="ghlink-handling-other-messages-id82795" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L223" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="handling-other-messages" href="#handling-other-messages">4.8 
+  <h3><span onMouseOver="document.getElementById('ghlink-handling-other-messages-id84734').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-other-messages-id84734').style.visibility = 'hidden';"><span id="ghlink-handling-other-messages-id84734" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/events.xml#L223" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="handling-other-messages" href="#handling-other-messages">4.8 
           Handling Other Messages</a></span></h3>
     
     <p>If the <span class="code">gen_event</span> is to be able to receive other messages

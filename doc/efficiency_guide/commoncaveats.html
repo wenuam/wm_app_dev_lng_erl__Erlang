@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.3</p>
+<p class="section-version">Version 10.4</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.3.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.4.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -195,14 +195,13 @@
   <p>This section lists a few modules and BIFs to watch out for, not only
   from a performance point of view.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-timer-module-id63857').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-timer-module-id63857').style.visibility = 'hidden';"><span id="ghlink-timer-module-id63857" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="timer-module" href="#timer-module">3.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-timer-module-id63862').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-timer-module-id63862').style.visibility = 'hidden';"><span id="ghlink-timer-module-id63862" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="timer-module" href="#timer-module">3.1 
           Timer Module</a></span></h3>
      
 
-     <p>Creating timers using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#erlang:send_after-3');">erlang:send_after/3</a></span>
+     <p>Creating timers using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#send_after-3');">erlang:send_after/3</a></span>
      and
-     <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#erlang:start_timer-3');">erlang:start_timer/3</a></span>
-,
+     <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#start_timer-3');">erlang:start_timer/3</a></span>,
      is much more efficient than using the timers provided by the
      <span class="bold_code bc-18"><a href="javascript:erlhref('../../','stdlib','timer.html');">timer</a></span> module in STDLIB.
      The <span class="code">timer</span> module uses a separate process to manage the timers.
@@ -215,7 +214,7 @@
      timer-server process and are therefore harmless.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-list_to_atom-1-id67574').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list_to_atom-1-id67574').style.visibility = 'hidden';"><span id="ghlink-list_to_atom-1-id67574" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L55" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="list_to_atom-1" href="#list_to_atom-1">3.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-list_to_atom-1-id59916').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list_to_atom-1-id59916').style.visibility = 'hidden';"><span id="ghlink-list_to_atom-1-id59916" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L54" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="list_to_atom-1" href="#list_to_atom-1">3.2 
           list_to_atom/1</a></span></h3>
     
 
@@ -238,7 +237,7 @@
     <div class="example"><pre>apply(list_to_atom("some_prefix"++Var), foo, Args)</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-length-1-id63584').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-length-1-id63584').style.visibility = 'hidden';"><span id="ghlink-length-1-id63584" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L78" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="length-1" href="#length-1">3.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-length-1-id64803').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-length-1-id64803').style.visibility = 'hidden';"><span id="ghlink-length-1-id64803" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L77" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="length-1" href="#length-1">3.3 
           length/1</a></span></h3>
     
 
@@ -265,7 +264,7 @@
    accepts an improper list.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-setelement-3-id65164').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-setelement-3-id65164').style.visibility = 'hidden';"><span id="ghlink-setelement-3-id65164" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L106" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="setelement-3" href="#setelement-3">3.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-setelement-3-id59905').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-setelement-3-id59905').style.visibility = 'hidden';"><span id="ghlink-setelement-3-id59905" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L105" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="setelement-3" href="#setelement-3">3.4 
           setelement/3</a></span></h3>
     
 
@@ -305,7 +304,7 @@
     a tuple.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-size-1-id68481').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-size-1-id68481').style.visibility = 'hidden';"><span id="ghlink-size-1-id68481" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="size-1" href="#size-1">3.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-size-1-id64556').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-size-1-id64556').style.visibility = 'hidden';"><span id="ghlink-size-1-id64556" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="size-1" href="#size-1">3.5 
           size/1</a></span></h3>
     
 
@@ -317,7 +316,7 @@
     type information.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-split_binary-2-id68800').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-split_binary-2-id68800').style.visibility = 'hidden';"><span id="ghlink-split_binary-2-id68800" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L157" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="split_binary-2" href="#split_binary-2">3.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-split_binary-2-id65067').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-split_binary-2-id65067').style.visibility = 'hidden';"><span id="ghlink-split_binary-2-id65067" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L156" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="split_binary-2" href="#split_binary-2">3.6 
           split_binary/2</a></span></h3>
     
       <p>It is usually more efficient to split a binary using matching

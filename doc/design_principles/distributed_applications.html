@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.3</p>
+<p class="section-version">Version 10.4</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.3.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.4.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -92,16 +92,17 @@
 <li title="When to use gen_statem"><a href="statem.html#when-to-use-gen_statem">When to use gen_statem</a></li>
 <li title="Callback Module"><a href="statem.html#callback-module">Callback Module</a></li>
 <li title="Callback Modes"><a href="statem.html#callback-modes">Callback Modes</a></li>
-<li title="Event Handler"><a href="statem.html#event-handler">Event Handler</a></li>
-<li title="State Transition Actions"><a href="statem.html#state-transition-actions">State Transition Actions</a></li>
+<li title="State Callback"><a href="statem.html#state-callback">State Callback</a></li>
+<li title="Transition Actions"><a href="statem.html#transition-actions">Transition Actions</a></li>
 <li title="Event Types"><a href="statem.html#event-types">Event Types</a></li>
 <li title="State Enter Calls"><a href="statem.html#state-enter-calls">State Enter Calls</a></li>
+<li title="Time-outs"><a href="statem.html#time-outs">Time-outs</a></li>
 <li title="Example"><a href="statem.html#example">Example</a></li>
 <li title="Starting gen_statem"><a href="statem.html#starting-gen_statem">Starting gen_statem</a></li>
 <li title="Handling Events"><a href="statem.html#handling-events">Handling Events</a></li>
 <li title="State Time-Outs"><a href="statem.html#state-time-outs">State Time-Outs</a></li>
 <li title="All State Events"><a href="statem.html#all-state-events">All State Events</a></li>
-<li title="One Event Handler"><a href="statem.html#one-event-handler">One Event Handler</a></li>
+<li title="One State Callback"><a href="statem.html#one-state-callback">One State Callback</a></li>
 <li title="Stopping"><a href="statem.html#stopping">Stopping</a></li>
 <li title="Event Time-Outs"><a href="statem.html#event-time-outs">Event Time-Outs</a></li>
 <li title="Generic Time-Outs"><a href="statem.html#generic-time-outs">Generic Time-Outs</a></li>
@@ -246,7 +247,7 @@
   
   <a name="distributed%20appl"></a>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-introduction-id87060').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id87060').style.visibility = 'hidden';"><span id="ghlink-introduction-id87060" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="introduction" href="#introduction">9.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-introduction-id88999').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id88999').style.visibility = 'hidden';"><span id="ghlink-introduction-id88999" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="introduction" href="#introduction">9.1 
           Introduction</a></span></h3>
     
     <p>In a distributed system with several Erlang nodes, it can be
@@ -265,7 +266,7 @@
       can be used for this purpose.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-specifying-distributed-applications-id87098').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-distributed-applications-id87098').style.visibility = 'hidden';"><span id="ghlink-specifying-distributed-applications-id87098" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifying-distributed-applications" href="#specifying-distributed-applications">9.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-specifying-distributed-applications-id89037').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-distributed-applications-id89037').style.visibility = 'hidden';"><span id="ghlink-specifying-distributed-applications-id89037" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifying-distributed-applications" href="#specifying-distributed-applications">9.2 
           Specifying Distributed Applications</a></span></h3>
     
     <p>Distributed applications are controlled by both the application
@@ -339,7 +340,7 @@
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id87298').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id87298').style.visibility = 'hidden';"><span id="ghlink-starting-and-stopping-distributed-applications-id87298" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-and-stopping-distributed-applications" href="#starting-and-stopping-distributed-applications">9.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id89237').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id89237').style.visibility = 'hidden';"><span id="ghlink-starting-and-stopping-distributed-applications-id89237" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-and-stopping-distributed-applications" href="#starting-and-stopping-distributed-applications">9.3 
           Starting and Stopping Distributed Applications</a></span></h3>
     
     <p>When all involved (mandatory) nodes have been started,
@@ -378,7 +379,7 @@
       <span class="code">application:stop(Application)</span> at all involved nodes.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-failover-id87406').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-failover-id87406').style.visibility = 'hidden';"><span id="ghlink-failover-id87406" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="failover" href="#failover">9.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-failover-id89346').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-failover-id89346').style.visibility = 'hidden';"><span id="ghlink-failover-id89346" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="failover" href="#failover">9.4 
           Failover</a></span></h3>
     
     <p>If the node where the application is running goes down,
@@ -423,7 +424,7 @@
     </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-takeover-id87556').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takeover-id87556').style.visibility = 'hidden';"><span id="ghlink-takeover-id87556" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="takeover" href="#takeover">9.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-takeover-id89496').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takeover-id89496').style.visibility = 'hidden';"><span id="ghlink-takeover-id89496" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="takeover" href="#takeover">9.5 
           Takeover</a></span></h3>
     
     <p>If a node is started, which has higher priority according

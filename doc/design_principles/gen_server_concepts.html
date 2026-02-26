@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.3</p>
+<p class="section-version">Version 10.4</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.3.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.4.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -92,16 +92,17 @@
 <li title="When to use gen_statem"><a href="statem.html#when-to-use-gen_statem">When to use gen_statem</a></li>
 <li title="Callback Module"><a href="statem.html#callback-module">Callback Module</a></li>
 <li title="Callback Modes"><a href="statem.html#callback-modes">Callback Modes</a></li>
-<li title="Event Handler"><a href="statem.html#event-handler">Event Handler</a></li>
-<li title="State Transition Actions"><a href="statem.html#state-transition-actions">State Transition Actions</a></li>
+<li title="State Callback"><a href="statem.html#state-callback">State Callback</a></li>
+<li title="Transition Actions"><a href="statem.html#transition-actions">Transition Actions</a></li>
 <li title="Event Types"><a href="statem.html#event-types">Event Types</a></li>
 <li title="State Enter Calls"><a href="statem.html#state-enter-calls">State Enter Calls</a></li>
+<li title="Time-outs"><a href="statem.html#time-outs">Time-outs</a></li>
 <li title="Example"><a href="statem.html#example">Example</a></li>
 <li title="Starting gen_statem"><a href="statem.html#starting-gen_statem">Starting gen_statem</a></li>
 <li title="Handling Events"><a href="statem.html#handling-events">Handling Events</a></li>
 <li title="State Time-Outs"><a href="statem.html#state-time-outs">State Time-Outs</a></li>
 <li title="All State Events"><a href="statem.html#all-state-events">All State Events</a></li>
-<li title="One Event Handler"><a href="statem.html#one-event-handler">One Event Handler</a></li>
+<li title="One State Callback"><a href="statem.html#one-state-callback">One State Callback</a></li>
 <li title="Stopping"><a href="statem.html#stopping">Stopping</a></li>
 <li title="Event Time-Outs"><a href="statem.html#event-time-outs">Event Time-Outs</a></li>
 <li title="Generic Time-Outs"><a href="statem.html#generic-time-outs">Generic Time-Outs</a></li>
@@ -250,7 +251,7 @@
     manual page in <span class="code">stdlib</span>, where all interface functions and
     callback functions are described in detail.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-client-server-principles-id59546').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-client-server-principles-id59546').style.visibility = 'hidden';"><span id="ghlink-client-server-principles-id59546" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L38" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="client-server-principles" href="#client-server-principles">2.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-client-server-principles-id66967').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-client-server-principles-id66967').style.visibility = 'hidden';"><span id="ghlink-client-server-principles-id66967" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L38" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="client-server-principles" href="#client-server-principles">2.1 
           Client-Server Principles</a></span></h3>
     
     <p>The client-server model is characterized by a central server
@@ -268,7 +269,7 @@
     </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-example-id74514').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-id74514').style.visibility = 'hidden';"><span id="ghlink-example-id74514" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L51" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example" href="#example">2.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-example-id67287').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-id67287').style.visibility = 'hidden';"><span id="ghlink-example-id67287" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L51" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example" href="#example">2.2 
           Example</a></span></h3>
     
     <p>An example of a simple server written in plain Erlang is
@@ -306,7 +307,7 @@ handle_cast({free, Ch}, Chs) -&gt;
     <p>The code is explained in the next sections.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-starting-a-gen_server-id64049').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-a-gen_server-id64049').style.visibility = 'hidden';"><span id="ghlink-starting-a-gen_server-id64049" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-a-gen_server" href="#starting-a-gen_server">2.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-starting-a-gen_server-id69718').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-a-gen_server-id69718').style.visibility = 'hidden';"><span id="ghlink-starting-a-gen_server-id69718" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-a-gen_server" href="#starting-a-gen_server">2.3 
           Starting a Gen_Server</a></span></h3>
     
     <p>In the example in the previous section, <span class="code">gen_server</span> is
@@ -363,7 +364,7 @@ handle_cast({free, Ch}, Chs) -&gt;
       is not part of a supervision tree.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-synchronous-requests---call-id64210').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-synchronous-requests---call-id64210').style.visibility = 'hidden';"><span id="ghlink-synchronous-requests---call-id64210" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L147" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="synchronous-requests---call" href="#synchronous-requests---call">2.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-synchronous-requests---call-id66805').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-synchronous-requests---call-id66805').style.visibility = 'hidden';"><span id="ghlink-synchronous-requests---call-id66805" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L147" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="synchronous-requests---call" href="#synchronous-requests---call">2.4 
           Synchronous Requests - Call</a></span></h3>
     
     <p>The synchronous request <span class="code">alloc()</span> is implemented using
@@ -392,7 +393,7 @@ handle_cast({free, Ch}, Chs) -&gt;
       now with an updated list of available channels.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-asynchronous-requests---cast-id73102').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-asynchronous-requests---cast-id73102').style.visibility = 'hidden';"><span id="ghlink-asynchronous-requests---cast-id73102" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L177" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="asynchronous-requests---cast" href="#asynchronous-requests---cast">2.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-asynchronous-requests---cast-id66713').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-asynchronous-requests---cast-id66713').style.visibility = 'hidden';"><span id="ghlink-asynchronous-requests---cast-id66713" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L177" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="asynchronous-requests---cast" href="#asynchronous-requests---cast">2.5 
           Asynchronous Requests - Cast</a></span></h3>
     
     <p>The asynchronous request <span class="code">free(Ch)</span> is implemented using
@@ -416,11 +417,11 @@ handle_cast({free, Ch}, Chs) -&gt;
       requests.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-stopping-id64652').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-id64652').style.visibility = 'hidden';"><span id="ghlink-stopping-id64652" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L202" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping" href="#stopping">2.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-stopping-id74116').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-id74116').style.visibility = 'hidden';"><span id="ghlink-stopping-id74116" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L202" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping" href="#stopping">2.6 
           Stopping</a></span></h3>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-in-a-supervision-tree-id63220').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-in-a-supervision-tree-id63220').style.visibility = 'hidden';"><span id="ghlink-in-a-supervision-tree-id63220" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L205" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="in-a-supervision-tree" href="#in-a-supervision-tree">In a Supervision Tree</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-in-a-supervision-tree-id74125').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-in-a-supervision-tree-id74125').style.visibility = 'hidden';"><span id="ghlink-in-a-supervision-tree-id74125" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L205" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="in-a-supervision-tree" href="#in-a-supervision-tree">In a Supervision Tree</a></span></h4>
       
       <p>If the <span class="code">gen_server</span> is part of a supervision tree, no stop
         function is needed. The <span class="code">gen_server</span> is automatically
@@ -446,7 +447,7 @@ terminate(shutdown, State) -&gt;
     ok.</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-standalone-gen_servers-id76292').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standalone-gen_servers-id76292').style.visibility = 'hidden';"><span id="ghlink-standalone-gen_servers-id76292" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L232" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="standalone-gen_servers" href="#standalone-gen_servers">Standalone Gen_Servers</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-standalone-gen_servers-id74139').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standalone-gen_servers-id74139').style.visibility = 'hidden';"><span id="ghlink-standalone-gen_servers-id74139" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L232" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="standalone-gen_servers" href="#standalone-gen_servers">Standalone Gen_Servers</a></span></h4>
       
       <p>If the <span class="code">gen_server</span> is not part of a supervision tree, a
         stop function can be useful, for example:</p>
@@ -476,7 +477,7 @@ terminate(normal, State) -&gt;
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-handling-other-messages-id65293').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-other-messages-id65293').style.visibility = 'hidden';"><span id="ghlink-handling-other-messages-id65293" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L263" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="handling-other-messages" href="#handling-other-messages">2.7 
+  <h3><span onMouseOver="document.getElementById('ghlink-handling-other-messages-id66858').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-other-messages-id66858').style.visibility = 'hidden';"><span id="ghlink-handling-other-messages-id66858" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/gen_server_concepts.xml#L263" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="handling-other-messages" href="#handling-other-messages">2.7 
           Handling Other Messages</a></span></h3>
     
     <p>If the <span class="code">gen_server</span> is to be able to receive other messages
