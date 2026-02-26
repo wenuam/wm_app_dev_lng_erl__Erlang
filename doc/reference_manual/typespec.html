@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.4</p>
+<p class="section-version">Version 10.5</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -265,7 +265,7 @@
 <h1>7 Types and Function Specifications</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-erlang-type-language-id82030').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-type-language-id82030').style.visibility = 'hidden';"><span id="ghlink-the-erlang-type-language-id82030" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-erlang-type-language" href="#the-erlang-type-language">7.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-the-erlang-type-language-id82045').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-type-language-id82045').style.visibility = 'hidden';"><span id="ghlink-the-erlang-type-language-id82045" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-erlang-type-language" href="#the-erlang-type-language">7.1 
           The Erlang Type Language</a></span></h3>
     
     <p>
@@ -292,7 +292,7 @@
       <span class="code">@spec</span> declarations used by EDoc.</p>
   
   <h3>
-<a name="syntax"></a><span onMouseOver="document.getElementById('ghlink-types-and-their-syntax-id82085').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-types-and-their-syntax-id82085').style.visibility = 'hidden';"><span id="ghlink-types-and-their-syntax-id82085" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="types-and-their-syntax" href="#types-and-their-syntax">7.2 
+<a name="syntax"></a><span onMouseOver="document.getElementById('ghlink-types-and-their-syntax-id82101').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-types-and-their-syntax-id82101').style.visibility = 'hidden';"><span id="ghlink-types-and-their-syntax-id82101" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="types-and-their-syntax" href="#types-and-their-syntax">7.2 
           Types and their Syntax</a></span>
 </h3>
     
@@ -379,8 +379,7 @@
         | nonempty_improper_list(Type1, Type2) %% Type1 and Type2 as above
         | nonempty_list(Type)                  %% Proper non-empty list
 
-  Map :: map()                                 %% denotes a map of any size
-       | #{}                                   %% denotes the empty map
+  Map :: #{}                                   %% denotes the empty map
        | #{AssociationList}
 
   Tuple :: tuple()                             %% denotes a tuple of any size
@@ -431,17 +430,16 @@
     <span class="code">AssociationList</span> are allowed to overlap, and if they do, the
     leftmost association takes precedence. A map association has a key in
     <span class="code">AssociationList</span> if it belongs to this type.
-    <span class="code">AssociationList</span> can contain both mandatory and optional
-    association types.
+    <span class="code">AssociationList</span> can contain both mandatory <span class="code">(:=)</span> and
+    optional <span class="code">(=&gt;)</span> association types.
     If an association type is mandatory, an association with that type
-    is to be present.
+    needs to be present.
     In the case of an optional association type it is not required for
     the key type to be present.
   </p>
   <p>
-    Notice that the syntactic representation of <span class="code">map()</span> is
-    <span class="code">#{any() =&gt; any()}</span> (or <span class="code">#{_ =&gt; _}</span>), not <span class="code">#{}</span>.
     The notation <span class="code">#{}</span> specifies the singleton type for the empty map.
+    Note that this notation is not a shorthand for the <span class="code">map()</span> type.
   </p>
   <p>
     For convenience, the following types are also built-in.
@@ -513,6 +511,10 @@
 <tr>
       <td align="left" valign="middle"><span class="code">iolist()</span></td>
 <td align="left" valign="middle"><span class="code">maybe_improper_list(byte() | binary() | iolist(), binary() | [])</span></td>
+    </tr>
+<tr>
+      <td align="left" valign="middle"><span class="code">map()</span></td>
+<td align="left" valign="middle"><span class="code">#{any() =&gt; any()}</span></td>
     </tr>
 <tr>
       <td align="left" valign="middle"><span class="code">function()</span></td>
@@ -618,7 +620,7 @@
   </p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-type-declarations-of-user-defined-types-id83014').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-declarations-of-user-defined-types-id83014').style.visibility = 'hidden';"><span id="ghlink-type-declarations-of-user-defined-types-id83014" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L342" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-declarations-of-user-defined-types" href="#type-declarations-of-user-defined-types">7.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-type-declarations-of-user-defined-types-id83046').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-declarations-of-user-defined-types-id83046').style.visibility = 'hidden';"><span id="ghlink-type-declarations-of-user-defined-types-id83046" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L343" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-declarations-of-user-defined-types" href="#type-declarations-of-user-defined-types">7.3 
           Type Declarations of User-Defined Types</a></span></h3>
     
     <p>
@@ -686,7 +688,7 @@
   
 
   <h3>
-<a name="typeinrecords"></a><span onMouseOver="document.getElementById('ghlink-type-information-in-record-declarations-id83141').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-information-in-record-declarations-id83141').style.visibility = 'hidden';"><span id="ghlink-type-information-in-record-declarations-id83141" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L408" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-information-in-record-declarations" href="#type-information-in-record-declarations">7.4 
+<a name="typeinrecords"></a><span onMouseOver="document.getElementById('ghlink-type-information-in-record-declarations-id83173').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-information-in-record-declarations-id83173').style.visibility = 'hidden';"><span id="ghlink-type-information-in-record-declarations-id83173" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L409" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-information-in-record-declarations" href="#type-information-in-record-declarations">7.4 
           Type Information in Record Declarations</a></span>
 </h3>
     
@@ -753,7 +755,7 @@
     </p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-specifications-for-functions-id83236').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifications-for-functions-id83236').style.visibility = 'hidden';"><span id="ghlink-specifications-for-functions-id83236" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L470" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifications-for-functions" href="#specifications-for-functions">7.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-specifications-for-functions-id83268').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifications-for-functions-id83268').style.visibility = 'hidden';"><span id="ghlink-specifications-for-functions-id83268" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L471" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifications-for-functions" href="#specifications-for-functions">7.5 
           Specifications for Functions</a></span></h3>
     
     <p>
