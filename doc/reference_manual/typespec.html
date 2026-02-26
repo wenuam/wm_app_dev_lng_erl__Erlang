@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.0</p>
+<p class="section-version">Version 10.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.0.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -265,7 +265,7 @@
 <h1>7 Types and Function Specifications</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-erlang-type-language-id81004').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-type-language-id81004').style.visibility = 'hidden';"><span id="ghlink-the-erlang-type-language-id81004" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-erlang-type-language" href="#the-erlang-type-language">7.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-the-erlang-type-language-id81031').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-type-language-id81031').style.visibility = 'hidden';"><span id="ghlink-the-erlang-type-language-id81031" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-erlang-type-language" href="#the-erlang-type-language">7.1 
           The Erlang Type Language</a></span></h3>
     
     <p>
@@ -292,7 +292,7 @@
       <span class="code">@spec</span> declarations used by EDoc.</p>
   
   <h3>
-<a name="syntax"></a><span onMouseOver="document.getElementById('ghlink-types-and-their-syntax-id81059').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-types-and-their-syntax-id81059').style.visibility = 'hidden';"><span id="ghlink-types-and-their-syntax-id81059" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="types-and-their-syntax" href="#types-and-their-syntax">7.2 
+<a name="syntax"></a><span onMouseOver="document.getElementById('ghlink-types-and-their-syntax-id81086').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-types-and-their-syntax-id81086').style.visibility = 'hidden';"><span id="ghlink-types-and-their-syntax-id81086" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="types-and-their-syntax" href="#types-and-their-syntax">7.2 
           Types and their Syntax</a></span>
 </h3>
     
@@ -352,8 +352,8 @@
         | Erlang_Atom           %% 'foo', 'bar', ...
 
   Bitstring :: &lt;&lt;&gt;&gt;
-             | &lt;&lt;_:M&gt;&gt;          %% M is a positive integer
-             | &lt;&lt;_:_*N&gt;&gt;        %% N is a positive integer
+             | &lt;&lt;_:M&gt;&gt;          %% M is an Integer_Value that evaluates to a positive integer
+             | &lt;&lt;_:_*N&gt;&gt;        %% N is an Integer_Value that evaluates to a positive integer
              | &lt;&lt;_:M, _:_*N&gt;&gt;
 
   Fun :: fun()                  %% any function
@@ -362,8 +362,17 @@
        | fun((TList) -&gt; Type)
 
   Integer :: integer()
-           | Erlang_Integer                    %% ..., -1, 0, 1, ... 42 ...
-           | Erlang_Integer..Erlang_Integer    %% specifies an integer range
+           | Integer_Value
+           | Integer_Value..Integer_Value      %% specifies an integer range
+
+  Integer_Value :: Erlang_Integer              %% ..., -1, 0, 1, ... 42 ...
+                 | Erlang_Character            %% $a, $b ...
+                 | Integer_Value BinaryOp Integer_Value
+                 | UnaryOp Integer_Value
+
+  BinaryOp :: '*' | 'div' | 'rem' | 'band' | '+' | '-' | 'bor' | 'bxor' | 'bsl' | 'bsr'
+
+  UnaryOp :: '+' | '-' | 'bnot'
 
   List :: list(Type)                           %% Proper list ([]-terminated)
         | maybe_improper_list(Type1, Type2)    %% Type1=contents, Type2=termination
@@ -390,8 +399,13 @@
   Union :: Type1 | Type2
 </pre></div>
   <p>
+    Integer values are either integer or character literals or expressions
+    consisting of possibily nested unary or binary operations that evaluate to
+    an integer. Such expressions can also be used in bit strings and ranges.
+  </p>
+  <p>
     The general form of bit strings is <span class="code">&lt;&lt;_:M, _:_*N&gt;&gt;</span>,
-    where <span class="code">M</span> and <span class="code">N</span> are positive integers. It denotes a
+    where <span class="code">M</span> and <span class="code">N</span> must evaluate to positive integers. It denotes a
     bit string that is <span class="code">M + (k*N)</span> bits long (that is, a bit string that
     starts with <span class="code">M</span> bits and continues with <span class="code">k</span> segments of
     <span class="code">N</span> bits each, where <span class="code">k</span> is also a positive integer).
@@ -604,7 +618,7 @@
   </p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-type-declarations-of-user-defined-types-id81978').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-declarations-of-user-defined-types-id81978').style.visibility = 'hidden';"><span id="ghlink-type-declarations-of-user-defined-types-id81978" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L328" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-declarations-of-user-defined-types" href="#type-declarations-of-user-defined-types">7.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-type-declarations-of-user-defined-types-id82015').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-declarations-of-user-defined-types-id82015').style.visibility = 'hidden';"><span id="ghlink-type-declarations-of-user-defined-types-id82015" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L342" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-declarations-of-user-defined-types" href="#type-declarations-of-user-defined-types">7.3 
           Type Declarations of User-Defined Types</a></span></h3>
     
     <p>
@@ -672,7 +686,7 @@
   
 
   <h3>
-<a name="typeinrecords"></a><span onMouseOver="document.getElementById('ghlink-type-information-in-record-declarations-id82105').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-information-in-record-declarations-id82105').style.visibility = 'hidden';"><span id="ghlink-type-information-in-record-declarations-id82105" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L394" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-information-in-record-declarations" href="#type-information-in-record-declarations">7.4 
+<a name="typeinrecords"></a><span onMouseOver="document.getElementById('ghlink-type-information-in-record-declarations-id82142').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-information-in-record-declarations-id82142').style.visibility = 'hidden';"><span id="ghlink-type-information-in-record-declarations-id82142" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L408" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-information-in-record-declarations" href="#type-information-in-record-declarations">7.4 
           Type Information in Record Declarations</a></span>
 </h3>
     
@@ -739,7 +753,7 @@
     </p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-specifications-for-functions-id82201').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifications-for-functions-id82201').style.visibility = 'hidden';"><span id="ghlink-specifications-for-functions-id82201" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L456" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifications-for-functions" href="#specifications-for-functions">7.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-specifications-for-functions-id82237').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifications-for-functions-id82237').style.visibility = 'hidden';"><span id="ghlink-specifications-for-functions-id82237" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L470" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifications-for-functions" href="#specifications-for-functions">7.5 
           Specifications for Functions</a></span></h3>
     
     <p>
