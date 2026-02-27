@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Installation Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.0</p>
+<p class="section-version">Version 12.0.4</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.0.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.0.4.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -144,8 +144,8 @@
 </ol>
 
 <h3>
-<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-idm1428').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm1428').style.visibility = 'hidden';"><a class="title_link" name="introduction">4.1 
-          Introduction</a><span id="ghlink-introduction-idm1428" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-idm1403').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm1403').style.visibility = 'hidden';"><a class="title_link" name="introduction">4.1 
+          Introduction</a><span id="ghlink-introduction-idm1403" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -164,7 +164,7 @@ WSL.1 (Windows Subsystem for Linux v.1) and using Ubuntu 18.04 release.
 
 <p>
 The procedure described uses WSL as a build environment.  You run the
-bash shell in WSL and use the gnu make/configure/autoconf etc to do
+bash shell in WSL and use the gnu configure/make etc to do
 the build. The emulator C-source code is, however, mostly compiled
 with Microsoft Visual C++™, producing a native Windows binary. This is
 the same procedure as we use to build the pre-built binaries. Why we
@@ -196,8 +196,8 @@ specific code resides in the <span class="code">$ERL_TOP/erts/emulator/sys/win32
 
 
 <h3>
-<a name="Short-Version"></a><span onMouseOver="document.getElementById('ghlink-short-version-idm1441').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-short-version-idm1441').style.visibility = 'hidden';"><a class="title_link" name="short-version">4.2 
-          Short Version</a><span id="ghlink-short-version-idm1441" class="ghlink-after"><a href="#short-version" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Short-Version"></a><span onMouseOver="document.getElementById('ghlink-short-version-idm1416').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-short-version-idm1416').style.visibility = 'hidden';"><a class="title_link" name="short-version">4.2 
+          Short Version</a><span id="ghlink-short-version-idm1416" class="ghlink-after"><a href="#short-version" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -255,7 +255,7 @@ to the windows disk for example to: /mnt/c/src/
 
 </li>
 <li>
-<p>Install mingw-gcc, make and autoconf: <span class="code">sudo apt install g++-mingw-w64 gcc-mingw-w64 make autoconf</span>
+<p>Install mingw-gcc, and make: <span class="code">sudo apt install g++-mingw-w64 gcc-mingw-w64 make</span>
 </p>
 
 </li>
@@ -273,7 +273,6 @@ the last row):
 </p>
 
 <div class="example example-none"><pre>$ eval `./otp_build env_win32 x64`
-$ ./otp_build autoconf
 $ ./otp_build configure
 $ ./otp_build boot -a
 $ ./otp_build release -a
@@ -288,8 +287,8 @@ Windows shell.
 
 
 <h3>
-<a name="Tools-you-Need-and-Their-Environment"></a><span onMouseOver="document.getElementById('ghlink-tools-you-need-and-their-environment-idm1478').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-you-need-and-their-environment-idm1478').style.visibility = 'hidden';"><a class="title_link" name="tools-you-need-and-their-environment">4.3 
-          Tools you Need and Their Environment</a><span id="ghlink-tools-you-need-and-their-environment-idm1478" class="ghlink-after"><a href="#tools-you-need-and-their-environment" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Tools-you-Need-and-Their-Environment"></a><span onMouseOver="document.getElementById('ghlink-tools-you-need-and-their-environment-idm1453').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-you-need-and-their-environment-idm1453').style.visibility = 'hidden';"><a class="title_link" name="tools-you-need-and-their-environment">4.3 
+          Tools you Need and Their Environment</a><span id="ghlink-tools-you-need-and-their-environment-idm1453" class="ghlink-after"><a href="#tools-you-need-and-their-environment" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -443,8 +442,8 @@ export ERL_TOP</pre></div>
 
 
 <h3>
-<a name="The-Shell-Environment"></a><span onMouseOver="document.getElementById('ghlink-the-shell-environment-idm1550').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-shell-environment-idm1550').style.visibility = 'hidden';"><a class="title_link" name="the-shell-environment">4.4 
-          The Shell Environment</a><span id="ghlink-the-shell-environment-idm1550" class="ghlink-after"><a href="#the-shell-environment" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="The-Shell-Environment"></a><span onMouseOver="document.getElementById('ghlink-the-shell-environment-idm1525').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-shell-environment-idm1525').style.visibility = 'hidden';"><a class="title_link" name="the-shell-environment">4.4 
+          The Shell Environment</a><span id="ghlink-the-shell-environment-idm1525" class="ghlink-after"><a href="#the-shell-environment" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -494,8 +493,8 @@ to that file.
 
 
 <h3>
-<a name="Building-and-Installing"></a><span onMouseOver="document.getElementById('ghlink-building-and-installing-idm1575').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-and-installing-idm1575').style.visibility = 'hidden';"><a class="title_link" name="building-and-installing">4.5 
-          Building and Installing</a><span id="ghlink-building-and-installing-idm1575" class="ghlink-after"><a href="#building-and-installing" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Building-and-Installing"></a><span onMouseOver="document.getElementById('ghlink-building-and-installing-idm1550').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-and-installing-idm1550').style.visibility = 'hidden';"><a class="title_link" name="building-and-installing">4.5 
+          Building and Installing</a><span id="ghlink-building-and-installing-idm1550" class="ghlink-after"><a href="#building-and-installing" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -504,8 +503,7 @@ to that file.
 Building is easiest using the <span class="code">otp_build</span> script:
 </p>
 
-<div class="example example-none"><pre>$ ./otp_build autoconf # Ignore the warning blob about versions of autoconf
-$ ./otp_build configure &lt;optional configure options&gt;
+<div class="example example-none"><pre>$ ./otp_build configure &lt;optional configure options&gt;
 $ ./otp_build boot -a
 $ ./otp_build release -a &lt;installation directory&gt;
 $ ./otp_build installer_win32 &lt;installation directory&gt; # optional</pre></div>
@@ -519,18 +517,6 @@ Lets get into more detail:
 </p>
 
 <ol>
-<li>
-<p><span class="code">$ ./otp_build autoconf</span> - This step rebuilds the configure scripts
-to work correctly in your environment. In an ideal world, this
-would not be needed, but alas, we have encountered several
-incompatibilities between our distributed configure scripts (generated
-on a Linux platform) and the Cygwin/MSYS/MSYS2/WSL environment over the
-years. Running autoconf in WSL ensures that the configure
-scripts are generated in a compatible way and that they will work well
-in the next step.
-</p>
-
-</li>
 <li>
 <p><span class="code">$ ./otp_build configure</span> - This runs the newly generated configure
 scripts with options making configure behave nicely. The target machine
@@ -587,15 +573,15 @@ $ release/win32/otp_win32_24 /S
 $ release/win32/otp_win64_24 /S
 ...</pre></div>
 <p>and after a while Erlang/OTP-24 will have been installed in
-<span class="code">C:\Program Files\erl12.0\</span>, with shortcuts in the menu etc.
+<span class="code">C:\Program Files\erl12.0.4\</span>, with shortcuts in the menu etc.
 </p>
 </li>
 </ol>
 
 
 <h3>
-<a name="Development"></a><span onMouseOver="document.getElementById('ghlink-development-idm1620').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-development-idm1620').style.visibility = 'hidden';"><a class="title_link" name="development">4.6 
-          Development</a><span id="ghlink-development-idm1620" class="ghlink-after"><a href="#development" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Development"></a><span onMouseOver="document.getElementById('ghlink-development-idm1592').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-development-idm1592').style.visibility = 'hidden';"><a class="title_link" name="development">4.6 
+          Development</a><span id="ghlink-development-idm1592" class="ghlink-after"><a href="#development" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -726,8 +712,8 @@ That's basically all you need to get going.
 
 
 <h3>
-<a name="Frequently-Asked-Questions"></a><span onMouseOver="document.getElementById('ghlink-frequently-asked-questions-idm1674').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-frequently-asked-questions-idm1674').style.visibility = 'hidden';"><a class="title_link" name="frequently-asked-questions">4.7 
-          Frequently Asked Questions</a><span id="ghlink-frequently-asked-questions-idm1674" class="ghlink-after"><a href="#frequently-asked-questions" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Frequently-Asked-Questions"></a><span onMouseOver="document.getElementById('ghlink-frequently-asked-questions-idm1646').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-frequently-asked-questions-idm1646').style.visibility = 'hidden';"><a class="title_link" name="frequently-asked-questions">4.7 
+          Frequently Asked Questions</a><span id="ghlink-frequently-asked-questions-idm1646" class="ghlink-after"><a href="#frequently-asked-questions" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
