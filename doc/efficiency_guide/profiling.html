@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.7</p>
+<p class="section-version">Version 11.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -192,7 +192,7 @@
 <h1>11 Profiling</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-do-not-guess-about-performance---profile-id74110').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-do-not-guess-about-performance---profile-id74110').style.visibility = 'hidden';"><span id="ghlink-do-not-guess-about-performance---profile-id74110" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="do-not-guess-about-performance---profile" href="#do-not-guess-about-performance---profile">11.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-do-not-guess-about-performance---profile-id73938').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-do-not-guess-about-performance---profile-id73938').style.visibility = 'hidden';"><span id="ghlink-do-not-guess-about-performance---profile-id73938" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="do-not-guess-about-performance---profile" href="#do-not-guess-about-performance---profile">11.1 
           Do Not Guess About Performance - Profile</a></span></h3>
     
 
@@ -256,7 +256,7 @@
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-memory-profiling-id74284').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-profiling-id74284').style.visibility = 'hidden';"><span id="ghlink-memory-profiling-id74284" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="memory-profiling" href="#memory-profiling">11.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-memory-profiling-id74112').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-profiling-id74112').style.visibility = 'hidden';"><span id="ghlink-memory-profiling-id74112" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="memory-profiling" href="#memory-profiling">11.2 
           Memory profiling</a></span></h3>
     
     <div class="example"><pre>eheap_alloc: Cannot allocate 1234567890 bytes of memory (of type "heap").</pre></div>
@@ -268,13 +268,16 @@
       view of the memory is being used. Look for processes with large heaps or
       many messages, large ets tables, etc.</p>
     <p>When looking at memory usage in a running system the most basic function
-      to get information from is <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#memory-0');"><span class="code">erlang:memory()</span></a></span>. It returns the current memory usage
+      to get information from is <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#memory-0');"><span class="code">
+      erlang:memory()</span></a></span>. It returns the current memory usage
       of the system. <span class="bold_code bc-18"><a href="javascript:erlhref('../../','tools','instrument.html');"><span class="code">instrument(3)</span></a></span>
       can be used to get a more detailed breakdown of where memory is used.</p>
     <p>Processes, ports and ets tables can then be inspecting using their
       respective info functions, i.e.
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#process_info_memory');"><span class="code">erlang:process_info/2</span></a></span>,
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#port_info_memory');"><span class="code">erlang:port_info/2</span></a></span> and
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#process_info_memory');"><span class="code">erlang:process_info/2
+      </span></a></span>,
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#port_info_memory');"><span class="code">erlang:port_info/2
+      </span></a></span> and
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','ets.html#info-1');"><span class="code">ets:info/1</span></a></span>.
     </p>
     <p>Sometimes the system can enter a state where the reported memory
@@ -282,14 +285,15 @@
       memory reported by the OS. This can be because of internal
       fragmentation within the Erlang Run-Time System. Data about
       how memory is allocated can be retrieved using
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#system_info_allocator');"><span class="code">erlang:system_info(allocator)</span></a></span>.
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#system_info_allocator');">
+        <span class="code">erlang:system_info(allocator)</span></a></span>.
       The data you get from that function is very raw and not very plesant to read.
       <span class="bold_code bc-20"><a href="http://ferd.github.io/recon/recon_alloc.html">recon_alloc</a></span>
       can be used to extract useful information from system_info
       statistics counters.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-large-systems-id74384').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-large-systems-id74384').style.visibility = 'hidden';"><span id="ghlink-large-systems-id74384" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L127" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="large-systems" href="#large-systems">11.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-large-systems-id74213').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-large-systems-id74213').style.visibility = 'hidden';"><span id="ghlink-large-systems-id74213" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L127" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="large-systems" href="#large-systems">11.3 
           Large Systems</a></span></h3>
     
     <p>For a large system, it can be interesting to run profiling
@@ -324,7 +328,7 @@
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-what-to-look-for-id74449').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-what-to-look-for-id74449').style.visibility = 'hidden';"><span id="ghlink-what-to-look-for-id74449" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="what-to-look-for" href="#what-to-look-for">11.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-what-to-look-for-id74278').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-what-to-look-for-id74278').style.visibility = 'hidden';"><span id="ghlink-what-to-look-for-id74278" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="what-to-look-for" href="#what-to-look-for">11.4 
           What to Look For</a></span></h3>
     
     <p>When analyzing the result file from the profiling activity,
@@ -356,11 +360,11 @@
     <span class="bold_code bc-17"><a href="#benchmark">Benchmarking</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-tools-id74509').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-id74509').style.visibility = 'hidden';"><span id="ghlink-tools-id74509" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L189" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tools" href="#tools">11.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-tools-id74338').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-id74338').style.visibility = 'hidden';"><span id="ghlink-tools-id74338" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L189" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tools" href="#tools">11.5 
           Tools</a></span></h3>
     
     <a name="profiling_tools"></a>
-    <h4><span onMouseOver="document.getElementById('ghlink-fprof-id74522').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fprof-id74522').style.visibility = 'hidden';"><span id="ghlink-fprof-id74522" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="fprof" href="#fprof">fprof</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-fprof-id74351').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fprof-id74351').style.visibility = 'hidden';"><span id="ghlink-fprof-id74351" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="fprof" href="#fprof">fprof</a></span></h4>
       
       <p><span class="code">fprof</span> measures the execution time for each function,
       both own time, that is, how much time a function has used for its
@@ -375,7 +379,7 @@
       Tools.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-eprof-id74558').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-eprof-id74558').style.visibility = 'hidden';"><span id="ghlink-eprof-id74558" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L207" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="eprof" href="#eprof">eprof</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-eprof-id74387').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-eprof-id74387').style.visibility = 'hidden';"><span id="ghlink-eprof-id74387" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L207" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="eprof" href="#eprof">eprof</a></span></h4>
       
       <p><span class="code">eprof</span> is based on the Erlang <span class="code">trace_info</span> BIFs.
       <span class="code">eprof</span> shows how much time has been used by each process,
@@ -385,7 +389,7 @@
       manual page in Tools.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-cprof-id74590').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cprof-id74590').style.visibility = 'hidden';"><span id="ghlink-cprof-id74590" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L217" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="cprof" href="#cprof">cprof</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-cprof-id74418').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cprof-id74418').style.visibility = 'hidden';"><span id="ghlink-cprof-id74418" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L217" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="cprof" href="#cprof">cprof</a></span></h4>
       
       <p><span class="code">cprof</span> is something in between <span class="code">fprof</span> and
       <span class="code">cover</span> regarding features. It counts how many times each
@@ -398,7 +402,7 @@
       Tools.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-tool-summary-id74633').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tool-summary-id74633').style.visibility = 'hidden';"><span id="ghlink-tool-summary-id74633" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L230" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tool-summary" href="#tool-summary">Tool Summary</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-tool-summary-id74461').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tool-summary-id74461').style.visibility = 'hidden';"><span id="ghlink-tool-summary-id74461" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L230" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tool-summary" href="#tool-summary">Tool Summary</a></span></h4>
       
       <div class="doc-table-wrapper">
 <table class="doc-table">
@@ -450,7 +454,7 @@
 </div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-dbg-id74944').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dbg-id74944').style.visibility = 'hidden';"><span id="ghlink-dbg-id74944" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L277" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="dbg" href="#dbg">dbg</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-dbg-id74773').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dbg-id74773').style.visibility = 'hidden';"><span id="ghlink-dbg-id74773" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L277" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="dbg" href="#dbg">dbg</a></span></h4>
       
       <p><span class="code">dbg</span> is a generic Erlang trace tool. By using the
       <span class="code">timestamp</span> or <span class="code">cpu_timestamp</span> options it can be used
@@ -464,7 +468,7 @@
       Runtime Tools.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-lcnt-id74977').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lcnt-id74977').style.visibility = 'hidden';"><span id="ghlink-lcnt-id74977" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L291" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="lcnt" href="#lcnt">lcnt</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-lcnt-id74806').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lcnt-id74806').style.visibility = 'hidden';"><span id="ghlink-lcnt-id74806" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L291" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="lcnt" href="#lcnt">lcnt</a></span></h4>
       
       <p><span class="code">lcnt</span> is used to profile interactions inbetween
         entities that run in parallel. For example if you have
@@ -483,7 +487,7 @@
   
 
   <h3>
-<a name="benchmark"></a><span onMouseOver="document.getElementById('ghlink-benchmarking-id75020').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-benchmarking-id75020').style.visibility = 'hidden';"><span id="ghlink-benchmarking-id75020" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L309" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="benchmarking" href="#benchmarking">11.6 
+<a name="benchmark"></a><span onMouseOver="document.getElementById('ghlink-benchmarking-id74848').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-benchmarking-id74848').style.visibility = 'hidden';"><span id="ghlink-benchmarking-id74848" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L309" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="benchmarking" href="#benchmarking">11.6 
           Benchmarking</a></span>
 </h3>
     

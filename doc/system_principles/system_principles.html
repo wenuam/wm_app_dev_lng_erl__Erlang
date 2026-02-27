@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">System Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.7</p>
+<p class="section-version">Version 11.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -133,7 +133,7 @@
   
   <a name="system%20principles"></a>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-starting-the-system-id68022').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-the-system-id68022').style.visibility = 'hidden';"><span id="ghlink-starting-the-system-id68022" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-the-system" href="#starting-the-system">1.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-starting-the-system-id62144').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-the-system-id62144').style.visibility = 'hidden';"><span id="ghlink-starting-the-system-id62144" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-the-system" href="#starting-the-system">1.1 
           Starting the System</a></span></h3>
     
     <p>An Erlang runtime system is started with command <span class="code">erl</span>:</p>
@@ -153,7 +153,7 @@ Eshell V6.0  (abort with ^G)
       ERTS.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-restarting-and-stopping-the-system-id64319').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restarting-and-stopping-the-system-id64319').style.visibility = 'hidden';"><span id="ghlink-restarting-and-stopping-the-system-id64319" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="restarting-and-stopping-the-system" href="#restarting-and-stopping-the-system">1.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-restarting-and-stopping-the-system-id60257').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restarting-and-stopping-the-system-id60257').style.visibility = 'hidden';"><span id="ghlink-restarting-and-stopping-the-system-id60257" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="restarting-and-stopping-the-system" href="#restarting-and-stopping-the-system">1.2 
           Restarting and Stopping the System</a></span></h3>
     
     <p>The runtime system is halted by calling <span class="code">halt/0,1</span>. For
@@ -172,7 +172,7 @@ init:stop()</pre></div>
   
 
   <h3>
-<a name="BOOTSCRIPT"></a><span onMouseOver="document.getElementById('ghlink-boot-scripts-id63070').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boot-scripts-id63070').style.visibility = 'hidden';"><span id="ghlink-boot-scripts-id63070" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="boot-scripts" href="#boot-scripts">1.3 
+<a name="BOOTSCRIPT"></a><span onMouseOver="document.getElementById('ghlink-boot-scripts-id63503').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boot-scripts-id63503').style.visibility = 'hidden';"><span id="ghlink-boot-scripts-id63503" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="boot-scripts" href="#boot-scripts">1.3 
           Boot Scripts</a></span>
 </h3>
     
@@ -189,7 +189,8 @@ init:stop()</pre></div>
     <div class="example"><pre>
 % <span class="bold_code bc-12">erl -boot start_all</span></pre></div>
     <p>If no boot script is specified, it defaults to
-      <span class="code">ROOT/bin/start</span>, see <span class="bold_code bc-17"><a href="#default_boot_scripts">Default Boot Scripts</a></span>.</p>
+      <span class="code">ROOT/bin/start</span>, see <span class="bold_code bc-17"><a href="#default_boot_scripts">
+      Default Boot Scripts</a></span>.</p>
     <p>The command-line flag <span class="code">-init_debug</span> makes the <span class="code">init</span>
       process write some debug information while interpreting the boot
       script:</p>
@@ -205,7 +206,7 @@ init:stop()</pre></div>
     boot script, see the <span class="code">script(4)</span> manual page in SASL.</p>
 
     <h4>
-<a name="default_boot_scripts"></a><span onMouseOver="document.getElementById('ghlink-default-boot-scripts-id60425').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-default-boot-scripts-id60425').style.visibility = 'hidden';"><span id="ghlink-default-boot-scripts-id60425" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L101" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="default-boot-scripts" href="#default-boot-scripts">Default Boot Scripts</a></span>
+<a name="default_boot_scripts"></a><span onMouseOver="document.getElementById('ghlink-default-boot-scripts-id63587').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-default-boot-scripts-id63587').style.visibility = 'hidden';"><span id="ghlink-default-boot-scripts-id63587" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L101" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="default-boot-scripts" href="#default-boot-scripts">Default Boot Scripts</a></span>
 </h4>
       
       
@@ -235,11 +236,12 @@ init:stop()</pre></div>
         <span class="code">ROOT/bin</span>.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-user-defined-boot-scripts-id64891').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-defined-boot-scripts-id64891').style.visibility = 'hidden';"><span id="ghlink-user-defined-boot-scripts-id64891" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L127" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="user-defined-boot-scripts" href="#user-defined-boot-scripts">User-Defined Boot Scripts</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-user-defined-boot-scripts-id63500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-defined-boot-scripts-id63500').style.visibility = 'hidden';"><span id="ghlink-user-defined-boot-scripts-id63500" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L127" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="user-defined-boot-scripts" href="#user-defined-boot-scripts">User-Defined Boot Scripts</a></span></h4>
       
       <p>It is sometimes useful or necessary to create a user-defined
         boot script. This is true especially when running Erlang in
-        embedded mode, see <span class="bold_code bc-17"><a href="#code_loading">Code Loading Strategy</a></span>.</p>
+        embedded mode, see <span class="bold_code bc-17"><a href="#code_loading">
+        Code Loading Strategy</a></span>.</p>
       <p>A boot script can be written manually. However, it is
         recommended to create a boot script by generating it from a
         release resource file <span class="code">Name.rel</span>, using the function
@@ -248,7 +250,8 @@ init:stop()</pre></div>
         principles. (The program does not have to be started in terms of
         OTP applications, but can be plain Erlang).</p>
       <p>For more information about <span class="code">.rel</span> files, see
-        <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/design_principles','release_handling.html');">OTP Design Principles</a></span> and the
+        <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/design_principles','release_handling.html');">
+        OTP Design Principles</a></span> and the
         <span class="bold_code bc-18"><a href="javascript:erlhref('../../','sasl','rel.html');">rel(4)</a></span> manual page in
 	SASL.</p>
       <p>The binary boot script file <span class="code">Name.boot</span> is generated from
@@ -258,7 +261,7 @@ init:stop()</pre></div>
   
 
   <h3>
-<a name="code_loading"></a><span onMouseOver="document.getElementById('ghlink-code-loading-strategy-id65136').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-loading-strategy-id65136').style.visibility = 'hidden';"><span id="ghlink-code-loading-strategy-id65136" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L151" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="code-loading-strategy" href="#code-loading-strategy">1.4 
+<a name="code_loading"></a><span onMouseOver="document.getElementById('ghlink-code-loading-strategy-id59932').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-loading-strategy-id59932').style.visibility = 'hidden';"><span id="ghlink-code-loading-strategy-id59932" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L151" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="code-loading-strategy" href="#code-loading-strategy">1.4 
           Code Loading Strategy</a></span>
 </h3>
     
@@ -300,7 +303,7 @@ init:stop()</pre></div>
       <span class="code">code(3)</span> manual page in Kernel.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-file-types-id64412').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-types-id64412').style.visibility = 'hidden';"><span id="ghlink-file-types-id64412" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="file-types" href="#file-types">1.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-file-types-id63546').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-types-id63546').style.visibility = 'hidden';"><span id="ghlink-file-types-id63546" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="file-types" href="#file-types">1.5 
           File Types</a></span></h3>
     
     <p>The following file types are defined in Erlang/OTP:</p>
@@ -315,14 +318,16 @@ init:stop()</pre></div>
         <td align="left" valign="middle">Module</td>
         <td align="left" valign="middle"><span class="code">.erl</span></td>
         <td align="left" valign="middle">
-          <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/reference_manual','modules.html');">Erlang Reference Manual</a></span>
+          <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/reference_manual','modules.html');">
+          Erlang Reference Manual</a></span>
 </td>
       </tr>
 <tr>
         <td align="left" valign="middle">Include file</td>
         <td align="left" valign="middle"><span class="code">.hrl</span></td>
         <td align="left" valign="middle">
-          <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/reference_manual','modules.html');">Erlang Reference Manual</a></span>
+          <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/reference_manual','modules.html');">
+          Erlang Reference Manual</a></span>
 </td>
       </tr>
 <tr>

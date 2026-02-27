@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.7</p>
+<p class="section-version">Version 11.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -256,7 +256,7 @@
 
 
   <h3>
-<a name="Event-Driven%20State%20Machines"></a><span onMouseOver="document.getElementById('ghlink-event-driven-state-machines-id67291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-event-driven-state-machines-id67291').style.visibility = 'hidden';"><span id="ghlink-event-driven-state-machines-id67291" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L42" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="event-driven-state-machines" href="#event-driven-state-machines">3.1 
+<a name="Event-Driven%20State%20Machines"></a><span onMouseOver="document.getElementById('ghlink-event-driven-state-machines-id76936').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-event-driven-state-machines-id76936').style.visibility = 'hidden';"><span id="ghlink-event-driven-state-machines-id76936" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L42" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="event-driven-state-machines" href="#event-driven-state-machines">3.1 
           Event-Driven State Machines</a></span>
 </h3>
     
@@ -272,8 +272,8 @@
       For an Event-Driven State Machine, the input is an event
       that triggers a <strong>state transition</strong> and the output
       is actions executed during the <strong>state transition</strong>.
-      It can analogously to the mathematical model of a
-      Finite State Machine be described as
+      Analogously to the mathematical model of a
+      Finite State Machine, it can be described as
       a set of relations of the following form:
     </p>
     <div class="example"><pre>
@@ -281,8 +281,8 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
     <p>
       These relations are interpreted as follows:
       if we are in state <span class="code">S</span> and event <span class="code">E</span> occurs, we
-      are to perform actions <span class="code">A</span> and make a transition to
-      state <span class="code">S'</span>. Notice that <span class="code">S'</span> can be equal to <span class="code">S</span>
+      are to perform actions <span class="code">A</span>, and make a transition to
+      state <span class="code">S'</span>. Notice that <span class="code">S'</span> can be equal to <span class="code">S</span>,
       and that <span class="code">A</span> can be empty.
     </p>
     <p>
@@ -292,8 +292,7 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
       the current state <span class="code">S</span>, where "different" means
       Erlang's strict inequality: <span class="code">=/=</span>
       also know as "does not match".
-      During a <strong>state changes</strong>,
-      <span class="code">gen_statem</span> does more things
+      <span class="code">gen_statem</span> does more things during <strong>state changes</strong>
       than during other <strong>state transitions</strong>.
     </p>
     <p>
@@ -317,7 +316,7 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 
 
   <h3>
-<a name="When%20to%20use%20gen_statem"></a><span onMouseOver="document.getElementById('ghlink-when-to-use-gen_statem-id78181').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-when-to-use-gen_statem-id78181').style.visibility = 'hidden';"><span id="ghlink-when-to-use-gen_statem-id78181" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L100" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="when-to-use-gen_statem" href="#when-to-use-gen_statem">3.2 
+<a name="When%20to%20use%20gen_statem"></a><span onMouseOver="document.getElementById('ghlink-when-to-use-gen_statem-id78474').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-when-to-use-gen_statem-id78474').style.visibility = 'hidden';"><span id="ghlink-when-to-use-gen_statem-id78474" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="when-to-use-gen_statem" href="#when-to-use-gen_statem">3.2 
           When to use gen_statem</a></span>
 </h3>
     
@@ -330,20 +329,28 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
       <li>
 	Co-located callback code for each state,
 	for all
-	<span class="bold_code bc-17"><a href="#Event%20Types%20and%20Event%20Content"><strong>Event Types</strong></a></span>
+	<span class="bold_code bc-17"><a href="#Event%20Types%20and%20Event%20Content">
+	  <strong>Event Types</strong>
+	</a></span>
 	(such as <strong>call</strong>, <strong>cast</strong> and <strong>info</strong>)
       </li>
       <li>
-	<span class="bold_code bc-17"><a href="#Postponing%20Events">Postponing Events</a></span>
+	<span class="bold_code bc-17"><a href="#Postponing%20Events">
+	  Postponing Events
+	</a></span>
 	(a substitute for selective receive)
       </li>
       <li>
-	<span class="bold_code bc-17"><a href="#Inserted%20Events">Inserted Events</a></span>
-	that is: events from the state machine to itself
-	(in particular purely internal events)
+	<span class="bold_code bc-17"><a href="#Inserted%20Events">
+	  Inserted Events
+	</a></span>
+	(that is, events from the state machine to itself; 
+	 for purely internal events in particular)
       </li>
       <li>
-	<span class="bold_code bc-17"><a href="#State%20Enter%20Calls"><strong>State Enter Calls</strong></a></span>
+	<span class="bold_code bc-17"><a href="#State%20Enter%20Calls">
+	  <strong>State Enter Calls</strong>
+	</a></span>
 	(callback on state entry co-located with the rest
 	of each state's callback code)
       </li>
@@ -377,7 +384,7 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 
 
   <h3>
-<a name="Callback%20Module"></a><span onMouseOver="document.getElementById('ghlink-callback-module-id78324').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callback-module-id78324').style.visibility = 'hidden';"><span id="ghlink-callback-module-id78324" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="callback-module" href="#callback-module">3.3 
+<a name="Callback%20Module"></a><span onMouseOver="document.getElementById('ghlink-callback-module-id78057').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callback-module-id78057').style.visibility = 'hidden';"><span id="ghlink-callback-module-id78057" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L164" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="callback-module" href="#callback-module">3.3 
           Callback Module</a></span>
 </h3>
     
@@ -422,7 +429,7 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 
 
   <h3>
-<a name="Callback%20Modes"></a><span onMouseOver="document.getElementById('ghlink-callback-modes-id78415').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callback-modes-id78415').style.visibility = 'hidden';"><span id="ghlink-callback-modes-id78415" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L207" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="callback-modes" href="#callback-modes">3.4 
+<a name="Callback%20Modes"></a><span onMouseOver="document.getElementById('ghlink-callback-modes-id78149').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callback-modes-id78149').style.visibility = 'hidden';"><span id="ghlink-callback-modes-id78149" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L206" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="callback-modes" href="#callback-modes">3.4 
           Callback Modes</a></span>
 </h3>
     
@@ -432,7 +439,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
     </p>
     <dl>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-callback_mode');"><span class="code">state_functions</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-callback_mode');">
+	  <span class="code">state_functions</span>
+	</a></span>
       </strong></dt>
       <dd>
         <p>
@@ -440,7 +449,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	</p>
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-callback_mode');"><span class="code">handle_event_function</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-callback_mode');">
+	  <span class="code">handle_event_function</span>
+	  </a></span>
       </strong></dt>
       <dd>
         <p>
@@ -462,20 +473,26 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
     <p>
       The <strong>callback mode</strong> is selected by implementing
       a mandatory callback function
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:callback_mode-0');"><span class="code">Module:callback_mode()</span></a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:callback_mode-0');">
+	<span class="code">Module:callback_mode()</span>
+      </a></span>
       that returns one of the <strong>callback modes</strong>.
     </p>
     <p>
       The
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:callback_mode-0');"><span class="code">Module:callback_mode()</span></a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:callback_mode-0');">
+	<span class="code">Module:callback_mode()</span>
+      </a></span>
       function may also return a list containing the <strong>callback mode</strong>
       and the atom <span class="code">state_enter</span> in which case
-      <span class="bold_code bc-17"><a href="#State%20Enter%20Calls"><strong>state enter calls</strong></a></span>
+      <span class="bold_code bc-17"><a href="#State%20Enter%20Calls">
+	<strong>state enter calls</strong>
+      </a></span>
       are activated for the <strong>callback mode</strong>.
     </p>
 
     <h4>
-<a name="Choosing%20the%20Callback%20Mode"></a><span onMouseOver="document.getElementById('ghlink-choosing-the-callback-mode-id77171').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-choosing-the-callback-mode-id77171').style.visibility = 'hidden';"><span id="ghlink-choosing-the-callback-mode-id77171" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L267" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="choosing-the-callback-mode" href="#choosing-the-callback-mode">Choosing the Callback Mode</a></span>
+<a name="Choosing%20the%20Callback%20Mode"></a><span onMouseOver="document.getElementById('ghlink-choosing-the-callback-mode-id78304').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-choosing-the-callback-mode-id78304').style.visibility = 'hidden';"><span id="ghlink-choosing-the-callback-mode-id78304" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L266" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="choosing-the-callback-mode" href="#choosing-the-callback-mode">Choosing the Callback Mode</a></span>
 </h4>
       
       
@@ -523,7 +540,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	This mode works equally well when you want to focus on
 	one event at the time or on
 	one state at the time, but function
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:handle_event-4');"><span class="code">Module:handle_event/4</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:handle_event-4');">
+	  <span class="code">Module:handle_event/4</span>
+	</a></span>
 	quickly grows too large to handle without branching to
 	helper functions.
       </p>
@@ -547,7 +566,7 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 
 
   <h3>
-<a name="State%20Callback"></a><span onMouseOver="document.getElementById('ghlink-state-callback-id77295').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-state-callback-id77295').style.visibility = 'hidden';"><span id="ghlink-state-callback-id77295" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L339" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="state-callback" href="#state-callback">3.5 
+<a name="State%20Callback"></a><span onMouseOver="document.getElementById('ghlink-state-callback-id77057').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-state-callback-id77057').style.visibility = 'hidden';"><span id="ghlink-state-callback-id77057" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L338" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="state-callback" href="#state-callback">3.5 
           State Callback</a></span>
 </h3>
     
@@ -561,7 +580,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
       <dt><strong><span class="code">state_functions</span></strong></dt>
       <dd>
 	The event is handled by:<br>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:StateName-3');"><span class="code">Module:StateName(EventType, EventContent, Data)</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:StateName-3');">
+	  <span class="code">Module:StateName(EventType, EventContent, Data)</span>
+	</a></span>
 	<p>
 	  This form is the one mostly used in the
 	  <span class="bold_code bc-17"><a href="#Example">Example</a></span>
@@ -571,10 +592,14 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
       <dt><strong><span class="code">handle_event_function</span></strong></dt>
       <dd>
 	The event is handled by:<br>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:handle_event-4');"><span class="code">Module:handle_event(EventType, EventContent, State, Data)</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:handle_event-4');">
+	  <span class="code">Module:handle_event(EventType, EventContent, State, Data)</span>
+	</a></span>
 	<p>
 	  See section
-	  <span class="bold_code bc-17"><a href="#One%20State%20Callback"><strong>One State Callback</strong></a></span>
+	  <span class="bold_code bc-17"><a href="#One%20State%20Callback">
+	    <strong>One State Callback</strong>
+	  </a></span>
 	  for an example.
 	</p>
       </dd>
@@ -595,7 +620,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
     <p>
       The <strong>state callback</strong> return values
       are defined in the description of
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:StateName-3');"><span class="code">Module:StateName/3</span></a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:StateName-3');">
+	<span class="code">Module:StateName/3</span>
+      </a></span>
       in the <span class="code">gen_statem</span> manual page, but here is
       a more readable list:
     </p>
@@ -614,7 +641,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	</p>
 	<p>
 	  See section
-	  <span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>Transition Actions</strong></a></span>
+	  <span class="bold_code bc-17"><a href="#Transition%20Actions">
+	    <strong>Transition Actions</strong>
+	  </a></span>
 	  for a list of possible
 	  <strong>transition actions</strong>.
 	</p>
@@ -660,7 +689,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	<p>
 	  Same as the <span class="code">keep_state</span> or <span class="code">keep_state_and_data</span> values,
 	  and if
-	  <span class="bold_code bc-17"><a href="#State%20Enter%20Calls">State Enter Calls</a></span>
+	  <span class="bold_code bc-17"><a href="#State%20Enter%20Calls">
+	    State Enter Calls
+	  </a></span>
 	  are enabled, repeat the <strong>state enter call</strong>
 	  as if this state was entered again.
 	</p>
@@ -689,28 +720,36 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
       <dd>
 	<p>
 	  Same as the <span class="code">stop</span> values, but first execute the given
-	  <span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition actions</strong></a></span>
+	  <span class="bold_code bc-17"><a href="#Transition%20Actions">
+	    <strong>transition actions</strong>
+	  </a></span>
 	  that may only be reply actions.
 	</p>
       </dd>
     </dl>
 
     <h4>
-<a name="The%20First%20State"></a><span onMouseOver="document.getElementById('ghlink-the-first-state-id77726').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-first-state-id77726').style.visibility = 'hidden';"><span id="ghlink-the-first-state-id77726" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L499" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-first-state" href="#the-first-state">The First State</a></span>
+<a name="The%20First%20State"></a><span onMouseOver="document.getElementById('ghlink-the-first-state-id77489').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-first-state-id77489').style.visibility = 'hidden';"><span id="ghlink-the-first-state-id77489" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L498" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-first-state" href="#the-first-state">The First State</a></span>
 </h4>
       
       
       <p>
 	To decide the first state the
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:init-1');"><span class="code">Module:init(Args)</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:init-1');">
+	  <span class="code">Module:init(Args)</span>
+	</a></span>
 	callback function is called before any
 	<span class="bold_code bc-17"><a href="#State%20Callback"><strong>state callback</strong></a></span>
 	is called.  This function behaves like an <strong>state callback</strong>
 	function, but gets its only argument <span class="code">Args</span> from 
 	the <span class="code">gen_statem</span>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#start-3');"><span class="code">start/3,4</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#start-3');">
+	  <span class="code">start/3,4</span>
+	</a></span>
 	or
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#start_link-3');"><span class="code">start_link/3,4</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#start_link-3');">
+	  <span class="code">start_link/3,4</span>
+	</a></span>
 	function, and returns <span class="code">{ok, State, Data}</span>
 	or <span class="code">{ok, State, Data, Actions}</span>.
 	If you use the
@@ -725,14 +764,14 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 
 
   <h3>
-<a name="Transition%20Actions"></a><span onMouseOver="document.getElementById('ghlink-transition-actions-id77813').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-transition-actions-id77813').style.visibility = 'hidden';"><span id="ghlink-transition-actions-id77813" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L532" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="transition-actions" href="#transition-actions">3.6 
+<a name="Transition%20Actions"></a><span onMouseOver="document.getElementById('ghlink-transition-actions-id77576').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-transition-actions-id77576').style.visibility = 'hidden';"><span id="ghlink-transition-actions-id77576" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L531" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="transition-actions" href="#transition-actions">3.6 
           Transition Actions</a></span>
 </h3>
     
     
     <p>
       In the first section
-      <span class="bold_code bc-17"><a href="#Event-Driven%20State%20Machines">Event-Driven State Machines</a></span>
+      (<span class="bold_code bc-17"><a href="#Event-Driven%20State%20Machines">Event-Driven State Machines</a></span>),
       actions were mentioned as a part of
       the general state machine model. These general actions
       are implemented with the code that <strong>callback module</strong>
@@ -747,14 +786,18 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
       These are commanded by returning a list of
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');">actions</a></span>
       in the
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_callback_result');">return value</a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_callback_result');">
+	return value
+      </a></span>
       from the
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:StateName-3');">callback function</a></span>.
       These are the possible <strong>transition actions</strong>:
     </p>
     <dl>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-postpone');"><span class="code">postpone</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-postpone');">
+	  <span class="code">postpone</span>
+	</a></span>
 	<br>
 	<span class="code">{postpone, Boolean}</span>
       </strong></dt>
@@ -763,7 +806,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	<span class="bold_code bc-17"><a href="#Postponing%20Events">Postponing Events</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-hibernate');"><span class="code">hibernate</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-hibernate');">
+	  <span class="code">hibernate</span>
+	</a></span>
 	<br>
 	<span class="code">{hibernate, Boolean}</span>
       </strong></dt>
@@ -772,12 +817,18 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	<span class="bold_code bc-17"><a href="#Hibernation">Hibernation</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_timeout');"><span class="code">{state_timeout, Time, EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_timeout');">
+	  <span class="code">{state_timeout, Time, EventContent}</span>
+	</a></span>
 	<br>
 	<span class="code">{state_timeout, Time, EventContent, Opts}</span><br>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_update_action');"><span class="code">{state_timeout, update, EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_update_action');">
+	  <span class="code">{state_timeout, update, EventContent}</span>
+	</a></span>
 	<br>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_cancel_action');"><span class="code">{state_timeout, cancel}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_cancel_action');">
+	  <span class="code">{state_timeout, cancel}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Start, update or cancel a state time-out, read more in sections
@@ -785,12 +836,18 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	<span class="bold_code bc-17"><a href="#State%20Time-Outs">State Time-Outs</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-generic_timeout');"><span class="code">{{timeout, Name}, Time, EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-generic_timeout');">
+	  <span class="code">{{timeout, Name}, Time, EventContent}</span>
+	</a></span>
 	<br>
 	<span class="code">{{timeout, Name}, Time, EventContent, Opts}</span><br>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_update_action');"><span class="code">{{timeout, Name}, update, EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_update_action');">
+	  <span class="code">{{timeout, Name}, update, EventContent}</span>
+	</a></span>
 	<br>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_cancel_action');"><span class="code">{{timeout, Name}, cancel}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_cancel_action');">
+	  <span class="code">{{timeout, Name}, cancel}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Start, update or cancel a generic time-out, read more in sections
@@ -798,7 +855,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	<span class="bold_code bc-17"><a href="#Generic%20Time-Outs">Generic Time-Outs</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-event_timeout');"><span class="code">{timeout, Time, EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-event_timeout');">
+	  <span class="code">{timeout, Time, EventContent}</span>
+	</a></span>
 	<br>
 	<span class="code">{timeout, Time, EventContent, Opts}</span><br>
 	<span class="code">Time</span>
@@ -809,25 +868,33 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	<span class="bold_code bc-17"><a href="#Event%20Time-Outs">Event Time-Outs</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-reply_action');"><span class="code">{reply, From, Reply}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-reply_action');">
+	  <span class="code">{reply, From, Reply}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Reply to a caller, mentioned at the end of section
 	<span class="bold_code bc-17"><a href="#All%20State%20Events">All State Events</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');"><span class="code">{next_event, EventType, EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');">
+	  <span class="code">{next_event, EventType, EventContent}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Generate the next event to handle, see section 
 	<span class="bold_code bc-17"><a href="#Inserted%20Events">Inserted Events</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');"><span class="code">{change_callback_module, NewModule}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');">
+	  <span class="code">{change_callback_module, NewModule}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Change the
-	<span class="bold_code bc-17"><a href="#Callback%20Module"><strong>callback module</strong></a></span>
+	<span class="bold_code bc-17"><a href="#Callback%20Module">
+	  <strong>callback module</strong>
+	</a></span>
 	for the running server.
 	This can be done during any <strong>state transition</strong>,
 	whether it is a <strong>state change</strong> or not,
@@ -835,26 +902,34 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	<span class="bold_code bc-17"><a href="#State%20Enter%20Calls"><strong>state enter call</strong></a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');"><span class="code">{push_callback_module, NewModule}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');">
+	  <span class="code">{push_callback_module, NewModule}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Push the current <strong>callback module</strong>
 	to the top of an internal stack of callback modules
 	and set the new
-	<span class="bold_code bc-17"><a href="#Callback%20Module"><strong>callback module</strong></a></span>
+	<span class="bold_code bc-17"><a href="#Callback%20Module">
+	  <strong>callback module</strong>
+	</a></span>
 	for the running server.
 	Otherwise like
 	<span class="code">{change_callback_module, NewModule}</span>
 	above.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');"><span class="code">pop_callback_module</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');">
+	  <span class="code">pop_callback_module</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Pop the top module from
 	the internal stack of callback modules
 	and set it to be the new
-	<span class="bold_code bc-17"><a href="#Callback%20Module"><strong>callback module</strong></a></span>
+	<span class="bold_code bc-17"><a href="#Callback%20Module">
+	  <strong>callback module</strong>
+	</a></span>
 	for the running server.
 	If the stack is empty the server fails.
 	Otherwise like
@@ -888,14 +963,16 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
       <span class="bold_code bc-17"><a href="#Time-Outs">Time-Outs</a></span> and
       <span class="bold_code bc-17"><a href="#Inserted%20Events"><span class="code">next_event</span></a></span>
       actions generate new events with corresponding
-      <span class="bold_code bc-17"><a href="#Event%20Types%20and%20Event%20Content">Event Types and Event Content</a></span>.
+      <span class="bold_code bc-17"><a href="#Event%20Types%20and%20Event%20Content">
+	Event Types and Event Content
+      </a></span>.
     </p>
   
 
 
 
   <h3>
-<a name="Event%20Types%20and%20Event%20Content"></a><span onMouseOver="document.getElementById('ghlink-event-types-and-event-content-id81931').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-event-types-and-event-content-id81931').style.visibility = 'hidden';"><span id="ghlink-event-types-and-event-content-id81931" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L739" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="event-types-and-event-content" href="#event-types-and-event-content">3.7 
+<a name="Event%20Types%20and%20Event%20Content"></a><span onMouseOver="document.getElementById('ghlink-event-types-and-event-content-id81759').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-event-types-and-event-content-id81759').style.visibility = 'hidden';"><span id="ghlink-event-types-and-event-content-id81759" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L736" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="event-types-and-event-content" href="#event-types-and-event-content">3.7 
           Event Types and Event Content</a></span>
 </h3>
     
@@ -915,28 +992,40 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
     </p>
     <dl>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-external_event_type');"><span class="code">cast</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-external_event_type');">
+	  <span class="code">cast</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Generated by
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#cast-2');"><span class="code">gen_statem:cast(ServerRef, Msg)</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#cast-2');">
+	  <span class="code">gen_statem:cast(ServerRef, Msg)</span>
+	</a></span>
 	where <span class="code">Msg</span> becomes the <span class="code">EventContent</span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-external_event_type');"><span class="code">{call,From}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-external_event_type');">
+	  <span class="code">{call,From}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Generated by
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#call-2');"><span class="code">gen_statem:call(ServerRef, Request)</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#call-2');">
+	  <span class="code">gen_statem:call(ServerRef, Request)</span>
+	</a></span>
 	where <span class="code">Request</span> becomes the <span class="code">EventContent</span>.
 	<span class="code">From</span> is the reply address to use
 	when replying either through the <strong>transition action</strong>
 	<span class="code">{reply,From,Reply}</span> or by calling
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#reply-1');"><span class="code">gen_statem:reply(From, Reply)</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#reply-1');">
+	  <span class="code">gen_statem:reply(From, Reply)</span>
+	</a></span>
 	from the <strong>callback module</strong>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-external_event_type');"><span class="code">info</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-external_event_type');">
+	  <span class="code">info</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Generated by any regular process message sent to
@@ -944,38 +1033,52 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 	The process message becomes the <span class="code">EventContent</span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_event_type');"><span class="code">state_timeout</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_event_type');">
+	  <span class="code">state_timeout</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Generated by <strong>transition action</strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_action');"><span class="code">{state_timeout,Time,EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_action');">
+	  <span class="code">{state_timeout,Time,EventContent}</span>
+	</a></span>
 	state timer timing out. Read more in sections
 	<span class="bold_code bc-17"><a href="#Time-Outs">Time-Outs</a></span> and
 	<span class="bold_code bc-17"><a href="#State%20Time-Outs">State Time-Outs</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_event_type');"><span class="code">{timeout,Name}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_event_type');">
+	  <span class="code">{timeout,Name}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Generated by <strong>transition action</strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_action');"><span class="code">{{timeout,Name},Time,EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_action');">
+	  <span class="code">{{timeout,Name},Time,EventContent}</span>
+	</a></span>
 	generic timer timing out.  Read more in sections
 	<span class="bold_code bc-17"><a href="#Time-Outs">Time-Outs</a></span> and
 	<span class="bold_code bc-17"><a href="#Generic%20Time-Outs">Generic Time-Outs</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_event_type');"><span class="code">timeout</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_event_type');">
+	  <span class="code">timeout</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Generated by <strong>transition action</strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_action');"><span class="code">{timeout,Time,EventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_action');">
+	  <span class="code">{timeout,Time,EventContent}</span>
+	</a></span>
 	(or its short form <span class="code">Time</span>)
 	event timer timing out.  Read more in sections
 	<span class="bold_code bc-17"><a href="#Time-Outs">Time-Outs</a></span> and
 	<span class="bold_code bc-17"><a href="#Event%20Time-Outs">Event Time-Outs</a></span>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-event_type');"><span class="code">internal</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-event_type');">
+	  <span class="code">internal</span>
+	</a></span>
       </strong></dt>
       <dd>
 	Generated by <strong>transition action</strong>
@@ -990,7 +1093,7 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
 
 
   <h3>
-<a name="State%20Enter%20Calls"></a><span onMouseOver="document.getElementById('ghlink-state-enter-calls-id82283').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-state-enter-calls-id82283').style.visibility = 'hidden';"><span id="ghlink-state-enter-calls-id82283" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L857" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="state-enter-calls" href="#state-enter-calls">3.8 
+<a name="State%20Enter%20Calls"></a><span onMouseOver="document.getElementById('ghlink-state-enter-calls-id82110').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-state-enter-calls-id82110').style.visibility = 'hidden';"><span id="ghlink-state-enter-calls-id82110" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L854" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="state-enter-calls" href="#state-enter-calls">3.8 
           State Enter Calls</a></span>
 </h3>
     
@@ -999,7 +1102,9 @@ State(S) x Event(E) -&gt; Actions(A), State(S')</pre></div>
       The <span class="code">gen_statem</span> behaviour can if this is enabled,
       regardless of <strong>callback mode</strong>,
       automatically
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_enter');">call the state callback</a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_enter');">
+	call the state callback
+      </a></span>
       with special arguments whenever the state changes
       so you can write state enter actions
       near the rest of the <strong>state transition</strong> rules.
@@ -1040,7 +1145,9 @@ StateName(EventType, EventContent, Data) -&gt;
       this can be a very useful feature, but it forces you to handle
       the <strong>state enter calls</strong> in all states.
       See also the
-      <span class="bold_code bc-17"><a href="#State%20Enter%20Actions">State Enter Actions</a></span>
+      <span class="bold_code bc-17"><a href="#State%20Enter%20Actions">
+	State Enter Actions
+      </a></span>
       section.
     </p>
   
@@ -1048,14 +1155,16 @@ StateName(EventType, EventContent, Data) -&gt;
 
 
   <h3>
-<a name="Time-Outs"></a><span onMouseOver="document.getElementById('ghlink-time-outs-id82411').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-time-outs-id82411').style.visibility = 'hidden';"><span id="ghlink-time-outs-id82411" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L916" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="time-outs" href="#time-outs">3.9 
+<a name="Time-Outs"></a><span onMouseOver="document.getElementById('ghlink-time-outs-id82238').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-time-outs-id82238').style.visibility = 'hidden';"><span id="ghlink-time-outs-id82238" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L913" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="time-outs" href="#time-outs">3.9 
           Time-Outs</a></span>
 </h3>
     
     
     <p>
       Time-outs in <span class="code">gen_statem</span> are started from a
-      <span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition action</strong></a></span>
+      <span class="bold_code bc-17"><a href="#Transition%20Actions">
+	<strong>transition action</strong>
+      </a></span>
       during a state transition that is when exiting from the
       <span class="bold_code bc-17"><a href="#State%20Callback"><strong>state callback</strong></a></span>.
     </p>
@@ -1064,7 +1173,9 @@ StateName(EventType, EventContent, Data) -&gt;
     </p>
     <dl>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_timeout');"><span class="code">state_timeout</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_timeout');">
+	  <span class="code">state_timeout</span>
+	</a></span>
       </strong></dt>
       <dd>
 	There is one
@@ -1072,7 +1183,9 @@ StateName(EventType, EventContent, Data) -&gt;
 	that is automatically cancelled by a <strong>state change</strong>.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-generic_timeout');"><span class="code">{timeout, Name}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-generic_timeout');">
+	  <span class="code">{timeout, Name}</span>
+	</a></span>
       </strong></dt>
       <dd>
 	There are any number of
@@ -1081,14 +1194,16 @@ StateName(EventType, EventContent, Data) -&gt;
 	They have no automatic cancelling.
       </dd>
       <dt><strong>
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-event_timeout');"><span class="code">timeout</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-event_timeout');">
+	  <span class="code">timeout</span>
+	</a></span>
       </strong></dt>
       <dd>
 	There is one
 	<span class="bold_code bc-17"><a href="#Event%20Time-Outs">Event Time-Out</a></span>
 	that is automatically cancelled by any event.
 	Note that
-	<span class="bold_code bc-17"><a href="#Postponing%20Events">postponed</a></span>
+	<span class="bold_code bc-17"><a href="#Postponing%20Events">postponed </a></span>
 	and
 	<span class="bold_code bc-17"><a href="#Inserted%20Events">inserted</a></span>
 	events cancel this time-out just as external events.
@@ -1101,7 +1216,9 @@ StateName(EventType, EventContent, Data) -&gt;
     </p>
     <p>
       All time-outs has got an <span class="code">EventContent</span> that is part of the
-      <span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition action</strong></a></span>
+      <span class="bold_code bc-17"><a href="#Transition%20Actions">
+	<strong>transition action</strong>
+      </a></span>
       that starts the time-out.
       Different <span class="code">EventContent</span>s does not create different time-outs.
       The <span class="code">EventContent</span> is delivered to the
@@ -1109,7 +1226,7 @@ StateName(EventType, EventContent, Data) -&gt;
       when the time-out expires.
     </p>
     <h4>
-<a name="Cancelling%20a%20Time-Out"></a><span onMouseOver="document.getElementById('ghlink-cancelling-a-time-out-id82600').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cancelling-a-time-out-id82600').style.visibility = 'hidden';"><span id="ghlink-cancelling-a-time-out-id82600" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L984" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="cancelling-a-time-out" href="#cancelling-a-time-out">Cancelling a Time-Out</a></span>
+<a name="Cancelling%20a%20Time-Out"></a><span onMouseOver="document.getElementById('ghlink-cancelling-a-time-out-id82427').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cancelling-a-time-out-id82427').style.visibility = 'hidden';"><span id="ghlink-cancelling-a-time-out-id82427" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L981" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="cancelling-a-time-out" href="#cancelling-a-time-out">Cancelling a Time-Out</a></span>
 </h4>
       
       
@@ -1122,23 +1239,31 @@ StateName(EventType, EventContent, Data) -&gt;
       </p>
       <p>
 	A more explicit way to cancel a timer is to use a
-	<span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition action</strong></a></span>
+	<span class="bold_code bc-17"><a href="#Transition%20Actions">
+	  <strong>transition action</strong>
+	</a></span>
 	on the form
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_cancel_action');"><span class="code">{TimeoutType, cancel}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_cancel_action');">
+	  <span class="code">{TimeoutType, cancel}</span>
+	</a></span>
 	which is a feature introduced in OTP 22.1.
       </p>
     
     <h4>
-<a name="Updating%20a%20Time-Out"></a><span onMouseOver="document.getElementById('ghlink-updating-a-time-out-id82655').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-a-time-out-id82655').style.visibility = 'hidden';"><span id="ghlink-updating-a-time-out-id82655" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1006" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="updating-a-time-out" href="#updating-a-time-out">Updating a Time-Out</a></span>
+<a name="Updating%20a%20Time-Out"></a><span onMouseOver="document.getElementById('ghlink-updating-a-time-out-id82482').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-a-time-out-id82482').style.visibility = 'hidden';"><span id="ghlink-updating-a-time-out-id82482" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1003" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="updating-a-time-out" href="#updating-a-time-out">Updating a Time-Out</a></span>
 </h4>
       
       
       <p>
 	While a time-out is running, its <span class="code">EventContent</span>
 	can be updated using a
-	<span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition action</strong></a></span>
+	<span class="bold_code bc-17"><a href="#Transition%20Actions">
+	  <strong>transition action</strong>
+	</a></span>
 	on the form
-	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_update_action');"><span class="code">{TimeoutType, update, NewEventContent}</span></a></span>
+	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-timeout_update_action');">
+	  <span class="code">{TimeoutType, update, NewEventContent}</span>
+	</a></span>
 	which is a feature introduced in OTP 22.1.
       </p>
       <p>
@@ -1149,7 +1274,7 @@ StateName(EventType, EventContent, Data) -&gt;
       </p>
     
     <h4>
-<a name="Time-Out%20Zero"></a><span onMouseOver="document.getElementById('ghlink-time-out-zero-id82712').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-time-out-zero-id82712').style.visibility = 'hidden';"><span id="ghlink-time-out-zero-id82712" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1028" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="time-out-zero" href="#time-out-zero">Time-Out Zero</a></span>
+<a name="Time-Out%20Zero"></a><span onMouseOver="document.getElementById('ghlink-time-out-zero-id82539').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-time-out-zero-id82539').style.visibility = 'hidden';"><span id="ghlink-time-out-zero-id82539" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1025" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="time-out-zero" href="#time-out-zero">Time-Out Zero</a></span>
 </h4>
       
       
@@ -1174,7 +1299,7 @@ StateName(EventType, EventContent, Data) -&gt;
 
 
   <h3>
-<a name="Example"></a><span onMouseOver="document.getElementById('ghlink-example-id82762').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-id82762').style.visibility = 'hidden';"><span id="ghlink-example-id82762" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1051" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example" href="#example">3.10 
+<a name="Example"></a><span onMouseOver="document.getElementById('ghlink-example-id82588').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-id82588').style.visibility = 'hidden';"><span id="ghlink-example-id82588" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1048" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example" href="#example">3.10 
           Example</a></span>
 </h3>
     
@@ -1259,7 +1384,7 @@ terminate(_Reason, State, _Data) -&gt;
 
 
   <h3>
-<a name="Starting%20gen_statem"></a><span onMouseOver="document.getElementById('ghlink-starting-gen_statem-id82852').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-gen_statem-id82852').style.visibility = 'hidden';"><span id="ghlink-starting-gen_statem-id82852" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1138" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-gen_statem" href="#starting-gen_statem">3.11 
+<a name="Starting%20gen_statem"></a><span onMouseOver="document.getElementById('ghlink-starting-gen_statem-id82679').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-gen_statem-id82679').style.visibility = 'hidden';"><span id="ghlink-starting-gen_statem-id82679" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1135" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-gen_statem" href="#starting-gen_statem">3.11 
           Starting gen_statem</a></span>
 </h3>
     
@@ -1372,7 +1497,7 @@ terminate(_Reason, State, _Data) -&gt;
 
 
   <h3>
-<a name="Handling%20Events"></a><span onMouseOver="document.getElementById('ghlink-handling-events-id83176').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-events-id83176').style.visibility = 'hidden';"><span id="ghlink-handling-events-id83176" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1254" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="handling-events" href="#handling-events">3.12 
+<a name="Handling%20Events"></a><span onMouseOver="document.getElementById('ghlink-handling-events-id83003').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-events-id83003').style.visibility = 'hidden';"><span id="ghlink-handling-events-id83003" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1251" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="handling-events" href="#handling-events">3.12 
           Handling Events</a></span>
 </h3>
     
@@ -1447,7 +1572,7 @@ terminate(_Reason, State, _Data) -&gt;
   
 
   <h3>
-<a name="State%20Time-Outs"></a><span onMouseOver="document.getElementById('ghlink-state-time-outs-id83338').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-state-time-outs-id83338').style.visibility = 'hidden';"><span id="ghlink-state-time-outs-id83338" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1332" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="state-time-outs" href="#state-time-outs">3.13 
+<a name="State%20Time-Outs"></a><span onMouseOver="document.getElementById('ghlink-state-time-outs-id83164').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-state-time-outs-id83164').style.visibility = 'hidden';"><span id="ghlink-state-time-outs-id83164" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1329" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="state-time-outs" href="#state-time-outs">3.13 
           State Time-Outs</a></span>
 </h3>
     
@@ -1483,7 +1608,7 @@ terminate(_Reason, State, _Data) -&gt;
 
 
   <h3>
-<a name="All%20State%20Events"></a><span onMouseOver="document.getElementById('ghlink-all-state-events-id83409').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-all-state-events-id83409').style.visibility = 'hidden';"><span id="ghlink-all-state-events-id83409" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1369" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="all-state-events" href="#all-state-events">3.14 
+<a name="All%20State%20Events"></a><span onMouseOver="document.getElementById('ghlink-all-state-events-id83235').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-all-state-events-id83235').style.visibility = 'hidden';"><span id="ghlink-all-state-events-id83235" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1366" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="all-state-events" href="#all-state-events">3.14 
           All State Events</a></span>
 </h3>
     
@@ -1567,14 +1692,16 @@ open(...) -&gt; ... ;
 
 
   <h3>
-<a name="One%20State%20Callback"></a><span onMouseOver="document.getElementById('ghlink-one-state-callback-id83513').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-one-state-callback-id83513').style.visibility = 'hidden';"><span id="ghlink-one-state-callback-id83513" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1456" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="one-state-callback" href="#one-state-callback">3.15 
+<a name="One%20State%20Callback"></a><span onMouseOver="document.getElementById('ghlink-one-state-callback-id83340').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-one-state-callback-id83340').style.visibility = 'hidden';"><span id="ghlink-one-state-callback-id83340" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1453" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="one-state-callback" href="#one-state-callback">3.15 
           One State Callback</a></span>
 </h3>
     
     
     <p>
       If
-      <span class="bold_code bc-17"><a href="#Callback%20Modes"><strong>callback mode</strong></a></span>
+      <span class="bold_code bc-17"><a href="#Callback%20Modes">
+	<strong>callback mode</strong>
+      </a></span>
       <span class="code">handle_event_function</span> is used,
       all events are handled in
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:handle_event-4');"><span class="code">Module:handle_event/4</span></a></span>
@@ -1625,14 +1752,14 @@ handle_event(
 
 
   <h3>
-<a name="Stopping"></a><span onMouseOver="document.getElementById('ghlink-stopping-id83572').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-id83572').style.visibility = 'hidden';"><span id="ghlink-stopping-id83572" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1515" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping" href="#stopping">3.16 
+<a name="Stopping"></a><span onMouseOver="document.getElementById('ghlink-stopping-id83399').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-id83399').style.visibility = 'hidden';"><span id="ghlink-stopping-id83399" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1512" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping" href="#stopping">3.16 
           Stopping</a></span>
 </h3>
     
     
 
     <h4>
-<a name="In%20a%20Supervision%20Tree"></a><span onMouseOver="document.getElementById('ghlink-in-a-supervision-tree-id83585').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-in-a-supervision-tree-id83585').style.visibility = 'hidden';"><span id="ghlink-in-a-supervision-tree-id83585" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1519" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="in-a-supervision-tree" href="#in-a-supervision-tree">In a Supervision Tree</a></span>
+<a name="In%20a%20Supervision%20Tree"></a><span onMouseOver="document.getElementById('ghlink-in-a-supervision-tree-id83412').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-in-a-supervision-tree-id83412').style.visibility = 'hidden';"><span id="ghlink-in-a-supervision-tree-id83412" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1516" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="in-a-supervision-tree" href="#in-a-supervision-tree">In a Supervision Tree</a></span>
 </h4>
       
       
@@ -1670,7 +1797,7 @@ handle_event(
     
 
     <h4>
-<a name="Standalone%20gen_statem"></a><span onMouseOver="document.getElementById('ghlink-standalone-gen_statem-id83671').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standalone-gen_statem-id83671').style.visibility = 'hidden';"><span id="ghlink-standalone-gen_statem-id83671" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1559" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="standalone-gen_statem" href="#standalone-gen_statem">Standalone gen_statem</a></span>
+<a name="Standalone%20gen_statem"></a><span onMouseOver="document.getElementById('ghlink-standalone-gen_statem-id83498').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standalone-gen_statem-id83498').style.visibility = 'hidden';"><span id="ghlink-standalone-gen_statem-id83498" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1556" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="standalone-gen_statem" href="#standalone-gen_statem">Standalone gen_statem</a></span>
 </h4>
       
       
@@ -1697,7 +1824,7 @@ stop() -&gt;
 
 
   <h3>
-<a name="Event%20Time-Outs"></a><span onMouseOver="document.getElementById('ghlink-event-time-outs-id83724').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-event-time-outs-id83724').style.visibility = 'hidden';"><span id="ghlink-event-time-outs-id83724" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1586" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="event-time-outs" href="#event-time-outs">3.17 
+<a name="Event%20Time-Outs"></a><span onMouseOver="document.getElementById('ghlink-event-time-outs-id83551').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-event-time-outs-id83551').style.visibility = 'hidden';"><span id="ghlink-event-time-outs-id83551" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1583" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="event-time-outs" href="#event-time-outs">3.17 
           Event Time-Outs</a></span>
 </h3>
     
@@ -1711,7 +1838,9 @@ stop() -&gt;
     </p>
     <p>
       It is ordered by the
-      <span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition action</strong></a></span>
+      <span class="bold_code bc-17"><a href="#Transition%20Actions">
+	<strong>transition action</strong>
+      </a></span>
       <span class="code">{timeout,Time,EventContent}</span>, or just an integer <span class="code">Time</span>,
       even without the enclosing actions list
       (the latter is a form inherited from <span class="code">gen_fsm</span>.
@@ -1758,7 +1887,7 @@ locked(
 
 
   <h3>
-<a name="Generic%20Time-Outs"></a><span onMouseOver="document.getElementById('ghlink-generic-time-outs-id83831').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-generic-time-outs-id83831').style.visibility = 'hidden';"><span id="ghlink-generic-time-outs-id83831" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1648" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="generic-time-outs" href="#generic-time-outs">3.18 
+<a name="Generic%20Time-Outs"></a><span onMouseOver="document.getElementById('ghlink-generic-time-outs-id83658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-generic-time-outs-id83658').style.visibility = 'hidden';"><span id="ghlink-generic-time-outs-id83658" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1645" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="generic-time-outs" href="#generic-time-outs">3.18 
           Generic Time-Outs</a></span>
 </h3>
     
@@ -1830,7 +1959,7 @@ open(cast, {button,_}, Data) -&gt;
 
 
   <h3>
-<a name="Erlang%20Timers"></a><span onMouseOver="document.getElementById('ghlink-erlang-timers-id83937').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-timers-id83937').style.visibility = 'hidden';"><span id="ghlink-erlang-timers-id83937" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1719" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-timers" href="#erlang-timers">3.19 
+<a name="Erlang%20Timers"></a><span onMouseOver="document.getElementById('ghlink-erlang-timers-id83764').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-timers-id83764').style.visibility = 'hidden';"><span id="ghlink-erlang-timers-id83764" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1716" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-timers" href="#erlang-timers">3.19 
           Erlang Timers</a></span>
 </h3>
     
@@ -1898,7 +2027,7 @@ open(cast, {button,_}, Data) -&gt;
 
 
   <h3>
-<a name="Postponing%20Events"></a><span onMouseOver="document.getElementById('ghlink-postponing-events-id84049').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-postponing-events-id84049').style.visibility = 'hidden';"><span id="ghlink-postponing-events-id84049" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1786" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="postponing-events" href="#postponing-events">3.20 
+<a name="Postponing%20Events"></a><span onMouseOver="document.getElementById('ghlink-postponing-events-id83876').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-postponing-events-id83876').style.visibility = 'hidden';"><span id="ghlink-postponing-events-id83876" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1783" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="postponing-events" href="#postponing-events">3.20 
           Postponing Events</a></span>
 </h3>
     
@@ -1911,7 +2040,9 @@ open(cast, {button,_}, Data) -&gt;
     </p>
     <p>
       Postponing is ordered by the
-      <span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition action</strong></a></span>
+      <span class="bold_code bc-17"><a href="#Transition%20Actions">
+	<strong>transition action</strong>
+      </a></span>
       <span class="code">postpone</span>.
     </p>
     <p>
@@ -1949,7 +2080,7 @@ open(cast, {button,_}, Data) -&gt;
     </p>
 
     <h4>
-<a name="Fuzzy%20State%20Diagrams"></a><span onMouseOver="document.getElementById('ghlink-fuzzy-state-diagrams-id84156').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fuzzy-state-diagrams-id84156').style.visibility = 'hidden';"><span id="ghlink-fuzzy-state-diagrams-id84156" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1838" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="fuzzy-state-diagrams" href="#fuzzy-state-diagrams">Fuzzy State Diagrams</a></span>
+<a name="Fuzzy%20State%20Diagrams"></a><span onMouseOver="document.getElementById('ghlink-fuzzy-state-diagrams-id83982').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fuzzy-state-diagrams-id83982').style.visibility = 'hidden';"><span id="ghlink-fuzzy-state-diagrams-id83982" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1835" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="fuzzy-state-diagrams" href="#fuzzy-state-diagrams">Fuzzy State Diagrams</a></span>
 </h4>
       
       
@@ -1968,7 +2099,7 @@ open(cast, {button,_}, Data) -&gt;
     
 
     <h4>
-<a name="Selective%20Receive"></a><span onMouseOver="document.getElementById('ghlink-selective-receive-id84181').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-selective-receive-id84181').style.visibility = 'hidden';"><span id="ghlink-selective-receive-id84181" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1855" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="selective-receive" href="#selective-receive">Selective Receive</a></span>
+<a name="Selective%20Receive"></a><span onMouseOver="document.getElementById('ghlink-selective-receive-id84007').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-selective-receive-id84007').style.visibility = 'hidden';"><span id="ghlink-selective-receive-id84007" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1852" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="selective-receive" href="#selective-receive">Selective Receive</a></span>
 </h4>
       
       
@@ -2037,7 +2168,9 @@ do_unlock() -&gt;
     </p>
     <p>
       The
-      <span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition action</strong></a></span>
+      <span class="bold_code bc-17"><a href="#Transition%20Actions">
+	<strong>transition action</strong>
+      </a></span>
       <span class="code">postpone</span> is designed to model
       selective receives. A selective receive implicitly postpones
       any not received events, but the <span class="code">postpone</span>
@@ -2054,7 +2187,7 @@ do_unlock() -&gt;
 
 
   <h3>
-<a name="State%20Enter%20Actions"></a><span onMouseOver="document.getElementById('ghlink-state-enter-actions-id84302').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-state-enter-actions-id84302').style.visibility = 'hidden';"><span id="ghlink-state-enter-actions-id84302" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1947" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="state-enter-actions" href="#state-enter-actions">3.21 
+<a name="State%20Enter%20Actions"></a><span onMouseOver="document.getElementById('ghlink-state-enter-actions-id84129').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-state-enter-actions-id84129').style.visibility = 'hidden';"><span id="ghlink-state-enter-actions-id84129" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L1944" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="state-enter-actions" href="#state-enter-actions">3.21 
           State Enter Actions</a></span>
 </h3>
     
@@ -2070,7 +2203,9 @@ do_unlock() -&gt;
     </p>
     <p>
       You return a list containing <span class="code">state_enter</span> from your
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:callback_mode-0');"><span class="code">callback_mode/0</span></a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#Module:callback_mode-0');">
+	<span class="code">callback_mode/0</span>
+      </a></span>
       function and the <span class="code">gen_statem</span> engine will call your
       <strong>state callback</strong> once with an event
       <span class="code">(enter, OldState, ...)</span>
@@ -2111,7 +2246,9 @@ open(state_timeout, lock, Data) -&gt;
       or <span class="code">repeat_state_and_data</span> that otherwise behaves
       exactly like their <span class="code">keep_state</span> siblings.
       See the type
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_callback_result');"><span class="code">state_callback_result()</span></a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-state_callback_result');">
+	<span class="code">state_callback_result()</span>
+      </a></span>
       in the reference manual.
     </p>
   
@@ -2119,7 +2256,7 @@ open(state_timeout, lock, Data) -&gt;
 
 
   <h3>
-<a name="Inserted%20Events"></a><span onMouseOver="document.getElementById('ghlink-inserted-events-id84408').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-inserted-events-id84408').style.visibility = 'hidden';"><span id="ghlink-inserted-events-id84408" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2015" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="inserted-events" href="#inserted-events">3.22 
+<a name="Inserted%20Events"></a><span onMouseOver="document.getElementById('ghlink-inserted-events-id84235').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-inserted-events-id84235').style.visibility = 'hidden';"><span id="ghlink-inserted-events-id84235" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2012" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="inserted-events" href="#inserted-events">3.22 
           Inserted Events</a></span>
 </h3>
     
@@ -2128,7 +2265,9 @@ open(state_timeout, lock, Data) -&gt;
       It can sometimes be beneficial to be able to generate events
       to your own state machine.
       This can be done with the
-      <span class="bold_code bc-17"><a href="#Transition%20Actions"><strong>transition action</strong></a></span>
+      <span class="bold_code bc-17"><a href="#Transition%20Actions">
+	<strong>transition action</strong>
+      </a></span>
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-action');"><span class="code">{next_event,EventType,EventContent}</span></a></span>.
     </p>
     <p>
@@ -2211,7 +2350,7 @@ open(internal, {button,_}, Data) -&gt;
 
 
   <h3>
-<a name="Example%20Revisited"></a><span onMouseOver="document.getElementById('ghlink-example-revisited-id84540').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-revisited-id84540').style.visibility = 'hidden';"><span id="ghlink-example-revisited-id84540" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2110" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example-revisited" href="#example-revisited">3.23 
+<a name="Example%20Revisited"></a><span onMouseOver="document.getElementById('ghlink-example-revisited-id84366').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-revisited-id84366').style.visibility = 'hidden';"><span id="ghlink-example-revisited-id84366" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2107" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example-revisited" href="#example-revisited">3.23 
           Example Revisited</a></span>
 </h3>
     
@@ -2239,7 +2378,7 @@ open(internal, {button,_}, Data) -&gt;
     </p>
 
     <h4>
-<a name="Callback%20Mode:%20state_functions"></a><span onMouseOver="document.getElementById('ghlink-callback-mode--state_functions-id84591').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callback-mode--state_functions-id84591').style.visibility = 'hidden';"><span id="ghlink-callback-mode--state_functions-id84591" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2132" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="callback-mode--state_functions" href="#callback-mode--state_functions">Callback Mode: state_functions</a></span>
+<a name="Callback%20Mode:%20state_functions"></a><span onMouseOver="document.getElementById('ghlink-callback-mode--state_functions-id84417').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callback-mode--state_functions-id84417').style.visibility = 'hidden';"><span id="ghlink-callback-mode--state_functions-id84417" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="callback-mode--state_functions" href="#callback-mode--state_functions">Callback Mode: state_functions</a></span>
 </h4>
       
       
@@ -2334,7 +2473,7 @@ terminate(_Reason, State, _Data) -&gt;
     
 
     <h4>
-<a name="Callback%20Mode:%20handle_event_function"></a><span onMouseOver="document.getElementById('ghlink-callback-mode--handle_event_function-id84653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callback-mode--handle_event_function-id84653').style.visibility = 'hidden';"><span id="ghlink-callback-mode--handle_event_function-id84653" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2233" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="callback-mode--handle_event_function" href="#callback-mode--handle_event_function">Callback Mode: handle_event_function</a></span>
+<a name="Callback%20Mode:%20handle_event_function"></a><span onMouseOver="document.getElementById('ghlink-callback-mode--handle_event_function-id84480').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callback-mode--handle_event_function-id84480').style.visibility = 'hidden';"><span id="ghlink-callback-mode--handle_event_function-id84480" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2230" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="callback-mode--handle_event_function" href="#callback-mode--handle_event_function">Callback Mode: handle_event_function</a></span>
 </h4>
       
       
@@ -2409,7 +2548,7 @@ handle_event({call,From}, code_length, _State, #{length := Length}) -&gt;
 
 
   <h3>
-<a name="Filter%20the%20State"></a><span onMouseOver="document.getElementById('ghlink-filter-the-state-id84742').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-filter-the-state-id84742').style.visibility = 'hidden';"><span id="ghlink-filter-the-state-id84742" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2316" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="filter-the-state" href="#filter-the-state">3.24 
+<a name="Filter%20the%20State"></a><span onMouseOver="document.getElementById('ghlink-filter-the-state-id84569').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-filter-the-state-id84569').style.visibility = 'hidden';"><span id="ghlink-filter-the-state-id84569" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2313" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="filter-the-state" href="#filter-the-state">3.24 
           Filter the State</a></span>
 </h3>
     
@@ -2470,7 +2609,7 @@ format_status(Opt, [_PDict,State,Data]) -&gt;
 
 
   <h3>
-<a name="Complex%20State"></a><span onMouseOver="document.getElementById('ghlink-complex-state-id84824').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-complex-state-id84824').style.visibility = 'hidden';"><span id="ghlink-complex-state-id84824" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2376" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="complex-state" href="#complex-state">3.25 
+<a name="Complex%20State"></a><span onMouseOver="document.getElementById('ghlink-complex-state-id84650').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-complex-state-id84650').style.visibility = 'hidden';"><span id="ghlink-complex-state-id84650" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2373" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="complex-state" href="#complex-state">3.25 
           Complex State</a></span>
 </h3>
     
@@ -2610,7 +2749,7 @@ terminate(_Reason, State, _Data) -&gt;
 
 
   <h3>
-<a name="Hibernation"></a><span onMouseOver="document.getElementById('ghlink-hibernation-id84975').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-hibernation-id84975').style.visibility = 'hidden';"><span id="ghlink-hibernation-id84975" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2525" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="hibernation" href="#hibernation">3.26 
+<a name="Hibernation"></a><span onMouseOver="document.getElementById('ghlink-hibernation-id84801').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-hibernation-id84801').style.visibility = 'hidden';"><span id="ghlink-hibernation-id84801" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/statem.xml#L2522" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="hibernation" href="#hibernation">3.26 
           Hibernation</a></span>
 </h3>
     
@@ -2670,12 +2809,18 @@ handle_event(enter, _OldState, {open,_}, _Data) -&gt;
       <span class="bold_code bc-17"><a href="#Event%20Time-Outs">event time-out</a></span>
       to trigger hibernation after a certain time of inactivity.
       There is also a server start option
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-enter_loop_opt');"><span class="code">{hibernate_after, Timeout}</span></a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#type-enter_loop_opt');">
+	<span class="code">{hibernate_after, Timeout}</span>
+      </a></span>
       for
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#start-3');"><span class="code">start/3,4</span></a></span>,
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#start_link-3');"><span class="code">start_link/3,4</span></a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#start_link-3');">
+	<span class="code">start_link/3,4</span>
+      </a></span>
       or
-      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#enter_loop-4');"><span class="code">enter_loop/4,5,6</span></a></span>
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','gen_statem.html#enter_loop-4');">
+	<span class="code">enter_loop/4,5,6</span>
+      </a></span>
       that may be used to automatically hibernate the server.
     </p>
     <p>

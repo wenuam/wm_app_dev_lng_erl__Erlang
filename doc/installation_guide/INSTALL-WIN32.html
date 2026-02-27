@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Installation Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.7</p>
+<p class="section-version">Version 11.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -95,12 +95,11 @@
             </a></li>
 <li title="Introduction"><a href="INSTALL-WIN32.html#introduction">Introduction</a></li>
 <li title="Short Version"><a href="INSTALL-WIN32.html#short-version">Short Version</a></li>
-<li title="Frequently Asked Questions"><a href="INSTALL-WIN32.html#frequently-asked-questions">Frequently Asked Questions</a></li>
 <li title="Tools you Need and Their Environment"><a href="INSTALL-WIN32.html#tools-you-need-and-their-environment">Tools you Need and Their Environment</a></li>
 <li title="The Shell Environment"><a href="INSTALL-WIN32.html#the-shell-environment">The Shell Environment</a></li>
 <li title="Building and Installing"><a href="INSTALL-WIN32.html#building-and-installing">Building and Installing</a></li>
 <li title="Development"><a href="INSTALL-WIN32.html#development">Development</a></li>
-<li title="Using GIT"><a href="INSTALL-WIN32.html#using-git">Using GIT</a></li>
+<li title="Frequently Asked Questions"><a href="INSTALL-WIN32.html#frequently-asked-questions">Frequently Asked Questions</a></li>
 </ul>
 </li>
 <li id="no" title="Patching OTP Applications" expanded="false">Patching OTP Applications<ul>
@@ -128,9 +127,6 @@
       <span class="bold_code bc-17"><a href="#Short-Version">Short Version</a></span>
     </li>
 <li>
-      <span class="bold_code bc-17"><a href="#Frequently-Asked-Questions">Frequently Asked Questions</a></span>
-    </li>
-<li>
       <span class="bold_code bc-17"><a href="#Tools-you-Need-and-Their-Environment">Tools you Need and Their Environment</a></span>
     </li>
 <li>
@@ -143,55 +139,44 @@
       <span class="bold_code bc-17"><a href="#Development">Development</a></span>
     </li>
 <li>
-      <span class="bold_code bc-17"><a href="#Using-GIT">Using GIT</a></span>
+      <span class="bold_code bc-17"><a href="#Frequently-Asked-Questions">Frequently Asked Questions</a></span>
   </li>
 </ul>
 
 <h3>
-<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-id76576').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id76576').style.visibility = 'hidden';"><span id="ghlink-introduction-id76576"></span><a class="title_link" name="introduction" href="#introduction">4.1 
+<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-id75995').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id75995').style.visibility = 'hidden';"><span id="ghlink-introduction-id75995"></span><a class="title_link" name="introduction" href="#introduction">4.1 
           Introduction</a></span>
 </h3>
 
 
 
 <p>
-This section describes how to build the Erlang emulator and the OTP 
-libraries on Windows. Note that the Windows binary releases are still 
-a preferred alternative if one does not have Microsoft’s development 
-tools and/or don’t want to install Cygwin, MSYS or MSYS2.
+This section describes how to build the Erlang emulator and the OTP
+libraries on Windows. Note that the Windows binary releases are still
+a preferred alternative if one does not have Microsoft’s development
+tools and/or don’t want to install WSL.
 </p>
 
 <p>
-The instructions apply to versions of Windows supporting the Cygwin 
-emulated gnuish environment or the MSYS or MSYS2 ditto. We’ve built on 
-the following platforms: Windows 2012, Windows 7, Windows 8 and Windows 10. 
-It’s probably possible to build on older platforms too, but you might 
-not be able to install the appropriate Microsoft SDK, Visual Studio or 
-OpenSSL, in which case you will need to go back to earlier compilers etc.<br>
+The instructions apply to Windows 10 (v.1809 and later) supporting the
+WSL.1 (Windows Subsystem for Linux v.1) and using Ubuntu 18.04 release.
 </p>
 
 <p>
-The procedure described uses either Cygwin, MSYS or MSYS2 as a build 
-environment. You run the bash shell in Cygwin/MSYS/MSYS2 and use the gnu 
-make/configure/autoconf etc to do the build. The emulator C-source code 
-is, however, mostly compiled with Microsoft Visual C++™, producing a 
-native Windows binary. This is the same procedure as we use to build the 
-pre-built binaries. Why we use VC++ and not gcc is explained further in 
-the FAQ section. 
+The procedure described uses WSL as a build environment.  You run the
+bash shell in WSL and use the gnu make/configure/autoconf etc to do
+the build. The emulator C-source code is, however, mostly compiled
+with Microsoft Visual C++™, producing a native Windows binary. This is
+the same procedure as we use to build the pre-built binaries. Why we
+use VC++ and not gcc is explained further in the FAQ section.
 </p>
 
 <p>
-If you are not familiar with Cygwin, MSYS, MSYS2 or a Unix environment, 
-you’ll probably need to read up a bit on how that works. There are plenty of 
-documentation about this online.
-</p>
-
-<p>
-These instructions apply for both 32-bit and 64-bit Windows. Note that even 
-if you build a 64-bit version of Erlang, most of the directories and files 
-involved are still named win32. Some occurances of the name win64 are 
-however present. The installation file for a 64-bit Windows version of 
-Erlang, for example, is <span class="code">otp_win64_22.exe</span>.
+These instructions apply for both 32-bit and 64-bit Windows. Note that
+even if you build a 64-bit version of Erlang, most of the directories
+and files involved are still named win32. Some occurrences of the name
+win64 are however present. The installation file for a 64-bit Windows
+version of Erlang, for example, is <span class="code">otp_win64_23.exe</span>.
 </p>
 
 <p>
@@ -208,38 +193,22 @@ specific code resides in the <span class="code">$ERL_TOP/erts/emulator/sys/win32
 <span class="code">$ERL_TOP/erts/emulator/beam</span> directory is for common code.
 </p>
 
-<p>
-We've used this build procedure for a couple of
-releases, and it has worked fine for us. Still, there might be all
-sorts of troubles on different machines and with different
-setups. We'll try to give hints wherever we've encountered difficulties,
-but please share your experiences by using the <span class="bold_code bc-20"><a href="http://www.erlang.org/static/doc/mailinglist.html">erlang-questions</a></span>
-mailing list. We cannot, of course, help everyone with all
-their issues, so please try to solve such issues and submit
-solutions/workarounds.
-</p>
-
-<p>
-Lets go then! We’ll start with a short version of the setup procedure, 
-followed by some FAQ, and then we’ll go into more details of the setup. 
-</p>
-
 
 
 <h3>
-<a name="Short-Version"></a><span onMouseOver="document.getElementById('ghlink-short-version-id76677').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-short-version-id76677').style.visibility = 'hidden';"><span id="ghlink-short-version-id76677"></span><a class="title_link" name="short-version" href="#short-version">4.2 
+<a name="Short-Version"></a><span onMouseOver="document.getElementById('ghlink-short-version-id76067').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-short-version-id76067').style.visibility = 'hidden';"><span id="ghlink-short-version-id76067"></span><a class="title_link" name="short-version" href="#short-version">4.2 
           Short Version</a></span>
 </h3>
 
 
 
 <p>
-In the following sections, we've described as much as we could about the 
-installation of the tools needed. Once the tools are installed, building 
-is quite easy. We have also tried to make these instructions understandable 
-for people with limited Unix experience. Cygwin/MSYS/MSYS2 is a whole new 
-environment to some Windows users, why careful explanation of environment 
-variables etc seemed to be in place. 
+In the following sections, we've described as much as we could about
+the installation of the tools needed. Once the tools are installed,
+building is quite easy. We have also tried to make these instructions
+understandable for people with limited Unix experience. WSL is a whole
+new environment to some Windows users, why careful explanation of
+environment variables etc seemed to be in place.
 </p>
 
 <p>
@@ -247,59 +216,59 @@ This is the short story though, for the experienced and impatient:
 </p>
 
 <ul><li>
-<p>Get and install complete Cygwin (latest), complete MinGW with MSYS or 
-complete MSYS2
+<p>Get and install complete WSL environment
 </p>
 
 <ul>
 <li>
-<p>Install Visual Studio 12.0 (2013)
+<p>Install Visual Studio 2019
 </p>
 
 </li>
 <li>
-<p>Install Microsofts Windows SDK 8.1 
+<p>Get and install windows JDK-8
 </p>
 
 </li>
 <li>
-<p>Get and install Sun's JDK 1.6.0 or later
+<p>Get and install windows NSIS 3.05 or later (3.05 tried and working)
 </p>
 
 </li>
 <li>
-<p>Get and install NSIS 2.01 or later (up to 2.46 tried and working)
+<p>Get, build and install OpenSSL v1.1.1d or later (up to 1.1.1d
+tried &amp; working) with static libs.
 </p>
 
 </li>
 <li>
-<p>Get, build and install OpenSSL 0.9.8r or later (up to 1.0.2d
+<p>Get, build and install wxWidgets-3.1.3 or later (up to 3.1.3
 tried &amp; working) with static libs.
 </p>
 
 </li>
 <li>
 <p>Get the Erlang source distribution (from
-<span class="bold_code bc-20"><a href="http://www.erlang.org/download.html">http://www.erlang.org/download.html</a></span>) and unpack with 
-Cygwin's/MSYS's/MSYS2's <span class="code">tar</span>.
+<span class="bold_code bc-20"><a href="http://www.erlang.org/download.html">http://www.erlang.org/download.html</a></span>) and unpack with <span class="code">tar</span>
+to the windows disk for example to: /mnt/c/src/
 </p>
 
 </li>
 <li>
-<p>Set <span class="code">ERL_TOP</span> to where you unpacked the source distribution
+<p>Install mingw-gcc: <span class="code">sudo apt install gcc-mingw-w64</span>
 </p>
 
 </li>
 <li>
-<p><span class="code">$ cd $ERL_TOP</span>
+<p><span class="code">$ cd UNPACK_DIR</span>
 </p>
 
 </li>
 <li>
 <p>Modify PATH and other environment variables so that all these tools
 are runnable from a bash shell. Still standing in <span class="code">$ERL_TOP</span>, issue
-the following commands (for 32-bit Windows, remove the x64 from the 
-first row and change <span class="code">otp_win64_22</span> to <span class="code">otp_win32_22</span> on
+the following commands (for 32-bit Windows, remove the x64 from the
+first row and change <span class="code">otp_win64_23</span> to <span class="code">otp_win32_23</span> on
 the last row):
 </p>
 
@@ -309,202 +278,17 @@ $ ./otp_build configure
 $ ./otp_build boot -a
 $ ./otp_build release -a
 $ ./otp_build installer_win32
-$ release/win32/otp_win64_22 /S</pre></div>
+$ release/win32/otp_win64_23 /S</pre></div>
 </li>
 </ul>
-<p>Voila! <span class="code">Start-&gt;Programs-&gt;Erlang OTP 22-&gt;Erlang</span> starts the Erlang
+<p>Voila! <span class="code">Start-&gt;Programs-&gt;Erlang OTP 23-&gt;Erlang</span> starts the Erlang
 Windows shell.
 </p>
 </li></ul>
 
 
 <h3>
-<a name="Frequently-Asked-Questions"></a><span onMouseOver="document.getElementById('ghlink-frequently-asked-questions-id76828').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-frequently-asked-questions-id76828').style.visibility = 'hidden';"><span id="ghlink-frequently-asked-questions-id76828"></span><a class="title_link" name="frequently-asked-questions" href="#frequently-asked-questions">4.3 
-          Frequently Asked Questions</a></span>
-</h3>
-
-
-
-<ul>
-<li>
-<p>Q: So, now I can build Erlang using GCC on Windows?
-</p>
-
-<p>A: No, unfortunately not. You'll need Microsoft's Visual C++
-still. A Bourne-shell script (cc.sh) wraps the Visual C++ compiler
-and runs it from within the Cygwin environment. All other tools
-needed to build Erlang are free-ware/open source, but not the C
-compiler. The Windows SDK is however enough to build Erlang, you
-do not need to buy Visual C++, just download the SDK (SDK version
-8.1 == Visual studio 2013).
-</p>
-
-</li>
-<li>
-<p>Q: Why haven't you got rid of VC++ then, you ******?
-</p>
-
-<p>A: Well, partly because it's a good compiler - really! Actually it's
-been possible in late R11-releases to build using mingw instead of
-visual C++ (you might see the remnants of that in some scripts and
-directories). Unfortunately the development of the SMP version for
-Windows broke the mingw build and we chose to focus on the VC++ build
-as the performance has been much better in the VC++ versions. The
-mingw build will possibly be back, but as long as VC++ gives better
-performance, the commercial build will be a VC++ one.
-</p>
-
-</li>
-<li>
-<p>Q: OK, you need VC++, but now you've started to demand a quite recent
-(and expensive) version of Visual Studio. Why?
-</p>
-
-<p>A: Well, it's not expensive, it's free (as in free beer). Just
-download and install the latest Windows SDK from Microsoft and all
-the tools you need are there. The included debugger (WinDbg) is
-also quite usable. That's what I used when porting Erlang to 64bit
-Windows. Another reason to use later Microsoft compilers is 
-DLL compatibility. DLL's using a new version of the standard
-library might not load if the VM is compiled with an old VC++
-version. So we should aim to use the latest freely available SDK
-and compiler.
-</p>
-
-</li>
-<li>
-<p>Q: Can/will I build a Cygwin binary with the procedure you describe?
-</p>
-
-<p>A: No, the result will be a pure Windows binary, and as far as I know,
-it's not possible to make a Cygwin binary yet. That is of course
-something desirable, but there are still some problems with the
-dynamic linking (dynamic Erlang driver loading) as well as the TCP/IP
-emulation in Cygwin, which, I'm sure of, will improve, but still has
-some problems. Fixing those problems might be easy or might be hard.
-I suggest you try yourself and share your experience. No one would be
-happier if a simple <span class="code">./configure &amp;&amp; make</span> would produce a fully fledged
-Cygwin binary. 
-</p>
-
-</li>
-<li>
-<p>Q: Hah, I saw you, you used GCC even though you said you didn't!
-</p>
-
-<p>A: OK, I admit, one of the files is compiled using Cygwin's or
-MinGW's GCC and the resulting object code is then converted to MS
-VC++ compatible coff using a small C hack. It's because that
-particular file, <span class="code">beam_emu.c</span> benefits immensely from being able
-to use the GCC labels-as-values extension, which boosts emulator
-performance by up to 50%. That does unfortunately not (yet) mean
-that all of OTP could be compiled using GCC. That particular
-source code does not do anything system specific and actually is
-adopted to the fact that GCC is used to compile it on Windows.
-</p>
-
-</li>
-<li>
-<p>Q: So now there's a MS VC++ project file somewhere and I can build OTP
-using the nifty VC++ GUI?
-</p>
-
-<p>A: No, never. The hassle of keeping the project files up to date and
-do all the steps that constitute an OTP build from within the VC++ GUI
-is simply not worth it, maybe even impossible. A VC++ project
-file for Erlang/OTP will never happen.
-</p>
-
-</li>
-<li>
-<p>Q: So how does it all work then?
-</p>
-
-<p>A: Cygwin, MSYS or MSYS2 is the environment, which closely resembles the
-environment found on any Unix machine. It's almost like you had a
-virtual Unix machine inside Windows. Configure, given certain
-parameters, then creates makefiles that are used by the
-environment's gnu-make to built the system. Most of the actual
-compilers etc are not, however, Cygwin/MSYS/MSYS2 tools, so we've written
-a couple of wrappers (Bourne-shell scripts), which reside in
-<span class="code">$ERL_TOP/etc/win32/cygwin_tools</span> and
-<span class="code">$ERL_TOP/etc/win32/msys_tools</span>. They all do conversion of
-parameters and switches common in the Unix environment to fit the
-native Windows tools. Most notable is of course the paths, which
-in Cygwin/MSYS/MSYS2 are Unix-like paths with "forward slashes" (/) and
-no drive letters. The Cygwin specific command <span class="code">cygpath</span> is used
-for most of the path conversions in a Cygwin environment. Other
-tools are used (when needed) in the corresponding MSYS and MSYS2
-environment. Luckily most compilers accept forward slashes instead
-of backslashes as path separators, but one still have to get the drive
-letters etc right, though. The wrapper scripts are not general in
-the sense that, for example, cc.sh would understand and translate
-every possible gcc option and pass correct options to
-cl.exe. The principle is that the scripts are powerful enough to
-allow building of Erlang/OTP, no more, no less. They might need
-extensions to cope with changes during the development of Erlang, and
-that's one of the reasons we made them into shell-scripts and not
-Perl-scripts. We believe they are easier to understand and change
-that way.
-</p>
-
-<p>In <span class="code">$ERL_TOP</span>, there is a script called <span class="code">otp_build</span>. That script handles
-the hassle of giving all the right parameters to <span class="code">configure</span>/<span class="code">make</span> and
-also helps you set up the correct environment variables to work with
-the Erlang source under Cygwin/MSYS/MSYS2.
-</p>
-
-</li>
-<li>
-<p>Q: You use and need Cygwin, but then you haven't taken the time to
-port Erlang to the Cygwin environment but instead focus on your
-commercial release, is that really ethical?
-</p>
-
-<p>A: No, not really, but see this as a step in the right direction. 
-</p>
-
-</li>
-<li>
-<p>Q: Can I build something that looks exactly as the commercial release?
-</p>
-
-<p>A: Yes, we use the exact same build procedure.
-</p>
-
-</li>
-<li>
-<p>Q: Which version of Cygwin/MSYS/MSYS2 and other tools do you use then?
-</p>
-
-<p>A: For Cygwin, MSYS and MSYS2 alike, we try to use the latest releases
-available when building. What versions you use shouldn't really
-matter. We try to include workarounds for the bugs we've found in
-different Cygwin/MSYS/MSYS2 releases. Please help us add workarounds
-for new Cygwin/MSYS/MSYS2-related bugs as soon as you encounter
-them. Also please do submit bug reports to the appropriate Cygwin, MSYS
-and/or MSYS2 developers. The GCC we used for 22 was version
-4.8.1 (MinGW 32bit) and 4.8.5 (MSYS2 64bit). We used  VC++ 12.0 
-(i.e. Visual studio 2013), Sun's JDK 1.6.0_45 (32bit) and Sun's
-JDK 1.7.0_1 (64bit), NSIS 2.46, and Win32 OpenSSL 1.0.2d. Please
-read the next section for details on what you need.
-</p>
-
-</li>
-<li>
-<p>Q: Can you help me setup X in Cygwin/MSYS/MSYS2?
-</p>
-
-<p>A: No, unfortunately we haven't got time to help with Cygwin/MSYS/MSYS2 
-related user problems, please read related websites, newsgroups and
-mailing lists.
-</p>
-</li>
-</ul>
-
-
-<h3>
-<a name="Tools-you-Need-and-Their-Environment"></a><span onMouseOver="document.getElementById('ghlink-tools-you-need-and-their-environment-id77054').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-you-need-and-their-environment-id77054').style.visibility = 'hidden';"><span id="ghlink-tools-you-need-and-their-environment-id77054"></span><a class="title_link" name="tools-you-need-and-their-environment" href="#tools-you-need-and-their-environment">4.4 
+<a name="Tools-you-Need-and-Their-Environment"></a><span onMouseOver="document.getElementById('ghlink-tools-you-need-and-their-environment-id76218').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-you-need-and-their-environment-id76218').style.visibility = 'hidden';"><span id="ghlink-tools-you-need-and-their-environment-id76218"></span><a class="title_link" name="tools-you-need-and-their-environment" href="#tools-you-need-and-their-environment">4.3 
           Tools you Need and Their Environment</a></span>
 </h3>
 
@@ -512,503 +296,152 @@ mailing lists.
 
 <p>
 You need some tools to be able to build Erlang/OTP on Windows. Most
-notably you'll need Cygwin, MSYS or MSYS2, Visual Studio and Microsofts 
-Windows SDK, but you might also want a Java compiler, the NSIS install 
-system and OpenSSL. Well, here's some information about the different 
-tools:
+notably you'll need WSL (with ubuntu), Visual Studio and
+Microsofts Windows SDK, but you might also want a Java compiler, the
+NSIS install system, OpenSSL and wxWidgets. Well, here's some information about
+the different tools:
 </p>
 
 <ul>
 <li>
-<p>Cygwin, the very latest is usually best. Get all the development
-tools and of course all the basic ditto. Make sure to get jar and 
-also make sure <strong>not</strong> to install a Cygwin'ish Java, since the Cygwin 
-jar command is used but Sun's Java compiler and virtual machine.
+<p>WSL: Install WSL and Ubuntu in Windows 10
+<span class="bold_code bc-20"><a href="https://docs.microsoft.com/en-us/windows/wsl/install-win10">https://docs.microsoft.com/en-us/windows/wsl/install-win10</a></span>
 </p>
 
-<p>If you are going to build a 64bit Windows version, you should make
-sure to get MinGW's 64bit gcc installed with Cygwin. It's in one of
-the development packages.
-</p>
-
-<p>URL: <span class="bold_code bc-20"><a href="http://www.cygwin.com">http://www.cygwin.com</a></span>
-</p>
-
-<p>Get the installer from the website and use it to install
-Cygwin. Be sure to have fair privileges. If you're on an NT domain you
-should consider running <span class="code">mkpasswd -d</span> and <span class="code">mkgroup -d</span> after the
-installation to get the user databases correct. See their respective
-manual pages.
-</p>
-
-<p>When you start your first bash shell, you will get an awful prompt. You
-might also have a <span class="code">PATH</span> environment variable that contains backslashes
-and such. Edit <span class="code">$HOME/.profile</span> and <span class="code">$HOME/.bashrc</span> to set fair prompts
-and a correct PATH. Also do an <span class="code">export SHELL</span> in <span class="code">.profile</span>. For some
-non-obvious reason the environment variable <span class="code">$SHELL</span> is not exported in
-bash. Also note that <span class="code">.profile</span> is run at login time and <span class="code">.bashrc</span> when
-sub shells are created. You'll need to explicitly source <span class="code">.bashrc</span> from
-<span class="code">.profile</span> if you want the commands there to be run at login time (like
-setting up aliases, shell functions and the like). You can for example 
-do like this at the end of <span class="code">.profile</span>:
-</p>
-
-<div class="example example-none"><pre>ENV=$HOME/.bashrc
-export ENV
-. $ENV</pre></div>
-<p>You might also want to setup X-windows (XFree86). That might be as easy 
-as running startx from the command prompt and it might be much harder. 
-Use Google to find help.
-</p>
-
-<p>If you don't use X-windows, you might want to setup the Windows
-console window by selecting properties in the console system menu
-(upper left corner of the window, the Cygwin icon in the title
-bar). Especially setting a larger screen buffer size (lines) is useful
-as it gets you a scrollbar so you can see whatever error messages
-that might appear.
-</p>
-
-<p>There are a few other shells available, but in all examples below we assume
-that you use bash.
+<p>We have used and tested with WSL-1, WSL-2 was not available and may
+not be prefered when building Erlang/OTP since access to the windows
+disk is (currently) slower WSL-2.
 </p>
 
 </li>
 <li>
-<p>Alternatively you download MinGW and MSYS. You'll find the latest
-installer at:
-</p>
-
-<p>URL: <span class="bold_code bc-20"><a href="http://sourceforge.net/projects/mingw/files/Installer/mingw-get-inst/">http://sourceforge.net/projects/mingw/files/Installer/mingw-get-inst/</a></span>
-</p>
-
-<p>Make sure to install the basic dev tools, but avoid the MinGW autoconf and
-install the msys one instead.<br>
-</p>
-
-<p>To be able to build the 64bit VM, you will also need the 64bit
-MinGW compiler from:
-</p>
-
-<p>URL: <span class="bold_code bc-20"><a href="http://sourceforge.net/projects/mingw-w64/files/latest/download?source=files">http://sourceforge.net/projects/mingw-w64/files/latest/download?source=files</a></span>
-</p>
-
-<p>We've tried up to 1.0, but the latest version should do. Make sure you 
-download the <span class="code">mingw-w64-bin_i686-mingw_&lt;something&gt;.zip</span>, not a linux
-version. You unzip the package on top of your MinGW installation
-(<span class="code">c:\MinGW</span>) and that's it.
+<p>Visual Studio 2019
+Download and run the installer from:
+<span class="bold_code bc-20"><a href="http://visualstudio.microsoft.com/downloads">http://visualstudio.microsoft.com/downloads</a></span>
+Install C++ and SDK packages to the default installation directory.
 </p>
 
 </li>
 <li>
-<p>A third alternative is to download and install MSYS2 from:
-</p>
-
-<p>URL: <span class="bold_code bc-20"><a href="https://msys2.github.io/">https://msys2.github.io/</a></span>
-</p>
-
-<p>When you've followed the instructions there, you also need to install 
-these packages: autoconf, make, perl, and tar. You do so by running 
-the following in the msys console:
-</p>
-
-<div class="example example-none"><pre>pacman -S msys/autoconf msys/make msys/perl msys/tar </pre></div>
-<p>You also need a gcc. If you installed the 64 bit MSYS2 you run:
-</p>
-
-<div class="example example-none"><pre>mingw64/mingw-w64-x86_64-gcc</pre></div>
-<p>And for 32 bit MSYS2:
-</p>
-
-<div class="example example-none"><pre>pacman -S mingw32/mingw-w64-i686-gcc
-pacman -S mingw-w64-i686-editrights</pre></div>
-</li>
-<li>
-<p>Visual Studio 2013 (Visual Studio 12.0). Download and run the web 
-installer from: 
-</p>
-
-<div class="example example-none"><pre>https://www.visualstudio.com/</pre></div>
-</li>
-<li>
-<p>Microsofts Windows SDK version 8.1 (corresponding to VC++ 12.0 and
-Visual Studio 2013). You'll find it here:
-</p>
-
-<p>URL: <span class="bold_code bc-20"><a href="https://msdn.microsoft.com/en-us/windows/desktop/bg162891.aspx">https://msdn.microsoft.com/en-us/windows/desktop/bg162891.aspx</a></span>
-</p>
-
-</li>
-<li>
-<p>To help setup the environment, there is a bat file, 
-<span class="code">%PROGRAMFILES%\Mirosoft Visual Studio 12.0\VC\vcvarsall.bat</span>, 
-that set's the appropriate
-environment for a Windows command prompt. This is not appropriate
-for bash, so you'll need to convert it to bash-style environments
-by editing your <span class="code">.bash_profile</span>. In my case, where the SDK is
-installed in the default directory and <span class="code">%PROGRAMFILES%</span> is
-<span class="code">C:\Program Files</span>, the commands for setting up a 32bit build
-environment (on a 64bit or 32bit machine) look like this (in Cygwin):
-</p>
-
-<div class="example example-none"><pre># Some common paths
-C_DRV=/cygdrive/c
-PRG_FLS=$C_DRV/Program\ Files
-
-# nsis
-NSIS_BIN=$PRG_FLS/NSIS
-# java
-JAVA_BIN=$PROGRAMFILES/Java/jdk1.7.0_02/bin
-
-##
-## MS SDK
-##
-
-CYGWIN=nowinsymlinks 
-
-VISUAL_STUDIO_ROOT=$PRG_FLS/Microsoft\ Visual\ Studio\ 12.0
-WIN_VISUAL_STUDIO_ROOT="C:\\Program Files\\Microsoft Visual Studio 12.0"
-SDK=$PRG_FLS/Windows\ Kits/8.1
-WIN_SDK="C:\\Program Files\\Windows Kits\\8.1"
-
-PATH="$NSIS_BIN:\
-$VISUAL_STUDIO_ROOT/VC/bin:\
-$VISUAL_STUDIO_ROOT/VC/vcpackages:\
-$VISUAL_STUDIO_ROOT/Common7/IDE:\
-$VISUAL_STUDIO_ROOT/Common7/Tools:\
-$SDK/bin/x86
-/usr/local/bin:/usr/bin:/bin:\
-/cygdrive/c/WINDOWS/system32:/cygdrive/c/WINDOWS:\
-/cygdrive/c/WINDOWS/system32/Wbem:\
-$JAVA_BIN"
-
-LIBPATH="$WIN_VISUAL_STUDIO_ROOT\\VC\\lib"
-
-LIB="$WIN_VISUAL_STUDIO_ROOT\\VC\\lib\\;$WIN_SDK\\lib\\winv6.3\\um\\x86"
-
-INCLUDE="$WIN_VISUAL_STUDIO_ROOT\\VC\\include\\;$WIN_SDK\\include\\shared\\;\
-$WIN_SDK\\include\\um;$WIN_SDK\\include\\winrt\\;$WIN_SDK\\include\\um\\gl"
-
-export CYGWIN PATH LIBPATH LIB INCLUDE</pre></div>
-<p>If you're using MinGW's MSYS instead, you need to change the <span class="code">C_DRV</span> setting, 
-which would read:
-</p>
-
-<div class="example example-none"><pre>C_DRV=/c</pre></div>
-<p>and you also need to change the PATH environment variable to: 
-</p>
-
-<div class="example example-none"><pre>MINGW_BIN=/c/MinGW/bin
-
-
-PATH="$NSIS_BIN:\
-$VISUAL_STUDIO_ROOT/VC/bin:\
-$VISUAL_STUDIO_ROOT/VC/vcpackages:\
-$VISUAL_STUDIO_ROOT/Common7/IDE:\
-$VISUAL_STUDIO_ROOT/Common7/Tools:\
-$SDK/bin/x86:/usr/local/bin:\
-$MINGW_BIN:\
-/bin:/c/Windows/system32:/c/Windows:\
-/c/Windows/System32/Wbem:\
-$JAVA_BIN"</pre></div>
-<p>For MSYS2 you use the same <span class="code">C_DRV</span> and PATH as for MSYS, only update the <span class="code">MINGW_BIN</span>:
-</p>
-
-<div class="example example-none"><pre>MINGW_BIN=/mingw32/bin</pre></div>
-<p>If you are building a 64 bit version of Erlang, you should set up 
-PATHs etc a little differently. We have two templates to make things 
-work in both Cygwin and MSYS but needs editing to work with MSYS2 (see the 
-comments in the script). 
-The following one is for 32 bits:
-</p>
-
-<div class="example example-none"><pre>make_winpath()
-{ 
-    P=$1
-    if [ "$IN_CYGWIN" = "true" ]; then
-        cygpath -d "$P"
-    else
-        (cd "$P" &amp;&amp; /bin/cmd //C "for %i in (".") do @echo %~fsi")
-    fi
-}
-
-make_upath()
-{
-    P=$1
-    if [ "$IN_CYGWIN" = "true" ]; then
-        cygpath "$P"
-    else
-        echo "$P" | /bin/sed 's,^\([a-zA-Z]\):\\,/\L\1/,;s,\\,/,g'
-    fi
-}
-
-# Some common paths
-if [ -x /usr/bin/msys-?.0.dll ]; then
-  # Without this the path conversion won't work
-  COMSPEC='C:\Windows\System32\cmd.exe'
-  MSYSTEM=MINGW32  # Comment out this line if in MSYS2
-  export MSYSTEM COMSPEC
-  # For MSYS2: Change /mingw/bin to the msys bin dir on the line below
-  PATH=/usr/local/bin:/mingw/bin:/bin:/c/Windows/system32:\
-  /c/Windows:/c/Windows/System32/Wbem
-  C_DRV=/c
-  IN_CYGWIN=false
-else
-  PATH=/ldisk/overrides:/usr/local/bin:/usr/bin:/bin:\
-  /usr/X11R6/bin:/cygdrive/c/windows/system32:\
-  /cygdrive/c/windows:/cygdrive/c/windows/system32/Wbem
-  C_DRV=/cygdrive/c
-  IN_CYGWIN=true
-fi
-
-obe_otp_gcc_vsn_map="
-    .*=&gt;default 
-"   
-obe_otp_64_gcc_vsn_map="
-    .*=&gt;default
-"
-# Program Files 
-PRG_FLS=$C_DRV/Program\ Files
-
-# Visual Studio
-VISUAL_STUDIO_ROOT=$PRG_FLS/Microsoft\ Visual\ Studio\ 12.0
-WIN_VISUAL_STUDIO_ROOT="C:\\Program Files\\Microsoft Visual Studio 12.0"
-
-# SDK
-SDK=$PRG_FLS/Windows\ Kits/8.1
-WIN_SDK="C:\\Program Files\\Windows Kits\\8.1"
-
-# NSIS
-NSIS_BIN=$PROGRAMFILES/NSIS
-
-# Java 
-JAVA_BIN=$PROGRAMFILES/Java/jdk1.7.0_02/bin
-
-## The PATH variable should be Cygwin'ish
-VCPATH=
-$VISUAL_STUDIO_ROOT/VC/bin:\
-$VISUAL_STUDIO_ROOT/VC/vcpackages:\
-$VISUAL_STUDIO_ROOT/Common7/IDE:\
-$VISUAL_STUDIO_ROOT/Common7/Tools:\
-$SDK/bin/x86
-
-## Microsoft SDK libs
-LIBPATH=$WIN_VISUAL_STUDIO_ROOT\\VC\\lib
-
-LIB=$WIN_VISUAL_STUDIO_ROOT\\VC\\lib\\;$WIN_KITS\\lib\\winv6.3\\um\\x86
-
-INCLUDE=$WIN_VISUAL_STUDIO_ROOT\\VC\\include\\;\
-$WIN_KITS\\include\\shared\\;$WIN_KITS\\include\\um;\
-$WIN_KITS\\include\\winrt\\;$WIN_KITS\\include\\um\\gl
-
-# Put nsis, c compiler and java in path
-export PATH=$VCPATH:$PATH:$JAVA_BIN:$NSIS_BIN
-
-# Make sure LIB and INCLUDE is available for others
-export LIBPATH LIB INCLUDE</pre></div>
-<p>The first part of the 64 bit template is identical to the 32 bit one, 
-but there are some environment variable differences: 
-</p>
-
-<div class="example example-none"><pre># Program Files
-PRG_FLS64=$C_DRV/Program\ Files
-PRG_FLS32=$C_DRV/Program\ Files\ \(x86\)
-
-# Visual Studio
-VISUAL_STUDIO_ROOT=$PRG_FLS32/Microsoft\ Visual\ Studio\ 12.0
-WIN_VISUAL_STUDIO_ROOT="C:\\Program Files (x86)\\Microsoft Visual Studio 12.0"
-
-# SDK
-SDK=$PRG_FLS32/Windows\ Kits/8.1
-WIN_SDK="C:\\Program Files (x86)\\Windows Kits\\8.1"
-
-# NSIS
-NSIS_BIN=$PROGRAMFILES/NSIS
-# Java 
-JAVA_BIN=$PROGRAMFILES/Java/jdk1.7.0_02/bin
-
-## The PATH variable should be Cygwin'ish
-VCPATH=
-$VISUAL_STUDIO_ROOT/VC/bin/amd64:\
-$VISUAL_STUDIO_ROOT/VC/vcpackages:\
-$VISUAL_STUDIO_ROOT/Common7/IDE:\
-$VISUAL_STUDIO_ROOT/Common7/Tools:\
-$SDK/bin/x86
-
-## Microsoft SDK libs
-LIBPATH=$WIN_VISUAL_STUDIO_ROOT\\VC\\lib\\amd64
-
-LIB=$WIN_VISUAL_STUDIO_ROOT\\VC\\lib\\amd64\\;\
-$WIN_KITS\\lib\\winv6.3\\um\\x64
-
-INCLUDE=$WIN_VISUAL_STUDIO_ROOT\\VC\\include\\;\
-$WIN_KITS\\include\\shared\\;$WIN_KITS\\include\\um;\
-$WIN_KITS\\include\\winrt\\;$WIN_KITS\\include\\um\\gl
-
-# Put nsis, c compiler and java in path
-export PATH=$VCPATH:$PATH:$JAVA_BIN:$NSIS_BIN
-
-# Make sure LIB and INCLUDE is available for others
-export LIBPATH LIB INCLUDE</pre></div>
-<p>Make sure to set the PATH so that NSIS and Microsoft SDK is found 
-before the MSYS/Cygwin tools and that Java is last in the PATH.
-</p>
-
-<p>Make a simple hello world and try to compile it with the <span class="code">cl</span> 
-command from within bash. If that does not work, your environment 
-needs fixing. Remember, there should be
-no backslashes in your path environment variable in Cygwin bash,
-but LIB and INCLUDE should contain Windows style paths with
-semicolon, drive letters and backslashes.
-</p>
-
-</li>
-<li>
-<p>Sun's Java JDK 1.6.0 or later. Our Java code (jinterface, ic) is
-written for JDK 1.6.0. Get it for Windows and install it, the JRE is
-not enough. If you don't care about Java, you can skip this step. The
+<p>Java JDK 8 or later  (optional)
+If you don't care about Java, you can skip this step. The
 result will be that jinterface is not built.
 </p>
 
-<p>URL: <span class="bold_code bc-20"><a href="http://java.sun.com">http://java.sun.com</a></span>
+<p>Our Java code (jinterface, ic) is tested on windows with JDK 8.
+Get it for Windows and install it, the JRE is not enough.
 </p>
 
-<p>Add javac <strong>LAST</strong> to your path environment in bash, in my case this means:
+<p>URL: <span class="bold_code bc-20"><a href="http://www.oracle.com/java/technologies/javase-downloads.html">http://www.oracle.com/java/technologies/javase-downloads.html</a></span>
 </p>
 
-<div class="example example-none"><pre>`PATH="$PATH:/cygdrive/c/Program Files/Java/jdk1.7.0_02/bin"`</pre></div>
-<p>No <span class="code">CLASSPATH</span> or anything is needed. Type <span class="code">javac</span> in the bash prompt
-and you should get a list of available Java options. Make sure, e.g by
-typing <span class="code">type java</span>, that you use the Java you installed. Note however that
-Cygwin's/MinGW's/MSYS2's <span class="code">jar.exe</span> is used. That's why the JDK bin-directory should be
-added last in the <span class="code">PATH</span>.
+<p>Add javac to your path environment, in my case this means:
 </p>
 
-</li>
-<li>
-<p>Nullsoft NSIS installer system. You need this to build the self
-installing package. It's a free open source installer that's much
-nicer to use than the commercial Wise and Install shield
-installers. This is the installer we use for commercial releases as
-well.
-</p>
-
-<p>URL: <span class="bold_code bc-20"><a href="http://nsis.sourceforge.net/download">http://nsis.sourceforge.net/download</a></span>
-</p>
-
-<p>Install the lot, especially the modern user interface components, as
-it's definitely needed. Put <span class="code">makensis</span> in your path, in my case:
-</p>
-
-<div class="example example-none"><pre>PATH=/cygdrive/c/Program\ Files/NSIS:$PATH</pre></div>
-<p>Type makensis at the bash prompt and you should get a list of options
-if everything is OK.
+<div class="example example-none"><pre>`PATH="/mnt/c/Program\ Files/Java/jdk1.8.0_241/bin:$PATH`</pre></div>
+<p>No <span class="code">CLASSPATH</span> or anything is needed. Type <span class="code">javac.exe</span> in the bash prompt
+and you should get a list of available Java options.
 </p>
 
 </li>
 <li>
-<p>OpenSSL. This is if you want the SSL and crypto applications to
-compile (and run). There are prebuilt binaries, which you can just 
+<p>Nullsoft NSIS installer system (optional)
+You need this to build the self installing package.
+</p>
+
+<p>Download and run the installer from:
+URL: <span class="bold_code bc-20"><a href="http://nsis.sourceforge.net/download">http://nsis.sourceforge.net/download</a></span>
+</p>
+
+<p>Add 'makensis.exe' to your path environment:
+</p>
+
+<div class="example example-none"><pre> `PATH="/mnt/c/Program\ Files/NSIS/Bin:$PATH`</pre></div>
+<p>Type <span class="code">which makensis.exe</span> in the bash prompt and you should get the
+path to the program.
+</p>
+
+</li>
+<li>
+<p>OpenSSL (optional)
+You need this to build crypto, ssh and ssl libs.
+</p>
+
+<p>We recommend v1.1.1d or later.
+There are prebuilt avaiable binaries, which you can just
 download and install, available here:
+URL: <span class="bold_code bc-20"><a href="http://wiki.openssl.org/index.php/Binaries">http://wiki.openssl.org/index.php/Binaries</a></span>
 </p>
 
-<p>URL: <span class="bold_code bc-20"><a href="http://openssl.org/community/binaries.html">http://openssl.org/community/binaries.html</a></span>
-</p>
-
-<p>We would recommend using 1.0.2d. 
+<p>Install into <span class="code">C:/OpenSSL-Win64</span> (or <span class="code">C:/OpenSSL-Win32</span>)
 </p>
 
 </li>
 <li>
-<p>Building with wxWidgets. Download wxWidgets-3.0.3 or higher.
+<p>wxWidgets (optional)
+You need this to build wx and use gui's in debugger and observer.
 </p>
 
-<p>Install or unpack it to the pgm folder:
-Cygwin: 
-<span class="code">DRIVE:/PATH/cygwin/opt/local/pgm</span>
-MSYS:
-<span class="code">DRIVE:/PATH/MinGW/msys/1.0/opt/local/pgm</span>
-MSYS2:
-<span class="code">DRIVE:/PATH/msys&lt;32/64&gt;/opt/local/pgm</span>
+<p>We recommend v3.1.3 or later.
+Unpack into <span class="code">c:/opt/local64/pgm/wxWidgets-3.1.3</span>
 </p>
 
-<p>If the <span class="code">wxUSE_POSTSCRIPT</span> isn't enabled in  <span class="code">&lt;path\to\pgm&gt;\wxMSW-3.0.3\include\wx\msw\setup.h</span>,
+<p>If the <span class="code">wxUSE_POSTSCRIPT</span> isn't enabled in  <span class="code">c:/opt/local64/pgm/wxWidgets-3.1.3/include/wx/msw/setup.h</span>,
 enable it.
 </p>
 
-<p>build: From a command prompt with the VC tools available (See the
-instructions for OpenSSL build above for help on starting the
-proper command prompt in RELEASE mode):
+<p>Build with:
 </p>
 
-<div class="example example-none"><pre>C:\...\&gt; cd &lt;path\to\pgm&gt;\wxMSW-3.0.3\build\msw
-C:\...\&gt; nmake BUILD=release SHARED=0 DIR_SUFFIX_CPU= -f makefile.vc</pre></div>
-<p>Or - if building a 64bit version:
-</p>
-
-<div class="example example-none"><pre>C:\...\&gt; cd &lt;path\to\pgm&gt;\wxMSW-3.0.3\build\msw
+<div class="example example-none"><pre>C:\...\&gt; cd c:\opt\local64\pgm\wxWidgets-3.1.3\build\msw
 C:\...\&gt; nmake TARGET_CPU=amd64 BUILD=release SHARED=0 DIR_SUFFIX_CPU= -f makefile.vc</pre></div>
+<p>Remove the <span class="code">TARGET_CPU=amd64</span> for 32bit build.
+</p>
+
 </li>
 <li>
 <p>Get the Erlang source distribution (from <span class="bold_code bc-20"><a href="http://www.erlang.org/download.html">http://www.erlang.org/download.html</a></span>).
-The same as for Unix platforms. Preferably use tar from within Cygwin, MSYS or MSYS2 to
-unpack the source tar.gz (<span class="code">tar zxf otp_src_22.tar.gz</span>).
+The same as for Unix platforms. Preferably use tar to
+unpack the source tar.gz (<span class="code">tar zxf otp_src_23.tar.gz</span>) to somewhere
+on the windows disk, <span class="code">/mnt/c/path/to/otp_src</span>
+</p>
+
+<p>NOTE: It is important that source on the windows disk.
 </p>
 
 <p>Set the environment <span class="code">ERL_TOP</span> to point to the root directory of the
-source distribution. Let's say I stood in <span class="code">$HOME/src</span> and unpacked
-<span class="code">otp_src_22.tar.gz</span>, I then add the following to <span class="code">.profile</span>:
+source distribution. Let's say I stood in <span class="code">/mnt/c/src</span> and unpacked
+<span class="code">otp_src_23.tar.gz</span>, I then add the following to <span class="code">.profile</span>:
 </p>
 
-<div class="example example-none"><pre>ERL_TOP=$HOME/src/otp_src_22
-export $ERL_TOP</pre></div>
+<div class="example example-none"><pre>ERL_TOP=/mnt/c/src/otp_src_23
+export ERL_TOP</pre></div>
 </li>
 </ul>
 
 
 <h3>
-<a name="The-Shell-Environment"></a><span onMouseOver="document.getElementById('ghlink-the-shell-environment-id77691').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-shell-environment-id77691').style.visibility = 'hidden';"><span id="ghlink-the-shell-environment-id77691"></span><a class="title_link" name="the-shell-environment" href="#the-shell-environment">4.5 
+<a name="The-Shell-Environment"></a><span onMouseOver="document.getElementById('ghlink-the-shell-environment-id76485').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-shell-environment-id76485').style.visibility = 'hidden';"><span id="ghlink-the-shell-environment-id76485"></span><a class="title_link" name="the-shell-environment" href="#the-shell-environment">4.4 
           The Shell Environment</a></span>
 </h3>
 
 
 
 <p>
-So, if you have followed the instructions above, when you start a bash
-shell, you should have an INCLUDE environment with a Windows style
-path, a LIB environment variable also in Windows style, and finally a
-PATH that let's you reach cl, makensis, javac etc from the
-command prompt (use <span class="code">which cl</span> etc to verify from bash).
+The path variable should now contain the windows paths to javac.exe and makensis.exe.
 </p>
 
 <p>
-You should also have an <span class="code">ERL_TOP</span> environment variable that is <strong>Cygwin
-style</strong>, and points to a directory containing, among other files, the
-script <span class="code">otp_build</span>.
+Setup the environment with:
 </p>
 
-<p>
-A final massage of the environment is needed, and that is done by
-the script <span class="code">$ERL_TOP/otp_build</span>. Start bash and do the following, note
-the "back-ticks" (`), can be quite hard to get on some keyboards, but
-pressing the back-tick key followed by the space bar might do it...
-</p>
-
-<div class="example example-none"><pre>$ cd $ERL_TOP
-$ eval `./otp_build env_win32`</pre></div>
-<p>
-If you're unable to produce back-ticks on your keyboard, you can use
-the ksh variant:
-</p>
-
-<div class="example example-none"><pre>$ cd $ERL_TOP
-$ eval $(./otp_build env_win32)</pre></div>
-<p>
-If you are building a 64 bit version, you supply <span class="code">otp_build</span> with an architecture parameter:
-</p>
-
-<div class="example example-none"><pre>$ cd $ERL_TOP
+<div class="example example-none"><pre>$ export PATH
+$ cd /mnt/c/path/to/otp_src/
 $ eval `./otp_build env_win32 x64`</pre></div>
+<p>
+This should setup the additional environment variables.
+</p>
+
 <p>
 This should do the final touch to the environment and building should
 be easy after this. You could run <span class="code">./otp_build env_win32</span> without
@@ -1016,27 +449,37 @@ be easy after this. You could run <span class="code">./otp_build env_win32</span
 sets seems OK. The path is cleaned of spaces if possible (using DOS
 style short names instead), the variables <span class="code">OVERRIDE_TARGET</span>, <span class="code">CC</span>, <span class="code">CXX</span>,
 <span class="code">AR</span> and <span class="code">RANLIB</span> are set to their respective wrappers and the directories
-<span class="code">$ERL_TOP/erts/etc/win32/&lt;cygwin/msys&gt;_tools/vc</span> and
-<span class="code">$ERL_TOP/erts/etc/win32/&lt;cygwin/msys&gt;_tool</span> are added first in the PATH.
+<span class="code">$ERL_TOP/erts/etc/win32/wsl_tools/vc</span> and
+<span class="code">$ERL_TOP/erts/etc/win32/wsl_tools</span> are added first in the PATH.
 </p>
 
 <p>
-Now you can check which erlc you have by writing <span class="code">type erlc</span> in your shell. 
-It should reside in <span class="code">$ERL_TOP/erts/etc/win32/cygwin_tools</span>
-or <span class="code">$ERL_TOP/erts/etc/win32/msys_tools</span>.
+Now you can check which erlc you have by writing <span class="code">type erlc</span> in your shell.
+It should reside in <span class="code">$ERL_TOP/erts/etc/win32/wsl_tools</span>.
+</p>
+
+<p>
+And running <span class="code">cl.exe</span> should print the Microsoft compiler usage message.
+</p>
+
+<p>
+The needed compiler environment variables are setup inside <span class="code">otp_build</span>
+via <span class="code">erts/etc/win32/wsl_tools/SetupWSLcross.bat</span>. It contains some
+hardcoded paths, if your installation path is different it can be added
+to that file.
 </p>
 
 
 
 <h3>
-<a name="Building-and-Installing"></a><span onMouseOver="document.getElementById('ghlink-building-and-installing-id77825').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-and-installing-id77825').style.visibility = 'hidden';"><span id="ghlink-building-and-installing-id77825"></span><a class="title_link" name="building-and-installing" href="#building-and-installing">4.6 
+<a name="Building-and-Installing"></a><span onMouseOver="document.getElementById('ghlink-building-and-installing-id76588').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-and-installing-id76588').style.visibility = 'hidden';"><span id="ghlink-building-and-installing-id76588"></span><a class="title_link" name="building-and-installing" href="#building-and-installing">4.5 
           Building and Installing</a></span>
 </h3>
 
 
 
 <p>
-Building is easiest using the <span class="code">otp_build</span> script: 
+Building is easiest using the <span class="code">otp_build</span> script:
 </p>
 
 <div class="example example-none"><pre>$ ./otp_build autoconf # Ignore the warning blob about versions of autoconf
@@ -1045,7 +488,7 @@ $ ./otp_build boot -a
 $ ./otp_build release -a &lt;installation directory&gt;
 $ ./otp_build installer_win32 &lt;installation directory&gt; # optional</pre></div>
 <p>
-Now you will have a file called <span class="code">otp_win32_22.exe</span> or <span class="code">otp_win64_22.exe</span> 
+Now you will have a file called <span class="code">otp_win32_23.exe</span> or <span class="code">otp_win64_23.exe</span>
 in the <span class="code">&lt;installation directory&gt;</span>, i.e. <span class="code">$ERL_TOP/release/win32</span>.
 </p>
 
@@ -1059,8 +502,8 @@ Lets get into more detail:
 to work correctly in your environment. In an ideal world, this
 would not be needed, but alas, we have encountered several
 incompatibilities between our distributed configure scripts (generated
-on a Linux platform) and the Cygwin/MSYS/MSYS2 environment over the
-years. Running autoconf in Cygwin/MSYS/MSYS2 ensures that the configure 
+on a Linux platform) and the Cygwin/MSYS/MSYS2/WSL environment over the
+years. Running autoconf in WSL ensures that the configure
 scripts are generated in a compatible way and that they will work well
 in the next step.
 </p>
@@ -1081,22 +524,22 @@ whole configure anyway.
 <li>
 <p><span class="code">$ ./otp_build boot -a</span> - This uses the bootstrap directory (shipped
 with the source, <span class="code">$ERL_TOP/bootstrap</span>) to build a complete OTP
-system. When this is done you can run erl from within the source tree; 
-just type <span class="code">$ERL_TOP/bin/erl</span> and you whould have the prompt. 
+system. When this is done you can run erl from within the source tree;
+just type <span class="code">$ERL_TOP/bin/erl</span> and you should have the prompt.
 </p>
 
 </li>
 <li>
 <p><span class="code">$ ./otp_build release -a</span> - Builds a commercial release tree from the
 source tree. The default is to put it in <span class="code">$ERL_TOP/release/win32</span>. You can
-give any directory as parameter (Cygwin style), but it doesn't really
-matter if you're going to build a self extracting installer too. 
+give any directory as parameter, but it doesn't really
+matter if you're going to build a self extracting installer too.
 </p>
 
 </li>
 <li>
-<p><span class="code">$ ./otp_build installer_win32</span> - Creates the self extracting installer executable. 
-The executable <span class="code">otp_win32_22.exe</span> or <span class="code">otp_win64_22.exe</span> will be placed
+<p><span class="code">$ ./otp_build installer_win32</span> - Creates the self extracting installer executable.
+The executable <span class="code">otp_win32_23.exe</span> or <span class="code">otp_win64_23.exe</span> will be placed
 in the top directory of the release created in the previous step. If
 no release directory is specified, the release is expected to have
 been built to <span class="code">$ERL_TOP/release/win32</span>, which also will be the place
@@ -1113,23 +556,23 @@ with the parameter <span class="code">/S</span> (capital S) like in:
 </p>
 
 <div class="example example-none"><pre>$ cd $ERL_TOP
-$ release/win32/otp_win32_22 /S
+$ release/win32/otp_win32_23 /S
 ...</pre></div>
 <p>or
 </p>
 
 <div class="example example-none"><pre>$ cd $ERL_TOP
-$ release/win32/otp_win64_22 /S
+$ release/win32/otp_win64_23 /S
 ...</pre></div>
-<p>and after a while Erlang/OTP-22 will have been installed in
-<span class="code">C:\Program Files\erl10.7\</span>, with shortcuts in the menu etc.
+<p>and after a while Erlang/OTP-23 will have been installed in
+<span class="code">C:\Program Files\erl11.0\</span>, with shortcuts in the menu etc.
 </p>
 </li>
 </ul>
 
 
 <h3>
-<a name="Development"></a><span onMouseOver="document.getElementById('ghlink-development-id78015').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-development-id78015').style.visibility = 'hidden';"><span id="ghlink-development-id78015"></span><a class="title_link" name="development" href="#development">4.7 
+<a name="Development"></a><span onMouseOver="document.getElementById('ghlink-development-id76777').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-development-id76777').style.visibility = 'hidden';"><span id="ghlink-development-id76777"></span><a class="title_link" name="development" href="#development">4.6 
           Development</a></span>
 </h3>
 
@@ -1205,19 +648,19 @@ or even in the source directory...
 $ make opt</pre></div>
 <p>
 Note that you're expected to have a fresh Erlang in your path when
-doing this, preferably the plain 22 you have built in the previous
+doing this, preferably the plain 23 you have built in the previous
 steps. You could also add <span class="code">$ERL_TOP/bootstrap/bin</span> to your <span class="code">PATH</span> before
 rebuilding specific libraries. That would give you a good enough
 Erlang system to compile any OTP erlang code.  Setting up the path
 correctly is a little bit tricky. You still need to have
-<span class="code">$ERL_TOP/erts/etc/win32/cygwin_tools/vc</span> and
-<span class="code">$ERL_TOP/erts/etc/win32/cygwin_tools</span> <strong>before</strong> the actual emulator
+<span class="code">$ERL_TOP/erts/etc/win32/wsl_tools/vc</span> and
+<span class="code">$ERL_TOP/erts/etc/win32/wsl_tools</span> <strong>before</strong> the actual emulator
 in the path. A typical setting of the path for using the bootstrap
 compiler would be:
 </p>
 
-<div class="example example-none"><pre>$ export PATH=$ERL_TOP/erts/etc/win32/cygwin_tools/vc\
-:$ERL_TOP/erts/etc/win32/cygwin_tools:$ERL_TOP/bootstrap/bin:$PATH</pre></div>
+<div class="example example-none"><pre>$ export PATH=$ERL_TOP/erts/etc/win32/wsl_tools/vc\
+:$ERL_TOP/erts/etc/win32/wsl_tools:$ERL_TOP/bootstrap/bin:$PATH</pre></div>
 <p>
 That should make it possible to rebuild any library without hassle...
 </p>
@@ -1261,29 +704,142 @@ That's basically all you need to get going.
 
 
 <h3>
-<a name="Using-GIT"></a><span onMouseOver="document.getElementById('ghlink-using-git-id78257').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-git-id78257').style.visibility = 'hidden';"><span id="ghlink-using-git-id78257"></span><a class="title_link" name="using-git" href="#using-git">4.8 
-          Using GIT</a></span>
+<a name="Frequently-Asked-Questions"></a><span onMouseOver="document.getElementById('ghlink-frequently-asked-questions-id77019').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-frequently-asked-questions-id77019').style.visibility = 'hidden';"><span id="ghlink-frequently-asked-questions-id77019"></span><a class="title_link" name="frequently-asked-questions" href="#frequently-asked-questions">4.7 
+          Frequently Asked Questions</a></span>
 </h3>
 
 
 
-<p>
-You might want to check out versions of the source code from GitHUB. That is possible directly in Cygwin, but not in MSYS. There is a project MsysGIT:
+<ul>
+<li>
+<p>Q: So, now I can build Erlang using GCC on Windows?
 </p>
 
-<p>
-URL:<span class="bold_code bc-20"><a href="http://code.google.com/p/msysgit/">http://code.google.com/p/msysgit/</a></span>
+<p>A: No, unfortunately not. You'll need Microsoft's Visual C++
+still. A Bourne-shell script (cc.sh) wraps the Visual C++ compiler
+and runs it from within the WSL environment. All other tools
+needed to build Erlang are free-ware/open source, but not the C
+compiler.
 </p>
 
-<p>
-that makes a nice Git port. The msys prompt you get from MsysGIT is
-however not compatible with the full version from MinGW, so you will
-need to check out files using MsysGIT's command prompt and then switch
-to a common MSYS command prompt for building. Also all test suites
-cannot be built as MsysGIT/MSYS does not handle symbolic links. 
+</li>
+<li>
+<p>Q: Why haven't you got rid of VC++ then, you ******?
+</p>
+
+<p>A: Well, partly because it's a good compiler - really! Actually it's
+been possible in late R11-releases to build using mingw instead of
+visual C++ (you might see the remnants of that in some scripts and
+directories). Unfortunately the development of the SMP version for
+Windows broke the mingw build and we chose to focus on the VC++ build
+as the performance has been much better in the VC++ versions. The
+mingw build will possibly be back, but as long as VC++ gives better
+performance, the commercial build will be a VC++ one.
+</p>
+
+</li>
+<li>
+<p>Q: OK, you need VC++, but now you've started to demand a quite recent
+(and expensive) version of Visual Studio. Why?
+</p>
+
+<p>A: Well, it's not expensive, it's free (as in free beer). Just
+download and install the latest Windows SDK from Microsoft and all
+the tools you need are there. The included debugger (WinDbg) is
+also quite usable. That's what I used when porting Erlang to 64bit
+Windows. Another reason to use later Microsoft compilers is
+DLL compatibility. DLL's using a new version of the standard
+library might not load if the VM is compiled with an old VC++
+version. So we should aim to use the latest freely available SDK
+and compiler.
+</p>
+
+</li>
+<li>
+<p>Q: Hah, I saw you, you used GCC even though you said you didn't!
+</p>
+
+<p>A: OK, I admit, one of the files is compiled using
+MinGW's GCC and the resulting object code is then converted to MS
+VC++ compatible coff using a small C hack. It's because that
+particular file, <span class="code">beam_emu.c</span> benefits immensely from being able
+to use the GCC labels-as-values extension, which boosts emulator
+performance by up to 50%. That does unfortunately not (yet) mean
+that all of OTP could be compiled using GCC. That particular
+source code does not do anything system specific and actually is
+adopted to the fact that GCC is used to compile it on Windows.
+</p>
+
+</li>
+<li>
+<p>Q: So now there's a MS VC++ project file somewhere and I can build OTP
+using the nifty VC++ GUI?
+</p>
+
+<p>A: No, never. The hassle of keeping the project files up to date and
+do all the steps that constitute an OTP build from within the VC++ GUI
+is simply not worth it, maybe even impossible. A VC++ project
+file for Erlang/OTP will never happen.
+</p>
+
+</li>
+<li>
+<p>Q: So how does it all work then?
+</p>
+
+<p>A: WSL/Ubuntu is the environment, it's almost like you had a
+virtual Unix machine inside Windows. Configure, given certain
+parameters, then creates makefiles that are used by the
+environment's gnu-make to built the system. Most of the actual
+compilers etc are not, however, WSL tools, so we've written
+a couple of wrappers (Bourne-shell scripts), which reside in
+<span class="code">$ERL_TOP/etc/win32/wsl_tools</span>. They all do conversion of
+parameters and switches common in the Unix environment to fit the
+native Windows tools. Most notable is of course the paths, which
+in WSL are Unix-like paths with "forward slashes" (/) and
+no drive letters. The WSL specific command <span class="code">wslpath</span> is used
+for most of the path conversions in a WSL environment.
+Luckily most compilers accept forward slashes instead
+of backslashes as path separators, but one still have to get the drive
+letters etc right, though. The wrapper scripts are not general in
+the sense that, for example, cc.sh would understand and translate
+every possible gcc option and pass correct options to
+cl.exe. The principle is that the scripts are powerful enough to
+allow building of Erlang/OTP, no more, no less. They might need
+extensions to cope with changes during the development of Erlang, and
+that's one of the reasons we made them into shell-scripts and not
+Perl-scripts. We believe they are easier to understand and change
+that way.
+</p>
+
+<p>In <span class="code">$ERL_TOP</span>, there is a script called <span class="code">otp_build</span>. That script handles
+the hassle of giving all the right parameters to <span class="code">configure</span>/<span class="code">make</span> and
+also helps you set up the correct environment variables to work with
+the Erlang source under WSL.
+</p>
+
+</li>
+<li>
+<p>Q: Can I build something that looks exactly as the commercial release?
+</p>
+
+<p>A: Yes, we use the exact same build procedure.
+</p>
+
+</li>
+<li>
+<p>Q: Which version of WSL and other tools do you use then?
+</p>
+
+<p>A:  We use WSL 1 with Ubuntu 18.04.
+The GCC we used for 23 was version 7.3-win32.
+We used Visual studio 2019, Sun's JDK 1.8.0_241,
+NSIS 3.05, Win32 OpenSSL 1.1.1d and wxWidgets-3.1.3.
 </p>
 
 
+</li>
+</ul>
 
 
 </div>

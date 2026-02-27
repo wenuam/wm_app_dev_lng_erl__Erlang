@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.7</p>
+<p class="section-version">Version 11.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -168,6 +168,7 @@
 <li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
 <li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
+<li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
 </ul>
 </li>
@@ -267,13 +268,13 @@
     <p>Erlang provides a number of data types, which are listed in
       this section.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-terms-id71589').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terms-id71589').style.visibility = 'hidden';"><span id="ghlink-terms-id71589" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="terms" href="#terms">3.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-terms-id71468').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terms-id71468').style.visibility = 'hidden';"><span id="ghlink-terms-id71468" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="terms" href="#terms">3.1 
           Terms</a></span></h3>
     
     <p>A piece of data of any data type is called a <strong>term</strong>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-number-id70734').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-number-id70734').style.visibility = 'hidden';"><span id="ghlink-number-id70734" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L40" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="number" href="#number">3.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-number-id70662').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-number-id70662').style.visibility = 'hidden';"><span id="ghlink-number-id70662" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L40" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="number" href="#number">3.2 
           Number</a></span></h3>
     
     <p>There are two types of numeric literals, <strong>integers</strong> and
@@ -291,27 +292,36 @@
        Integer with the base <strong><span class="code">base</span></strong>, that must be an
        integer in the range 2..36.</li>
     </ul>
+    <p>Leading zeroes are ignored. Single underscore <span class="code">_</span> can be inserted
+    between digits as a visual separator.</p>
     <p><strong>Examples:</strong></p>
     <div class="example"><pre>
 1&gt; <span class="bold_code bc-12">42.</span>
 42
-2&gt; <span class="bold_code bc-12">$A.</span>
+2&gt; <span class="bold_code bc-12">-1_234_567_890.</span>
+-1234567890
+3&gt; <span class="bold_code bc-12">$A.</span>
 65
-3&gt; <span class="bold_code bc-12">$\n.</span>
+4&gt; <span class="bold_code bc-12">$\n.</span>
 10
-4&gt; <span class="bold_code bc-12">2#101.</span>
+5&gt; <span class="bold_code bc-12">2#101.</span>
 5
-5&gt; <span class="bold_code bc-12">16#1f.</span>
+6&gt; <span class="bold_code bc-12">16#1f.</span>
 31
-6&gt; <span class="bold_code bc-12">2.3.</span>
+7&gt; <span class="bold_code bc-12">16#4865_316F_774F_6C64.</span>
+5216630098191412324
+8&gt; <span class="bold_code bc-12">2.3.</span>
 2.3
-7&gt; <span class="bold_code bc-12">2.3e3.</span>
+9&gt; <span class="bold_code bc-12">2.3e3.</span>
 2.3e3
-8&gt; <span class="bold_code bc-12">2.3e-3.</span>
-0.0023</pre></div>
+10&gt; <span class="bold_code bc-12">2.3e-3.</span>
+0.0023
+11&gt; <span class="bold_code bc-12">1_234.333_333</span>
+1234.333333
+</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-atom-id73900').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-atom-id73900').style.visibility = 'hidden';"><span id="ghlink-atom-id73900" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L75" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="atom" href="#atom">3.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-atom-id72957').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-atom-id72957').style.visibility = 'hidden';"><span id="ghlink-atom-id72957" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L84" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="atom" href="#atom">3.3 
           Atom</a></span></h3>
     
     <p>An atom is a literal, a constant with name. An atom is to be
@@ -326,7 +336,7 @@ phone_number
 'phone number'</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-bit-strings-and-binaries-id73924').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-bit-strings-and-binaries-id73924').style.visibility = 'hidden';"><span id="ghlink-bit-strings-and-binaries-id73924" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="bit-strings-and-binaries" href="#bit-strings-and-binaries">3.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-bit-strings-and-binaries-id68287').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-bit-strings-and-binaries-id68287').style.visibility = 'hidden';"><span id="ghlink-bit-strings-and-binaries-id68287" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L98" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="bit-strings-and-binaries" href="#bit-strings-and-binaries">3.4 
           Bit Strings and Binaries</a></span></h3>
     
     <p>A bit string is used to store an area of untyped memory.</p>
@@ -343,17 +353,18 @@ phone_number
 1&gt; <span class="bold_code bc-12">&lt;&lt;1:1,0:1&gt;&gt;.</span>
 &lt;&lt;2:2&gt;&gt;</pre></div>
     <p>For more examples,
-      see <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/programming_examples','bit_syntax.html');">Programming Examples</a></span>.</p>
+      see <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/programming_examples','bit_syntax.html');">
+      Programming Examples</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-reference-id63867').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reference-id63867').style.visibility = 'hidden';"><span id="ghlink-reference-id63867" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L109" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="reference" href="#reference">3.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-reference-id67989').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reference-id67989').style.visibility = 'hidden';"><span id="ghlink-reference-id67989" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L118" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="reference" href="#reference">3.5 
           Reference</a></span></h3>
     
     <p>A reference is a term that is unique in an Erlang runtime
       system, created by calling <span class="code">make_ref/0</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-fun-id63884').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun-id63884').style.visibility = 'hidden';"><span id="ghlink-fun-id63884" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L115" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="fun" href="#fun">3.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-fun-id70638').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun-id70638').style.visibility = 'hidden';"><span id="ghlink-fun-id70638" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L124" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="fun" href="#fun">3.6 
           Fun</a></span></h3>
     
     <p>A fun is a functional object. Funs make it possible to create
@@ -365,11 +376,13 @@ phone_number
 #Fun&lt;erl_eval.6.39074546&gt;
 2&gt; <span class="bold_code bc-12">Fun1(2).</span>
 3</pre></div>
-    <p>Read more about funs in <span class="bold_code bc-15"><a href="expressions.html#funs">Fun Expressions</a></span>. For more examples, see
-      <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/programming_examples','funs.html');">Programming Examples</a></span>.</p>
+    <p>Read more about funs in <span class="bold_code bc-15"><a href="expressions.html#funs">
+      Fun Expressions</a></span>. For more examples, see
+      <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/programming_examples','funs.html');">
+      Programming Examples</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-port-identifier-id71570').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-port-identifier-id71570').style.visibility = 'hidden';"><span id="ghlink-port-identifier-id71570" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L132" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="port-identifier" href="#port-identifier">3.7 
+  <h3><span onMouseOver="document.getElementById('ghlink-port-identifier-id68401').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-port-identifier-id68401').style.visibility = 'hidden';"><span id="ghlink-port-identifier-id68401" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L141" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="port-identifier" href="#port-identifier">3.7 
           Port Identifier</a></span></h3>
     
     <p>A port identifier identifies an Erlang port.</p>
@@ -378,7 +391,7 @@ phone_number
     <p>Read more about ports in <span class="bold_code bc-19"><a href="ports.html">Ports and Port Drivers</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-pid-id71615').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pid-id71615').style.visibility = 'hidden';"><span id="ghlink-pid-id71615" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L140" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="pid" href="#pid">3.8 
+  <h3><span onMouseOver="document.getElementById('ghlink-pid-id72315').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pid-id72315').style.visibility = 'hidden';"><span id="ghlink-pid-id72315" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L149" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="pid" href="#pid">3.8 
           Pid</a></span></h3>
     
     <p>A process identifier, pid, identifies a process.</p>
@@ -415,7 +428,7 @@ who_are_you</pre></div>
       <span class="bold_code bc-19"><a href="processes.html">Processes</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-tuple-id72344').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tuple-id72344').style.visibility = 'hidden';"><span id="ghlink-tuple-id72344" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L176" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tuple" href="#tuple">3.9 
+  <h3><span onMouseOver="document.getElementById('ghlink-tuple-id66102').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tuple-id66102').style.visibility = 'hidden';"><span id="ghlink-tuple-id66102" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tuple" href="#tuple">3.9 
           Tuple</a></span></h3>
     
     <p>A tuple is a compound data type with a fixed number of terms:</p>
@@ -441,7 +454,7 @@ adam
 0</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-map-id68413').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-id68413').style.visibility = 'hidden';"><span id="ghlink-map-id68413" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L201" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="map" href="#map">3.10 
+  <h3><span onMouseOver="document.getElementById('ghlink-map-id68361').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-id68361').style.visibility = 'hidden';"><span id="ghlink-map-id68361" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L210" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="map" href="#map">3.10 
           Map</a></span></h3>
     
     <p>A map is a compound data type with a variable number of
@@ -470,7 +483,8 @@ adam
     <p>A collection of maps processing functions can be found in
       <span class="bold_code bc-18"><a href="javascript:erlhref('../../','stdlib','maps.html');"><span class="code">maps</span></a></span> manual page
       in STDLIB.</p>
-    <p>Read more about maps in <span class="bold_code bc-15"><a href="expressions.html#map_expressions">Map Expressions</a></span>.</p>
+    <p>Read more about maps in <span class="bold_code bc-15"><a href="expressions.html#map_expressions">
+      Map Expressions</a></span>.</p>
   <div class="note">
 <div class="label">Note</div>
 <div class="content"><p>
@@ -479,7 +493,7 @@ adam
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-list-id74197').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-id74197').style.visibility = 'hidden';"><span id="ghlink-list-id74197" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L236" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="list" href="#list">3.11 
+  <h3><span onMouseOver="document.getElementById('ghlink-list-id68032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-id68032').style.visibility = 'hidden';"><span id="ghlink-list-id68032" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L245" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="list" href="#list">3.11 
           List</a></span></h3>
     
     <p>A list is a compound data type with a variable number of terms.</p>
@@ -525,7 +539,7 @@ a
       page in STDLIB.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-string-id74161').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-string-id74161').style.visibility = 'hidden';"><span id="ghlink-string-id74161" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L281" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="string" href="#string">3.12 
+  <h3><span onMouseOver="document.getElementById('ghlink-string-id68222').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-string-id68222').style.visibility = 'hidden';"><span id="ghlink-string-id68222" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L290" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="string" href="#string">3.12 
           String</a></span></h3>
     
     <p>Strings are enclosed in double quotes ("), but is not a
@@ -542,7 +556,7 @@ a
 "string42"</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-record-id80039').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-record-id80039').style.visibility = 'hidden';"><span id="ghlink-record-id80039" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L297" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="record" href="#record">3.13 
+  <h3><span onMouseOver="document.getElementById('ghlink-record-id68268').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-record-id68268').style.visibility = 'hidden';"><span id="ghlink-record-id68268" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L306" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="record" href="#record">3.13 
           Record</a></span></h3>
     
     <p>A record is a data structure for storing a fixed number of
@@ -567,10 +581,11 @@ new(Name, Age) -&gt;
 {person,ernie,44}</pre></div>
     <p>Read more about records in
       <span class="bold_code bc-19"><a href="records.html">Records</a></span>. More examples can be
-      found in <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/programming_examples','records.html');">Programming Examples</a></span>.</p>
+      found in <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/programming_examples','records.html');">
+      Programming Examples</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-boolean-id80091').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boolean-id80091').style.visibility = 'hidden';"><span id="ghlink-boolean-id80091" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L325" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="boolean" href="#boolean">3.14 
+  <h3><span onMouseOver="document.getElementById('ghlink-boolean-id80108').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boolean-id80108').style.visibility = 'hidden';"><span id="ghlink-boolean-id80108" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L334" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="boolean" href="#boolean">3.14 
           Boolean</a></span></h3>
     
     <p>There is no Boolean data type in Erlang. Instead the atoms
@@ -583,7 +598,7 @@ true
 true</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-escape-sequences-id80128').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-escape-sequences-id80128').style.visibility = 'hidden';"><span id="ghlink-escape-sequences-id80128" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L337" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="escape-sequences" href="#escape-sequences">3.15 
+  <h3><span onMouseOver="document.getElementById('ghlink-escape-sequences-id80145').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-escape-sequences-id80145').style.visibility = 'hidden';"><span id="ghlink-escape-sequences-id80145" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L346" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="escape-sequences" href="#escape-sequences">3.15 
           Escape Sequences</a></span></h3>
     
     <p>Within strings and quoted atoms, the following escape sequences
@@ -670,7 +685,7 @@ true</pre></div>
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-type-conversions-id80552').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-conversions-id80552').style.visibility = 'hidden';"><span id="ghlink-type-conversions-id80552" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L418" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-conversions" href="#type-conversions">3.16 
+  <h3><span onMouseOver="document.getElementById('ghlink-type-conversions-id80557').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-conversions-id80557').style.visibility = 'hidden';"><span id="ghlink-type-conversions-id80557" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L427" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-conversions" href="#type-conversions">3.16 
           Type Conversions</a></span></h3>
     
     <p>There are a number of BIFs for type conversions.</p>

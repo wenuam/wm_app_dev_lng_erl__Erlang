@@ -8,150 +8,261 @@
 
 -compile(nowarn_unused_function).
 
--export_records([diameter_base_CER, diameter_base_CEA,
-		 diameter_base_DPR, diameter_base_DPA, diameter_base_DWR,
-		 diameter_base_DWA, 'diameter_base_answer-message',
-		 diameter_base_RAR, diameter_base_RAA, diameter_base_STR,
-		 diameter_base_STA, diameter_base_ASR, diameter_base_ASA,
-		 diameter_base_ACR, diameter_base_ACA,
-		 'diameter_base_Proxy-Info', 'diameter_base_Failed-AVP',
-		 'diameter_base_Experimental-Result',
-		 'diameter_base_Vendor-Specific-Application-Id',
-		 'diameter_base_E2E-Sequence']).
+-export_records([diameter_base_CER,
+                 diameter_base_CEA,
+                 diameter_base_DPR,
+                 diameter_base_DPA,
+                 diameter_base_DWR,
+                 diameter_base_DWA,
+                 'diameter_base_answer-message',
+                 diameter_base_RAR,
+                 diameter_base_RAA,
+                 diameter_base_STR,
+                 diameter_base_STA,
+                 diameter_base_ASR,
+                 diameter_base_ASA,
+                 diameter_base_ACR,
+                 diameter_base_ACA,
+                 'diameter_base_Proxy-Info',
+                 'diameter_base_Failed-AVP',
+                 'diameter_base_Experimental-Result',
+                 'diameter_base_Vendor-Specific-Application-Id',
+                 'diameter_base_E2E-Sequence']).
 
 -record(diameter_base_CER,
-	{'Origin-Host', 'Origin-Realm', 'Host-IP-Address' = [],
-	 'Vendor-Id', 'Product-Name', 'Origin-State-Id' = [],
-	 'Supported-Vendor-Id' = [], 'Auth-Application-Id' = [],
-	 'Inband-Security-Id' = [], 'Acct-Application-Id' = [],
-	 'Vendor-Specific-Application-Id' = [],
-	 'Firmware-Revision' = [], 'AVP' = []}).
+        {'Origin-Host',
+         'Origin-Realm',
+         'Host-IP-Address' = [],
+         'Vendor-Id',
+         'Product-Name',
+         'Origin-State-Id' = [],
+         'Supported-Vendor-Id' = [],
+         'Auth-Application-Id' = [],
+         'Inband-Security-Id' = [],
+         'Acct-Application-Id' = [],
+         'Vendor-Specific-Application-Id' = [],
+         'Firmware-Revision' = [],
+         'AVP' = []}).
 
 -record(diameter_base_CEA,
-	{'Result-Code', 'Origin-Host', 'Origin-Realm',
-	 'Host-IP-Address' = [], 'Vendor-Id', 'Product-Name',
-	 'Origin-State-Id' = [], 'Error-Message' = [],
-	 'Failed-AVP' = [], 'Supported-Vendor-Id' = [],
-	 'Auth-Application-Id' = [], 'Inband-Security-Id' = [],
-	 'Acct-Application-Id' = [],
-	 'Vendor-Specific-Application-Id' = [],
-	 'Firmware-Revision' = [], 'AVP' = []}).
+        {'Result-Code',
+         'Origin-Host',
+         'Origin-Realm',
+         'Host-IP-Address' = [],
+         'Vendor-Id',
+         'Product-Name',
+         'Origin-State-Id' = [],
+         'Error-Message' = [],
+         'Failed-AVP' = [],
+         'Supported-Vendor-Id' = [],
+         'Auth-Application-Id' = [],
+         'Inband-Security-Id' = [],
+         'Acct-Application-Id' = [],
+         'Vendor-Specific-Application-Id' = [],
+         'Firmware-Revision' = [],
+         'AVP' = []}).
 
 -record(diameter_base_DPR,
-	{'Origin-Host', 'Origin-Realm', 'Disconnect-Cause'}).
+        {'Origin-Host', 'Origin-Realm', 'Disconnect-Cause'}).
 
 -record(diameter_base_DPA,
-	{'Result-Code', 'Origin-Host', 'Origin-Realm',
-	 'Error-Message' = [], 'Failed-AVP' = []}).
+        {'Result-Code',
+         'Origin-Host',
+         'Origin-Realm',
+         'Error-Message' = [],
+         'Failed-AVP' = []}).
 
 -record(diameter_base_DWR,
-	{'Origin-Host', 'Origin-Realm',
-	 'Origin-State-Id' = []}).
+        {'Origin-Host',
+         'Origin-Realm',
+         'Origin-State-Id' = []}).
 
 -record(diameter_base_DWA,
-	{'Result-Code', 'Origin-Host', 'Origin-Realm',
-	 'Error-Message' = [], 'Failed-AVP' = [],
-	 'Origin-State-Id' = []}).
+        {'Result-Code',
+         'Origin-Host',
+         'Origin-Realm',
+         'Error-Message' = [],
+         'Failed-AVP' = [],
+         'Origin-State-Id' = []}).
 
 -record('diameter_base_answer-message',
-	{'Session-Id' = [], 'Origin-Host', 'Origin-Realm',
-	 'Result-Code', 'Origin-State-Id' = [],
-	 'Error-Reporting-Host' = [], 'Proxy-Info' = [],
-	 'AVP' = []}).
+        {'Session-Id' = [],
+         'Origin-Host',
+         'Origin-Realm',
+         'Result-Code',
+         'Origin-State-Id' = [],
+         'Error-Reporting-Host' = [],
+         'Proxy-Info' = [],
+         'AVP' = []}).
 
 -record(diameter_base_RAR,
-	{'Session-Id', 'Origin-Host', 'Origin-Realm',
-	 'Destination-Realm', 'Destination-Host',
-	 'Auth-Application-Id', 'Re-Auth-Request-Type',
-	 'User-Name' = [], 'Origin-State-Id' = [],
-	 'Proxy-Info' = [], 'Route-Record' = [], 'AVP' = []}).
+        {'Session-Id',
+         'Origin-Host',
+         'Origin-Realm',
+         'Destination-Realm',
+         'Destination-Host',
+         'Auth-Application-Id',
+         'Re-Auth-Request-Type',
+         'User-Name' = [],
+         'Origin-State-Id' = [],
+         'Proxy-Info' = [],
+         'Route-Record' = [],
+         'AVP' = []}).
 
 -record(diameter_base_RAA,
-	{'Session-Id', 'Result-Code', 'Origin-Host',
-	 'Origin-Realm', 'User-Name' = [],
-	 'Origin-State-Id' = [], 'Error-Message' = [],
-	 'Error-Reporting-Host' = [], 'Failed-AVP' = [],
-	 'Redirect-Host' = [], 'Redirect-Host-Usage' = [],
-	 'Redirect-Max-Cache-Time' = [], 'Proxy-Info' = [],
-	 'AVP' = []}).
+        {'Session-Id',
+         'Result-Code',
+         'Origin-Host',
+         'Origin-Realm',
+         'User-Name' = [],
+         'Origin-State-Id' = [],
+         'Error-Message' = [],
+         'Error-Reporting-Host' = [],
+         'Failed-AVP' = [],
+         'Redirect-Host' = [],
+         'Redirect-Host-Usage' = [],
+         'Redirect-Max-Cache-Time' = [],
+         'Proxy-Info' = [],
+         'AVP' = []}).
 
 -record(diameter_base_STR,
-	{'Session-Id', 'Origin-Host', 'Origin-Realm',
-	 'Destination-Realm', 'Auth-Application-Id',
-	 'Termination-Cause', 'User-Name' = [],
-	 'Destination-Host' = [], 'Class' = [],
-	 'Origin-State-Id' = [], 'Proxy-Info' = [],
-	 'Route-Record' = [], 'AVP' = []}).
+        {'Session-Id',
+         'Origin-Host',
+         'Origin-Realm',
+         'Destination-Realm',
+         'Auth-Application-Id',
+         'Termination-Cause',
+         'User-Name' = [],
+         'Destination-Host' = [],
+         'Class' = [],
+         'Origin-State-Id' = [],
+         'Proxy-Info' = [],
+         'Route-Record' = [],
+         'AVP' = []}).
 
 -record(diameter_base_STA,
-	{'Session-Id', 'Result-Code', 'Origin-Host',
-	 'Origin-Realm', 'User-Name' = [], 'Class' = [],
-	 'Error-Message' = [], 'Error-Reporting-Host' = [],
-	 'Failed-AVP' = [], 'Origin-State-Id' = [],
-	 'Redirect-Host' = [], 'Redirect-Host-Usage' = [],
-	 'Redirect-Max-Cache-Time' = [], 'Proxy-Info' = [],
-	 'AVP' = []}).
+        {'Session-Id',
+         'Result-Code',
+         'Origin-Host',
+         'Origin-Realm',
+         'User-Name' = [],
+         'Class' = [],
+         'Error-Message' = [],
+         'Error-Reporting-Host' = [],
+         'Failed-AVP' = [],
+         'Origin-State-Id' = [],
+         'Redirect-Host' = [],
+         'Redirect-Host-Usage' = [],
+         'Redirect-Max-Cache-Time' = [],
+         'Proxy-Info' = [],
+         'AVP' = []}).
 
 -record(diameter_base_ASR,
-	{'Session-Id', 'Origin-Host', 'Origin-Realm',
-	 'Destination-Realm', 'Destination-Host',
-	 'Auth-Application-Id', 'User-Name' = [],
-	 'Origin-State-Id' = [], 'Proxy-Info' = [],
-	 'Route-Record' = [], 'AVP' = []}).
+        {'Session-Id',
+         'Origin-Host',
+         'Origin-Realm',
+         'Destination-Realm',
+         'Destination-Host',
+         'Auth-Application-Id',
+         'User-Name' = [],
+         'Origin-State-Id' = [],
+         'Proxy-Info' = [],
+         'Route-Record' = [],
+         'AVP' = []}).
 
 -record(diameter_base_ASA,
-	{'Session-Id', 'Result-Code', 'Origin-Host',
-	 'Origin-Realm', 'User-Name' = [],
-	 'Origin-State-Id' = [], 'Error-Message' = [],
-	 'Error-Reporting-Host' = [], 'Failed-AVP' = [],
-	 'Redirect-Host' = [], 'Redirect-Host-Usage' = [],
-	 'Redirect-Max-Cache-Time' = [], 'Proxy-Info' = [],
-	 'AVP' = []}).
+        {'Session-Id',
+         'Result-Code',
+         'Origin-Host',
+         'Origin-Realm',
+         'User-Name' = [],
+         'Origin-State-Id' = [],
+         'Error-Message' = [],
+         'Error-Reporting-Host' = [],
+         'Failed-AVP' = [],
+         'Redirect-Host' = [],
+         'Redirect-Host-Usage' = [],
+         'Redirect-Max-Cache-Time' = [],
+         'Proxy-Info' = [],
+         'AVP' = []}).
 
 -record(diameter_base_ACR,
-	{'Session-Id', 'Origin-Host', 'Origin-Realm',
-	 'Destination-Realm', 'Accounting-Record-Type',
-	 'Accounting-Record-Number', 'Acct-Application-Id' = [],
-	 'Vendor-Specific-Application-Id' = [], 'User-Name' = [],
-	 'Accounting-Sub-Session-Id' = [],
-	 'Acct-Session-Id' = [], 'Acct-Multi-Session-Id' = [],
-	 'Acct-Interim-Interval' = [],
-	 'Accounting-Realtime-Required' = [],
-	 'Origin-State-Id' = [], 'Event-Timestamp' = [],
-	 'Proxy-Info' = [], 'Route-Record' = [], 'AVP' = []}).
+        {'Session-Id',
+         'Origin-Host',
+         'Origin-Realm',
+         'Destination-Realm',
+         'Accounting-Record-Type',
+         'Accounting-Record-Number',
+         'Acct-Application-Id' = [],
+         'Vendor-Specific-Application-Id' = [],
+         'User-Name' = [],
+         'Accounting-Sub-Session-Id' = [],
+         'Acct-Session-Id' = [],
+         'Acct-Multi-Session-Id' = [],
+         'Acct-Interim-Interval' = [],
+         'Accounting-Realtime-Required' = [],
+         'Origin-State-Id' = [],
+         'Event-Timestamp' = [],
+         'Proxy-Info' = [],
+         'Route-Record' = [],
+         'AVP' = []}).
 
 -record(diameter_base_ACA,
-	{'Session-Id', 'Result-Code', 'Origin-Host',
-	 'Origin-Realm', 'Accounting-Record-Type',
-	 'Accounting-Record-Number', 'Acct-Application-Id' = [],
-	 'Vendor-Specific-Application-Id' = [], 'User-Name' = [],
-	 'Accounting-Sub-Session-Id' = [],
-	 'Acct-Session-Id' = [], 'Acct-Multi-Session-Id' = [],
-	 'Error-Reporting-Host' = [],
-	 'Acct-Interim-Interval' = [],
-	 'Accounting-Realtime-Required' = [],
-	 'Origin-State-Id' = [], 'Event-Timestamp' = [],
-	 'Proxy-Info' = [], 'AVP' = []}).
+        {'Session-Id',
+         'Result-Code',
+         'Origin-Host',
+         'Origin-Realm',
+         'Accounting-Record-Type',
+         'Accounting-Record-Number',
+         'Acct-Application-Id' = [],
+         'Vendor-Specific-Application-Id' = [],
+         'User-Name' = [],
+         'Accounting-Sub-Session-Id' = [],
+         'Acct-Session-Id' = [],
+         'Acct-Multi-Session-Id' = [],
+         'Error-Reporting-Host' = [],
+         'Acct-Interim-Interval' = [],
+         'Accounting-Realtime-Required' = [],
+         'Origin-State-Id' = [],
+         'Event-Timestamp' = [],
+         'Proxy-Info' = [],
+         'AVP' = []}).
 
 -record('diameter_base_Proxy-Info',
-	{'Proxy-Host', 'Proxy-State', 'AVP' = []}).
+        {'Proxy-Host', 'Proxy-State', 'AVP' = []}).
 
 -record('diameter_base_Failed-AVP', {'AVP' = []}).
 
 -record('diameter_base_Experimental-Result',
-	{'Vendor-Id', 'Experimental-Result-Code'}).
+        {'Vendor-Id', 'Experimental-Result-Code'}).
 
 -record('diameter_base_Vendor-Specific-Application-Id',
-	{'Vendor-Id' = [], 'Auth-Application-Id' = [],
-	 'Acct-Application-Id' = []}).
+        {'Vendor-Id' = [],
+         'Auth-Application-Id' = [],
+         'Acct-Application-Id' = []}).
 
 -record('diameter_base_E2E-Sequence', {'AVP' = []}).
 
--export([name/0, id/0, vendor_id/0, vendor_name/0,
-	 decode_avps/3, encode_avps/3, grouped_avp/4, msg_name/2,
-	 msg_header/1, rec2msg/1, msg2rec/1, name2rec/1,
-	 avp_name/2, avp_arity/1, avp_arity/2, avp_header/1,
-	 avp/4, enumerated_avp/3, empty_value/2, dict/0]).
+-export([name/0,
+         id/0,
+         vendor_id/0,
+         vendor_name/0,
+         decode_avps/3,
+         encode_avps/3,
+         grouped_avp/4,
+         msg_name/2,
+         msg_header/1,
+         rec2msg/1,
+         msg2rec/1,
+         name2rec/1,
+         avp_name/2,
+         avp_arity/1,
+         avp_arity/2,
+         avp_header/1,
+         avp/4,
+         enumerated_avp/3,
+         empty_value/2,
+         dict/0]).
 
 -include_lib("diameter/include/diameter.hrl").
 
@@ -340,103 +451,156 @@ avp_name(260, undefined) ->
 avp_name(_, _) -> 'AVP'.
 
 avp_arity('CER') ->
-    [{'Origin-Host', 1}, {'Origin-Realm', 1},
-     {'Host-IP-Address', {1, '*'}}, {'Vendor-Id', 1},
-     {'Product-Name', 1}, {'Origin-State-Id', {0, 1}},
+    [{'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Host-IP-Address', {1, '*'}},
+     {'Vendor-Id', 1},
+     {'Product-Name', 1},
+     {'Origin-State-Id', {0, 1}},
      {'Supported-Vendor-Id', {0, '*'}},
      {'Auth-Application-Id', {0, '*'}},
      {'Inband-Security-Id', {0, '*'}},
      {'Acct-Application-Id', {0, '*'}},
      {'Vendor-Specific-Application-Id', {0, '*'}},
-     {'Firmware-Revision', {0, 1}}, {'AVP', {0, '*'}}];
+     {'Firmware-Revision', {0, 1}},
+     {'AVP', {0, '*'}}];
 avp_arity('CEA') ->
-    [{'Result-Code', 1}, {'Origin-Host', 1},
-     {'Origin-Realm', 1}, {'Host-IP-Address', {1, '*'}},
-     {'Vendor-Id', 1}, {'Product-Name', 1},
-     {'Origin-State-Id', {0, 1}}, {'Error-Message', {0, 1}},
+    [{'Result-Code', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Host-IP-Address', {1, '*'}},
+     {'Vendor-Id', 1},
+     {'Product-Name', 1},
+     {'Origin-State-Id', {0, 1}},
+     {'Error-Message', {0, 1}},
      {'Failed-AVP', {0, '*'}},
      {'Supported-Vendor-Id', {0, '*'}},
      {'Auth-Application-Id', {0, '*'}},
      {'Inband-Security-Id', {0, '*'}},
      {'Acct-Application-Id', {0, '*'}},
      {'Vendor-Specific-Application-Id', {0, '*'}},
-     {'Firmware-Revision', {0, 1}}, {'AVP', {0, '*'}}];
+     {'Firmware-Revision', {0, 1}},
+     {'AVP', {0, '*'}}];
 avp_arity('DPR') ->
-    [{'Origin-Host', 1}, {'Origin-Realm', 1},
+    [{'Origin-Host', 1},
+     {'Origin-Realm', 1},
      {'Disconnect-Cause', 1}];
 avp_arity('DPA') ->
-    [{'Result-Code', 1}, {'Origin-Host', 1},
-     {'Origin-Realm', 1}, {'Error-Message', {0, 1}},
+    [{'Result-Code', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Error-Message', {0, 1}},
      {'Failed-AVP', {0, '*'}}];
 avp_arity('DWR') ->
-    [{'Origin-Host', 1}, {'Origin-Realm', 1},
+    [{'Origin-Host', 1},
+     {'Origin-Realm', 1},
      {'Origin-State-Id', {0, 1}}];
 avp_arity('DWA') ->
-    [{'Result-Code', 1}, {'Origin-Host', 1},
-     {'Origin-Realm', 1}, {'Error-Message', {0, 1}},
-     {'Failed-AVP', {0, '*'}}, {'Origin-State-Id', {0, 1}}];
+    [{'Result-Code', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Error-Message', {0, 1}},
+     {'Failed-AVP', {0, '*'}},
+     {'Origin-State-Id', {0, 1}}];
 avp_arity('answer-message') ->
-    [{'Session-Id', {0, 1}}, {'Origin-Host', 1},
-     {'Origin-Realm', 1}, {'Result-Code', 1},
+    [{'Session-Id', {0, 1}},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Result-Code', 1},
      {'Origin-State-Id', {0, 1}},
      {'Error-Reporting-Host', {0, 1}},
-     {'Proxy-Info', {0, 1}}, {'AVP', {0, '*'}}];
-avp_arity('RAR') ->
-    [{'Session-Id', 1}, {'Origin-Host', 1},
-     {'Origin-Realm', 1}, {'Destination-Realm', 1},
-     {'Destination-Host', 1}, {'Auth-Application-Id', 1},
-     {'Re-Auth-Request-Type', 1}, {'User-Name', {0, 1}},
-     {'Origin-State-Id', {0, 1}}, {'Proxy-Info', {0, '*'}},
-     {'Route-Record', {0, '*'}}, {'AVP', {0, '*'}}];
-avp_arity('RAA') ->
-    [{'Session-Id', 1}, {'Result-Code', 1},
-     {'Origin-Host', 1}, {'Origin-Realm', 1},
-     {'User-Name', {0, 1}}, {'Origin-State-Id', {0, 1}},
-     {'Error-Message', {0, 1}},
-     {'Error-Reporting-Host', {0, 1}},
-     {'Failed-AVP', {0, '*'}}, {'Redirect-Host', {0, '*'}},
-     {'Redirect-Host-Usage', {0, 1}},
-     {'Redirect-Max-Cache-Time', {0, 1}},
-     {'Proxy-Info', {0, '*'}}, {'AVP', {0, '*'}}];
-avp_arity('STR') ->
-    [{'Session-Id', 1}, {'Origin-Host', 1},
-     {'Origin-Realm', 1}, {'Destination-Realm', 1},
-     {'Auth-Application-Id', 1}, {'Termination-Cause', 1},
-     {'User-Name', {0, 1}}, {'Destination-Host', {0, 1}},
-     {'Class', {0, '*'}}, {'Origin-State-Id', {0, 1}},
-     {'Proxy-Info', {0, '*'}}, {'Route-Record', {0, '*'}},
+     {'Proxy-Info', {0, 1}},
      {'AVP', {0, '*'}}];
-avp_arity('STA') ->
-    [{'Session-Id', 1}, {'Result-Code', 1},
-     {'Origin-Host', 1}, {'Origin-Realm', 1},
-     {'User-Name', {0, 1}}, {'Class', {0, '*'}},
+avp_arity('RAR') ->
+    [{'Session-Id', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Destination-Realm', 1},
+     {'Destination-Host', 1},
+     {'Auth-Application-Id', 1},
+     {'Re-Auth-Request-Type', 1},
+     {'User-Name', {0, 1}},
+     {'Origin-State-Id', {0, 1}},
+     {'Proxy-Info', {0, '*'}},
+     {'Route-Record', {0, '*'}},
+     {'AVP', {0, '*'}}];
+avp_arity('RAA') ->
+    [{'Session-Id', 1},
+     {'Result-Code', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'User-Name', {0, 1}},
+     {'Origin-State-Id', {0, 1}},
      {'Error-Message', {0, 1}},
      {'Error-Reporting-Host', {0, 1}},
-     {'Failed-AVP', {0, '*'}}, {'Origin-State-Id', {0, 1}},
+     {'Failed-AVP', {0, '*'}},
      {'Redirect-Host', {0, '*'}},
      {'Redirect-Host-Usage', {0, 1}},
      {'Redirect-Max-Cache-Time', {0, 1}},
-     {'Proxy-Info', {0, '*'}}, {'AVP', {0, '*'}}];
-avp_arity('ASR') ->
-    [{'Session-Id', 1}, {'Origin-Host', 1},
-     {'Origin-Realm', 1}, {'Destination-Realm', 1},
-     {'Destination-Host', 1}, {'Auth-Application-Id', 1},
-     {'User-Name', {0, 1}}, {'Origin-State-Id', {0, 1}},
-     {'Proxy-Info', {0, '*'}}, {'Route-Record', {0, '*'}},
+     {'Proxy-Info', {0, '*'}},
      {'AVP', {0, '*'}}];
-avp_arity('ASA') ->
-    [{'Session-Id', 1}, {'Result-Code', 1},
-     {'Origin-Host', 1}, {'Origin-Realm', 1},
-     {'User-Name', {0, 1}}, {'Origin-State-Id', {0, 1}},
+avp_arity('STR') ->
+    [{'Session-Id', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Destination-Realm', 1},
+     {'Auth-Application-Id', 1},
+     {'Termination-Cause', 1},
+     {'User-Name', {0, 1}},
+     {'Destination-Host', {0, 1}},
+     {'Class', {0, '*'}},
+     {'Origin-State-Id', {0, 1}},
+     {'Proxy-Info', {0, '*'}},
+     {'Route-Record', {0, '*'}},
+     {'AVP', {0, '*'}}];
+avp_arity('STA') ->
+    [{'Session-Id', 1},
+     {'Result-Code', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'User-Name', {0, 1}},
+     {'Class', {0, '*'}},
      {'Error-Message', {0, 1}},
      {'Error-Reporting-Host', {0, 1}},
-     {'Failed-AVP', {0, '*'}}, {'Redirect-Host', {0, '*'}},
+     {'Failed-AVP', {0, '*'}},
+     {'Origin-State-Id', {0, 1}},
+     {'Redirect-Host', {0, '*'}},
      {'Redirect-Host-Usage', {0, 1}},
      {'Redirect-Max-Cache-Time', {0, 1}},
-     {'Proxy-Info', {0, '*'}}, {'AVP', {0, '*'}}];
+     {'Proxy-Info', {0, '*'}},
+     {'AVP', {0, '*'}}];
+avp_arity('ASR') ->
+    [{'Session-Id', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Destination-Realm', 1},
+     {'Destination-Host', 1},
+     {'Auth-Application-Id', 1},
+     {'User-Name', {0, 1}},
+     {'Origin-State-Id', {0, 1}},
+     {'Proxy-Info', {0, '*'}},
+     {'Route-Record', {0, '*'}},
+     {'AVP', {0, '*'}}];
+avp_arity('ASA') ->
+    [{'Session-Id', 1},
+     {'Result-Code', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'User-Name', {0, 1}},
+     {'Origin-State-Id', {0, 1}},
+     {'Error-Message', {0, 1}},
+     {'Error-Reporting-Host', {0, 1}},
+     {'Failed-AVP', {0, '*'}},
+     {'Redirect-Host', {0, '*'}},
+     {'Redirect-Host-Usage', {0, 1}},
+     {'Redirect-Max-Cache-Time', {0, 1}},
+     {'Proxy-Info', {0, '*'}},
+     {'AVP', {0, '*'}}];
 avp_arity('ACR') ->
-    [{'Session-Id', 1}, {'Origin-Host', 1},
-     {'Origin-Realm', 1}, {'Destination-Realm', 1},
+    [{'Session-Id', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
+     {'Destination-Realm', 1},
      {'Accounting-Record-Type', 1},
      {'Accounting-Record-Number', 1},
      {'Acct-Application-Id', {0, 1}},
@@ -448,11 +612,15 @@ avp_arity('ACR') ->
      {'Acct-Interim-Interval', {0, 1}},
      {'Accounting-Realtime-Required', {0, 1}},
      {'Origin-State-Id', {0, 1}},
-     {'Event-Timestamp', {0, 1}}, {'Proxy-Info', {0, '*'}},
-     {'Route-Record', {0, '*'}}, {'AVP', {0, '*'}}];
+     {'Event-Timestamp', {0, 1}},
+     {'Proxy-Info', {0, '*'}},
+     {'Route-Record', {0, '*'}},
+     {'AVP', {0, '*'}}];
 avp_arity('ACA') ->
-    [{'Session-Id', 1}, {'Result-Code', 1},
-     {'Origin-Host', 1}, {'Origin-Realm', 1},
+    [{'Session-Id', 1},
+     {'Result-Code', 1},
+     {'Origin-Host', 1},
+     {'Origin-Realm', 1},
      {'Accounting-Record-Type', 1},
      {'Accounting-Record-Number', 1},
      {'Acct-Application-Id', {0, 1}},
@@ -465,10 +633,12 @@ avp_arity('ACA') ->
      {'Acct-Interim-Interval', {0, 1}},
      {'Accounting-Realtime-Required', {0, 1}},
      {'Origin-State-Id', {0, 1}},
-     {'Event-Timestamp', {0, 1}}, {'Proxy-Info', {0, '*'}},
+     {'Event-Timestamp', {0, 1}},
+     {'Proxy-Info', {0, '*'}},
      {'AVP', {0, '*'}}];
 avp_arity('Proxy-Info') ->
-    [{'Proxy-Host', 1}, {'Proxy-State', 1},
+    [{'Proxy-Host', 1},
+     {'Proxy-State', 1},
      {'AVP', {0, '*'}}];
 avp_arity('Failed-AVP') -> [{'AVP', {1, '*'}}];
 avp_arity('Experimental-Result') ->
@@ -665,16 +835,16 @@ avp_arity('Proxy-Info', 'AVP') -> {0, '*'};
 avp_arity('Failed-AVP', 'AVP') -> {1, '*'};
 avp_arity('Experimental-Result', 'Vendor-Id') -> 1;
 avp_arity('Experimental-Result',
-	  'Experimental-Result-Code') ->
+          'Experimental-Result-Code') ->
     1;
 avp_arity('Vendor-Specific-Application-Id',
-	  'Vendor-Id') ->
+          'Vendor-Id') ->
     {1, '*'};
 avp_arity('Vendor-Specific-Application-Id',
-	  'Auth-Application-Id') ->
+          'Auth-Application-Id') ->
     {0, 1};
 avp_arity('Vendor-Specific-Application-Id',
-	  'Acct-Application-Id') ->
+          'Acct-Application-Id') ->
     {0, 1};
 avp_arity('E2E-Sequence', 'AVP') -> {2, '*'};
 avp_arity(_, _) -> 0.
@@ -851,192 +1021,194 @@ avp(T, Data, 'User-Name', Opts) ->
 avp(T, Data, 'Vendor-Id', Opts) ->
     diameter_types:'Unsigned32'(T, Data, Opts);
 avp(T, Data, 'Vendor-Specific-Application-Id', Opts) ->
-    grouped_avp(T, 'Vendor-Specific-Application-Id', Data,
-		Opts);
+    grouped_avp(T,
+                'Vendor-Specific-Application-Id',
+                Data,
+                Opts);
 avp(_, _, _, _) -> erlang:error(badarg).
 
 enumerated_avp(decode, 'Disconnect-Cause',
-	       <<0, 0, 0, 0>>) ->
+               <<0, 0, 0, 0>>) ->
     0;
 enumerated_avp(encode, 'Disconnect-Cause', 0) ->
     <<0, 0, 0, 0>>;
 enumerated_avp(decode, 'Disconnect-Cause',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Disconnect-Cause', 1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Disconnect-Cause',
-	       <<0, 0, 0, 2>>) ->
+               <<0, 0, 0, 2>>) ->
     2;
 enumerated_avp(encode, 'Disconnect-Cause', 2) ->
     <<0, 0, 0, 2>>;
 enumerated_avp(decode, 'Redirect-Host-Usage',
-	       <<0, 0, 0, 0>>) ->
+               <<0, 0, 0, 0>>) ->
     0;
 enumerated_avp(encode, 'Redirect-Host-Usage', 0) ->
     <<0, 0, 0, 0>>;
 enumerated_avp(decode, 'Redirect-Host-Usage',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Redirect-Host-Usage', 1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Redirect-Host-Usage',
-	       <<0, 0, 0, 2>>) ->
+               <<0, 0, 0, 2>>) ->
     2;
 enumerated_avp(encode, 'Redirect-Host-Usage', 2) ->
     <<0, 0, 0, 2>>;
 enumerated_avp(decode, 'Redirect-Host-Usage',
-	       <<0, 0, 0, 3>>) ->
+               <<0, 0, 0, 3>>) ->
     3;
 enumerated_avp(encode, 'Redirect-Host-Usage', 3) ->
     <<0, 0, 0, 3>>;
 enumerated_avp(decode, 'Redirect-Host-Usage',
-	       <<0, 0, 0, 4>>) ->
+               <<0, 0, 0, 4>>) ->
     4;
 enumerated_avp(encode, 'Redirect-Host-Usage', 4) ->
     <<0, 0, 0, 4>>;
 enumerated_avp(decode, 'Redirect-Host-Usage',
-	       <<0, 0, 0, 5>>) ->
+               <<0, 0, 0, 5>>) ->
     5;
 enumerated_avp(encode, 'Redirect-Host-Usage', 5) ->
     <<0, 0, 0, 5>>;
 enumerated_avp(decode, 'Redirect-Host-Usage',
-	       <<0, 0, 0, 6>>) ->
+               <<0, 0, 0, 6>>) ->
     6;
 enumerated_avp(encode, 'Redirect-Host-Usage', 6) ->
     <<0, 0, 0, 6>>;
 enumerated_avp(decode, 'Auth-Request-Type',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Auth-Request-Type', 1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Auth-Request-Type',
-	       <<0, 0, 0, 2>>) ->
+               <<0, 0, 0, 2>>) ->
     2;
 enumerated_avp(encode, 'Auth-Request-Type', 2) ->
     <<0, 0, 0, 2>>;
 enumerated_avp(decode, 'Auth-Request-Type',
-	       <<0, 0, 0, 3>>) ->
+               <<0, 0, 0, 3>>) ->
     3;
 enumerated_avp(encode, 'Auth-Request-Type', 3) ->
     <<0, 0, 0, 3>>;
 enumerated_avp(decode, 'Auth-Session-State',
-	       <<0, 0, 0, 0>>) ->
+               <<0, 0, 0, 0>>) ->
     0;
 enumerated_avp(encode, 'Auth-Session-State', 0) ->
     <<0, 0, 0, 0>>;
 enumerated_avp(decode, 'Auth-Session-State',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Auth-Session-State', 1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Re-Auth-Request-Type',
-	       <<0, 0, 0, 0>>) ->
+               <<0, 0, 0, 0>>) ->
     0;
 enumerated_avp(encode, 'Re-Auth-Request-Type', 0) ->
     <<0, 0, 0, 0>>;
 enumerated_avp(decode, 'Re-Auth-Request-Type',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Re-Auth-Request-Type', 1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Termination-Cause',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Termination-Cause', 1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Termination-Cause',
-	       <<0, 0, 0, 2>>) ->
+               <<0, 0, 0, 2>>) ->
     2;
 enumerated_avp(encode, 'Termination-Cause', 2) ->
     <<0, 0, 0, 2>>;
 enumerated_avp(decode, 'Termination-Cause',
-	       <<0, 0, 0, 3>>) ->
+               <<0, 0, 0, 3>>) ->
     3;
 enumerated_avp(encode, 'Termination-Cause', 3) ->
     <<0, 0, 0, 3>>;
 enumerated_avp(decode, 'Termination-Cause',
-	       <<0, 0, 0, 4>>) ->
+               <<0, 0, 0, 4>>) ->
     4;
 enumerated_avp(encode, 'Termination-Cause', 4) ->
     <<0, 0, 0, 4>>;
 enumerated_avp(decode, 'Termination-Cause',
-	       <<0, 0, 0, 5>>) ->
+               <<0, 0, 0, 5>>) ->
     5;
 enumerated_avp(encode, 'Termination-Cause', 5) ->
     <<0, 0, 0, 5>>;
 enumerated_avp(decode, 'Termination-Cause',
-	       <<0, 0, 0, 6>>) ->
+               <<0, 0, 0, 6>>) ->
     6;
 enumerated_avp(encode, 'Termination-Cause', 6) ->
     <<0, 0, 0, 6>>;
 enumerated_avp(decode, 'Termination-Cause',
-	       <<0, 0, 0, 7>>) ->
+               <<0, 0, 0, 7>>) ->
     7;
 enumerated_avp(encode, 'Termination-Cause', 7) ->
     <<0, 0, 0, 7>>;
 enumerated_avp(decode, 'Termination-Cause',
-	       <<0, 0, 0, 8>>) ->
+               <<0, 0, 0, 8>>) ->
     8;
 enumerated_avp(encode, 'Termination-Cause', 8) ->
     <<0, 0, 0, 8>>;
 enumerated_avp(decode, 'Session-Server-Failover',
-	       <<0, 0, 0, 0>>) ->
+               <<0, 0, 0, 0>>) ->
     0;
 enumerated_avp(encode, 'Session-Server-Failover', 0) ->
     <<0, 0, 0, 0>>;
 enumerated_avp(decode, 'Session-Server-Failover',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Session-Server-Failover', 1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Session-Server-Failover',
-	       <<0, 0, 0, 2>>) ->
+               <<0, 0, 0, 2>>) ->
     2;
 enumerated_avp(encode, 'Session-Server-Failover', 2) ->
     <<0, 0, 0, 2>>;
 enumerated_avp(decode, 'Session-Server-Failover',
-	       <<0, 0, 0, 3>>) ->
+               <<0, 0, 0, 3>>) ->
     3;
 enumerated_avp(encode, 'Session-Server-Failover', 3) ->
     <<0, 0, 0, 3>>;
 enumerated_avp(decode, 'Accounting-Record-Type',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Accounting-Record-Type', 1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Accounting-Record-Type',
-	       <<0, 0, 0, 2>>) ->
+               <<0, 0, 0, 2>>) ->
     2;
 enumerated_avp(encode, 'Accounting-Record-Type', 2) ->
     <<0, 0, 0, 2>>;
 enumerated_avp(decode, 'Accounting-Record-Type',
-	       <<0, 0, 0, 3>>) ->
+               <<0, 0, 0, 3>>) ->
     3;
 enumerated_avp(encode, 'Accounting-Record-Type', 3) ->
     <<0, 0, 0, 3>>;
 enumerated_avp(decode, 'Accounting-Record-Type',
-	       <<0, 0, 0, 4>>) ->
+               <<0, 0, 0, 4>>) ->
     4;
 enumerated_avp(encode, 'Accounting-Record-Type', 4) ->
     <<0, 0, 0, 4>>;
 enumerated_avp(decode, 'Accounting-Realtime-Required',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'Accounting-Realtime-Required',
-	       1) ->
+               1) ->
     <<0, 0, 0, 1>>;
 enumerated_avp(decode, 'Accounting-Realtime-Required',
-	       <<0, 0, 0, 2>>) ->
+               <<0, 0, 0, 2>>) ->
     2;
 enumerated_avp(encode, 'Accounting-Realtime-Required',
-	       2) ->
+               2) ->
     <<0, 0, 0, 2>>;
 enumerated_avp(decode, 'Accounting-Realtime-Required',
-	       <<0, 0, 0, 3>>) ->
+               <<0, 0, 0, 3>>) ->
     3;
 enumerated_avp(encode, 'Accounting-Realtime-Required',
-	       3) ->
+               3) ->
     <<0, 0, 0, 3>>;
 enumerated_avp(_, _, _) -> erlang:error(badarg).
 
@@ -1068,8 +1240,10 @@ empty_value(Name, Opts) -> empty(Name, Opts).
 dict() ->
     [1,
      {avp_types,
-      [{"Accounting-Realtime-Required", 483, "Enumerated",
-	"M"},
+      [{"Accounting-Realtime-Required",
+        483,
+        "Enumerated",
+        "M"},
        {"Accounting-Record-Number", 485, "Unsigned32", "M"},
        {"Accounting-Record-Type", 480, "Enumerated", "M"},
        {"Accounting-Sub-Session-Id", 287, "Unsigned64", "M"},
@@ -1118,230 +1292,398 @@ dict() ->
        {"Termination-Cause", 295, "Enumerated", "M"},
        {"User-Name", 1, "UTF8String", "M"},
        {"Vendor-Id", 266, "Unsigned32", "M"},
-       {"Vendor-Specific-Application-Id", 260, "Grouped",
-	"M"}]},
-     {avp_vendor_id, []}, {codecs, []},
+       {"Vendor-Specific-Application-Id",
+        260,
+        "Grouped",
+        "M"}]},
+     {avp_vendor_id, []},
+     {codecs, []},
      {command_codes,
-      [{280, "DWR", "DWA"}, {274, "ASR", "ASA"},
-       {282, "DPR", "DPA"}, {275, "STR", "STA"},
-       {271, "ACR", "ACA"}, {257, "CER", "CEA"},
+      [{280, "DWR", "DWA"},
+       {274, "ASR", "ASA"},
+       {282, "DPR", "DPA"},
+       {275, "STR", "STA"},
+       {271, "ACR", "ACA"},
+       {257, "CER", "CEA"},
        {258, "RAR", "RAA"}]},
      {custom_types, []},
      {define,
       [{"Result-Code",
-	[{"MULTI_ROUND_AUTH", 1001}, {"SUCCESS", 2001},
-	 {"LIMITED_SUCCESS", 2002},
-	 {"COMMAND_UNSUPPORTED", 3001},
-	 {"UNABLE_TO_DELIVER", 3002}, {"REALM_NOT_SERVED", 3003},
-	 {"TOO_BUSY", 3004}, {"LOOP_DETECTED", 3005},
-	 {"REDIRECT_INDICATION", 3006},
-	 {"APPLICATION_UNSUPPORTED", 3007},
-	 {"INVALID_HDR_BITS", 3008}, {"INVALID_AVP_BITS", 3009},
-	 {"UNKNOWN_PEER", 3010},
-	 {"AUTHENTICATION_REJECTED", 4001},
-	 {"OUT_OF_SPACE", 4002}, {"ELECTION_LOST", 4003},
-	 {"AVP_UNSUPPORTED", 5001}, {"UNKNOWN_SESSION_ID", 5002},
-	 {"AUTHORIZATION_REJECTED", 5003},
-	 {"INVALID_AVP_VALUE", 5004}, {"MISSING_AVP", 5005},
-	 {"RESOURCES_EXCEEDED", 5006},
-	 {"CONTRADICTING_AVPS", 5007}, {"AVP_NOT_ALLOWED", 5008},
-	 {"AVP_OCCURS_TOO_MANY_TIMES", 5009},
-	 {"NO_COMMON_APPLICATION", 5010},
-	 {"UNSUPPORTED_VERSION", 5011},
-	 {"UNABLE_TO_COMPLY", 5012},
-	 {"INVALID_BIT_IN_HEADER", 5013},
-	 {"INVALID_AVP_LENGTH", 5014},
-	 {"INVALID_MESSAGE_LENGTH", 5015},
-	 {"INVALID_AVP_BIT_COMBO", 5016},
-	 {"NO_COMMON_SECURITY", 5017},
-	 {"DIAMETER_MULTI_ROUND_AUTH", 1001},
-	 {"DIAMETER_SUCCESS", 2001},
-	 {"DIAMETER_LIMITED_SUCCESS", 2002},
-	 {"DIAMETER_COMMAND_UNSUPPORTED", 3001},
-	 {"DIAMETER_UNABLE_TO_DELIVER", 3002},
-	 {"DIAMETER_REALM_NOT_SERVED", 3003},
-	 {"DIAMETER_TOO_BUSY", 3004},
-	 {"DIAMETER_LOOP_DETECTED", 3005},
-	 {"DIAMETER_REDIRECT_INDICATION", 3006},
-	 {"DIAMETER_APPLICATION_UNSUPPORTED", 3007},
-	 {"DIAMETER_INVALID_HDR_BITS", 3008},
-	 {"DIAMETER_INVALID_AVP_BITS", 3009},
-	 {"DIAMETER_UNKNOWN_PEER", 3010},
-	 {"DIAMETER_AUTHENTICATION_REJECTED", 4001},
-	 {"DIAMETER_OUT_OF_SPACE", 4002},
-	 {"DIAMETER_ELECTION_LOST", 4003},
-	 {"DIAMETER_AVP_UNSUPPORTED", 5001},
-	 {"DIAMETER_UNKNOWN_SESSION_ID", 5002},
-	 {"DIAMETER_AUTHORIZATION_REJECTED", 5003},
-	 {"DIAMETER_INVALID_AVP_VALUE", 5004},
-	 {"DIAMETER_MISSING_AVP", 5005},
-	 {"DIAMETER_RESOURCES_EXCEEDED", 5006},
-	 {"DIAMETER_CONTRADICTING_AVPS", 5007},
-	 {"DIAMETER_AVP_NOT_ALLOWED", 5008},
-	 {"DIAMETER_AVP_OCCURS_TOO_MANY_TIMES", 5009},
-	 {"DIAMETER_NO_COMMON_APPLICATION", 5010},
-	 {"DIAMETER_UNSUPPORTED_VERSION", 5011},
-	 {"DIAMETER_UNABLE_TO_COMPLY", 5012},
-	 {"DIAMETER_INVALID_BIT_IN_HEADER", 5013},
-	 {"DIAMETER_INVALID_AVP_LENGTH", 5014},
-	 {"DIAMETER_INVALID_MESSAGE_LENGTH", 5015},
-	 {"DIAMETER_INVALID_AVP_BIT_COMBO", 5016},
-	 {"DIAMETER_NO_COMMON_SECURITY", 5017}]},
+        [{"MULTI_ROUND_AUTH", 1001},
+         {"SUCCESS", 2001},
+         {"LIMITED_SUCCESS", 2002},
+         {"COMMAND_UNSUPPORTED", 3001},
+         {"UNABLE_TO_DELIVER", 3002},
+         {"REALM_NOT_SERVED", 3003},
+         {"TOO_BUSY", 3004},
+         {"LOOP_DETECTED", 3005},
+         {"REDIRECT_INDICATION", 3006},
+         {"APPLICATION_UNSUPPORTED", 3007},
+         {"INVALID_HDR_BITS", 3008},
+         {"INVALID_AVP_BITS", 3009},
+         {"UNKNOWN_PEER", 3010},
+         {"AUTHENTICATION_REJECTED", 4001},
+         {"OUT_OF_SPACE", 4002},
+         {"ELECTION_LOST", 4003},
+         {"AVP_UNSUPPORTED", 5001},
+         {"UNKNOWN_SESSION_ID", 5002},
+         {"AUTHORIZATION_REJECTED", 5003},
+         {"INVALID_AVP_VALUE", 5004},
+         {"MISSING_AVP", 5005},
+         {"RESOURCES_EXCEEDED", 5006},
+         {"CONTRADICTING_AVPS", 5007},
+         {"AVP_NOT_ALLOWED", 5008},
+         {"AVP_OCCURS_TOO_MANY_TIMES", 5009},
+         {"NO_COMMON_APPLICATION", 5010},
+         {"UNSUPPORTED_VERSION", 5011},
+         {"UNABLE_TO_COMPLY", 5012},
+         {"INVALID_BIT_IN_HEADER", 5013},
+         {"INVALID_AVP_LENGTH", 5014},
+         {"INVALID_MESSAGE_LENGTH", 5015},
+         {"INVALID_AVP_BIT_COMBO", 5016},
+         {"NO_COMMON_SECURITY", 5017},
+         {"DIAMETER_MULTI_ROUND_AUTH", 1001},
+         {"DIAMETER_SUCCESS", 2001},
+         {"DIAMETER_LIMITED_SUCCESS", 2002},
+         {"DIAMETER_COMMAND_UNSUPPORTED", 3001},
+         {"DIAMETER_UNABLE_TO_DELIVER", 3002},
+         {"DIAMETER_REALM_NOT_SERVED", 3003},
+         {"DIAMETER_TOO_BUSY", 3004},
+         {"DIAMETER_LOOP_DETECTED", 3005},
+         {"DIAMETER_REDIRECT_INDICATION", 3006},
+         {"DIAMETER_APPLICATION_UNSUPPORTED", 3007},
+         {"DIAMETER_INVALID_HDR_BITS", 3008},
+         {"DIAMETER_INVALID_AVP_BITS", 3009},
+         {"DIAMETER_UNKNOWN_PEER", 3010},
+         {"DIAMETER_AUTHENTICATION_REJECTED", 4001},
+         {"DIAMETER_OUT_OF_SPACE", 4002},
+         {"DIAMETER_ELECTION_LOST", 4003},
+         {"DIAMETER_AVP_UNSUPPORTED", 5001},
+         {"DIAMETER_UNKNOWN_SESSION_ID", 5002},
+         {"DIAMETER_AUTHORIZATION_REJECTED", 5003},
+         {"DIAMETER_INVALID_AVP_VALUE", 5004},
+         {"DIAMETER_MISSING_AVP", 5005},
+         {"DIAMETER_RESOURCES_EXCEEDED", 5006},
+         {"DIAMETER_CONTRADICTING_AVPS", 5007},
+         {"DIAMETER_AVP_NOT_ALLOWED", 5008},
+         {"DIAMETER_AVP_OCCURS_TOO_MANY_TIMES", 5009},
+         {"DIAMETER_NO_COMMON_APPLICATION", 5010},
+         {"DIAMETER_UNSUPPORTED_VERSION", 5011},
+         {"DIAMETER_UNABLE_TO_COMPLY", 5012},
+         {"DIAMETER_INVALID_BIT_IN_HEADER", 5013},
+         {"DIAMETER_INVALID_AVP_LENGTH", 5014},
+         {"DIAMETER_INVALID_MESSAGE_LENGTH", 5015},
+         {"DIAMETER_INVALID_AVP_BIT_COMBO", 5016},
+         {"DIAMETER_NO_COMMON_SECURITY", 5017}]},
        {"Termination-Cause",
-	[{"DIAMETER_LOGOUT", 1},
-	 {"DIAMETER_SERVICE_NOT_PROVIDED", 2},
-	 {"DIAMETER_BAD_ANSWER", 3},
-	 {"DIAMETER_ADMINISTRATIVE", 4},
-	 {"DIAMETER_LINK_BROKEN", 5},
-	 {"DIAMETER_AUTH_EXPIRED", 6},
-	 {"DIAMETER_USER_MOVED", 7},
-	 {"DIAMETER_SESSION_TIMEOUT", 8}]}]},
+        [{"DIAMETER_LOGOUT", 1},
+         {"DIAMETER_SERVICE_NOT_PROVIDED", 2},
+         {"DIAMETER_BAD_ANSWER", 3},
+         {"DIAMETER_ADMINISTRATIVE", 4},
+         {"DIAMETER_LINK_BROKEN", 5},
+         {"DIAMETER_AUTH_EXPIRED", 6},
+         {"DIAMETER_USER_MOVED", 7},
+         {"DIAMETER_SESSION_TIMEOUT", 8}]}]},
      {enum,
       [{"Disconnect-Cause",
-	[{"REBOOTING", 0}, {"BUSY", 1},
-	 {"DO_NOT_WANT_TO_TALK_TO_YOU", 2}]},
+        [{"REBOOTING", 0},
+         {"BUSY", 1},
+         {"DO_NOT_WANT_TO_TALK_TO_YOU", 2}]},
        {"Redirect-Host-Usage",
-	[{"DONT_CACHE", 0}, {"ALL_SESSION", 1},
-	 {"ALL_REALM", 2}, {"REALM_AND_APPLICATION", 3},
-	 {"ALL_APPLICATION", 4}, {"ALL_HOST", 5},
-	 {"ALL_USER", 6}]},
+        [{"DONT_CACHE", 0},
+         {"ALL_SESSION", 1},
+         {"ALL_REALM", 2},
+         {"REALM_AND_APPLICATION", 3},
+         {"ALL_APPLICATION", 4},
+         {"ALL_HOST", 5},
+         {"ALL_USER", 6}]},
        {"Auth-Request-Type",
-	[{"AUTHENTICATE_ONLY", 1}, {"AUTHORIZE_ONLY", 2},
-	 {"AUTHORIZE_AUTHENTICATE", 3}]},
+        [{"AUTHENTICATE_ONLY", 1},
+         {"AUTHORIZE_ONLY", 2},
+         {"AUTHORIZE_AUTHENTICATE", 3}]},
        {"Auth-Session-State",
-	[{"STATE_MAINTAINED", 0}, {"NO_STATE_MAINTAINED", 1}]},
+        [{"STATE_MAINTAINED", 0}, {"NO_STATE_MAINTAINED", 1}]},
        {"Re-Auth-Request-Type",
-	[{"AUTHORIZE_ONLY", 0}, {"AUTHORIZE_AUTHENTICATE", 1}]},
+        [{"AUTHORIZE_ONLY", 0}, {"AUTHORIZE_AUTHENTICATE", 1}]},
        {"Termination-Cause",
-	[{"LOGOUT", 1}, {"SERVICE_NOT_PROVIDED", 2},
-	 {"BAD_ANSWER", 3}, {"ADMINISTRATIVE", 4},
-	 {"LINK_BROKEN", 5}, {"AUTH_EXPIRED", 6},
-	 {"USER_MOVED", 7}, {"SESSION_TIMEOUT", 8}]},
+        [{"LOGOUT", 1},
+         {"SERVICE_NOT_PROVIDED", 2},
+         {"BAD_ANSWER", 3},
+         {"ADMINISTRATIVE", 4},
+         {"LINK_BROKEN", 5},
+         {"AUTH_EXPIRED", 6},
+         {"USER_MOVED", 7},
+         {"SESSION_TIMEOUT", 8}]},
        {"Session-Server-Failover",
-	[{"REFUSE_SERVICE", 0}, {"TRY_AGAIN", 1},
-	 {"ALLOW_SERVICE", 2}, {"TRY_AGAIN_ALLOW_SERVICE", 3}]},
+        [{"REFUSE_SERVICE", 0},
+         {"TRY_AGAIN", 1},
+         {"ALLOW_SERVICE", 2},
+         {"TRY_AGAIN_ALLOW_SERVICE", 3}]},
        {"Accounting-Record-Type",
-	[{"EVENT_RECORD", 1}, {"START_RECORD", 2},
-	 {"INTERIM_RECORD", 3}, {"STOP_RECORD", 4}]},
+        [{"EVENT_RECORD", 1},
+         {"START_RECORD", 2},
+         {"INTERIM_RECORD", 3},
+         {"STOP_RECORD", 4}]},
        {"Accounting-Realtime-Required",
-	[{"DELIVER_AND_GRANT", 1}, {"GRANT_AND_STORE", 2},
-	 {"GRANT_AND_LOSE", 3}]}]},
+        [{"DELIVER_AND_GRANT", 1},
+         {"GRANT_AND_STORE", 2},
+         {"GRANT_AND_LOSE", 3}]}]},
      {grouped,
-      [{"Proxy-Info", 284, [],
-	[{"Proxy-Host"}, {"Proxy-State"}, {'*', ["AVP"]}]},
+      [{"Proxy-Info",
+        284,
+        [],
+        [{"Proxy-Host"}, {"Proxy-State"}, {'*', ["AVP"]}]},
        {"Failed-AVP", 279, [], [{'*', {"AVP"}}]},
-       {"Experimental-Result", 297, [],
-	[{"Vendor-Id"}, {"Experimental-Result-Code"}]},
-       {"Vendor-Specific-Application-Id", 260, [],
-	[{'*', {"Vendor-Id"}}, ["Auth-Application-Id"],
-	 ["Acct-Application-Id"]]},
+       {"Experimental-Result",
+        297,
+        [],
+        [{"Vendor-Id"}, {"Experimental-Result-Code"}]},
+       {"Vendor-Specific-Application-Id",
+        260,
+        [],
+        [{'*', {"Vendor-Id"}},
+         ["Auth-Application-Id"],
+         ["Acct-Application-Id"]]},
        {"E2E-Sequence", 300, [], [{{2, '*'}, {"AVP"}}]}]},
-     {id, 0}, {import_avps, []}, {import_enums, []},
-     {import_groups, []}, {inherits, []},
+     {id, 0},
+     {import_avps, []},
+     {import_enums, []},
+     {import_groups, []},
+     {inherits, []},
      {messages,
-      [{"CER", 257, ['REQ'], [],
-	[{"Origin-Host"}, {"Origin-Realm"},
-	 {'*', {"Host-IP-Address"}}, {"Vendor-Id"},
-	 {"Product-Name"}, ["Origin-State-Id"],
-	 {'*', ["Supported-Vendor-Id"]},
-	 {'*', ["Auth-Application-Id"]},
-	 {'*', ["Inband-Security-Id"]},
-	 {'*', ["Acct-Application-Id"]},
-	 {'*', ["Vendor-Specific-Application-Id"]},
-	 ["Firmware-Revision"], {'*', ["AVP"]}]},
-       {"CEA", 257, [], [],
-	[{"Result-Code"}, {"Origin-Host"}, {"Origin-Realm"},
-	 {'*', {"Host-IP-Address"}}, {"Vendor-Id"},
-	 {"Product-Name"}, ["Origin-State-Id"],
-	 ["Error-Message"], {'*', ["Failed-AVP"]},
-	 {'*', ["Supported-Vendor-Id"]},
-	 {'*', ["Auth-Application-Id"]},
-	 {'*', ["Inband-Security-Id"]},
-	 {'*', ["Acct-Application-Id"]},
-	 {'*', ["Vendor-Specific-Application-Id"]},
-	 ["Firmware-Revision"], {'*', ["AVP"]}]},
-       {"DPR", 282, ['REQ'], [],
-	[{"Origin-Host"}, {"Origin-Realm"},
-	 {"Disconnect-Cause"}]},
-       {"DPA", 282, [], [],
-	[{"Result-Code"}, {"Origin-Host"}, {"Origin-Realm"},
-	 ["Error-Message"], {'*', ["Failed-AVP"]}]},
-       {"DWR", 280, ['REQ'], [],
-	[{"Origin-Host"}, {"Origin-Realm"},
-	 ["Origin-State-Id"]]},
-       {"DWA", 280, [], [],
-	[{"Result-Code"}, {"Origin-Host"}, {"Origin-Realm"},
-	 ["Error-Message"], {'*', ["Failed-AVP"]},
-	 ["Origin-State-Id"]]},
-       {"answer-message", -1, ['ERR', 'PXY'], [],
-	[{{0, 1}, {{"Session-Id"}}}, {"Origin-Host"},
-	 {"Origin-Realm"}, {"Result-Code"}, ["Origin-State-Id"],
-	 ["Error-Reporting-Host"], ["Proxy-Info"],
-	 {'*', ["AVP"]}]},
-       {"RAR", 258, ['REQ', 'PXY'], [],
-	[{{"Session-Id"}}, {"Origin-Host"}, {"Origin-Realm"},
-	 {"Destination-Realm"}, {"Destination-Host"},
-	 {"Auth-Application-Id"}, {"Re-Auth-Request-Type"},
-	 ["User-Name"], ["Origin-State-Id"],
-	 {'*', ["Proxy-Info"]}, {'*', ["Route-Record"]},
-	 {'*', ["AVP"]}]},
-       {"RAA", 258, ['PXY'], [],
-	[{{"Session-Id"}}, {"Result-Code"}, {"Origin-Host"},
-	 {"Origin-Realm"}, ["User-Name"], ["Origin-State-Id"],
-	 ["Error-Message"], ["Error-Reporting-Host"],
-	 {'*', ["Failed-AVP"]}, {'*', ["Redirect-Host"]},
-	 ["Redirect-Host-Usage"], ["Redirect-Max-Cache-Time"],
-	 {'*', ["Proxy-Info"]}, {'*', ["AVP"]}]},
-       {"STR", 275, ['REQ', 'PXY'], [],
-	[{{"Session-Id"}}, {"Origin-Host"}, {"Origin-Realm"},
-	 {"Destination-Realm"}, {"Auth-Application-Id"},
-	 {"Termination-Cause"}, ["User-Name"],
-	 ["Destination-Host"], {'*', ["Class"]},
-	 ["Origin-State-Id"], {'*', ["Proxy-Info"]},
-	 {'*', ["Route-Record"]}, {'*', ["AVP"]}]},
-       {"STA", 275, ['PXY'], [],
-	[{{"Session-Id"}}, {"Result-Code"}, {"Origin-Host"},
-	 {"Origin-Realm"}, ["User-Name"], {'*', ["Class"]},
-	 ["Error-Message"], ["Error-Reporting-Host"],
-	 {'*', ["Failed-AVP"]}, ["Origin-State-Id"],
-	 {'*', ["Redirect-Host"]}, ["Redirect-Host-Usage"],
-	 ["Redirect-Max-Cache-Time"], {'*', ["Proxy-Info"]},
-	 {'*', ["AVP"]}]},
-       {"ASR", 274, ['REQ', 'PXY'], [],
-	[{{"Session-Id"}}, {"Origin-Host"}, {"Origin-Realm"},
-	 {"Destination-Realm"}, {"Destination-Host"},
-	 {"Auth-Application-Id"}, ["User-Name"],
-	 ["Origin-State-Id"], {'*', ["Proxy-Info"]},
-	 {'*', ["Route-Record"]}, {'*', ["AVP"]}]},
-       {"ASA", 274, ['PXY'], [],
-	[{{"Session-Id"}}, {"Result-Code"}, {"Origin-Host"},
-	 {"Origin-Realm"}, ["User-Name"], ["Origin-State-Id"],
-	 ["Error-Message"], ["Error-Reporting-Host"],
-	 {'*', ["Failed-AVP"]}, {'*', ["Redirect-Host"]},
-	 ["Redirect-Host-Usage"], ["Redirect-Max-Cache-Time"],
-	 {'*', ["Proxy-Info"]}, {'*', ["AVP"]}]},
-       {"ACR", 271, ['REQ', 'PXY'], [],
-	[{{"Session-Id"}}, {"Origin-Host"}, {"Origin-Realm"},
-	 {"Destination-Realm"}, {"Accounting-Record-Type"},
-	 {"Accounting-Record-Number"}, ["Acct-Application-Id"],
-	 ["Vendor-Specific-Application-Id"], ["User-Name"],
-	 ["Accounting-Sub-Session-Id"], ["Acct-Session-Id"],
-	 ["Acct-Multi-Session-Id"], ["Acct-Interim-Interval"],
-	 ["Accounting-Realtime-Required"], ["Origin-State-Id"],
-	 ["Event-Timestamp"], {'*', ["Proxy-Info"]},
-	 {'*', ["Route-Record"]}, {'*', ["AVP"]}]},
-       {"ACA", 271, ['PXY'], [],
-	[{{"Session-Id"}}, {"Result-Code"}, {"Origin-Host"},
-	 {"Origin-Realm"}, {"Accounting-Record-Type"},
-	 {"Accounting-Record-Number"}, ["Acct-Application-Id"],
-	 ["Vendor-Specific-Application-Id"], ["User-Name"],
-	 ["Accounting-Sub-Session-Id"], ["Acct-Session-Id"],
-	 ["Acct-Multi-Session-Id"], ["Error-Reporting-Host"],
-	 ["Acct-Interim-Interval"],
-	 ["Accounting-Realtime-Required"], ["Origin-State-Id"],
-	 ["Event-Timestamp"], {'*', ["Proxy-Info"]},
-	 {'*', ["AVP"]}]}]},
+      [{"CER",
+        257,
+        ['REQ'],
+        [],
+        [{"Origin-Host"},
+         {"Origin-Realm"},
+         {'*', {"Host-IP-Address"}},
+         {"Vendor-Id"},
+         {"Product-Name"},
+         ["Origin-State-Id"],
+         {'*', ["Supported-Vendor-Id"]},
+         {'*', ["Auth-Application-Id"]},
+         {'*', ["Inband-Security-Id"]},
+         {'*', ["Acct-Application-Id"]},
+         {'*', ["Vendor-Specific-Application-Id"]},
+         ["Firmware-Revision"],
+         {'*', ["AVP"]}]},
+       {"CEA",
+        257,
+        [],
+        [],
+        [{"Result-Code"},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         {'*', {"Host-IP-Address"}},
+         {"Vendor-Id"},
+         {"Product-Name"},
+         ["Origin-State-Id"],
+         ["Error-Message"],
+         {'*', ["Failed-AVP"]},
+         {'*', ["Supported-Vendor-Id"]},
+         {'*', ["Auth-Application-Id"]},
+         {'*', ["Inband-Security-Id"]},
+         {'*', ["Acct-Application-Id"]},
+         {'*', ["Vendor-Specific-Application-Id"]},
+         ["Firmware-Revision"],
+         {'*', ["AVP"]}]},
+       {"DPR",
+        282,
+        ['REQ'],
+        [],
+        [{"Origin-Host"},
+         {"Origin-Realm"},
+         {"Disconnect-Cause"}]},
+       {"DPA",
+        282,
+        [],
+        [],
+        [{"Result-Code"},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         ["Error-Message"],
+         {'*', ["Failed-AVP"]}]},
+       {"DWR",
+        280,
+        ['REQ'],
+        [],
+        [{"Origin-Host"},
+         {"Origin-Realm"},
+         ["Origin-State-Id"]]},
+       {"DWA",
+        280,
+        [],
+        [],
+        [{"Result-Code"},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         ["Error-Message"],
+         {'*', ["Failed-AVP"]},
+         ["Origin-State-Id"]]},
+       {"answer-message",
+        -1,
+        ['ERR', 'PXY'],
+        [],
+        [{{0, 1}, {{"Session-Id"}}},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         {"Result-Code"},
+         ["Origin-State-Id"],
+         ["Error-Reporting-Host"],
+         ["Proxy-Info"],
+         {'*', ["AVP"]}]},
+       {"RAR",
+        258,
+        ['REQ', 'PXY'],
+        [],
+        [{{"Session-Id"}},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         {"Destination-Realm"},
+         {"Destination-Host"},
+         {"Auth-Application-Id"},
+         {"Re-Auth-Request-Type"},
+         ["User-Name"],
+         ["Origin-State-Id"],
+         {'*', ["Proxy-Info"]},
+         {'*', ["Route-Record"]},
+         {'*', ["AVP"]}]},
+       {"RAA",
+        258,
+        ['PXY'],
+        [],
+        [{{"Session-Id"}},
+         {"Result-Code"},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         ["User-Name"],
+         ["Origin-State-Id"],
+         ["Error-Message"],
+         ["Error-Reporting-Host"],
+         {'*', ["Failed-AVP"]},
+         {'*', ["Redirect-Host"]},
+         ["Redirect-Host-Usage"],
+         ["Redirect-Max-Cache-Time"],
+         {'*', ["Proxy-Info"]},
+         {'*', ["AVP"]}]},
+       {"STR",
+        275,
+        ['REQ', 'PXY'],
+        [],
+        [{{"Session-Id"}},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         {"Destination-Realm"},
+         {"Auth-Application-Id"},
+         {"Termination-Cause"},
+         ["User-Name"],
+         ["Destination-Host"],
+         {'*', ["Class"]},
+         ["Origin-State-Id"],
+         {'*', ["Proxy-Info"]},
+         {'*', ["Route-Record"]},
+         {'*', ["AVP"]}]},
+       {"STA",
+        275,
+        ['PXY'],
+        [],
+        [{{"Session-Id"}},
+         {"Result-Code"},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         ["User-Name"],
+         {'*', ["Class"]},
+         ["Error-Message"],
+         ["Error-Reporting-Host"],
+         {'*', ["Failed-AVP"]},
+         ["Origin-State-Id"],
+         {'*', ["Redirect-Host"]},
+         ["Redirect-Host-Usage"],
+         ["Redirect-Max-Cache-Time"],
+         {'*', ["Proxy-Info"]},
+         {'*', ["AVP"]}]},
+       {"ASR",
+        274,
+        ['REQ', 'PXY'],
+        [],
+        [{{"Session-Id"}},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         {"Destination-Realm"},
+         {"Destination-Host"},
+         {"Auth-Application-Id"},
+         ["User-Name"],
+         ["Origin-State-Id"],
+         {'*', ["Proxy-Info"]},
+         {'*', ["Route-Record"]},
+         {'*', ["AVP"]}]},
+       {"ASA",
+        274,
+        ['PXY'],
+        [],
+        [{{"Session-Id"}},
+         {"Result-Code"},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         ["User-Name"],
+         ["Origin-State-Id"],
+         ["Error-Message"],
+         ["Error-Reporting-Host"],
+         {'*', ["Failed-AVP"]},
+         {'*', ["Redirect-Host"]},
+         ["Redirect-Host-Usage"],
+         ["Redirect-Max-Cache-Time"],
+         {'*', ["Proxy-Info"]},
+         {'*', ["AVP"]}]},
+       {"ACR",
+        271,
+        ['REQ', 'PXY'],
+        [],
+        [{{"Session-Id"}},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         {"Destination-Realm"},
+         {"Accounting-Record-Type"},
+         {"Accounting-Record-Number"},
+         ["Acct-Application-Id"],
+         ["Vendor-Specific-Application-Id"],
+         ["User-Name"],
+         ["Accounting-Sub-Session-Id"],
+         ["Acct-Session-Id"],
+         ["Acct-Multi-Session-Id"],
+         ["Acct-Interim-Interval"],
+         ["Accounting-Realtime-Required"],
+         ["Origin-State-Id"],
+         ["Event-Timestamp"],
+         {'*', ["Proxy-Info"]},
+         {'*', ["Route-Record"]},
+         {'*', ["AVP"]}]},
+       {"ACA",
+        271,
+        ['PXY'],
+        [],
+        [{{"Session-Id"}},
+         {"Result-Code"},
+         {"Origin-Host"},
+         {"Origin-Realm"},
+         {"Accounting-Record-Type"},
+         {"Accounting-Record-Number"},
+         ["Acct-Application-Id"],
+         ["Vendor-Specific-Application-Id"],
+         ["User-Name"],
+         ["Accounting-Sub-Session-Id"],
+         ["Acct-Session-Id"],
+         ["Acct-Multi-Session-Id"],
+         ["Error-Reporting-Host"],
+         ["Acct-Interim-Interval"],
+         ["Accounting-Realtime-Required"],
+         ["Origin-State-Id"],
+         ["Event-Timestamp"],
+         {'*', ["Proxy-Info"]},
+         {'*', ["AVP"]}]}]},
      {name, "diameter_gen_base_rfc3588"},
-     {prefix, "diameter_base"}, {vendor, {0, "IETF"}}].
+     {prefix, "diameter_base"},
+     {vendor, {0, "IETF"}}].
 
 

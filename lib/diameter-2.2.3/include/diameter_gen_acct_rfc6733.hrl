@@ -10,30 +10,49 @@
 %%% -------------------------------------------------------
 
 -record(diameter_base_accounting_ACR,
-	{'Session-Id', 'Origin-Host', 'Origin-Realm',
-	 'Destination-Realm', 'Accounting-Record-Type',
-	 'Accounting-Record-Number', 'Acct-Application-Id' = [],
-	 'Vendor-Specific-Application-Id' = [], 'User-Name' = [],
-	 'Destination-Host' = [],
-	 'Accounting-Sub-Session-Id' = [],
-	 'Acct-Session-Id' = [], 'Acct-Multi-Session-Id' = [],
-	 'Acct-Interim-Interval' = [],
-	 'Accounting-Realtime-Required' = [],
-	 'Origin-State-Id' = [], 'Event-Timestamp' = [],
-	 'Proxy-Info' = [], 'Route-Record' = [], 'AVP' = []}).
+        {'Session-Id',
+         'Origin-Host',
+         'Origin-Realm',
+         'Destination-Realm',
+         'Accounting-Record-Type',
+         'Accounting-Record-Number',
+         'Acct-Application-Id' = [],
+         'Vendor-Specific-Application-Id' = [],
+         'User-Name' = [],
+         'Destination-Host' = [],
+         'Accounting-Sub-Session-Id' = [],
+         'Acct-Session-Id' = [],
+         'Acct-Multi-Session-Id' = [],
+         'Acct-Interim-Interval' = [],
+         'Accounting-Realtime-Required' = [],
+         'Origin-State-Id' = [],
+         'Event-Timestamp' = [],
+         'Proxy-Info' = [],
+         'Route-Record' = [],
+         'AVP' = []}).
 
 -record(diameter_base_accounting_ACA,
-	{'Session-Id', 'Result-Code', 'Origin-Host',
-	 'Origin-Realm', 'Accounting-Record-Type',
-	 'Accounting-Record-Number', 'Acct-Application-Id' = [],
-	 'Vendor-Specific-Application-Id' = [], 'User-Name' = [],
-	 'Accounting-Sub-Session-Id' = [],
-	 'Acct-Session-Id' = [], 'Acct-Multi-Session-Id' = [],
-	 'Error-Message' = [], 'Error-Reporting-Host' = [],
-	 'Failed-AVP' = [], 'Acct-Interim-Interval' = [],
-	 'Accounting-Realtime-Required' = [],
-	 'Origin-State-Id' = [], 'Event-Timestamp' = [],
-	 'Proxy-Info' = [], 'AVP' = []}).
+        {'Session-Id',
+         'Result-Code',
+         'Origin-Host',
+         'Origin-Realm',
+         'Accounting-Record-Type',
+         'Accounting-Record-Number',
+         'Acct-Application-Id' = [],
+         'Vendor-Specific-Application-Id' = [],
+         'User-Name' = [],
+         'Accounting-Sub-Session-Id' = [],
+         'Acct-Session-Id' = [],
+         'Acct-Multi-Session-Id' = [],
+         'Error-Message' = [],
+         'Error-Reporting-Host' = [],
+         'Failed-AVP' = [],
+         'Acct-Interim-Interval' = [],
+         'Accounting-Realtime-Required' = [],
+         'Origin-State-Id' = [],
+         'Event-Timestamp' = [],
+         'Proxy-Info' = [],
+         'AVP' = []}).
 
 
 %%% -------------------------------------------------------
@@ -41,17 +60,18 @@
 %%% -------------------------------------------------------
 
 -record('diameter_base_accounting_Proxy-Info',
-	{'Proxy-Host', 'Proxy-State', 'AVP' = []}).
+        {'Proxy-Host', 'Proxy-State', 'AVP' = []}).
 
 -record('diameter_base_accounting_Failed-AVP',
-	{'AVP' = []}).
+        {'AVP' = []}).
 
 -record('diameter_base_accounting_Experimental-Result',
-	{'Vendor-Id', 'Experimental-Result-Code'}).
+        {'Vendor-Id', 'Experimental-Result-Code'}).
 
 -record('diameter_base_accounting_Vendor-Specific-Application-Id',
-	{'Vendor-Id', 'Auth-Application-Id' = [],
-	 'Acct-Application-Id' = []}).
+        {'Vendor-Id',
+         'Auth-Application-Id' = [],
+         'Acct-Application-Id' = []}).
 
 
 %%% -------------------------------------------------------

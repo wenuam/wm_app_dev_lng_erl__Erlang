@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.7</p>
+<p class="section-version">Version 11.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -168,6 +168,7 @@
 <li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
 <li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
+<li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
 </ul>
 </li>
@@ -265,7 +266,7 @@
 <h1>12 Processes</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-processes-id91363').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-processes-id91363').style.visibility = 'hidden';"><span id="ghlink-processes-id91363" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="processes" href="#processes">12.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-processes-id91507').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-processes-id91507').style.visibility = 'hidden';"><span id="ghlink-processes-id91507" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="processes" href="#processes">12.1 
           Processes</a></span></h3>
     
     <p>Erlang is designed for massive concurrency. Erlang processes are
@@ -274,7 +275,7 @@
       overhead is low.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-process-creation-id91379').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-creation-id91379').style.visibility = 'hidden';"><span id="ghlink-process-creation-id91379" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L41" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="process-creation" href="#process-creation">12.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-process-creation-id91523').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-creation-id91523').style.visibility = 'hidden';"><span id="ghlink-process-creation-id91523" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L41" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="process-creation" href="#process-creation">12.2 
           Process Creation</a></span></h3>
     
     <p>A process is created by calling <span class="code">spawn</span>:</p>
@@ -291,7 +292,7 @@ spawn(Module, Name, Args) -&gt; pid()
       <span class="code">spawn/4</span> for spawning a process at another node.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-registered-processes-id91431').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-registered-processes-id91431').style.visibility = 'hidden';"><span id="ghlink-registered-processes-id91431" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L57" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="registered-processes" href="#registered-processes">12.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-registered-processes-id91575').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-registered-processes-id91575').style.visibility = 'hidden';"><span id="ghlink-registered-processes-id91575" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L57" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="registered-processes" href="#registered-processes">12.3 
           Registered Processes</a></span></h3>
     
     <p>Besides addressing a process by using its pid, there are also
@@ -327,7 +328,7 @@ spawn(Module, Name, Args) -&gt; pid()
   
 
   <h3>
-<a name="term"></a><span onMouseOver="document.getElementById('ghlink-process-termination-id91562').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-termination-id91562').style.visibility = 'hidden';"><span id="ghlink-process-termination-id91562" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L86" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="process-termination" href="#process-termination">12.4 
+<a name="term"></a><span onMouseOver="document.getElementById('ghlink-process-termination-id91706').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-termination-id91706').style.visibility = 'hidden';"><span id="ghlink-process-termination-id91706" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L86" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="process-termination" href="#process-termination">12.4 
           Process Termination</a></span>
 </h3>
     
@@ -354,7 +355,7 @@ spawn(Module, Name, Args) -&gt; pid()
       <span class="bold_code bc-17"><a href="#errors">Error Handling</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-message-sending-id91665').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-message-sending-id91665').style.visibility = 'hidden';"><span id="ghlink-message-sending-id91665" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L111" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="message-sending" href="#message-sending">12.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-message-sending-id91809').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-message-sending-id91809').style.visibility = 'hidden';"><span id="ghlink-message-sending-id91809" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L111" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="message-sending" href="#message-sending">12.5 
           Message Sending</a></span></h3>
     
     <p>Processes communicate by sending and receiving messages.
@@ -367,7 +368,7 @@ spawn(Module, Name, Args) -&gt; pid()
       the recipient exists.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-links-id91696').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-links-id91696').style.visibility = 'hidden';"><span id="ghlink-links-id91696" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L123" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="links" href="#links">12.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-links-id91840').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-links-id91840').style.visibility = 'hidden';"><span id="ghlink-links-id91840" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L123" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="links" href="#links">12.6 
           Links</a></span></h3>
     
     <p>Two processes can be <strong>linked</strong> to each other. A link
@@ -383,7 +384,7 @@ spawn(Module, Name, Args) -&gt; pid()
   
 
   <h3>
-<a name="errors"></a><span onMouseOver="document.getElementById('ghlink-error-handling-id91759').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-id91759').style.visibility = 'hidden';"><span id="ghlink-error-handling-id91759" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L137" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="error-handling" href="#error-handling">12.7 
+<a name="errors"></a><span onMouseOver="document.getElementById('ghlink-error-handling-id91903').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-id91903').style.visibility = 'hidden';"><span id="ghlink-error-handling-id91903" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L137" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="error-handling" href="#error-handling">12.7 
           Error Handling</a></span>
 </h3>
     
@@ -395,13 +396,15 @@ spawn(Module, Name, Args) -&gt; pid()
       program structures where some processes are supervising other
       processes, for example, restarting them if they terminate
       abnormally.</p>
-    <p>See <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/design_principles','des_princ.html#otp%20design%20principles');">OTP Design Principles</a></span> for more information about
+    <p>See <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/design_principles','des_princ.html#otp%20design%20principles');">
+      OTP Design Principles</a></span> for more information about
       OTP supervision trees, which use this feature.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-emitting-exit-signals-id91790').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-emitting-exit-signals-id91790').style.visibility = 'hidden';"><span id="ghlink-emitting-exit-signals-id91790" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L152" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="emitting-exit-signals" href="#emitting-exit-signals">Emitting Exit Signals</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-emitting-exit-signals-id91934').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-emitting-exit-signals-id91934').style.visibility = 'hidden';"><span id="ghlink-emitting-exit-signals-id91934" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L151" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="emitting-exit-signals" href="#emitting-exit-signals">Emitting Exit Signals</a></span></h4>
       
       <p>When a process terminates, it terminates with an
-        <strong>exit reason</strong> as explained in <span class="bold_code bc-17"><a href="#term">Process Termination</a></span>. This exit reason is emitted in
+        <strong>exit reason</strong> as explained in <span class="bold_code bc-17"><a href="#term">
+        Process Termination</a></span>. This exit reason is emitted in
         an <strong>exit signal</strong> to all linked processes.</p>
       <p>A process can also call the function <span class="code">exit(Pid,Reason)</span>.
         This results in an exit signal with exit reason
@@ -409,7 +412,7 @@ spawn(Module, Name, Args) -&gt; pid()
         the calling process.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-receiving-exit-signals-id91834').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-exit-signals-id91834').style.visibility = 'hidden';"><span id="ghlink-receiving-exit-signals-id91834" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L164" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="receiving-exit-signals" href="#receiving-exit-signals">Receiving Exit Signals</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-receiving-exit-signals-id91978').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-exit-signals-id91978').style.visibility = 'hidden';"><span id="ghlink-receiving-exit-signals-id91978" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L163" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="receiving-exit-signals" href="#receiving-exit-signals">Receiving Exit Signals</a></span></h4>
       
       <p>The default behaviour when a process receives an exit signal
         with an exit reason other than <span class="code">normal</span>, is to terminate
@@ -430,7 +433,7 @@ process_flag(trap_exit, true)</pre></div>
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-monitors-id91888').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-monitors-id91888').style.visibility = 'hidden';"><span id="ghlink-monitors-id91888" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="monitors" href="#monitors">12.8 
+  <h3><span onMouseOver="document.getElementById('ghlink-monitors-id92032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-monitors-id92032').style.visibility = 'hidden';"><span id="ghlink-monitors-id92032" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L184" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="monitors" href="#monitors">12.8 
           Monitors</a></span></h3>
     
     <p>An alternative to links are <strong>monitors</strong>. A process
@@ -452,7 +455,7 @@ process_flag(trap_exit, true)</pre></div>
       names, also at other nodes.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-process-dictionary-id91982').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-dictionary-id91982').style.visibility = 'hidden';"><span id="ghlink-process-dictionary-id91982" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L207" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="process-dictionary" href="#process-dictionary">12.9 
+  <h3><span onMouseOver="document.getElementById('ghlink-process-dictionary-id92126').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-dictionary-id92126').style.visibility = 'hidden';"><span id="ghlink-process-dictionary-id92126" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L206" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="process-dictionary" href="#process-dictionary">12.9 
           Process Dictionary</a></span></h3>
     
     <p>Each process has its own process dictionary, accessed by calling

@@ -9,21 +9,38 @@
 -compile(nowarn_unused_function).
 
 -export_records(['diameter_doic_OC-Supported-Features',
-		 'diameter_doic_OC-OLR']).
+                 'diameter_doic_OC-OLR']).
 
 -record('diameter_doic_OC-Supported-Features',
-	{'OC-Feature-Vector' = [], 'AVP' = []}).
+        {'OC-Feature-Vector' = [], 'AVP' = []}).
 
 -record('diameter_doic_OC-OLR',
-	{'OC-Sequence-Number', 'OC-Report-Type',
-	 'OC-Reduction-Percentage' = [],
-	 'OC-Validity-Duration' = [], 'AVP' = []}).
+        {'OC-Sequence-Number',
+         'OC-Report-Type',
+         'OC-Reduction-Percentage' = [],
+         'OC-Validity-Duration' = [],
+         'AVP' = []}).
 
--export([name/0, id/0, vendor_id/0, vendor_name/0,
-	 decode_avps/3, encode_avps/3, grouped_avp/4, msg_name/2,
-	 msg_header/1, rec2msg/1, msg2rec/1, name2rec/1,
-	 avp_name/2, avp_arity/1, avp_arity/2, avp_header/1,
-	 avp/4, enumerated_avp/3, empty_value/2, dict/0]).
+-export([name/0,
+         id/0,
+         vendor_id/0,
+         vendor_name/0,
+         decode_avps/3,
+         encode_avps/3,
+         grouped_avp/4,
+         msg_name/2,
+         msg_header/1,
+         rec2msg/1,
+         msg2rec/1,
+         name2rec/1,
+         avp_name/2,
+         avp_arity/1,
+         avp_arity/2,
+         avp_header/1,
+         avp/4,
+         enumerated_avp/3,
+         empty_value/2,
+         dict/0]).
 
 -include_lib("diameter/include/diameter.hrl").
 
@@ -68,13 +85,15 @@ avp_name(_, _) -> 'AVP'.
 avp_arity('OC-Supported-Features') ->
     [{'OC-Feature-Vector', {0, 1}}, {'AVP', {0, '*'}}];
 avp_arity('OC-OLR') ->
-    [{'OC-Sequence-Number', 1}, {'OC-Report-Type', 1},
+    [{'OC-Sequence-Number', 1},
+     {'OC-Report-Type', 1},
      {'OC-Reduction-Percentage', {0, 1}},
-     {'OC-Validity-Duration', {0, 1}}, {'AVP', {0, '*'}}];
+     {'OC-Validity-Duration', {0, 1}},
+     {'AVP', {0, '*'}}];
 avp_arity(_) -> erlang:error(badarg).
 
 avp_arity('OC-Supported-Features',
-	  'OC-Feature-Vector') ->
+          'OC-Feature-Vector') ->
     {0, 1};
 avp_arity('OC-Supported-Features', 'AVP') -> {0, '*'};
 avp_arity('OC-OLR', 'OC-Sequence-Number') -> 1;
@@ -114,12 +133,12 @@ avp(T, Data, 'OC-Validity-Duration', Opts) ->
 avp(_, _, _, _) -> erlang:error(badarg).
 
 enumerated_avp(decode, 'OC-Report-Type',
-	       <<0, 0, 0, 0>>) ->
+               <<0, 0, 0, 0>>) ->
     0;
 enumerated_avp(encode, 'OC-Report-Type', 0) ->
     <<0, 0, 0, 0>>;
 enumerated_avp(decode, 'OC-Report-Type',
-	       <<0, 0, 0, 1>>) ->
+               <<0, 0, 0, 1>>) ->
     1;
 enumerated_avp(encode, 'OC-Report-Type', 1) ->
     <<0, 0, 0, 1>>;
@@ -142,20 +161,32 @@ dict() ->
        {"OC-Sequence-Number", 624, "Unsigned64", []},
        {"OC-Supported-Features", 621, "Grouped", []},
        {"OC-Validity-Duration", 625, "Unsigned32", []}]},
-     {avp_vendor_id, []}, {codecs, []}, {command_codes, []},
-     {custom_types, []}, {define, []},
+     {avp_vendor_id, []},
+     {codecs, []},
+     {command_codes, []},
+     {custom_types, []},
+     {define, []},
      {enum,
       [{"OC-Report-Type",
-	[{"HOST_REPORT", 0}, {"REALM_REPORT", 1}]}]},
+        [{"HOST_REPORT", 0}, {"REALM_REPORT", 1}]}]},
      {grouped,
-      [{"OC-Supported-Features", 621, [],
-	[["OC-Feature-Vector"], {'*', ["AVP"]}]},
-       {"OC-OLR", 623, [],
-	[{{"OC-Sequence-Number"}}, {{"OC-Report-Type"}},
-	 ["OC-Reduction-Percentage"], ["OC-Validity-Duration"],
-	 {'*', ["AVP"]}]}]},
-     {import_avps, []}, {import_enums, []},
-     {import_groups, []}, {inherits, []}, {messages, []},
+      [{"OC-Supported-Features",
+        621,
+        [],
+        [["OC-Feature-Vector"], {'*', ["AVP"]}]},
+       {"OC-OLR",
+        623,
+        [],
+        [{{"OC-Sequence-Number"}},
+         {{"OC-Report-Type"}},
+         ["OC-Reduction-Percentage"],
+         ["OC-Validity-Duration"],
+         {'*', ["AVP"]}]}]},
+     {import_avps, []},
+     {import_enums, []},
+     {import_groups, []},
+     {inherits, []},
+     {messages, []},
      {name, "diameter_gen_doic_rfc7683"},
      {prefix, "diameter_doic"}].
 

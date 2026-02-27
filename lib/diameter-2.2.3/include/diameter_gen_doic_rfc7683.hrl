@@ -10,12 +10,14 @@
 %%% -------------------------------------------------------
 
 -record('diameter_doic_OC-Supported-Features',
-	{'OC-Feature-Vector' = [], 'AVP' = []}).
+        {'OC-Feature-Vector' = [], 'AVP' = []}).
 
 -record('diameter_doic_OC-OLR',
-	{'OC-Sequence-Number', 'OC-Report-Type',
-	 'OC-Reduction-Percentage' = [],
-	 'OC-Validity-Duration' = [], 'AVP' = []}).
+        {'OC-Sequence-Number',
+         'OC-Report-Type',
+         'OC-Reduction-Percentage' = [],
+         'OC-Validity-Duration' = [],
+         'AVP' = []}).
 
 
 %%% -------------------------------------------------------

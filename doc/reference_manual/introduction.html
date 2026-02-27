@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.7</p>
+<p class="section-version">Version 11.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -168,6 +168,7 @@
 <li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
 <li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
+<li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
 </ul>
 </li>
@@ -269,7 +270,7 @@
   <p>This section is the Erlang reference manual. It describes the
     Erlang programming language. </p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-purpose-id64260').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-purpose-id64260').style.visibility = 'hidden';"><span id="ghlink-purpose-id64260" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="purpose" href="#purpose">1.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-purpose-id68061').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-purpose-id68061').style.visibility = 'hidden';"><span id="ghlink-purpose-id68061" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="purpose" href="#purpose">1.1 
           Purpose</a></span></h3>
     
     <p>The focus of the Erlang reference manual is on the language itself,
@@ -281,13 +282,17 @@
       in the following:</p>
     <ul>
       <li>
-<p><span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/system_principles','system_principles.html');">System Principles</a></span></p>
+<p><span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/system_principles','system_principles.html');">
+      System Principles</a></span></p>
       <p>Starting and stopping, boot scripts, code loading,
-      <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/system_principles','error_logging.html');">logging</a></span>,
-      <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/system_principles','create_target.html');">creating target systems</a></span></p>
+      <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/system_principles','error_logging.html');">
+      logging</a></span>,
+      <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/system_principles','create_target.html');">
+      creating target systems</a></span></p>
       </li>
       <li>
-<p><span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/efficiency_guide','advanced.html');">Efficiency Guide</a></span></p>
+<p><span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/efficiency_guide','advanced.html');">
+      Efficiency Guide</a></span></p>
       <p>Memory consumption, system limits</p>
       </li>
       <li>
@@ -298,7 +303,7 @@
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-prerequisites-id70695').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-prerequisites-id70695').style.visibility = 'hidden';"><span id="ghlink-prerequisites-id70695" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L66" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="prerequisites" href="#prerequisites">1.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-prerequisites-id60022').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-prerequisites-id60022').style.visibility = 'hidden';"><span id="ghlink-prerequisites-id60022" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L66" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="prerequisites" href="#prerequisites">1.2 
           Prerequisites</a></span></h3>
     
     <p>It is assumed that the reader has done some programming and
@@ -306,7 +311,7 @@
       language syntax.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-document-conventions-id63667').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-document-conventions-id63667').style.visibility = 'hidden';"><span id="ghlink-document-conventions-id63667" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L73" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="document-conventions" href="#document-conventions">1.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-document-conventions-id62246').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-document-conventions-id62246').style.visibility = 'hidden';"><span id="ghlink-document-conventions-id62246" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L73" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="document-conventions" href="#document-conventions">1.3 
           Document Conventions</a></span></h3>
     
     <p>In this section, the following terminology is used:</p>
@@ -321,7 +326,7 @@
     this is mentioned in the text.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-complete-list-of-bifs-id71016').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-complete-list-of-bifs-id71016').style.visibility = 'hidden';"><span id="ghlink-complete-list-of-bifs-id71016" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L87" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="complete-list-of-bifs" href="#complete-list-of-bifs">1.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-complete-list-of-bifs-id65989').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-complete-list-of-bifs-id65989').style.visibility = 'hidden';"><span id="ghlink-complete-list-of-bifs-id65989" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L87" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="complete-list-of-bifs" href="#complete-list-of-bifs">1.4 
           Complete List of BIFs</a></span></h3>
     
     <p>For a complete list of BIFs, their arguments and return values,
@@ -329,7 +334,7 @@
       manual page in ERTS.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-reserved-words-id70745').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reserved-words-id70745').style.visibility = 'hidden';"><span id="ghlink-reserved-words-id70745" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L94" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="reserved-words" href="#reserved-words">1.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-reserved-words-id66012').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reserved-words-id66012').style.visibility = 'hidden';"><span id="ghlink-reserved-words-id66012" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/introduction.xml#L94" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="reserved-words" href="#reserved-words">1.5 
           Reserved Words</a></span></h3>
     
     <p>The following are reserved words in Erlang:</p>

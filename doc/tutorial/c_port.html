@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Interoperability Tutorial</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.7</p>
+<p class="section-version">Version 11.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -113,14 +113,9 @@
 <li title="Running the Example"><a href="c_portdriver.html#running-the-example">Running the Example</a></li>
 </ul>
 </li>
-<li id="no" title="C Nodes" expanded="false">C Nodes<ul>
-<li><a href="cnode.html">
+<li id="no" title="C Nodes" expanded="false">C Nodes<ul><li><a href="cnode.html">
               Top of chapter
-            </a></li>
-<li title="Erlang Program"><a href="cnode.html#erlang-program">Erlang Program</a></li>
-<li title="C Program"><a href="cnode.html#c-program">C Program</a></li>
-<li title="Running the Example"><a href="cnode.html#running-the-example">Running the Example</a></li>
-</ul>
+            </a></li></ul>
 </li>
 <li id="no" title="NIFs" expanded="false">NIFs<ul>
 <li><a href="nif.html">
@@ -149,7 +144,7 @@
         Port Communication</p>
   </div>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-erlang-program-id64868').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-id64868').style.visibility = 'hidden';"><span id="ghlink-erlang-program-id64868" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L40" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-program" href="#erlang-program">4.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-erlang-program-id67262').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-id67262').style.visibility = 'hidden';"><span id="ghlink-erlang-program-id67262" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L40" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-program" href="#erlang-program">4.1 
           Erlang Program</a></span></h3>
     
     <p>All communication between Erlang and C must be established by
@@ -280,7 +275,7 @@ encode({bar, Y}) -&gt; [2, Y].
 
 decode([Int]) -&gt; Int.</pre></div>  
 
-  <h3><span onMouseOver="document.getElementById('ghlink-c-program-id66535').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-program-id66535').style.visibility = 'hidden';"><span id="ghlink-c-program-id66535" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="c-program" href="#c-program">4.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-c-program-id65846').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-program-id65846').style.visibility = 'hidden';"><span id="ghlink-c-program-id65846" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="c-program" href="#c-program">4.2 
           C Program</a></span></h3>
     
     <p>On the C side, it is necessary to write functions for receiving
@@ -291,45 +286,26 @@ decode([Int]) -&gt; Int.</pre></div>
       <span class="code">write_cmd/2</span>, follows:</p>
 <div class="example example-none"><pre>/* erl_comm.c */
 
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+
 typedef unsigned char byte;
 
-read_cmd(byte *buf)
-{
-  int len;
-
-  if (read_exact(buf, 2) != 2)
-    return(-1);
-  len = (buf[0] &lt;&lt; 8) | buf[1];
-  return read_exact(buf, len);
-}
-
-write_cmd(byte *buf, int len)
-{
-  byte li;
-
-  li = (len &gt;&gt; 8) &amp; 0xff;
-  write_exact(&amp;li, 1);
-  
-  li = len &amp; 0xff;
-  write_exact(&amp;li, 1);
-
-  return write_exact(buf, len);
-}
-
-read_exact(byte *buf, int len)
+int read_exact(byte *buf, int len)
 {
   int i, got=0;
 
   do {
-    if ((i = read(0, buf+got, len-got)) &lt;= 0)
-      return(i);
+      if ((i = read(0, buf+got, len-got)) &lt;= 0){
+          return(i);
+      }
     got += i;
   } while (got&lt;len);
 
   return(len);
 }
 
-write_exact(byte *buf, int len)
+int write_exact(byte *buf, int len)
 {
   int i, wrote = 0;
 
@@ -340,6 +316,29 @@ write_exact(byte *buf, int len)
   } while (wrote&lt;len);
 
   return (len);
+}
+
+int read_cmd(byte *buf)
+{
+  int len;
+
+  if (read_exact(buf, 2) != 2)
+    return(-1);
+  len = (buf[0] &lt;&lt; 8) | buf[1];
+  return read_exact(buf, len);
+}
+
+int write_cmd(byte *buf, int len)
+{
+  byte li;
+
+  li = (len &gt;&gt; 8) &amp; 0xff;
+  write_exact(&amp;li, 1);
+  
+  li = len &amp; 0xff;
+  write_exact(&amp;li, 1);
+
+  return write_exact(buf, len);
 }</pre></div>    <p>Notice that <span class="code">stdin</span> and <span class="code">stdout</span> are for buffered
       input/output and must <strong>not</strong> be used for the communication
       with Erlang.</p>
@@ -375,7 +374,7 @@ int main() {
       program must detect when the port closes and terminates.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-running-the-example-id66616').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-id66616').style.visibility = 'hidden';"><span id="ghlink-running-the-example-id66616" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="running-the-example" href="#running-the-example">4.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-running-the-example-id65756').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-id65756').style.visibility = 'hidden';"><span id="ghlink-running-the-example-id65756" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="running-the-example" href="#running-the-example">4.3 
           Running the Example</a></span></h3>
     
     <p><strong>Step 1.</strong> Compile the C code:</p>
