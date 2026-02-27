@@ -5,14 +5,14 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="ExDoc v0.38.1">
-    <meta name="project" content="Erlang System Documentation v28.2">
+    <meta name="project" content="Erlang System Documentation v28.3">
 
 
-    <title>Debugging — Erlang System Documentation v28.2</title>
+    <title>Debugging — Erlang System Documentation v28.3</title>
 
     <link rel="stylesheet" href="dist/html-erlang-ZK43ZOAC.css" />
 
-    <script defer src="dist/sidebar_items-351B7E11.js"></script>
+    <script defer src="dist/sidebar_items-11C2FD0A.js"></script>
     <script defer src="docs_config.js"></script>
     <script defer src="dist/html-DPJLHKSM.js"></script>
 
@@ -41,7 +41,7 @@
 Erlang System Documentation
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v28.2
+          v28.3
         </div>
       </div>
     </div>
@@ -81,7 +81,7 @@ Erlang System Documentation
     <h1>Debugging</h1>
 
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.2/system/doc/getting_started/howto_debug.md#L1" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3/system/doc/getting_started/howto_debug.md#L1" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -102,10 +102,10 @@ be set, code can be single-stepped, and variable values can be displayed and
 changed. Modules that will be debugged should be compiled with <code class="inline">debug_info</code>.
 See <a href="../../lib/debugger-6.0.3/doc/html/introduction.html">Debugger for Erlang</a>.</p><h2 id="print-debugging" class="section-heading"><a href="#print-debugging" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Print debugging</span></h2><p>While <a href="../../lib/runtime_tools-2.3/doc/html/dbg.html"><code class="inline">dbg</code></a> offers powerful and fine-grained tracing capabilities, sometimes a
 simpler &quot;printf debugging&quot; approach is sufficient.
-This involves strategically inserting <a href="../../lib/stdlib-7.1/doc/html/io.html#format/2"><code class="inline">io:format/2</code></a> or <a href="../../lib/stdlib-7.1/doc/html/io.html#format/3"><code class="inline">io:format/3</code></a> statements
+This involves strategically inserting <a href="../../lib/stdlib-7.2/doc/html/io.html#format/2"><code class="inline">io:format/2</code></a> or <a href="../../lib/stdlib-7.2/doc/html/io.html#format/3"><code class="inline">io:format/3</code></a> statements
 into your code to observe variable values or execution flow.
 Remember to clean up your <code class="inline">io:format</code> statements once debugging is complete, or
-transition them to <a href="../../lib/kernel-10.4.2/doc/html/logger.html"><code class="inline">logger</code></a> calls if the information is valuable for ongoing
+transition them to <a href="../../lib/kernel-10.5/doc/html/logger.html"><code class="inline">logger</code></a> calls if the information is valuable for ongoing
 diagnostics.</p>
 
 </div>
