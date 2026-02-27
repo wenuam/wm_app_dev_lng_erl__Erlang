@@ -84,7 +84,7 @@ kernel
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -95,25 +95,25 @@ kernel
     <section id="moduledoc">
 <p>API module for Logger, the standard logging facility in Erlang/OTP.</p><p>This module implements the main API for logging in Erlang/OTP. To create a log
 event, use the <a href="#logging-api-functions">API functions</a> or the log
-<a href="#module-macros">macros</a>, for example:</p><pre><code class="makeup erlang" translate="no"><span class="o">?</span><span class="n">LOG_ERROR</span><span class="p" data-group-id="6978274309-1">(</span><span class="s">&quot;error happened because: </span><span class="si">~p</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6978274309-2">[</span><span class="n">Reason</span><span class="p" data-group-id="6978274309-2">]</span><span class="p" data-group-id="6978274309-1">)</span><span class="p">.</span><span class="w">   </span><span class="c1">% With macro</span><span class="w">
-</span><span class="nc">logger</span><span class="p">:</span><span class="nf">error</span><span class="p" data-group-id="6978274309-3">(</span><span class="s">&quot;error happened because: </span><span class="si">~p</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6978274309-4">[</span><span class="n">Reason</span><span class="p" data-group-id="6978274309-4">]</span><span class="p" data-group-id="6978274309-3">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Without macro</span></code></pre><p>To configure the Logger backend, use
+<a href="#module-macros">macros</a>, for example:</p><pre><code class="makeup erlang" translate="no"><span class="o">?</span><span class="n">LOG_ERROR</span><span class="p" data-group-id="7934417021-1">(</span><span class="s">&quot;error happened because: </span><span class="si">~p</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7934417021-2">[</span><span class="n">Reason</span><span class="p" data-group-id="7934417021-2">]</span><span class="p" data-group-id="7934417021-1">)</span><span class="p">.</span><span class="w">   </span><span class="c1">% With macro</span><span class="w">
+</span><span class="nc">logger</span><span class="p">:</span><span class="nf">error</span><span class="p" data-group-id="7934417021-3">(</span><span class="s">&quot;error happened because: </span><span class="si">~p</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7934417021-4">[</span><span class="n">Reason</span><span class="p" data-group-id="7934417021-4">]</span><span class="p" data-group-id="7934417021-3">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Without macro</span></code></pre><p>To configure the Logger backend, use
 <a href="kernel_app.html#logger">Kernel configuration parameters</a> or
 <a href="#configuration-api-functions">configuration functions</a> in the Logger API.</p><p>By default, the Kernel application installs one log handler at system start.
 This handler is named <code class="inline">default</code>. It receives and processes standard log events
 produced by the Erlang runtime system, standard behaviours and different
 Erlang/OTP applications. The log events are by default printed to the terminal.</p><p>If you want your systems logs to be printed to a file instead, you must
 configure the default handler to do so. The simplest way is to include the
-following in your <a href="config.html"><code class="inline">sys.config</code></a>:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="2152172791-1">[</span><span class="p" data-group-id="2152172791-2">{</span><span class="ss">kernel</span><span class="p">,</span><span class="w">
-  </span><span class="p" data-group-id="2152172791-3">[</span><span class="p" data-group-id="2152172791-4">{</span><span class="ss">logger</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="2152172791-5">[</span><span class="p" data-group-id="2152172791-6">{</span><span class="ss">handler</span><span class="p">,</span><span class="w"> </span><span class="ss">default</span><span class="p">,</span><span class="w"> </span><span class="ss">logger_std_h</span><span class="p">,</span><span class="w">
-      </span><span class="p" data-group-id="2152172791-7">#{</span><span class="ss">config</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="2152172791-8">#{</span><span class="ss">file</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;path/to/file.log&quot;</span><span class="p" data-group-id="2152172791-8">}</span><span class="p" data-group-id="2152172791-7">}</span><span class="p" data-group-id="2152172791-6">}</span><span class="p" data-group-id="2152172791-5">]</span><span class="p" data-group-id="2152172791-4">}</span><span class="p" data-group-id="2152172791-3">]</span><span class="p" data-group-id="2152172791-2">}</span><span class="p" data-group-id="2152172791-1">]</span><span class="p">.</span></code></pre><p>For more information about:</p><ul><li>the Logger facility in general, see the <a href="logger_chapter.html">User's Guide</a>.</li><li>how to configure Logger, see the
+following in your <a href="config.html"><code class="inline">sys.config</code></a>:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="1751490309-1">[</span><span class="p" data-group-id="1751490309-2">{</span><span class="ss">kernel</span><span class="p">,</span><span class="w">
+  </span><span class="p" data-group-id="1751490309-3">[</span><span class="p" data-group-id="1751490309-4">{</span><span class="ss">logger</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="1751490309-5">[</span><span class="p" data-group-id="1751490309-6">{</span><span class="ss">handler</span><span class="p">,</span><span class="w"> </span><span class="ss">default</span><span class="p">,</span><span class="w"> </span><span class="ss">logger_std_h</span><span class="p">,</span><span class="w">
+      </span><span class="p" data-group-id="1751490309-7">#{</span><span class="ss">config</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="1751490309-8">#{</span><span class="ss">file</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;path/to/file.log&quot;</span><span class="p" data-group-id="1751490309-8">}</span><span class="p" data-group-id="1751490309-7">}</span><span class="p" data-group-id="1751490309-6">}</span><span class="p" data-group-id="1751490309-5">]</span><span class="p" data-group-id="1751490309-4">}</span><span class="p" data-group-id="1751490309-3">]</span><span class="p" data-group-id="1751490309-2">}</span><span class="p" data-group-id="1751490309-1">]</span><span class="p">.</span></code></pre><p>For more information about:</p><ul><li>the Logger facility in general, see the <a href="logger_chapter.html">User's Guide</a>.</li><li>how to configure Logger, see the
 <a href="logger_chapter.html#configuration">Configuration</a> section in the User's Guide.</li><li>the built-in handlers, see <a href="logger_std_h.html"><code class="inline">logger_std_h</code></a> and <a href="logger_disk_log_h.html"><code class="inline">logger_disk_log_h</code></a>.</li><li>the built-in formatter, see <a href="logger_formatter.html"><code class="inline">logger_formatter</code></a>.</li><li>built-in filters, see <a href="logger_filters.html"><code class="inline">logger_filters</code></a>.</li></ul><h2 id="module-macros" class="section-heading"><a href="#module-macros" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Macros</span></h2><p>The following macros are defined in <code class="inline">logger.hrl</code>, which is included in a module
-with the directive</p><pre><code class="makeup erlang" translate="no"><span class="w">    </span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="7499195535-1">(</span><span class="s">&quot;kernel/include/logger.hrl&quot;</span><span class="p" data-group-id="7499195535-1">)</span><span class="p">.</span></code></pre><ul><li><code class="inline">?LOG_EMERGENCY(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_EMERGENCY(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_ALERT(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_ALERT(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_CRITICAL(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_CRITICAL(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_ERROR(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_ERROR(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_WARNING(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_WARNING(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_NOTICE(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_NOTICE(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_INFO(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_INFO(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_DEBUG(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_DEBUG(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG(Level,StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG(Level,FunOrFormat,Args[,Metadata])</code></li></ul><p>All macros expand to a call to Logger, where <code class="inline">Level</code> is taken from the macro
+with the directive</p><pre><code class="makeup erlang" translate="no"><span class="w">    </span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="8897876083-1">(</span><span class="s">&quot;kernel/include/logger.hrl&quot;</span><span class="p" data-group-id="8897876083-1">)</span><span class="p">.</span></code></pre><ul><li><code class="inline">?LOG_EMERGENCY(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_EMERGENCY(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_ALERT(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_ALERT(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_CRITICAL(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_CRITICAL(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_ERROR(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_ERROR(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_WARNING(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_WARNING(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_NOTICE(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_NOTICE(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_INFO(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_INFO(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG_DEBUG(StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG_DEBUG(FunOrFormat,Args[,Metadata])</code></li><li><code class="inline">?LOG(Level,StringOrReport[,Metadata])</code></li><li><code class="inline">?LOG(Level,FunOrFormat,Args[,Metadata])</code></li></ul><p>All macros expand to a call to Logger, where <code class="inline">Level</code> is taken from the macro
 name, or from the first argument in the case of the <code class="inline">?LOG</code> macro. Location data
 is added to the metadata as described under the <a href="#t:metadata/0"><code class="inline">metadata/0</code></a> type definition.</p><p>The call is wrapped in a case statement and will be evaluated only if <code class="inline">Level</code> is
-equal to or below the configured log level.</p><h2 id="module-see-also" class="section-heading"><a href="#module-see-also" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">See Also</span></h2><p><a href="config.html"><code class="inline">config</code></a>, <a href="../../../../erts-16.2/doc/html/erlang.html"><code class="inline">erlang</code></a>, <a href="../../../../lib/stdlib-7.2/doc/html/io.html"><code class="inline">io</code></a>, <a href="logger_disk_log_h.html"><code class="inline">logger_disk_log_h</code></a>,
+equal to or below the configured log level.</p><h2 id="module-see-also" class="section-heading"><a href="#module-see-also" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">See Also</span></h2><p><a href="config.html"><code class="inline">config</code></a>, <a href="../../../../erts-16.2.1/doc/html/erlang.html"><code class="inline">erlang</code></a>, <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html"><code class="inline">io</code></a>, <a href="logger_disk_log_h.html"><code class="inline">logger_disk_log_h</code></a>,
 <a href="logger_filters.html"><code class="inline">logger_filters</code></a>, <a href="logger_handler.html"><code class="inline">logger_handler</code></a>, <a href="logger_formatter.html"><code class="inline">logger_formatter</code></a>, <a href="logger_std_h.html"><code class="inline">logger_std_h</code></a>,
-<a href="../../../../lib/stdlib-7.2/doc/html/unicode.html"><code class="inline">unicode</code></a></p>
+<a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html"><code class="inline">unicode</code></a></p>
     </section>
 
 </div>
@@ -1082,7 +1082,7 @@ a log event. It is produced with
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L285" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L285" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1093,7 +1093,7 @@ a log event. It is produced with
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> config_handler() :: {handler, <a href="logger_handler.html#t:id/0">logger_handler:id</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="logger_handler.html#t:config/0">logger_handler:config</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> config_handler() :: {handler, <a href="logger_handler.html#t:id/0">logger_handler:id</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="logger_handler.html#t:config/0">logger_handler:config</a>()}.</pre>
 
       </div>
 
@@ -1112,7 +1112,7 @@ a log event. It is produced with
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L257" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L257" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1143,7 +1143,7 @@ Logger.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L260" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L260" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1154,7 +1154,7 @@ Logger.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> filter_arg() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> filter_arg() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1173,7 +1173,7 @@ Logger.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L252" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L252" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1184,7 +1184,7 @@ Logger.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> filter_id() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> filter_id() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -1203,7 +1203,7 @@ Logger.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L262" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L262" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1233,7 +1233,7 @@ Logger.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L280" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L280" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1244,7 +1244,7 @@ Logger.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> formatter_config() :: #{<a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>() => <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> formatter_config() :: #{<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>() => <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -1264,7 +1264,7 @@ a formatter implementation.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L316" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L316" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1294,7 +1294,7 @@ a formatter implementation.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L308" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L308" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1324,7 +1324,7 @@ a formatter implementation.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L168" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L168" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1354,7 +1354,7 @@ a formatter implementation.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L162" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L162" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1367,7 +1367,7 @@ a formatter implementation.</p>
 
           <pre translate="no"><span class="attribute">-type</span> log_event() ::
           #{level := <a href="#t:level/0">level</a>(),
-            msg := {<a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]} | {report, <a href="#t:report/0">report</a>()} | {string, <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()},
+            msg := {<a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]} | {report, <a href="#t:report/0">report</a>()} | {string, <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()},
             meta := <a href="#t:metadata/0">metadata</a>()}.</pre>
 
       </div>
@@ -1387,7 +1387,7 @@ a formatter implementation.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L239" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L239" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1399,15 +1399,15 @@ a formatter implementation.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> metadata() ::
-          #{pid => <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>(),
-            gl => <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>(),
+          #{pid => <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>(),
+            gl => <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>(),
             time => <a href="#t:timestamp/0">timestamp</a>(),
-            mfa => {<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()},
+            mfa => {<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()},
             file => <a href="file.html#t:filename/0">file:filename</a>(),
-            line => <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
-            domain => [<a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()],
+            line => <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
+            domain => [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()],
             report_cb => <a href="#t:report_cb/0">report_cb</a>(),
-            <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>() => <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+            <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>() => <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -1440,7 +1440,7 @@ information about report callbacks.</p></li></ul>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L186" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L186" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1451,7 +1451,7 @@ information about report callbacks.</p></li></ul>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> msg_fun() :: fun((<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="#t:msg_fun_return/0">msg_fun_return</a>() | {<a href="#t:msg_fun_return/0">msg_fun_return</a>(), <a href="#t:metadata/0">metadata</a>()}).</pre>
+          <pre translate="no"><span class="attribute">-type</span> msg_fun() :: fun((<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="#t:msg_fun_return/0">msg_fun_return</a>() | {<a href="#t:msg_fun_return/0">msg_fun_return</a>(), <a href="#t:metadata/0">metadata</a>()}).</pre>
 
       </div>
 
@@ -1472,7 +1472,7 @@ information about report callbacks.</p></li></ul>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L188" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L188" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1483,7 +1483,7 @@ information about report callbacks.</p></li></ul>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> msg_fun_return() :: {<a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]} | <a href="#t:report/0">report</a>() | <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>() | ignore.</pre>
+          <pre translate="no"><span class="attribute">-type</span> msg_fun_return() :: {<a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]} | <a href="#t:report/0">report</a>() | <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>() | ignore.</pre>
 
       </div>
 
@@ -1502,7 +1502,7 @@ information about report callbacks.</p></li></ul>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L298" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L298" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1532,7 +1532,7 @@ information about report callbacks.</p></li></ul>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L270" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L270" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1566,7 +1566,7 @@ information about report callbacks.</p></li></ul>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L171" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L171" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1577,7 +1577,7 @@ information about report callbacks.</p></li></ul>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> report() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:map/0">map</a>() | [{<a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}, ...].</pre>
+          <pre translate="no"><span class="attribute">-type</span> report() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:map/0">map</a>() | [{<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}, ...].</pre>
 
       </div>
 
@@ -1596,7 +1596,7 @@ information about report callbacks.</p></li></ul>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L179" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L179" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1608,8 +1608,8 @@ information about report callbacks.</p></li></ul>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> report_cb() ::
-          fun((<a href="#t:report/0">report</a>()) -> {<a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]}) |
-          fun((<a href="#t:report/0">report</a>(), <a href="#t:report_cb_config/0">report_cb_config</a>()) -> <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()).</pre>
+          fun((<a href="#t:report/0">report</a>()) -> {<a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]}) |
+          fun((<a href="#t:report/0">report</a>(), <a href="#t:report_cb_config/0">report_cb_config</a>()) -> <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()).</pre>
 
       </div>
 
@@ -1630,7 +1630,7 @@ for more information.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L182" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L182" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1642,9 +1642,9 @@ for more information.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> report_cb_config() ::
-          #{depth := <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | unlimited,
-            chars_limit := <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | unlimited,
-            single_line := <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
+          #{depth := <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | unlimited,
+            chars_limit := <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | unlimited,
+            single_line := <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
 
       </div>
 
@@ -1663,7 +1663,7 @@ for more information.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L275" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L275" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1674,7 +1674,7 @@ for more information.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> timestamp() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> timestamp() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
@@ -1705,7 +1705,7 @@ for more information.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L831" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L831" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1716,10 +1716,10 @@ for more information.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> add_handler(HandlerId, Module, Config) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> add_handler(HandlerId, Module, Config) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                      when
                          HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
-                         Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(),
+                         Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(),
                          Config :: <a href="logger_handler.html#t:config/0">logger_handler:config</a>().</pre>
 
       </div>
@@ -1740,7 +1740,7 @@ referring to this handler.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L798" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L798" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1751,7 +1751,7 @@ referring to this handler.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> add_handler_filter(HandlerId, FilterId, Filter) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> add_handler_filter(HandlerId, FilterId, Filter) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                             when
                                 HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
                                 FilterId :: <a href="#t:filter_id/0">filter_id</a>(),
@@ -1784,7 +1784,7 @@ information about filters.</p><p>Some built-in filters exist. These are defined 
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1672" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1672" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1795,8 +1795,8 @@ information about filters.</p><p>Some built-in filters exist. These are defined 
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> add_handlers(Application) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when Application :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>();
-                  (HandlerConfig) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when HandlerConfig :: [<a href="#t:config_handler/0">config_handler</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> add_handlers(Application) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when Application :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>();
+                  (HandlerConfig) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when HandlerConfig :: [<a href="#t:config_handler/0">config_handler</a>()].</pre>
 
       </div>
 
@@ -1805,26 +1805,26 @@ information about filters.</p><p>Some built-in filters exist. These are defined 
 consistent no matter which handler the system uses. Normal usage is to add a
 call to <a href="#add_handlers/1"><code class="inline">logger:add_handlers/1</code></a> just after the processes that the handler needs
 are started, and pass the application's <code class="inline">logger</code> configuration as the argument.
-For example:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">behaviour</span><span class="p" data-group-id="2968944741-1">(</span><span class="ss">application</span><span class="p" data-group-id="2968944741-1">)</span><span class="p">.</span><span class="w">
-</span><span class="nf">start</span><span class="p" data-group-id="2968944741-2">(</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2968944741-3">[</span><span class="p" data-group-id="2968944741-3">]</span><span class="p" data-group-id="2968944741-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="k">case</span><span class="w"> </span><span class="nc">supervisor</span><span class="p">:</span><span class="nf">start_link</span><span class="p" data-group-id="2968944741-4">(</span><span class="p" data-group-id="2968944741-5">{</span><span class="ss">local</span><span class="p">,</span><span class="w"> </span><span class="ss">my_sup</span><span class="p" data-group-id="2968944741-5">}</span><span class="p">,</span><span class="w"> </span><span class="ss">my_sup</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2968944741-6">[</span><span class="p" data-group-id="2968944741-6">]</span><span class="p" data-group-id="2968944741-4">)</span><span class="w"> </span><span class="k">of</span><span class="w">
-        </span><span class="p" data-group-id="2968944741-7">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Pid</span><span class="p" data-group-id="2968944741-7">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">logger</span><span class="p">:</span><span class="nf">add_handlers</span><span class="p" data-group-id="2968944741-8">(</span><span class="ss">my_app</span><span class="p" data-group-id="2968944741-8">)</span><span class="p">,</span><span class="w">
-            </span><span class="p" data-group-id="2968944741-9">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Pid</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2968944741-10">[</span><span class="p" data-group-id="2968944741-10">]</span><span class="p" data-group-id="2968944741-9">}</span><span class="p">;</span><span class="w">
+For example:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">behaviour</span><span class="p" data-group-id="1338865534-1">(</span><span class="ss">application</span><span class="p" data-group-id="1338865534-1">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">start</span><span class="p" data-group-id="1338865534-2">(</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1338865534-3">[</span><span class="p" data-group-id="1338865534-3">]</span><span class="p" data-group-id="1338865534-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="k">case</span><span class="w"> </span><span class="nc">supervisor</span><span class="p">:</span><span class="nf">start_link</span><span class="p" data-group-id="1338865534-4">(</span><span class="p" data-group-id="1338865534-5">{</span><span class="ss">local</span><span class="p">,</span><span class="w"> </span><span class="ss">my_sup</span><span class="p" data-group-id="1338865534-5">}</span><span class="p">,</span><span class="w"> </span><span class="ss">my_sup</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1338865534-6">[</span><span class="p" data-group-id="1338865534-6">]</span><span class="p" data-group-id="1338865534-4">)</span><span class="w"> </span><span class="k">of</span><span class="w">
+        </span><span class="p" data-group-id="1338865534-7">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Pid</span><span class="p" data-group-id="1338865534-7">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">logger</span><span class="p">:</span><span class="nf">add_handlers</span><span class="p" data-group-id="1338865534-8">(</span><span class="ss">my_app</span><span class="p" data-group-id="1338865534-8">)</span><span class="p">,</span><span class="w">
+            </span><span class="p" data-group-id="1338865534-9">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Pid</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1338865534-10">[</span><span class="p" data-group-id="1338865534-10">]</span><span class="p" data-group-id="1338865534-9">}</span><span class="p">;</span><span class="w">
         </span><span class="n">Error</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Error</span><span class="w">
      </span><span class="k">end</span><span class="p">.</span></code></pre><p>This reads the <code class="inline">logger</code> configuration parameter from the <code class="inline">my_app</code> application
 and starts the configured handlers. The contents of the configuration use the
 same rules as the
 <a href="logger_chapter.html#handler-configuration">logger handler configuration</a>.</p><p>If the handler is meant to replace the default handler, the Kernel's default
 handler have to be disabled before the new handler is added. A <code class="inline">sys.config</code> file
-that disables the Kernel handler and adds a custom handler could look like this:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="5577596040-1">[</span><span class="p" data-group-id="5577596040-2">{</span><span class="ss">kernel</span><span class="p">,</span><span class="w">
-  </span><span class="p" data-group-id="5577596040-3">[</span><span class="p" data-group-id="5577596040-4">{</span><span class="ss">logger</span><span class="p">,</span><span class="w">
+that disables the Kernel handler and adds a custom handler could look like this:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="2254068912-1">[</span><span class="p" data-group-id="2254068912-2">{</span><span class="ss">kernel</span><span class="p">,</span><span class="w">
+  </span><span class="p" data-group-id="2254068912-3">[</span><span class="p" data-group-id="2254068912-4">{</span><span class="ss">logger</span><span class="p">,</span><span class="w">
     </span><span class="c1">%% Disable the default Kernel handler</span><span class="w">
-    </span><span class="p" data-group-id="5577596040-5">[</span><span class="p" data-group-id="5577596040-6">{</span><span class="ss">handler</span><span class="p">,</span><span class="w"> </span><span class="ss">default</span><span class="p">,</span><span class="w"> </span><span class="ss">undefined</span><span class="p" data-group-id="5577596040-6">}</span><span class="p" data-group-id="5577596040-5">]</span><span class="p" data-group-id="5577596040-4">}</span><span class="p" data-group-id="5577596040-3">]</span><span class="p" data-group-id="5577596040-2">}</span><span class="p">,</span><span class="w">
- </span><span class="p" data-group-id="5577596040-7">{</span><span class="ss">my_app</span><span class="p">,</span><span class="w">
-  </span><span class="p" data-group-id="5577596040-8">[</span><span class="p" data-group-id="5577596040-9">{</span><span class="ss">logger</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="2254068912-5">[</span><span class="p" data-group-id="2254068912-6">{</span><span class="ss">handler</span><span class="p">,</span><span class="w"> </span><span class="ss">default</span><span class="p">,</span><span class="w"> </span><span class="ss">undefined</span><span class="p" data-group-id="2254068912-6">}</span><span class="p" data-group-id="2254068912-5">]</span><span class="p" data-group-id="2254068912-4">}</span><span class="p" data-group-id="2254068912-3">]</span><span class="p" data-group-id="2254068912-2">}</span><span class="p">,</span><span class="w">
+ </span><span class="p" data-group-id="2254068912-7">{</span><span class="ss">my_app</span><span class="p">,</span><span class="w">
+  </span><span class="p" data-group-id="2254068912-8">[</span><span class="p" data-group-id="2254068912-9">{</span><span class="ss">logger</span><span class="p">,</span><span class="w">
     </span><span class="c1">%% Enable this handler as the default</span><span class="w">
-    </span><span class="p" data-group-id="5577596040-10">[</span><span class="p" data-group-id="5577596040-11">{</span><span class="ss">handler</span><span class="p">,</span><span class="w"> </span><span class="ss">default</span><span class="p">,</span><span class="w"> </span><span class="ss">my_handler</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5577596040-12">#{</span><span class="p" data-group-id="5577596040-12">}</span><span class="p" data-group-id="5577596040-11">}</span><span class="p" data-group-id="5577596040-10">]</span><span class="p" data-group-id="5577596040-9">}</span><span class="p" data-group-id="5577596040-8">]</span><span class="p" data-group-id="5577596040-7">}</span><span class="p" data-group-id="5577596040-1">]</span><span class="p">.</span></code></pre>
+    </span><span class="p" data-group-id="2254068912-10">[</span><span class="p" data-group-id="2254068912-11">{</span><span class="ss">handler</span><span class="p">,</span><span class="w"> </span><span class="ss">default</span><span class="p">,</span><span class="w"> </span><span class="ss">my_handler</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2254068912-12">#{</span><span class="p" data-group-id="2254068912-12">}</span><span class="p" data-group-id="2254068912-11">}</span><span class="p" data-group-id="2254068912-10">]</span><span class="p" data-group-id="2254068912-9">}</span><span class="p" data-group-id="2254068912-8">]</span><span class="p" data-group-id="2254068912-7">}</span><span class="p" data-group-id="2254068912-1">]</span><span class="p">.</span></code></pre>
   </section>
 </section>
 <section class="detail" id="add_primary_filter/2">
@@ -1839,7 +1839,7 @@ that disables the Kernel handler and adds a custom handler could look like this:
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L763" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L763" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1850,7 +1850,7 @@ that disables the Kernel handler and adds a custom handler could look like this:
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> add_primary_filter(FilterId, Filter) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> add_primary_filter(FilterId, Filter) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                             when FilterId :: <a href="#t:filter_id/0">filter_id</a>(), Filter :: <a href="#t:filter/0">filter</a>().</pre>
 
       </div>
@@ -1879,7 +1879,7 @@ information about filters.</p><p>Some built-in filters exist. These are defined 
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1381" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1381" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1894,7 +1894,7 @@ information about filters.</p><p>Some built-in filters exist. These are defined 
                     #{primary => <a href="#t:primary_config/0">primary_config</a>(),
                       handlers => [<a href="logger_handler.html#t:config/0">logger_handler:config</a>()],
                       proxy => <a href="#t:olp_config/0">olp_config</a>(),
-                      module_levels => [{<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:level/0">level</a>() | all | none}]}.</pre>
+                      module_levels => [{<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:level/0">level</a>() | all | none}]}.</pre>
 
       </div>
 
@@ -1914,7 +1914,7 @@ configuration, and module level settings.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1102" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1102" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1944,7 +1944,7 @@ configuration, and module level settings.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1085" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1085" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1955,7 +1955,7 @@ configuration, and module level settings.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_handler_config(HandlerId) -> {ok, Config} | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> get_handler_config(HandlerId) -> {ok, Config} | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                             when HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(), Config :: <a href="logger_handler.html#t:config/0">logger_handler:config</a>().</pre>
 
       </div>
@@ -1975,7 +1975,7 @@ configuration, and module level settings.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1111" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1111" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2005,7 +2005,7 @@ configuration, and module level settings.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1284" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1284" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2016,7 +2016,7 @@ configuration, and module level settings.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_module_level() -> [{Module, Level}] when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Level :: <a href="#t:level/0">level</a>() | all | none.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_module_level() -> [{Module, Level}] when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Level :: <a href="#t:level/0">level</a>() | all | none.</pre>
 
       </div>
 
@@ -2037,7 +2037,7 @@ previously set with <a href="#set_module_level/2"><code class="inline">set_modul
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1269" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1269" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2051,7 +2051,7 @@ previously set with <a href="#set_module_level/2"><code class="inline">set_modul
           <pre translate="no"><span class="attribute">-spec</span> get_module_level(Modules) -> [{Module, Level}]
                           when
                               Modules :: [Module] | Module,
-                              Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(),
+                              Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(),
                               Level :: <a href="#t:level/0">level</a>() | all | none.</pre>
 
       </div>
@@ -2073,7 +2073,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1076" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1076" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2103,7 +2103,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1362" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1362" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2133,7 +2133,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1124" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1124" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2164,7 +2164,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1390" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1390" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2194,7 +2194,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1405" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1405" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2224,7 +2224,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L856" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L856" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2235,7 +2235,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> remove_handler(HandlerId) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> remove_handler(HandlerId) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>().</pre>
 
       </div>
 
@@ -2254,7 +2254,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L817" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L817" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2265,7 +2265,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> remove_handler_filter(HandlerId, FilterId) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> remove_handler_filter(HandlerId, FilterId) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                                when HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(), FilterId :: <a href="#t:filter_id/0">filter_id</a>().</pre>
 
       </div>
@@ -2286,7 +2286,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L806" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L806" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2297,7 +2297,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> remove_primary_filter(FilterId) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when FilterId :: <a href="#t:filter_id/0">filter_id</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> remove_primary_filter(FilterId) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when FilterId :: <a href="#t:filter_id/0">filter_id</a>().</pre>
 
       </div>
 
@@ -2316,7 +2316,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
         <span class="note">(since OTP 21.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1233" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1233" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2328,7 +2328,7 @@ level was previously set with <a href="#set_module_level/2"><code class="inline"
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> set_application_level(Application, Level) -> ok | {error, not_loaded}
-                               when Application :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Level :: <a href="#t:level/0">level</a>() | all | none.</pre>
+                               when Application :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Level :: <a href="#t:level/0">level</a>() | all | none.</pre>
 
       </div>
 
@@ -2349,7 +2349,7 @@ with an application.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L954" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L954" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2360,7 +2360,7 @@ with an application.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> set_handler_config(HandlerId, Config) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> set_handler_config(HandlerId, Config) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                             when HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(), Config :: <a href="logger_handler.html#t:config/0">logger_handler:config</a>().</pre>
 
       </div>
@@ -2387,7 +2387,7 @@ inserted.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L933" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L933" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2402,27 +2402,27 @@ inserted.</p>
                             when
                                 HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
                                 Level :: <a href="#t:level/0">level</a>() | all | none,
-                                Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()};
+                                Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()};
                         (HandlerId, filter_default, FilterDefault) -> Return
                             when
                                 HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
                                 FilterDefault :: log | stop,
-                                Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()};
+                                Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()};
                         (HandlerId, filters, Filters) -> Return
                             when
                                 HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
                                 Filters :: [{<a href="#t:filter_id/0">filter_id</a>(), <a href="#t:filter/0">filter</a>()}],
-                                Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()};
+                                Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()};
                         (HandlerId, formatter, Formatter) -> Return
                             when
                                 HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
-                                Formatter :: {<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:formatter_config/0">formatter_config</a>()},
-                                Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()};
+                                Formatter :: {<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:formatter_config/0">formatter_config</a>()},
+                                Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()};
                         (HandlerId, config, Config) -> Return
                             when
                                 HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
-                                Config :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+                                Config :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -2448,7 +2448,7 @@ about the different parameters.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1196" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1196" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2459,8 +2459,8 @@ about the different parameters.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> set_module_level(Modules, Level) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
-                          when Modules :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()] | <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Level :: <a href="#t:level/0">level</a>() | all | none.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> set_module_level(Modules, Level) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
+                          when Modules :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()] | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Level :: <a href="#t:level/0">level</a>() | all | none.</pre>
 
       </div>
 
@@ -2492,7 +2492,7 @@ have any effect.</p></section>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L894" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L894" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2503,7 +2503,7 @@ have any effect.</p></section>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> set_primary_config(Config) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when Config :: <a href="#t:primary_config/0">primary_config</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> set_primary_config(Config) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when Config :: <a href="#t:primary_config/0">primary_config</a>().</pre>
 
       </div>
 
@@ -2527,7 +2527,7 @@ used.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L876" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L876" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2538,12 +2538,12 @@ used.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> set_primary_config(level, Level) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when Level :: <a href="#t:level/0">level</a>() | all | none;
-                        (filter_default, FilterDefault) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> set_primary_config(level, Level) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when Level :: <a href="#t:level/0">level</a>() | all | none;
+                        (filter_default, FilterDefault) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                             when FilterDefault :: log | stop;
-                        (filters, Filters) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+                        (filters, Filters) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                             when Filters :: [{<a href="#t:filter_id/0">filter_id</a>(), <a href="#t:filter/0">filter</a>()}];
-                        (metadata, Meta) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when Meta :: <a href="#t:metadata/0">metadata</a>().</pre>
+                        (metadata, Meta) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when Meta :: <a href="#t:metadata/0">metadata</a>().</pre>
 
       </div>
 
@@ -2564,7 +2564,7 @@ exist, it will be added.</p><p>The <code class="inline">metadata</code> key was 
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1325" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1325" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2600,7 +2600,7 @@ existing data instead of overwriting it, see <a href="#update_process_metadata/1
         <span class="note">(since OTP 21.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L973" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L973" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2611,7 +2611,7 @@ existing data instead of overwriting it, see <a href="#update_process_metadata/1
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> set_proxy_config(Config) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when Config :: <a href="#t:olp_config/0">olp_config</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> set_proxy_config(Config) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when Config :: <a href="#t:olp_config/0">olp_config</a>().</pre>
 
       </div>
 
@@ -2636,7 +2636,7 @@ the new configuration back with this function.</p><p>For more information about 
         <span class="note">(since OTP 21.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1251" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1251" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2648,7 +2648,7 @@ the new configuration back with this function.</p><p>For more information about 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> unset_application_level(Application) -> ok | {error, {not_loaded, Application}}
-                                 when Application :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+                                 when Application :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -2669,7 +2669,7 @@ with an application.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1219" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1219" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2700,7 +2700,7 @@ for all modules.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1208" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1208" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2711,7 +2711,7 @@ for all modules.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> unset_module_level(Modules) -> ok when Modules :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()] | <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> unset_module_level(Modules) -> ok when Modules :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()] | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>().</pre>
 
       </div>
 
@@ -2731,7 +2731,7 @@ for the specified modules.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1368" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1368" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2761,7 +2761,7 @@ for the specified modules.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1145" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1145" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2772,15 +2772,15 @@ for the specified modules.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> update_formatter_config(HandlerId, FormatterConfig) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> update_formatter_config(HandlerId, FormatterConfig) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                                  when
                                      HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
                                      FormatterConfig :: <a href="#t:formatter_config/0">formatter_config</a>().</pre>
 
       </div>
 
-<p>Update the formatter configuration for the specified handler.</p><p>The new configuration is merged with the existing formatter configuration.</p><p>To overwrite the existing configuration without any merge, use</p><pre><code class="makeup erlang" translate="no"><span class="nf">set_handler_config</span><span class="p" data-group-id="6287107764-1">(</span><span class="n">HandlerId</span><span class="p">,</span><span class="w"> </span><span class="ss">formatter</span><span class="p">,</span><span class="w">
-	      </span><span class="p" data-group-id="6287107764-2">{</span><span class="n">FormatterModule</span><span class="p">,</span><span class="w"> </span><span class="n">FormatterConfig</span><span class="p" data-group-id="6287107764-2">}</span><span class="p" data-group-id="6287107764-1">)</span><span class="p">.</span></code></pre>
+<p>Update the formatter configuration for the specified handler.</p><p>The new configuration is merged with the existing formatter configuration.</p><p>To overwrite the existing configuration without any merge, use</p><pre><code class="makeup erlang" translate="no"><span class="nf">set_handler_config</span><span class="p" data-group-id="1440293558-1">(</span><span class="n">HandlerId</span><span class="p">,</span><span class="w"> </span><span class="ss">formatter</span><span class="p">,</span><span class="w">
+	      </span><span class="p" data-group-id="1440293558-2">{</span><span class="n">FormatterModule</span><span class="p">,</span><span class="w"> </span><span class="n">FormatterConfig</span><span class="p" data-group-id="1440293558-2">}</span><span class="p" data-group-id="1440293558-1">)</span><span class="p">.</span></code></pre>
   </section>
 </section>
 <section class="detail" id="update_formatter_config/3">
@@ -2795,7 +2795,7 @@ for the specified modules.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1155" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1155" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2806,8 +2806,8 @@ for the specified modules.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> update_formatter_config(HandlerId, Key, Value) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
-                                 when HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(), Key :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Value :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> update_formatter_config(HandlerId, Key, Value) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
+                                 when HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(), Key :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Value :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -2826,7 +2826,7 @@ for the specified modules.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1048" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1048" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2837,14 +2837,14 @@ for the specified modules.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> update_handler_config(HandlerId, Config) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}
+          <pre translate="no"><span class="attribute">-spec</span> update_handler_config(HandlerId, Config) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}
                                when HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(), Config :: <a href="logger_handler.html#t:config/0">logger_handler:config</a>().</pre>
 
       </div>
 
 <p>Update configuration data for the specified handler. This function behaves as if
-it was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="9090944466-1">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9090944466-2">{</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="n">Old</span><span class="p" data-group-id="9090944466-2">}</span><span class="p" data-group-id="9090944466-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">logger</span><span class="p">:</span><span class="nf">get_handler_config</span><span class="p" data-group-id="9090944466-3">(</span><span class="n">HandlerId</span><span class="p" data-group-id="9090944466-3">)</span><span class="p">,</span><span class="w">
-</span><span class="nc">logger</span><span class="p">:</span><span class="nf">set_handler_config</span><span class="p" data-group-id="9090944466-4">(</span><span class="n">HandlerId</span><span class="p">,</span><span class="w"> </span><span class="nc">maps</span><span class="p">:</span><span class="nf">merge</span><span class="p" data-group-id="9090944466-5">(</span><span class="n">Old</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="9090944466-5">)</span><span class="p" data-group-id="9090944466-4">)</span><span class="p">.</span></code></pre><p>To overwrite the existing configuration without any merge, use
+it was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="7575754964-1">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7575754964-2">{</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="n">Old</span><span class="p" data-group-id="7575754964-2">}</span><span class="p" data-group-id="7575754964-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">logger</span><span class="p">:</span><span class="nf">get_handler_config</span><span class="p" data-group-id="7575754964-3">(</span><span class="n">HandlerId</span><span class="p" data-group-id="7575754964-3">)</span><span class="p">,</span><span class="w">
+</span><span class="nc">logger</span><span class="p">:</span><span class="nf">set_handler_config</span><span class="p" data-group-id="7575754964-4">(</span><span class="n">HandlerId</span><span class="p">,</span><span class="w"> </span><span class="nc">maps</span><span class="p">:</span><span class="nf">merge</span><span class="p" data-group-id="7575754964-5">(</span><span class="n">Old</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7575754964-5">)</span><span class="p" data-group-id="7575754964-4">)</span><span class="p">.</span></code></pre><p>To overwrite the existing configuration without any merge, use
 <a href="#set_handler_config/2"><code class="inline">set_handler_config/2</code> </a>.</p>
   </section>
 </section>
@@ -2860,7 +2860,7 @@ it was implemented as follows:</p><pre><code class="makeup erlang" translate="no
         <span class="note">(since OTP 21.2)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1029" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1029" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2875,27 +2875,27 @@ it was implemented as follows:</p><pre><code class="makeup erlang" translate="no
                                when
                                    HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
                                    Level :: <a href="#t:level/0">level</a>() | all | none,
-                                   Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()};
+                                   Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()};
                            (HandlerId, filter_default, FilterDefault) -> Return
                                when
                                    HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
                                    FilterDefault :: log | stop,
-                                   Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()};
+                                   Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()};
                            (HandlerId, filters, Filters) -> Return
                                when
                                    HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
                                    Filters :: [{<a href="#t:filter_id/0">filter_id</a>(), <a href="#t:filter/0">filter</a>()}],
-                                   Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()};
+                                   Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()};
                            (HandlerId, formatter, Formatter) -> Return
                                when
                                    HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
-                                   Formatter :: {<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:formatter_config/0">formatter_config</a>()},
-                                   Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()};
+                                   Formatter :: {<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:formatter_config/0">formatter_config</a>()},
+                                   Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()};
                            (HandlerId, config, Config) -> Return
                                when
                                    HandlerId :: <a href="logger_handler.html#t:id/0">logger_handler:id</a>(),
-                                   Config :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                   Return :: ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+                                   Config :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                   Return :: ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -2921,7 +2921,7 @@ about the different parameters.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L991" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L991" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2932,13 +2932,13 @@ about the different parameters.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> update_primary_config(Config) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when Config :: <a href="#t:primary_config/0">primary_config</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> update_primary_config(Config) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when Config :: <a href="#t:primary_config/0">primary_config</a>().</pre>
 
       </div>
 
 <p>Update primary configuration data for Logger. This function behaves as if it was
-implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span class="n">Old</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">logger</span><span class="p">:</span><span class="nf">get_primary_config</span><span class="p" data-group-id="4767197446-1">(</span><span class="p" data-group-id="4767197446-1">)</span><span class="p">,</span><span class="w">
-</span><span class="nc">logger</span><span class="p">:</span><span class="nf">set_primary_config</span><span class="p" data-group-id="4767197446-2">(</span><span class="nc">maps</span><span class="p">:</span><span class="nf">merge</span><span class="p" data-group-id="4767197446-3">(</span><span class="n">Old</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="4767197446-3">)</span><span class="p" data-group-id="4767197446-2">)</span><span class="p">.</span></code></pre><p>To overwrite the existing configuration without any merge, use
+implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span class="n">Old</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">logger</span><span class="p">:</span><span class="nf">get_primary_config</span><span class="p" data-group-id="0846020889-1">(</span><span class="p" data-group-id="0846020889-1">)</span><span class="p">,</span><span class="w">
+</span><span class="nc">logger</span><span class="p">:</span><span class="nf">set_primary_config</span><span class="p" data-group-id="0846020889-2">(</span><span class="nc">maps</span><span class="p">:</span><span class="nf">merge</span><span class="p" data-group-id="0846020889-3">(</span><span class="n">Old</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="0846020889-3">)</span><span class="p" data-group-id="0846020889-2">)</span><span class="p">.</span></code></pre><p>To overwrite the existing configuration without any merge, use
 <a href="#set_primary_config/1"><code class="inline">set_primary_config/1</code> </a>.</p>
   </section>
 </section>
@@ -2954,7 +2954,7 @@ implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1347" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1347" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2970,7 +2970,7 @@ implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span
       </div>
 
 <p>Set or update metadata to use when logging from current process</p><p>If process metadata exists for the current process, this function behaves as if
-it was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span class="nc">logger</span><span class="p">:</span><span class="nf">set_process_metadata</span><span class="p" data-group-id="4486876208-1">(</span><span class="nc">maps</span><span class="p">:</span><span class="nf">merge</span><span class="p" data-group-id="4486876208-2">(</span><span class="nc">logger</span><span class="p">:</span><span class="nf">get_process_metadata</span><span class="p" data-group-id="4486876208-3">(</span><span class="p" data-group-id="4486876208-3">)</span><span class="p">,</span><span class="w"> </span><span class="n">Meta</span><span class="p" data-group-id="4486876208-2">)</span><span class="p" data-group-id="4486876208-1">)</span><span class="p">.</span></code></pre><p>If no process metadata exists, the function behaves as
+it was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span class="nc">logger</span><span class="p">:</span><span class="nf">set_process_metadata</span><span class="p" data-group-id="2229493481-1">(</span><span class="nc">maps</span><span class="p">:</span><span class="nf">merge</span><span class="p" data-group-id="2229493481-2">(</span><span class="nc">logger</span><span class="p">:</span><span class="nf">get_process_metadata</span><span class="p" data-group-id="2229493481-3">(</span><span class="p" data-group-id="2229493481-3">)</span><span class="p">,</span><span class="w"> </span><span class="n">Meta</span><span class="p" data-group-id="2229493481-2">)</span><span class="p" data-group-id="2229493481-1">)</span><span class="p">.</span></code></pre><p>If no process metadata exists, the function behaves as
 <a href="#set_process_metadata/1"><code class="inline">set_process_metadata/1</code> </a>.</p>
   </section>
 </section>
@@ -2986,7 +2986,7 @@ it was implemented as follows:</p><pre><code class="makeup erlang" translate="no
         <span class="note">(since OTP 21.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1069" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1069" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2997,13 +2997,13 @@ it was implemented as follows:</p><pre><code class="makeup erlang" translate="no
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> update_proxy_config(Config) -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} when Config :: <a href="#t:olp_config/0">olp_config</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> update_proxy_config(Config) -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} when Config :: <a href="#t:olp_config/0">olp_config</a>().</pre>
 
       </div>
 
 <p>Update configuration data for the Logger proxy. This function behaves as if it
-was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span class="n">Old</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">logger</span><span class="p">:</span><span class="nf">get_proxy_config</span><span class="p" data-group-id="9914949882-1">(</span><span class="p" data-group-id="9914949882-1">)</span><span class="p">,</span><span class="w">
-</span><span class="nc">logger</span><span class="p">:</span><span class="nf">set_proxy_config</span><span class="p" data-group-id="9914949882-2">(</span><span class="nc">maps</span><span class="p">:</span><span class="nf">merge</span><span class="p" data-group-id="9914949882-3">(</span><span class="n">Old</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="9914949882-3">)</span><span class="p" data-group-id="9914949882-2">)</span><span class="p">.</span></code></pre><p>To overwrite the existing configuration without any merge, use
+was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><span class="n">Old</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">logger</span><span class="p">:</span><span class="nf">get_proxy_config</span><span class="p" data-group-id="2701384954-1">(</span><span class="p" data-group-id="2701384954-1">)</span><span class="p">,</span><span class="w">
+</span><span class="nc">logger</span><span class="p">:</span><span class="nf">set_proxy_config</span><span class="p" data-group-id="2701384954-2">(</span><span class="nc">maps</span><span class="p">:</span><span class="nf">merge</span><span class="p" data-group-id="2701384954-3">(</span><span class="n">Old</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="2701384954-3">)</span><span class="p" data-group-id="2701384954-2">)</span><span class="p">.</span></code></pre><p>To overwrite the existing configuration without any merge, use
 <a href="#set_proxy_config/1"><code class="inline">set_proxy_config/1</code> </a>.</p><p>For more information about the proxy, see section
 <a href="logger_chapter.html#logger-proxy">Logger Proxy</a> in the Kernel User's Guide.</p>
   </section>
@@ -3032,7 +3032,7 @@ was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L379" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L379" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3043,7 +3043,7 @@ was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> alert(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> alert(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
            (Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3063,7 +3063,7 @@ was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L387" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L387" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3074,10 +3074,10 @@ was implemented as follows:</p><pre><code class="makeup erlang" translate="no"><
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> alert(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> alert(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
            (Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-           (Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+           (Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3098,7 +3098,7 @@ as <a href="#alert/2"><code class="inline">alert(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L393" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L393" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3109,8 +3109,8 @@ as <a href="#alert/2"><code class="inline">alert(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> alert(Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> alert(Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3129,7 +3129,7 @@ as <a href="#alert/2"><code class="inline">alert(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L400" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L400" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3140,7 +3140,7 @@ as <a href="#alert/2"><code class="inline">alert(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> critical(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> critical(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
               (Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3160,7 +3160,7 @@ as <a href="#alert/2"><code class="inline">alert(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L408" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L408" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3171,10 +3171,10 @@ as <a href="#alert/2"><code class="inline">alert(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> critical(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> critical(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
               (Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-              (Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-              (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+              (Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+              (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3195,7 +3195,7 @@ as <a href="#critical/2"><code class="inline">critical(StringOrReport, Metadata)
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L414" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L414" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3206,8 +3206,8 @@ as <a href="#critical/2"><code class="inline">critical(StringOrReport, Metadata)
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> critical(Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-              (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> critical(Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+              (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3226,7 +3226,7 @@ as <a href="#critical/2"><code class="inline">critical(StringOrReport, Metadata)
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L505" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L505" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3237,7 +3237,7 @@ as <a href="#critical/2"><code class="inline">critical(StringOrReport, Metadata)
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> debug(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> debug(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
            (Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3257,7 +3257,7 @@ as <a href="#critical/2"><code class="inline">critical(StringOrReport, Metadata)
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L513" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L513" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3268,10 +3268,10 @@ as <a href="#critical/2"><code class="inline">critical(StringOrReport, Metadata)
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> debug(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> debug(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
            (Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-           (Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+           (Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3292,7 +3292,7 @@ as <a href="#debug/2"><code class="inline">debug(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L519" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L519" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3303,8 +3303,8 @@ as <a href="#debug/2"><code class="inline">debug(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> debug(Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> debug(Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3323,7 +3323,7 @@ as <a href="#debug/2"><code class="inline">debug(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L356" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L356" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3334,7 +3334,7 @@ as <a href="#debug/2"><code class="inline">debug(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> emergency(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> emergency(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
                (Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3354,7 +3354,7 @@ as <a href="#debug/2"><code class="inline">debug(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L365" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L365" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3365,10 +3365,10 @@ as <a href="#debug/2"><code class="inline">debug(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> emergency(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> emergency(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
                (Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-               (Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-               (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+               (Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+               (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3389,7 +3389,7 @@ as <a href="#emergency/2"><code class="inline">emergency(StringOrReport, Metadat
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L372" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L372" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3400,8 +3400,8 @@ as <a href="#emergency/2"><code class="inline">emergency(StringOrReport, Metadat
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> emergency(Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-               (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> emergency(Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+               (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3420,7 +3420,7 @@ as <a href="#emergency/2"><code class="inline">emergency(StringOrReport, Metadat
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L421" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L421" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3431,7 +3431,7 @@ as <a href="#emergency/2"><code class="inline">emergency(StringOrReport, Metadat
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> error(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> error(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
            (Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3451,7 +3451,7 @@ as <a href="#emergency/2"><code class="inline">emergency(StringOrReport, Metadat
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L429" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L429" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3462,10 +3462,10 @@ as <a href="#emergency/2"><code class="inline">emergency(StringOrReport, Metadat
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> error(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> error(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
            (Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-           (Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+           (Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3486,7 +3486,7 @@ as <a href="#error/2"><code class="inline">error(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L435" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L435" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3497,8 +3497,8 @@ as <a href="#error/2"><code class="inline">error(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> error(Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> error(Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+           (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3517,7 +3517,7 @@ as <a href="#error/2"><code class="inline">error(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L484" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L484" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3528,7 +3528,7 @@ as <a href="#error/2"><code class="inline">error(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> info(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> info(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
           (Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3548,7 +3548,7 @@ as <a href="#error/2"><code class="inline">error(StringOrReport, Metadata)</code
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L492" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L492" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3559,10 +3559,10 @@ as <a href="#error/2"><code class="inline">error(StringOrReport, Metadata)</code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> info(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> info(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
           (Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-          (Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-          (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+          (Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+          (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3583,7 +3583,7 @@ as <a href="#info/2"><code class="inline">info(StringOrReport, Metadata)</code><
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L498" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L498" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3594,8 +3594,8 @@ as <a href="#info/2"><code class="inline">info(StringOrReport, Metadata)</code><
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> info(Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-          (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> info(Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3614,7 +3614,7 @@ as <a href="#info/2"><code class="inline">info(StringOrReport, Metadata)</code><
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L526" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L526" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3625,7 +3625,7 @@ as <a href="#info/2"><code class="inline">info(StringOrReport, Metadata)</code><
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> log(Level :: <a href="#t:level/0">level</a>(), String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> log(Level :: <a href="#t:level/0">level</a>(), String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
          (Level :: <a href="#t:level/0">level</a>(), Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3645,7 +3645,7 @@ as <a href="#info/2"><code class="inline">info(StringOrReport, Metadata)</code><
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L555" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L555" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3656,23 +3656,23 @@ as <a href="#info/2"><code class="inline">info(StringOrReport, Metadata)</code><
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> log(Level :: <a href="#t:level/0">level</a>(), String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> log(Level :: <a href="#t:level/0">level</a>(), String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
          (Level :: <a href="#t:level/0">level</a>(), Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-         (Level :: <a href="#t:level/0">level</a>(), Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-         (Level :: <a href="#t:level/0">level</a>(), Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+         (Level :: <a href="#t:level/0">level</a>(), Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+         (Level :: <a href="#t:level/0">level</a>(), Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
 <p>Create a log event at the given <a href="logger_chapter.html#log-level">log level</a>, with
 the given <a href="logger_chapter.html#log-message">message</a> to be logged and
 <a href="logger_chapter.html#metadata"><em>metadata</em></a>.</p><p><em>Example</em>:</p><pre><code class="makeup erlang" translate="no"><span class="c1">%% A plain string</span><span class="gp unselectable">
-1&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">log</span><span class="p" data-group-id="2394067421-1">(</span><span class="ss">info</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hello World&quot;</span><span class="p" data-group-id="2394067421-1">)</span><span class="p">.</span><span class="w">
+1&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">log</span><span class="p" data-group-id="9516209998-1">(</span><span class="ss">info</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hello World&quot;</span><span class="p" data-group-id="9516209998-1">)</span><span class="p">.</span><span class="w">
 </span><span class="c1">%% A plain string with metadata</span><span class="gp unselectable">
-2&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">log</span><span class="p" data-group-id="2394067421-2">(</span><span class="ss">debug</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hello World&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2394067421-3">#{</span><span class="w"> </span><span class="ss">meta</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">data</span><span class="w"> </span><span class="p" data-group-id="2394067421-3">}</span><span class="p" data-group-id="2394067421-2">)</span><span class="p">.</span><span class="w">
+2&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">log</span><span class="p" data-group-id="9516209998-2">(</span><span class="ss">debug</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Hello World&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9516209998-3">#{</span><span class="w"> </span><span class="ss">meta</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">data</span><span class="w"> </span><span class="p" data-group-id="9516209998-3">}</span><span class="p" data-group-id="9516209998-2">)</span><span class="p">.</span><span class="w">
 </span><span class="c1">%% A format string with arguments</span><span class="gp unselectable">
-3&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">log</span><span class="p" data-group-id="2394067421-4">(</span><span class="ss">warning</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;The roof is on ~ts&quot;</span><span class="p">,</span><span class="p" data-group-id="2394067421-5">[</span><span class="n">Cause</span><span class="p" data-group-id="2394067421-5">]</span><span class="p" data-group-id="2394067421-4">)</span><span class="p">.</span><span class="w">
+3&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">log</span><span class="p" data-group-id="9516209998-4">(</span><span class="ss">warning</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;The roof is on ~ts&quot;</span><span class="p">,</span><span class="p" data-group-id="9516209998-5">[</span><span class="n">Cause</span><span class="p" data-group-id="9516209998-5">]</span><span class="p" data-group-id="9516209998-4">)</span><span class="p">.</span><span class="w">
 </span><span class="c1">%% A report</span><span class="gp unselectable">
-4&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">log</span><span class="p" data-group-id="2394067421-6">(</span><span class="ss">warning</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2394067421-7">#{</span><span class="w"> </span><span class="ss">what</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">roof</span><span class="p">,</span><span class="w"> </span><span class="ss">cause</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="n">Cause</span><span class="w"> </span><span class="p" data-group-id="2394067421-7">}</span><span class="p" data-group-id="2394067421-6">)</span><span class="p">.</span></code></pre><p>Equivalent to <a href="#log/4"><code class="inline">log(Level, FormatOrFun, Args, #{})</code></a> if called as
+4&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">log</span><span class="p" data-group-id="9516209998-6">(</span><span class="ss">warning</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9516209998-7">#{</span><span class="w"> </span><span class="ss">what</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">roof</span><span class="p">,</span><span class="w"> </span><span class="ss">cause</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="n">Cause</span><span class="w"> </span><span class="p" data-group-id="9516209998-7">}</span><span class="p" data-group-id="9516209998-6">)</span><span class="p">.</span></code></pre><p>Equivalent to <a href="#log/4"><code class="inline">log(Level, FormatOrFun, Args, #{})</code></a> if called as
 <code class="inline">log(Level, FormatOrFun, Args)</code>.</p>
   </section>
 </section>
@@ -3688,7 +3688,7 @@ the given <a href="logger_chapter.html#log-message">message</a> to be logged and
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L589" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L589" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3699,8 +3699,8 @@ the given <a href="logger_chapter.html#log-message">message</a> to be logged and
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> log(Level :: <a href="#t:level/0">level</a>(), Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-         (Level :: <a href="#t:level/0">level</a>(), Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> log(Level :: <a href="#t:level/0">level</a>(), Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+         (Level :: <a href="#t:level/0">level</a>(), Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3711,12 +3711,12 @@ returned from a fun. Passing a fun instead of the message/metadata directly is
 useful in scenarios when the message/metadata is very expensive to compute. This
 is because the fun is only evaluated when the message/metadata is actually
 needed, which may be not at all if the log event is not to be logged. Examples:</p><pre><code class="makeup erlang" translate="no"><span class="c1">%% A plain string with expensive metadata</span><span class="gp unselectable">
-1&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">info</span><span class="p" data-group-id="1287436598-1">(</span><span class="nf">fun</span><span class="p" data-group-id="1287436598-2">(</span><span class="p" data-group-id="1287436598-3">[</span><span class="p" data-group-id="1287436598-3">]</span><span class="p" data-group-id="1287436598-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="1287436598-4">{</span><span class="s">&quot;Hello World&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1287436598-5">#{</span><span class="w"> </span><span class="ss">meta</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nf">expensive</span><span class="p" data-group-id="1287436598-6">(</span><span class="p" data-group-id="1287436598-6">)</span><span class="w"> </span><span class="p" data-group-id="1287436598-5">}</span><span class="p" data-group-id="1287436598-4">}</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="p" data-group-id="1287436598-7">[</span><span class="p" data-group-id="1287436598-7">]</span><span class="p" data-group-id="1287436598-1">)</span><span class="p">.</span><span class="w">
+1&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">info</span><span class="p" data-group-id="2570411769-1">(</span><span class="nf">fun</span><span class="p" data-group-id="2570411769-2">(</span><span class="p" data-group-id="2570411769-3">[</span><span class="p" data-group-id="2570411769-3">]</span><span class="p" data-group-id="2570411769-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="2570411769-4">{</span><span class="s">&quot;Hello World&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2570411769-5">#{</span><span class="w"> </span><span class="ss">meta</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nf">expensive</span><span class="p" data-group-id="2570411769-6">(</span><span class="p" data-group-id="2570411769-6">)</span><span class="w"> </span><span class="p" data-group-id="2570411769-5">}</span><span class="p" data-group-id="2570411769-4">}</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="p" data-group-id="2570411769-7">[</span><span class="p" data-group-id="2570411769-7">]</span><span class="p" data-group-id="2570411769-1">)</span><span class="p">.</span><span class="w">
 </span><span class="c1">%% An expensive report</span><span class="gp unselectable">
-2&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">debug</span><span class="p" data-group-id="1287436598-8">(</span><span class="nf">fun</span><span class="p" data-group-id="1287436598-9">(</span><span class="n">What</span><span class="p" data-group-id="1287436598-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="1287436598-10">#{</span><span class="w"> </span><span class="ss">what</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="n">What</span><span class="p">,</span><span class="w"> </span><span class="ss">cause</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nf">expensive</span><span class="p" data-group-id="1287436598-11">(</span><span class="p" data-group-id="1287436598-11">)</span><span class="w"> </span><span class="p" data-group-id="1287436598-10">}</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="ss">roof</span><span class="p" data-group-id="1287436598-8">)</span><span class="p">.</span><span class="w">
+2&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">debug</span><span class="p" data-group-id="2570411769-8">(</span><span class="nf">fun</span><span class="p" data-group-id="2570411769-9">(</span><span class="n">What</span><span class="p" data-group-id="2570411769-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="2570411769-10">#{</span><span class="w"> </span><span class="ss">what</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="n">What</span><span class="p">,</span><span class="w"> </span><span class="ss">cause</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nf">expensive</span><span class="p" data-group-id="2570411769-11">(</span><span class="p" data-group-id="2570411769-11">)</span><span class="w"> </span><span class="p" data-group-id="2570411769-10">}</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="ss">roof</span><span class="p" data-group-id="2570411769-8">)</span><span class="p">.</span><span class="w">
 </span><span class="c1">%% A plain string with expensive metadata and normal metadata</span><span class="gp unselectable">
-3&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">debug</span><span class="p" data-group-id="1287436598-12">(</span><span class="nf">fun</span><span class="p" data-group-id="1287436598-13">(</span><span class="p" data-group-id="1287436598-14">[</span><span class="p" data-group-id="1287436598-14">]</span><span class="p" data-group-id="1287436598-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="1287436598-15">{</span><span class="s">&quot;Hello World&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1287436598-16">#{</span><span class="w"> </span><span class="ss">meta</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nf">expensive</span><span class="p" data-group-id="1287436598-17">(</span><span class="p" data-group-id="1287436598-17">)</span><span class="w"> </span><span class="p" data-group-id="1287436598-16">}</span><span class="p" data-group-id="1287436598-15">}</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="p" data-group-id="1287436598-18">[</span><span class="p" data-group-id="1287436598-18">]</span><span class="p">,</span><span class="w">
-               </span><span class="p" data-group-id="1287436598-19">#{</span><span class="w"> </span><span class="ss">meta</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">data</span><span class="w"> </span><span class="p" data-group-id="1287436598-19">}</span><span class="p" data-group-id="1287436598-12">)</span><span class="p">.</span></code></pre><p>When metadata is given both as an argument and returned from the fun they are
+3&gt; </span><span class="nc">logger</span><span class="p">:</span><span class="nf">debug</span><span class="p" data-group-id="2570411769-12">(</span><span class="nf">fun</span><span class="p" data-group-id="2570411769-13">(</span><span class="p" data-group-id="2570411769-14">[</span><span class="p" data-group-id="2570411769-14">]</span><span class="p" data-group-id="2570411769-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="2570411769-15">{</span><span class="s">&quot;Hello World&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2570411769-16">#{</span><span class="w"> </span><span class="ss">meta</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nf">expensive</span><span class="p" data-group-id="2570411769-17">(</span><span class="p" data-group-id="2570411769-17">)</span><span class="w"> </span><span class="p" data-group-id="2570411769-16">}</span><span class="p" data-group-id="2570411769-15">}</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="p" data-group-id="2570411769-18">[</span><span class="p" data-group-id="2570411769-18">]</span><span class="p">,</span><span class="w">
+               </span><span class="p" data-group-id="2570411769-19">#{</span><span class="w"> </span><span class="ss">meta</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">data</span><span class="w"> </span><span class="p" data-group-id="2570411769-19">}</span><span class="p" data-group-id="2570411769-12">)</span><span class="p">.</span></code></pre><p>When metadata is given both as an argument and returned from the fun they are
 merged. If equal keys exists the values are taken from the metadata returned by
 the fun.</p>
   </section>
@@ -3733,7 +3733,7 @@ the fun.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L463" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L463" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3744,7 +3744,7 @@ the fun.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> notice(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> notice(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
             (Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3764,7 +3764,7 @@ the fun.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L471" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L471" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3775,10 +3775,10 @@ the fun.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> notice(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> notice(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
             (Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-            (Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-            (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+            (Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+            (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3799,7 +3799,7 @@ as <a href="#notice/2"><code class="inline">notice(StringOrReport, Metadata)</co
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L477" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L477" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3810,8 +3810,8 @@ as <a href="#notice/2"><code class="inline">notice(StringOrReport, Metadata)</co
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> notice(Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-            (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> notice(Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+            (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3830,7 +3830,7 @@ as <a href="#notice/2"><code class="inline">notice(StringOrReport, Metadata)</co
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L442" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L442" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3841,7 +3841,7 @@ as <a href="#notice/2"><code class="inline">notice(StringOrReport, Metadata)</co
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> warning(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> warning(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>()) -> ok;
              (Report :: <a href="#t:report/0">report</a>()) -> ok.</pre>
 
       </div>
@@ -3861,7 +3861,7 @@ as <a href="#notice/2"><code class="inline">notice(StringOrReport, Metadata)</co
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L450" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L450" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3872,10 +3872,10 @@ as <a href="#notice/2"><code class="inline">notice(StringOrReport, Metadata)</co
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> warning(String :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+          <pre translate="no"><span class="attribute">-spec</span> warning(String :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
              (Report :: <a href="#t:report/0">report</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-             (Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
-             (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+             (Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]) -> ok;
+             (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3896,7 +3896,7 @@ as <a href="#warning/2"><code class="inline">warning(StringOrReport, Metadata)</
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L456" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L456" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3907,8 +3907,8 @@ as <a href="#warning/2"><code class="inline">warning(StringOrReport, Metadata)</
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> warning(Format :: <a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
-             (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> warning(Format :: <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), Args :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok;
+             (Fun :: <a href="#t:msg_fun/0">msg_fun</a>(), FunArgs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Metadata :: <a href="#t:metadata/0">metadata</a>()) -> ok.</pre>
 
       </div>
 
@@ -3939,7 +3939,7 @@ as <a href="#warning/2"><code class="inline">warning(StringOrReport, Metadata)</
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1298" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1298" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3972,7 +3972,7 @@ equal.</p>
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L671" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L671" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3983,7 +3983,7 @@ equal.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> format_report(Report) -> FormatArgs when Report :: <a href="#t:report/0">report</a>(), FormatArgs :: {<a href="../../../../lib/stdlib-7.2/doc/html/io.html#t:format/0">io:format</a>(), [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]}.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> format_report(Report) -> FormatArgs when Report :: <a href="#t:report/0">report</a>(), FormatArgs :: {<a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#t:format/0">io:format</a>(), [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]}.</pre>
 
       </div>
 
@@ -4008,7 +4008,7 @@ such.</p>
         <span class="note">(since OTP 24.2)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L1546" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L1546" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -4019,7 +4019,7 @@ such.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> reconfigure() -> ok | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> reconfigure() -> ok | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -4045,7 +4045,7 @@ handler is removed. Notice that if you don't add the <code class="inline">defaul
         <span class="note">(since OTP 21.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/logger.erl#L728" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/logger.erl#L728" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -4093,7 +4093,7 @@ must be taken at a different point in time than when the log event is issued.</p
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

@@ -84,7 +84,7 @@ inets
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_lib/http_uri.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_lib/http_uri.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -93,7 +93,7 @@ inets
 
 
     <section id="moduledoc">
-<p>Old URI utility module, use uri_string instead</p><p>This module is deprecated since OTP 23. Use the module <a href="../../../../lib/stdlib-7.2/doc/html/uri_string.html"><code class="inline">uri_string</code></a> to
+<p>Old URI utility module, use uri_string instead</p><p>This module is deprecated since OTP 23. Use the module <a href="../../../../lib/stdlib-7.2.1/doc/html/uri_string.html"><code class="inline">uri_string</code></a> to
 properly handle URIs, this is the recommended module since OTP 21.</p><h3 id="module-data-types" class="section-heading"><a href="#module-data-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Data types</span></h3><p>Type definitions that are related to URI:</p><ul><li><p><strong><code class="inline">uri_part() = [byte()] | binary()</code></strong> - Syntax according to the URI
 definition in RFC 3986, for example, &quot;<a href="http://www.erlang.org/%22">http://www.erlang.org/&quot;</a></p></li></ul><p>For more information about URI, see
 <a href="http://www.ietf.org/rfc/rfc3986.txt">RFC 3986</a>.</p>
@@ -162,7 +162,7 @@ definition in RFC 3986, for example, &quot;<a href="http://www.erlang.org/%22">h
         <span class="note">(since OTP R15B01)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_lib/http_uri.erl#L87" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_lib/http_uri.erl#L87" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -177,11 +177,11 @@ definition in RFC 3986, for example, &quot;<a href="http://www.erlang.org/%22">h
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> decode(QuotedData) -> Data when QuotedData :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Data :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> decode(QuotedData) -> Data when QuotedData :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), Data :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>().</pre>
 
       </div>
 
-<p>Decodes a possibly percent encoded URI part</p><section role="note" class="admonition warning"><h4 class="admonition-title warning">Warning</h4><p>Use <a href="../../../../lib/stdlib-7.2/doc/html/uri_string.html#unquote/1"><code class="inline">uri_string:unquote/1</code></a> instead</p></section>
+<p>Decodes a possibly percent encoded URI part</p><section role="note" class="admonition warning"><h4 class="admonition-title warning">Warning</h4><p>Use <a href="../../../../lib/stdlib-7.2.1/doc/html/uri_string.html#unquote/1"><code class="inline">uri_string:unquote/1</code></a> instead</p></section>
   </section>
 </section>
 <section class="detail" id="encode/1">
@@ -196,7 +196,7 @@ definition in RFC 3986, for example, &quot;<a href="http://www.erlang.org/%22">h
         <span class="note">(since OTP R15B01)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_lib/http_uri.erl#L73" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_lib/http_uri.erl#L73" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -211,11 +211,11 @@ definition in RFC 3986, for example, &quot;<a href="http://www.erlang.org/%22">h
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> encode(Data) -> QuotedData when Data :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), QuotedData :: <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> encode(Data) -> QuotedData when Data :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), QuotedData :: <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>().</pre>
 
       </div>
 
-<p>Performs percent encoding.</p><section role="note" class="admonition warning"><h4 class="admonition-title warning">Warning</h4><p>Use <a href="../../../../lib/stdlib-7.2/doc/html/uri_string.html#quote/1"><code class="inline">uri_string:quote/1</code></a> instead</p></section>
+<p>Performs percent encoding.</p><section role="note" class="admonition warning"><h4 class="admonition-title warning">Warning</h4><p>Use <a href="../../../../lib/stdlib-7.2.1/doc/html/uri_string.html#quote/1"><code class="inline">uri_string:quote/1</code></a> instead</p></section>
   </section>
 </section>
 
@@ -244,7 +244,7 @@ definition in RFC 3986, for example, &quot;<a href="http://www.erlang.org/%22">h
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

@@ -84,7 +84,7 @@ sasl
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/sasl/src/systools.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/sasl/src/systools.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -95,7 +95,7 @@ sasl
     <section id="moduledoc">
 <p>A Set of Release Handling Tools</p><p>This module contains functions to generate boot scripts (<code class="inline">.boot</code>, <code class="inline">.script</code>), a
 release upgrade file (<code class="inline">relup</code>), and release packages.</p><h2 id="module-see-also" class="section-heading"><a href="#module-see-also" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">See Also</span></h2><p><a href="../../../../lib/kernel-10.5/doc/html/app.html"><code class="inline">app(4)</code></a>, <a href="appup.html"><code class="inline">appup(4)</code></a>,
-<a href="../../../../erts-16.2/doc/html/erl_cmd.html"><code class="inline">erl(1)</code></a>, <a href="rel.html"><code class="inline">rel(4)</code></a>, <a href="release_handler.html"><code class="inline">release_handler</code></a>,
+<a href="../../../../erts-16.2.1/doc/html/erl_cmd.html"><code class="inline">erl(1)</code></a>, <a href="rel.html"><code class="inline">rel(4)</code></a>, <a href="release_handler.html"><code class="inline">release_handler</code></a>,
 <a href="relup.html"><code class="inline">relup(4)</code></a>, <a href="script.html"><code class="inline">script(4)</code></a></p>
     </section>
 
@@ -210,7 +210,7 @@ term, which is stored in the <code class="inline">File.boot</code> file.</p></di
       <h1 class="signature" translate="no">make_relup(Name, UpFrom, DownTo)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/sasl/src/systools.erl#L352" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/sasl/src/systools.erl#L352" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -223,17 +223,17 @@ term, which is stored in the <code class="inline">File.boot</code> file.</p></di
 
           <pre translate="no"><span class="attribute">-spec</span> make_relup(Name, UpFrom, DownTo) -> Result
                     when
-                        Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                        Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                         UpFrom :: [Name | {Name, Descr}],
                         DownTo :: [Name | {Name, Descr}],
-                        Descr :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
+                        Descr :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
                         Result ::
                             ok | error |
-                            {ok, Relup :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Module, Warnings} |
+                            {ok, Relup :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Module, Warnings} |
                             {error, Module, Error},
-                        Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                        Warnings :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                        Error :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                        Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                        Warnings :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                        Error :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -250,7 +250,7 @@ term, which is stored in the <code class="inline">File.boot</code> file.</p></di
       <h1 class="signature" translate="no">make_relup(Name, UpFrom, DownTo, [Opt])</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/sasl/src/systools.erl#L435" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/sasl/src/systools.erl#L435" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -263,23 +263,23 @@ term, which is stored in the <code class="inline">File.boot</code> file.</p></di
 
           <pre translate="no"><span class="attribute">-spec</span> make_relup(Name, UpFrom, DownTo, [Opt]) -> Result
                     when
-                        Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                        Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                         UpFrom :: [Name | {Name, Descr}],
                         DownTo :: [Name | {Name, Descr}],
-                        Descr :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
+                        Descr :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
                         Opt ::
                             {path, [Dir]} |
                             restart_emulator | silent | noexec |
                             {outdir, Dir} |
                             warnings_as_errors,
-                        Dir :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                        Dir :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                         Result ::
                             ok | error |
-                            {ok, Relup :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Module, Warnings} |
+                            {ok, Relup :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Module, Warnings} |
                             {error, Module, Error},
-                        Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                        Warnings :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                        Error :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                        Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                        Warnings :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                        Error :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -324,7 +324,7 @@ calling <code class="inline">Module:format_warning(Warnings)</code> or <code cla
       <h1 class="signature" translate="no">make_script(Name)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/sasl/src/systools.erl#L71" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/sasl/src/systools.erl#L71" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -337,11 +337,11 @@ calling <code class="inline">Module:format_warning(Warnings)</code> or <code cla
 
           <pre translate="no"><span class="attribute">-spec</span> make_script(Name) -> Result
                      when
-                         Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                         Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                          Result :: ok | error | {ok, Module, Warnings} | {error, Module, Error},
-                         Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                         Warnings :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                         Error :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                         Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                         Warnings :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                         Error :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -358,7 +358,7 @@ calling <code class="inline">Module:format_warning(Warnings)</code> or <code cla
       <h1 class="signature" translate="no">make_script(Name, [Opt])</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/sasl/src/systools.erl#L180" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/sasl/src/systools.erl#L180" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -371,7 +371,7 @@ calling <code class="inline">Module:format_warning(Warnings)</code> or <code cla
 
           <pre translate="no"><span class="attribute">-spec</span> make_script(Name, [Opt]) -> Result
                      when
-                         Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                         Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                          Opt ::
                              src_tests |
                              {path, [Dir]} |
@@ -383,15 +383,15 @@ calling <code class="inline">Module:format_warning(Warnings)</code> or <code cla
                              {outdir, Dir} |
                              no_dot_erlang | no_warn_sasl | warnings_as_errors |
                              {script_name, Name},
-                         Dir :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                         Dir :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                          Var :: {VarName, Prefix},
-                         VarName :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-                         Prefix :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-                         App :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
+                         VarName :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+                         Prefix :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+                         App :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
                          Result :: ok | error | {ok, Module, Warnings} | {error, Module, Error},
-                         Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                         Warnings :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                         Error :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                         Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                         Warnings :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                         Error :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -457,7 +457,7 @@ file during boot is <em>not</em> included.</p>
       <h1 class="signature" translate="no">make_tar(Name)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/sasl/src/systools.erl#L196" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/sasl/src/systools.erl#L196" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -470,11 +470,11 @@ file during boot is <em>not</em> included.</p>
 
           <pre translate="no"><span class="attribute">-spec</span> make_tar(Name) -> Result
                   when
-                      Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                      Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                       Result ::
                           ok | error |
-                          {ok, Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Warnings :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} |
-                          {error, Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Error :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+                          {ok, Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Warnings :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} |
+                          {error, Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Error :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -491,7 +491,7 @@ file during boot is <em>not</em> included.</p>
       <h1 class="signature" translate="no">make_tar(Name, Opts)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/sasl/src/systools.erl#L298" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/sasl/src/systools.erl#L298" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -504,7 +504,7 @@ file during boot is <em>not</em> included.</p>
 
           <pre translate="no"><span class="attribute">-spec</span> make_tar(Name, Opts) -> Result
                   when
-                      Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                      Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                       Opts :: [Opt],
                       Opt ::
                           {dirs, [IncDir]} |
@@ -519,18 +519,18 @@ file during boot is <em>not</em> included.</p>
                           no_warn_sasl | warnings_as_errors |
                           {extra_files, ExtraFiles},
                       Dir :: <a href="../../../../lib/kernel-10.5/doc/html/file.html#t:filename_all/0">file:filename_all</a>(),
-                      IncDir :: src | include | <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
+                      IncDir :: src | include | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
                       Var :: {VarName, PreFix},
-                      VarName :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-                      PreFix :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                      VarName :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+                      PreFix :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                       VarTar :: include | ownfile | omit,
-                      App :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
+                      App :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
                       Result ::
                           ok | error |
-                          {ok, Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Warnings :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} |
-                          {error, Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Error :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()},
+                          {ok, Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Warnings :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} |
+                          {error, Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Error :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()},
                       ExtraFiles :: [{<a href="../../../../lib/kernel-10.5/doc/html/file.html#t:filename_all/0">file:filename_all</a>(), NameInArchive}],
-                      NameInArchive :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+                      NameInArchive :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -584,7 +584,7 @@ described for <a href="#make_script/1"><code class="inline">make_script</code></
       <h1 class="signature" translate="no">script2boot(File)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/sasl/src/systools.erl#L317" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/sasl/src/systools.erl#L317" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -595,7 +595,7 @@ described for <a href="#make_script/1"><code class="inline">make_script</code></
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> script2boot(File) -> ok | error when File :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> script2boot(File) -> ok | error when File :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -631,7 +631,7 @@ transformed to the binary form.</p>
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

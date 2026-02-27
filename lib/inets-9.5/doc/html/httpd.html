@@ -84,7 +84,7 @@ inets
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L24" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L24" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -95,7 +95,7 @@ inets
     <section id="moduledoc">
 <p>HTTP server API</p><p>An implementation of an HTTP 1.1 compliant web server, as defined in
 <a href="http://www.ietf.org/rfc/rfc2616.txt">RFC 2616</a>. Provides web server start
-options, administrative functions, and an Erlang callback API.</p><h2 id="module-data-types" class="section-heading"><a href="#module-data-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Data types</span></h2><p>Type definitions that are used more than once in this module:</p><p><code class="inline">boolean() = true | false</code></p><p><a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a> = list of ASCII characters</p><p><code class="inline">path() = string()</code> representing a file or a directory path</p><p><code class="inline">ip_address() = {N1,N2,N3,N4} % IPv4 | {K1,K2,K3,K4,K5,K6,K7,K8} % IPv6</code></p><p><code class="inline">hostname() = string()</code> representing a host, for example, &quot;foo.bar.com&quot;</p><p><code class="inline">property() = atom()</code></p><h2 id="module-http-server-service-start-stop" class="section-heading"><a href="#module-http-server-service-start-stop" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">HTTP server service start &amp; stop</span></h2><p>A web server can be configured to start when starting the <code class="inline">Inets</code> application,
+options, administrative functions, and an Erlang callback API.</p><h2 id="module-data-types" class="section-heading"><a href="#module-data-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Data types</span></h2><p>Type definitions that are used more than once in this module:</p><p><code class="inline">boolean() = true | false</code></p><p><a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a> = list of ASCII characters</p><p><code class="inline">path() = string()</code> representing a file or a directory path</p><p><code class="inline">ip_address() = {N1,N2,N3,N4} % IPv4 | {K1,K2,K3,K4,K5,K6,K7,K8} % IPv6</code></p><p><code class="inline">hostname() = string()</code> representing a host, for example, &quot;foo.bar.com&quot;</p><p><code class="inline">property() = atom()</code></p><h2 id="module-http-server-service-start-stop" class="section-heading"><a href="#module-http-server-service-start-stop" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">HTTP server service start &amp; stop</span></h2><p>A web server can be configured to start when starting the <code class="inline">Inets</code> application,
 or dynamically in runtime by calling the <code class="inline">Inets</code> application API
 <code class="inline">inets:start(httpd, ServiceConfig)</code> or <code class="inline">inets:start(httpd, ServiceConfig, How)</code>,
 see <a href="inets.html"><code class="inline">inets</code></a>. The configuration options, also called properties, are as
@@ -117,7 +117,7 @@ useful in a virtualized environment, where there can be more that one server
 that has the same bind_address and port. If this property is not explicitly
 set, it is assumed that the <a href="httpd.html#prop_bind_address"><code class="inline">bind_address</code></a> and
 <a href="httpd.html#prop_port"><code class="inline">port</code></a> uniquely identifies the HTTP server.</p></li><li><p><a href="" id="prop_socket_type"></a> <strong><code class="inline">{socket_type, ip_comm | {ip_comm, Config::proplist()} | {ssl, Config::proplist()}}</code></strong><br/>For <code class="inline">ip_comm</code> configuration options, see <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#listen/2"><code class="inline">gen_tcp:listen/2</code></a>, some options that
-are used internally by httpd cannot be set.</p><p>For <code class="inline">SSL</code> configuration options, see <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#listen/2"><code class="inline">ssl:listen/2</code></a>.</p><p>Default is <code class="inline">ip_comm</code>.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>OTP-25 deprecates the communication properties
+are used internally by httpd cannot be set.</p><p>For <code class="inline">SSL</code> configuration options, see <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#listen/2"><code class="inline">ssl:listen/2</code></a>.</p><p>Default is <code class="inline">ip_comm</code>.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>OTP-25 deprecates the communication properties
 <code class="inline">{socket_type, ip_comm | {ip_comm, Config::proplist()} | {essl, Config::proplist()}}</code>
 replacing it by
 <code class="inline">{socket_type, ip_comm | {ip_comm, Config::proplist()} | {ssl, Config::proplist()}}</code>.</p></section></li><li><p><a href="" id="prop_ipfamily"></a> <strong><code class="inline">{ipfamily, inet | inet6}</code></strong><br/>Default is <code class="inline">inet</code>, legacy option <code class="inline">inet6fb4</code> no longer makes sense and will be
@@ -153,36 +153,36 @@ can look as follows for the different values of server-tokens:</p><ul><li><p><st
 <a href="../../../../lib/kernel-10.5/doc/html/logger.html#t:level/0">level error</a> under the hierarchical logger
 <a href="../../../../lib/kernel-10.5/doc/html/logger.html#t:log_event/0">domain:</a> <code class="inline">[otp, inets, httpd, ServerID, error]</code> The
 built in logger formatting function produces log entries from the error
-reports:</p><pre><code class="makeup c" translate="no"><span class="err">#</span><span class="p" data-group-id="0747556092-1">{</span><span class="n">server_name</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">string</span><span class="p" data-group-id="0747556092-2">(</span><span class="p" data-group-id="0747556092-2">)</span><span class="w">
+reports:</p><pre><code class="makeup c" translate="no"><span class="err">#</span><span class="p" data-group-id="5283795611-1">{</span><span class="n">server_name</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">string</span><span class="p" data-group-id="5283795611-2">(</span><span class="p" data-group-id="5283795611-2">)</span><span class="w">
   </span><span class="n">protocol</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="n">internal</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="err">&#39;</span><span class="no">TCP</span><span class="err">&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="err">&#39;</span><span class="no">TLS</span><span class="err">&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="err">&#39;</span><span class="no">HTTP</span><span class="err">&#39;</span><span class="p">,</span><span class="w">
   </span><span class="n">transport</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="s">&quot;TCP&quot;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s">&quot;TLS&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">%</span><span class="o">%</span><span class="w"> </span><span class="no">Present</span><span class="w"> </span><span class="n">when</span><span class="w"> </span><span class="n">protocol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">&#39;</span><span class="no">HTTP</span><span class="err">&#39;</span><span class="w">
-  </span><span class="n">uri</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">string</span><span class="p" data-group-id="0747556092-3">(</span><span class="p" data-group-id="0747556092-3">)</span><span class="p">,</span><span class="w"> </span><span class="o">%</span><span class="o">%</span><span class="w"> </span><span class="no">Present</span><span class="w"> </span><span class="n">when</span><span class="w"> </span><span class="n">protocol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">&#39;</span><span class="no">HTTP</span><span class="err">&#39;</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="no">URI</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">valid</span><span class="w">
-  </span><span class="n">peer</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inet</span><span class="o">:</span><span class="nf">peername</span><span class="p" data-group-id="0747556092-4">(</span><span class="p" data-group-id="0747556092-4">)</span><span class="p">,</span><span class="w">
-  </span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inet</span><span class="o">:</span><span class="nf">hostname</span><span class="p" data-group-id="0747556092-5">(</span><span class="p" data-group-id="0747556092-5">)</span><span class="p">,</span><span class="w">
-  </span><span class="n">reason</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">term</span><span class="p" data-group-id="0747556092-6">(</span><span class="p" data-group-id="0747556092-6">)</span><span class="w">
-</span><span class="p" data-group-id="0747556092-1">}</span></code></pre><p>An example of a log entry with only default settings of logger</p><pre><code class="text">=ERROR REPORT==== 9-Oct-2019::09:33:27.350235 ===
+  </span><span class="n">uri</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">string</span><span class="p" data-group-id="5283795611-3">(</span><span class="p" data-group-id="5283795611-3">)</span><span class="p">,</span><span class="w"> </span><span class="o">%</span><span class="o">%</span><span class="w"> </span><span class="no">Present</span><span class="w"> </span><span class="n">when</span><span class="w"> </span><span class="n">protocol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="err">&#39;</span><span class="no">HTTP</span><span class="err">&#39;</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="no">URI</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">valid</span><span class="w">
+  </span><span class="n">peer</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inet</span><span class="o">:</span><span class="nf">peername</span><span class="p" data-group-id="5283795611-4">(</span><span class="p" data-group-id="5283795611-4">)</span><span class="p">,</span><span class="w">
+  </span><span class="n">host</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inet</span><span class="o">:</span><span class="nf">hostname</span><span class="p" data-group-id="5283795611-5">(</span><span class="p" data-group-id="5283795611-5">)</span><span class="p">,</span><span class="w">
+  </span><span class="n">reason</span><span class="w"> </span><span class="o">=</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">term</span><span class="p" data-group-id="5283795611-6">(</span><span class="p" data-group-id="5283795611-6">)</span><span class="w">
+</span><span class="p" data-group-id="5283795611-1">}</span></code></pre><p>An example of a log entry with only default settings of logger</p><pre><code class="text">=ERROR REPORT==== 9-Oct-2019::09:33:27.350235 ===
    Server: My Server
  Protocol: HTTP
 Transport: TLS
       URI: /not_there
      Host: 127.0.1.1:80
      Peer: 127.0.0.1:45253
-   Reason: [{statuscode,404},{description,&quot;Object Not Found&quot;}]</code></pre><p>Using this option makes mod_log and mod_disk_log error logs redundant.</p><p>Add the filter</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="8145976992-1">{</span><span class="k">fun</span><span class="w"> </span><span class="nc">logger_filters</span><span class="p">:</span><span class="ss">domain</span><span class="p">/</span><span class="mi">2</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="8145976992-2">{</span><span class="ss">log</span><span class="p">,</span><span class="ss">equal</span><span class="p">,</span><span class="p" data-group-id="8145976992-3">[</span><span class="ss">otp</span><span class="p">,</span><span class="ss">inets</span><span class="p">,</span><span class="w"> </span><span class="ss">httpd</span><span class="p">,</span><span class="w"> </span><span class="n">ServerID</span><span class="p">,</span><span class="w"> </span><span class="ss">error</span><span class="p" data-group-id="8145976992-3">]</span><span class="p" data-group-id="8145976992-2">}</span></code></pre><p>to appropriate logger handler to handle the events. For example to write the
+   Reason: [{statuscode,404},{description,&quot;Object Not Found&quot;}]</code></pre><p>Using this option makes mod_log and mod_disk_log error logs redundant.</p><p>Add the filter</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="2391461663-1">{</span><span class="k">fun</span><span class="w"> </span><span class="nc">logger_filters</span><span class="p">:</span><span class="ss">domain</span><span class="p">/</span><span class="mi">2</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="2391461663-2">{</span><span class="ss">log</span><span class="p">,</span><span class="ss">equal</span><span class="p">,</span><span class="p" data-group-id="2391461663-3">[</span><span class="ss">otp</span><span class="p">,</span><span class="ss">inets</span><span class="p">,</span><span class="w"> </span><span class="ss">httpd</span><span class="p">,</span><span class="w"> </span><span class="n">ServerID</span><span class="p">,</span><span class="w"> </span><span class="ss">error</span><span class="p" data-group-id="2391461663-3">]</span><span class="p" data-group-id="2391461663-2">}</span></code></pre><p>to appropriate logger handler to handle the events. For example to write the
 error log from an httpd server with a <code class="inline">ServerID</code> of <code class="inline">my_server</code> to a file
-you can use the following sys.config:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="2246338435-1">[</span><span class="p" data-group-id="2246338435-2">{</span><span class="ss">kernel</span><span class="p">,</span><span class="w">
- </span><span class="p" data-group-id="2246338435-3">[</span><span class="p" data-group-id="2246338435-4">{</span><span class="ss">logger</span><span class="p">,</span><span class="w">
-  </span><span class="p" data-group-id="2246338435-5">[</span><span class="p" data-group-id="2246338435-6">{</span><span class="ss">handler</span><span class="p">,</span><span class="w"> </span><span class="ss">http_error_test</span><span class="p">,</span><span class="w"> </span><span class="ss">logger_std_h</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="2246338435-7">#{</span><span class="ss">config</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="2246338435-8">#{</span><span class="w"> </span><span class="ss">file</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;log/http_error.log&quot;</span><span class="w"> </span><span class="p" data-group-id="2246338435-8">}</span><span class="p">,</span><span class="w">
-      </span><span class="ss">filters</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="2246338435-9">[</span><span class="p" data-group-id="2246338435-10">{</span><span class="ss">inets_httpd</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2246338435-11">{</span><span class="k">fun</span><span class="w"> </span><span class="nc">logger_filters</span><span class="p">:</span><span class="ss">domain</span><span class="p">/</span><span class="mi">2</span><span class="p">,</span><span class="w">
-                                 </span><span class="p" data-group-id="2246338435-12">{</span><span class="ss">log</span><span class="p">,</span><span class="w"> </span><span class="ss">equal</span><span class="p">,</span><span class="w">
-                                  </span><span class="p" data-group-id="2246338435-13">[</span><span class="ss">otp</span><span class="p">,</span><span class="w"> </span><span class="ss">inets</span><span class="p">,</span><span class="w"> </span><span class="ss">httpd</span><span class="p">,</span><span class="w"> </span><span class="ss">my_server</span><span class="p">,</span><span class="w"> </span><span class="ss">error</span><span class="p" data-group-id="2246338435-13">]</span><span class="w">
-                                 </span><span class="p" data-group-id="2246338435-12">}</span><span class="p" data-group-id="2246338435-11">}</span><span class="p" data-group-id="2246338435-10">}</span><span class="p" data-group-id="2246338435-9">]</span><span class="p">,</span><span class="w">
-      </span><span class="ss">filter_default</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">stop</span><span class="w"> </span><span class="p" data-group-id="2246338435-7">}</span><span class="p" data-group-id="2246338435-6">}</span><span class="p" data-group-id="2246338435-5">]</span><span class="p" data-group-id="2246338435-4">}</span><span class="p" data-group-id="2246338435-3">]</span><span class="p" data-group-id="2246338435-2">}</span><span class="p" data-group-id="2246338435-1">]</span><span class="p">.</span></code></pre><p>or if you want to add it to the default logger via an API:</p><pre><code class="makeup erlang" translate="no"><span class="nc">logger</span><span class="p">:</span><span class="nf">add_handler_filter</span><span class="p" data-group-id="1153541487-1">(</span><span class="ss">default</span><span class="p">,</span><span class="w">
+you can use the following sys.config:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="2227674585-1">[</span><span class="p" data-group-id="2227674585-2">{</span><span class="ss">kernel</span><span class="p">,</span><span class="w">
+ </span><span class="p" data-group-id="2227674585-3">[</span><span class="p" data-group-id="2227674585-4">{</span><span class="ss">logger</span><span class="p">,</span><span class="w">
+  </span><span class="p" data-group-id="2227674585-5">[</span><span class="p" data-group-id="2227674585-6">{</span><span class="ss">handler</span><span class="p">,</span><span class="w"> </span><span class="ss">http_error_test</span><span class="p">,</span><span class="w"> </span><span class="ss">logger_std_h</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="2227674585-7">#{</span><span class="ss">config</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="2227674585-8">#{</span><span class="w"> </span><span class="ss">file</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="s">&quot;log/http_error.log&quot;</span><span class="w"> </span><span class="p" data-group-id="2227674585-8">}</span><span class="p">,</span><span class="w">
+      </span><span class="ss">filters</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p" data-group-id="2227674585-9">[</span><span class="p" data-group-id="2227674585-10">{</span><span class="ss">inets_httpd</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2227674585-11">{</span><span class="k">fun</span><span class="w"> </span><span class="nc">logger_filters</span><span class="p">:</span><span class="ss">domain</span><span class="p">/</span><span class="mi">2</span><span class="p">,</span><span class="w">
+                                 </span><span class="p" data-group-id="2227674585-12">{</span><span class="ss">log</span><span class="p">,</span><span class="w"> </span><span class="ss">equal</span><span class="p">,</span><span class="w">
+                                  </span><span class="p" data-group-id="2227674585-13">[</span><span class="ss">otp</span><span class="p">,</span><span class="w"> </span><span class="ss">inets</span><span class="p">,</span><span class="w"> </span><span class="ss">httpd</span><span class="p">,</span><span class="w"> </span><span class="ss">my_server</span><span class="p">,</span><span class="w"> </span><span class="ss">error</span><span class="p" data-group-id="2227674585-13">]</span><span class="w">
+                                 </span><span class="p" data-group-id="2227674585-12">}</span><span class="p" data-group-id="2227674585-11">}</span><span class="p" data-group-id="2227674585-10">}</span><span class="p" data-group-id="2227674585-9">]</span><span class="p">,</span><span class="w">
+      </span><span class="ss">filter_default</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">stop</span><span class="w"> </span><span class="p" data-group-id="2227674585-7">}</span><span class="p" data-group-id="2227674585-6">}</span><span class="p" data-group-id="2227674585-5">]</span><span class="p" data-group-id="2227674585-4">}</span><span class="p" data-group-id="2227674585-3">]</span><span class="p" data-group-id="2227674585-2">}</span><span class="p" data-group-id="2227674585-1">]</span><span class="p">.</span></code></pre><p>or if you want to add it to the default logger via an API:</p><pre><code class="makeup erlang" translate="no"><span class="nc">logger</span><span class="p">:</span><span class="nf">add_handler_filter</span><span class="p" data-group-id="3752367563-1">(</span><span class="ss">default</span><span class="p">,</span><span class="w">
                           </span><span class="ss">inets_httpd</span><span class="p">,</span><span class="w">
-                          </span><span class="p" data-group-id="1153541487-2">{</span><span class="k">fun</span><span class="w"> </span><span class="nc">logger_filters</span><span class="p">:</span><span class="ss">domain</span><span class="p">/</span><span class="mi">2</span><span class="p">,</span><span class="w">
-                           </span><span class="p" data-group-id="1153541487-3">{</span><span class="ss">log</span><span class="p">,</span><span class="w"> </span><span class="ss">equal</span><span class="p">,</span><span class="w">
-                            </span><span class="p" data-group-id="1153541487-4">[</span><span class="ss">otp</span><span class="p">,</span><span class="w"> </span><span class="ss">inets</span><span class="p">,</span><span class="w"> </span><span class="ss">httpd</span><span class="p">,</span><span class="w"> </span><span class="ss">my_server</span><span class="p">,</span><span class="w"> </span><span class="ss">error</span><span class="p" data-group-id="1153541487-4">]</span><span class="p" data-group-id="1153541487-3">}</span><span class="p" data-group-id="1153541487-2">}</span><span class="p" data-group-id="1153541487-1">)</span><span class="p">.</span></code></pre></li></ul></li><li><p><a href="" id="prop_log_format"></a> <strong><code class="inline">{log_format, common | combined}</code></strong><br/>Defines if access logs are to be written according to the <code class="inline">common</code> log format
+                          </span><span class="p" data-group-id="3752367563-2">{</span><span class="k">fun</span><span class="w"> </span><span class="nc">logger_filters</span><span class="p">:</span><span class="ss">domain</span><span class="p">/</span><span class="mi">2</span><span class="p">,</span><span class="w">
+                           </span><span class="p" data-group-id="3752367563-3">{</span><span class="ss">log</span><span class="p">,</span><span class="w"> </span><span class="ss">equal</span><span class="p">,</span><span class="w">
+                            </span><span class="p" data-group-id="3752367563-4">[</span><span class="ss">otp</span><span class="p">,</span><span class="w"> </span><span class="ss">inets</span><span class="p">,</span><span class="w"> </span><span class="ss">httpd</span><span class="p">,</span><span class="w"> </span><span class="ss">my_server</span><span class="p">,</span><span class="w"> </span><span class="ss">error</span><span class="p" data-group-id="3752367563-4">]</span><span class="p" data-group-id="3752367563-3">}</span><span class="p" data-group-id="3752367563-2">}</span><span class="p" data-group-id="3752367563-1">)</span><span class="p">.</span></code></pre></li></ul></li><li><p><a href="" id="prop_log_format"></a> <strong><code class="inline">{log_format, common | combined}</code></strong><br/>Defines if access logs are to be written according to the <code class="inline">common</code> log format
 or the extended common log format. The <code class="inline">common</code> format is one line looking
 like this: <code class="inline">remotehost rfc931 authuser [date] &quot;request&quot; status bytes</code>.</p><p>Here:</p><ul><li><p><strong><code class="inline">remotehost</code></strong> - Remote.</p></li><li><p><strong><code class="inline">rfc931</code></strong> - The remote username of the client
 (<a href="http://www.ietf.org/rfc/rfc931.txt">RFC 931</a>).</p></li><li><p><strong><code class="inline">authuser</code></strong> - The username used for authentication.</p></li><li><p><strong><code class="inline">[date]</code></strong> - Date and time of the request
@@ -192,18 +192,18 @@ like this: <code class="inline">remotehost rfc931 authuser [date] &quot;request&
 <code class="inline">remotehost rfc931 authuser [date] &quot;request&quot; status bytes &quot;referer&quot; &quot;user_agent&quot;</code></p><p>In addition to the earlier:</p><ul><li><p><strong><code class="inline">&quot;referer&quot;</code></strong> - The URL the client was on before requesting the URL (if it
 could not be determined, a minus sign is placed in this field).</p></li><li><p><strong><code class="inline">&quot;user_agent&quot;</code></strong> - The software the client claims to be using (if it could
 not be determined, a minus sign is placed in this field).</p></li></ul><p>This affects the access logs written by <code class="inline">mod_log</code> and <code class="inline">mod_disk_log</code>.</p></li><li><p><a href="" id="prop_elog_format"></a> <strong><code class="inline">{error_log_format, pretty | compact}</code></strong><br/>Default is <code class="inline">pretty</code>. If the error log is meant to be read directly by a human,
-<code class="inline">pretty</code> is the best option.</p><p><code class="inline">pretty</code> has a format corresponding to:</p><pre><code class="makeup erlang" translate="no"><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="2170693519-1">(</span><span class="s">&quot;[</span><span class="si">~s</span><span class="s">] </span><span class="si">~s</span><span class="s">, reason: </span><span class="si">~n</span><span class="s"> </span><span class="si">~p</span><span class="s"> </span><span class="si">~n</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2170693519-2">[</span><span class="n">Date</span><span class="p">,</span><span class="w"> </span><span class="n">Msg</span><span class="p">,</span><span class="w"> </span><span class="n">Reason</span><span class="p" data-group-id="2170693519-2">]</span><span class="p" data-group-id="2170693519-1">)</span><span class="p">.</span></code></pre><p><code class="inline">compact</code> has a format corresponding to:</p><pre><code class="makeup erlang" translate="no"><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="1508373541-1">(</span><span class="s">&quot;[</span><span class="si">~s</span><span class="s">] </span><span class="si">~s</span><span class="s">, reason: </span><span class="si">~w</span><span class="s"> </span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1508373541-2">[</span><span class="n">Date</span><span class="p">,</span><span class="w"> </span><span class="n">Msg</span><span class="p">,</span><span class="w"> </span><span class="n">Reason</span><span class="p" data-group-id="1508373541-2">]</span><span class="p" data-group-id="1508373541-1">)</span><span class="p">.</span></code></pre><p>This affects the error logs written by <code class="inline">mod_log</code> and <code class="inline">mod_disk_log</code>.</p></li></ul><p><a href="" id="props_alias"></a></p><h3 id="module-url-aliasing-properties-requires-mod_alias" class="section-heading"><a href="#module-url-aliasing-properties-requires-mod_alias" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">URL Aliasing Properties - Requires mod_alias</span></h3><ul><li><p><a href="" id="prop_alias"></a> <strong><code class="inline">{alias, {Alias, RealName}}</code></strong><br/><code class="inline">Alias = string()</code> and <code class="inline">RealName = string()</code>. <code class="inline">alias</code> allows documents to be
+<code class="inline">pretty</code> is the best option.</p><p><code class="inline">pretty</code> has a format corresponding to:</p><pre><code class="makeup erlang" translate="no"><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="3979276215-1">(</span><span class="s">&quot;[</span><span class="si">~s</span><span class="s">] </span><span class="si">~s</span><span class="s">, reason: </span><span class="si">~n</span><span class="s"> </span><span class="si">~p</span><span class="s"> </span><span class="si">~n</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3979276215-2">[</span><span class="n">Date</span><span class="p">,</span><span class="w"> </span><span class="n">Msg</span><span class="p">,</span><span class="w"> </span><span class="n">Reason</span><span class="p" data-group-id="3979276215-2">]</span><span class="p" data-group-id="3979276215-1">)</span><span class="p">.</span></code></pre><p><code class="inline">compact</code> has a format corresponding to:</p><pre><code class="makeup erlang" translate="no"><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="2063941879-1">(</span><span class="s">&quot;[</span><span class="si">~s</span><span class="s">] </span><span class="si">~s</span><span class="s">, reason: </span><span class="si">~w</span><span class="s"> </span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2063941879-2">[</span><span class="n">Date</span><span class="p">,</span><span class="w"> </span><span class="n">Msg</span><span class="p">,</span><span class="w"> </span><span class="n">Reason</span><span class="p" data-group-id="2063941879-2">]</span><span class="p" data-group-id="2063941879-1">)</span><span class="p">.</span></code></pre><p>This affects the error logs written by <code class="inline">mod_log</code> and <code class="inline">mod_disk_log</code>.</p></li></ul><p><a href="" id="props_alias"></a></p><h3 id="module-url-aliasing-properties-requires-mod_alias" class="section-heading"><a href="#module-url-aliasing-properties-requires-mod_alias" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">URL Aliasing Properties - Requires mod_alias</span></h3><ul><li><p><a href="" id="prop_alias"></a> <strong><code class="inline">{alias, {Alias, RealName}}</code></strong><br/><code class="inline">Alias = string()</code> and <code class="inline">RealName = string()</code>. <code class="inline">alias</code> allows documents to be
 stored in the local file system instead of the <code class="inline">document_root</code> location. URLs
 with a path beginning with url-path is mapped to local files beginning with
-directory-filename, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="5081979590-1">{</span><span class="ss">alias</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5081979590-2">{</span><span class="s">&quot;/image&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/ftp/pub/image&quot;</span><span class="p" data-group-id="5081979590-2">}</span><span class="p" data-group-id="5081979590-1">}</span></code></pre><p>Access to <a href="http://your.server.org/image/foo.gif">http://your.server.org/image/foo.gif</a> would refer to the file
+directory-filename, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="3185416398-1">{</span><span class="ss">alias</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3185416398-2">{</span><span class="s">&quot;/image&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/ftp/pub/image&quot;</span><span class="p" data-group-id="3185416398-2">}</span><span class="p" data-group-id="3185416398-1">}</span></code></pre><p>Access to <a href="http://your.server.org/image/foo.gif">http://your.server.org/image/foo.gif</a> would refer to the file
 /ftp/pub/image/foo.gif.</p></li><li><p><a href="" id="prop_re_write"></a> <strong><code class="inline">{re_write, {Re, Replacement}}</code></strong><br/><code class="inline">Re = string()</code> and <code class="inline">Replacement = string()</code>. <code class="inline">re_write</code> allows documents to
 be stored in the local file system instead of the <code class="inline">document_root</code> location.
-URLs are rewritten by <a href="../../../../lib/stdlib-7.2/doc/html/re.html#replace/3"><code class="inline">re:replace/3</code></a> to produce a path in the local
-file-system, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="8199857862-1">{</span><span class="ss">re_write</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8199857862-2">{</span><span class="s">&quot;^/[~]([^/]+)(.*)$&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/home/\\1/public\\2&quot;</span><span class="p" data-group-id="8199857862-2">}</span><span class="p" data-group-id="8199857862-1">}</span></code></pre><p>Access to <a href="http://your.server.org/~bob/foo.gif">http://your.server.org/~bob/foo.gif</a> would refer to the file
+URLs are rewritten by <a href="../../../../lib/stdlib-7.2.1/doc/html/re.html#replace/3"><code class="inline">re:replace/3</code></a> to produce a path in the local
+file-system, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="2555173136-1">{</span><span class="ss">re_write</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2555173136-2">{</span><span class="s">&quot;^/[~]([^/]+)(.*)$&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/home/\\1/public\\2&quot;</span><span class="p" data-group-id="2555173136-2">}</span><span class="p" data-group-id="2555173136-1">}</span></code></pre><p>Access to <a href="http://your.server.org/~bob/foo.gif">http://your.server.org/~bob/foo.gif</a> would refer to the file
 /home/bob/public/foo.gif.</p></li><li><p><a href="" id="prop_dir_idx"></a> <strong><code class="inline">{directory_index, [string()]}</code></strong><br/><code class="inline">directory_index</code> specifies a list of resources to look for if a client
 requests a directory using a <code class="inline">/</code> at the end of the directory name. <code class="inline">file</code>
 depicts the name of a file in the directory. Several files can be given, in
-which case the server returns the first it finds, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="9486492520-1">{</span><span class="ss">directory_index</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9486492520-2">[</span><span class="s">&quot;index.html&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;welcome.html&quot;</span><span class="p" data-group-id="9486492520-2">]</span><span class="p" data-group-id="9486492520-1">}</span></code></pre><p>Access to <a href="http://your.server.org/docs/">http://your.server.org/docs/</a> would return
+which case the server returns the first it finds, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="4645783126-1">{</span><span class="ss">directory_index</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4645783126-2">[</span><span class="s">&quot;index.html&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;welcome.html&quot;</span><span class="p" data-group-id="4645783126-2">]</span><span class="p" data-group-id="4645783126-1">}</span></code></pre><p>Access to <a href="http://your.server.org/docs/">http://your.server.org/docs/</a> would return
 <a href="http://your.server.org/docs/index.html">http://your.server.org/docs/index.html</a> or
 <a href="http://your.server.org/docs/welcome.html">http://your.server.org/docs/welcome.html</a> if index.html does not exist.</p></li></ul><p><a href="" id="props_cgi"></a></p><h3 id="module-cgi-properties-requires-mod_cgi" class="section-heading"><a href="#module-cgi-properties-requires-mod_cgi" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">CGI Properties - Requires mod_cgi</span></h3><ul><li><p><a href="" id="prop_script_alias"></a> <strong><code class="inline">{script_alias, {Alias, RealName}}</code></strong><br/><code class="inline">Alias = string()</code> and <code class="inline">RealName = string()</code>. Have the same behavior as
 property <code class="inline">alias</code>, except that they also mark the target directory as
@@ -225,9 +225,9 @@ activating a CGI script whenever a file is requested using a certain HTTP
 method. The method is either GET or POST, as defined in
 <a href="http://www.ietf.org/rfc/rfc1945.txt">RFC 1945</a>. It propagates the URL and
 file path of the requested document using the standard CGI PATH_INFO and
-PATH_TRANSLATED environment variables.</p><p>Example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="6243405145-1">{</span><span class="ss">script</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6243405145-2">{</span><span class="s">&quot;PUT&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/cgi-bin/put&quot;</span><span class="p" data-group-id="6243405145-2">}</span><span class="p" data-group-id="6243405145-1">}</span></code></pre></li></ul><p><a href="" id="props_esi"></a></p><h3 id="module-esi-properties-requires-mod_esi" class="section-heading"><a href="#module-esi-properties-requires-mod_esi" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">ESI Properties - Requires mod_esi</span></h3><ul><li><p><a href="" id="prop_esi_alias"></a> <strong><code class="inline">{erl_script_alias, {URLPath, [AllowedModule]}}</code></strong><br/><code class="inline">URLPath = string()</code> and <code class="inline">AllowedModule = atom()</code>. <code class="inline">erl_script_alias</code> marks
+PATH_TRANSLATED environment variables.</p><p>Example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="8202906988-1">{</span><span class="ss">script</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8202906988-2">{</span><span class="s">&quot;PUT&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/cgi-bin/put&quot;</span><span class="p" data-group-id="8202906988-2">}</span><span class="p" data-group-id="8202906988-1">}</span></code></pre></li></ul><p><a href="" id="props_esi"></a></p><h3 id="module-esi-properties-requires-mod_esi" class="section-heading"><a href="#module-esi-properties-requires-mod_esi" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">ESI Properties - Requires mod_esi</span></h3><ul><li><p><a href="" id="prop_esi_alias"></a> <strong><code class="inline">{erl_script_alias, {URLPath, [AllowedModule]}}</code></strong><br/><code class="inline">URLPath = string()</code> and <code class="inline">AllowedModule = atom()</code>. <code class="inline">erl_script_alias</code> marks
 all URLs matching url-path as erl scheme scripts. A matching URL is mapped
-into a specific module and function, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="8540181631-1">{</span><span class="ss">erl_script_alias</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8540181631-2">{</span><span class="s">&quot;/cgi-bin/example&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8540181631-3">[</span><span class="ss">httpd_example</span><span class="p" data-group-id="8540181631-3">]</span><span class="p" data-group-id="8540181631-2">}</span><span class="p" data-group-id="8540181631-1">}</span></code></pre><p>A request to <a href="http://your.server.org/cgi-bin/example/httpd_example:yahoo">http://your.server.org/cgi-bin/example/httpd_example:yahoo</a> would
+into a specific module and function, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="3588825436-1">{</span><span class="ss">erl_script_alias</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3588825436-2">{</span><span class="s">&quot;/cgi-bin/example&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3588825436-3">[</span><span class="ss">httpd_example</span><span class="p" data-group-id="3588825436-3">]</span><span class="p" data-group-id="3588825436-2">}</span><span class="p" data-group-id="3588825436-1">}</span></code></pre><p>A request to <a href="http://your.server.org/cgi-bin/example/httpd_example:yahoo">http://your.server.org/cgi-bin/example/httpd_example:yahoo</a> would
 refer to httpd_example:yahoo/3 or, if that does not exist,
 httpd_example:yahoo/2 and <a href="http://your.server.org/cgi-bin/example/other:yahoo">http://your.server.org/cgi-bin/example/other:yahoo</a>
 would not be allowed to execute.</p></li><li><p><a href="" id="prop_esi_nocache"></a> <strong><code class="inline">{erl_script_nocache, boolean()}</code></strong><br/>If <code class="inline">erl_script_nocache</code> is set to <code class="inline">true</code>, the server adds HTTP header fields
@@ -259,7 +259,7 @@ requests. If the filename does not begin with a slash (/), it is assumed to be
 relative to the <code class="inline">server_root</code>.</p></li><li><p><a href="" id="prop_tdlog_size"></a> <strong><code class="inline">{transfer_disk_log_size, {MaxBytes, MaxFiles}}</code></strong><br/><code class="inline">MaxBytes = integer()</code> and <code class="inline">MaxFiles = integer()</code>. Defines the properties of
 the <a href="../../../../lib/kernel-10.5/doc/html/disk_log.html"><code class="inline">disk_log</code></a> access log file. This file is of type wrap log and max bytes
 is written to each file and max files is used before the first file is
-truncated and reused.</p></li></ul><p><a href="" id="props_auth"></a></p><h3 id="module-authentication-properties-requires-mod_auth" class="section-heading"><a href="#module-authentication-properties-requires-mod_auth" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Authentication Properties - Requires mod_auth</span></h3><p><a href="" id="prop_dri"></a></p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="8988385875-1">{</span><span class="ss">directory</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8988385875-2">{</span><span class="nf">path</span><span class="p" data-group-id="8988385875-3">(</span><span class="p" data-group-id="8988385875-3">)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8988385875-4">[</span><span class="p" data-group-id="8988385875-5">{</span><span class="nf">property</span><span class="p" data-group-id="8988385875-6">(</span><span class="p" data-group-id="8988385875-6">)</span><span class="p">,</span><span class="w"> </span><span class="nf">term</span><span class="p" data-group-id="8988385875-7">(</span><span class="p" data-group-id="8988385875-7">)</span><span class="p" data-group-id="8988385875-5">}</span><span class="p" data-group-id="8988385875-4">]</span><span class="p" data-group-id="8988385875-2">}</span><span class="p" data-group-id="8988385875-1">}</span></code></pre><p><a href="" id="props_dir"></a></p><p>The properties for directories are as follows:</p><ul><li><p><a href="" id="prop_allow_from"></a> <strong><code class="inline">{allow_from, all | [RegxpHostString]}</code></strong><br/>Defines a set of hosts to be granted access to a given directory, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="4796647493-1">{</span><span class="ss">allow_from</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4796647493-2">[</span><span class="s">&quot;123.34.56.11&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;150.100.23&quot;</span><span class="p" data-group-id="4796647493-2">]</span><span class="p" data-group-id="4796647493-1">}</span></code></pre><p>The host <code class="inline">123.34.56.11</code> and all machines on the <code class="inline">150.100.23</code> subnet are
+truncated and reused.</p></li></ul><p><a href="" id="props_auth"></a></p><h3 id="module-authentication-properties-requires-mod_auth" class="section-heading"><a href="#module-authentication-properties-requires-mod_auth" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Authentication Properties - Requires mod_auth</span></h3><p><a href="" id="prop_dri"></a></p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="9176144279-1">{</span><span class="ss">directory</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9176144279-2">{</span><span class="nf">path</span><span class="p" data-group-id="9176144279-3">(</span><span class="p" data-group-id="9176144279-3">)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9176144279-4">[</span><span class="p" data-group-id="9176144279-5">{</span><span class="nf">property</span><span class="p" data-group-id="9176144279-6">(</span><span class="p" data-group-id="9176144279-6">)</span><span class="p">,</span><span class="w"> </span><span class="nf">term</span><span class="p" data-group-id="9176144279-7">(</span><span class="p" data-group-id="9176144279-7">)</span><span class="p" data-group-id="9176144279-5">}</span><span class="p" data-group-id="9176144279-4">]</span><span class="p" data-group-id="9176144279-2">}</span><span class="p" data-group-id="9176144279-1">}</span></code></pre><p><a href="" id="props_dir"></a></p><p>The properties for directories are as follows:</p><ul><li><p><a href="" id="prop_allow_from"></a> <strong><code class="inline">{allow_from, all | [RegxpHostString]}</code></strong><br/>Defines a set of hosts to be granted access to a given directory, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="3611843353-1">{</span><span class="ss">allow_from</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3611843353-2">[</span><span class="s">&quot;123.34.56.11&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;150.100.23&quot;</span><span class="p" data-group-id="3611843353-2">]</span><span class="p" data-group-id="3611843353-1">}</span></code></pre><p>The host <code class="inline">123.34.56.11</code> and all machines on the <code class="inline">150.100.23</code> subnet are
 allowed access.</p></li><li><p><a href="" id="prop_deny_from"></a> <strong><code class="inline">{deny_from, all | [RegxpHostString]}</code></strong><br/>Defines a set of hosts to be denied access to a given directory, for example:</p><pre><code class="text">{deny_from, [&quot;123.34.56.11&quot;, &quot;150.100.23&quot;]}</code></pre><p>The host <code class="inline">123.34.56.11</code> and all machines on the <code class="inline">150.100.23</code> subnet are not
 allowed access.</p></li><li><p><a href="" id="prop_auth_type"></a> <strong><code class="inline">{auth_type, plain | dets | mnesia}</code></strong><br/>Sets the type of authentication database that is used for the directory. The
 key difference between the different methods is that dynamic data can be saved
@@ -288,7 +288,7 @@ string informs the client about which username and password to use.</p></li><li>
 If the password is set to <code class="inline">&quot;DummyPassword&quot;</code>, the password must be changed before
 any other API calls. To secure the authenticating data, the password must be
 changed after the web server is started. Otherwise it is written in clear text
-in the configuration file.</p></li><li><p><a href="" id="prop_req_user"></a> <strong><code class="inline">{require_user, [string()]}</code></strong><br/>Defines users to grant access to a given directory using a secret password.</p></li><li><p><a href="" id="prop_req_grp"></a> <strong><code class="inline">{require_group, [string()]}</code></strong><br/>Defines users to grant access to a given directory using a secret password.</p></li></ul><p><a href="" id="props_sec"></a></p><h3 id="module-security-properties-requires-mod_security" class="section-heading"><a href="#module-security-properties-requires-mod_security" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Security Properties - Requires mod_security</span></h3><p><a href="" id="prop_sec_dir"></a></p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="5399769917-1">{</span><span class="ss">security_directory</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5399769917-2">{</span><span class="nf">path</span><span class="p" data-group-id="5399769917-3">(</span><span class="p" data-group-id="5399769917-3">)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5399769917-4">[</span><span class="p" data-group-id="5399769917-5">{</span><span class="nf">property</span><span class="p" data-group-id="5399769917-6">(</span><span class="p" data-group-id="5399769917-6">)</span><span class="p">,</span><span class="w"> </span><span class="nf">term</span><span class="p" data-group-id="5399769917-7">(</span><span class="p" data-group-id="5399769917-7">)</span><span class="p" data-group-id="5399769917-5">}</span><span class="p" data-group-id="5399769917-4">]</span><span class="p" data-group-id="5399769917-2">}</span><span class="p" data-group-id="5399769917-1">}</span></code></pre><p><a href="" id="props_sdir"></a></p><p>The properties for the security directories are as follows:</p><ul><li><p><a href="" id="prop_data_file"></a> <strong><code class="inline">{data_file, path()}</code></strong><br/>Name of the security data file. The filename can either be absolute or
+in the configuration file.</p></li><li><p><a href="" id="prop_req_user"></a> <strong><code class="inline">{require_user, [string()]}</code></strong><br/>Defines users to grant access to a given directory using a secret password.</p></li><li><p><a href="" id="prop_req_grp"></a> <strong><code class="inline">{require_group, [string()]}</code></strong><br/>Defines users to grant access to a given directory using a secret password.</p></li></ul><p><a href="" id="props_sec"></a></p><h3 id="module-security-properties-requires-mod_security" class="section-heading"><a href="#module-security-properties-requires-mod_security" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Security Properties - Requires mod_security</span></h3><p><a href="" id="prop_sec_dir"></a></p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="9031378162-1">{</span><span class="ss">security_directory</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9031378162-2">{</span><span class="nf">path</span><span class="p" data-group-id="9031378162-3">(</span><span class="p" data-group-id="9031378162-3">)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9031378162-4">[</span><span class="p" data-group-id="9031378162-5">{</span><span class="nf">property</span><span class="p" data-group-id="9031378162-6">(</span><span class="p" data-group-id="9031378162-6">)</span><span class="p">,</span><span class="w"> </span><span class="nf">term</span><span class="p" data-group-id="9031378162-7">(</span><span class="p" data-group-id="9031378162-7">)</span><span class="p" data-group-id="9031378162-5">}</span><span class="p" data-group-id="9031378162-4">]</span><span class="p" data-group-id="9031378162-2">}</span><span class="p" data-group-id="9031378162-1">}</span></code></pre><p><a href="" id="props_sdir"></a></p><p>The properties for the security directories are as follows:</p><ul><li><p><a href="" id="prop_data_file"></a> <strong><code class="inline">{data_file, path()}</code></strong><br/>Name of the security data file. The filename can either be absolute or
 relative to the <code class="inline">server_root</code>. This file is used to store persistent data for
 module <code class="inline">mod_security</code>.</p></li><li><p><a href="" id="prop_max_retries"></a> <strong><code class="inline">{max_retries, integer()}</code></strong><br/>Specifies the maximum number of attempts to authenticate a user before the
 user is blocked out. If a user successfully authenticates while blocked, the
@@ -299,10 +299,10 @@ the user automatically regains access. Default is <code class="inline">60</code>
 a user authenticates after this time has passed, the previous failed
 authentications are forgotten. Default is <code class="inline">30</code>.</p></li><li><p><a href="" id="prop_auth_timeout"></a> <strong><code class="inline">{auth_timeout, integer()}</code></strong><br/>Specifies the number of seconds a successful user authentication is
 remembered. After this time has passed, the authentication is no longer
-reported. Default is <code class="inline">30</code>.</p></li></ul><h2 id="module-web-server-api-data-types" class="section-heading"><a href="#module-web-server-api-data-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Web server API data types</span></h2><p>The Erlang web server API data types are as follows:</p><pre><code class="makeup erlang" translate="no"><span class="n">ModData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">#</span><span class="ss">mod</span><span class="p" data-group-id="4567662699-1">{</span><span class="p" data-group-id="4567662699-1">}</span><span class="w">
+reported. Default is <code class="inline">30</code>.</p></li></ul><h2 id="module-web-server-api-data-types" class="section-heading"><a href="#module-web-server-api-data-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Web server API data types</span></h2><p>The Erlang web server API data types are as follows:</p><pre><code class="makeup erlang" translate="no"><span class="n">ModData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">#</span><span class="ss">mod</span><span class="p" data-group-id="5955046688-1">{</span><span class="p" data-group-id="5955046688-1">}</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">record</span><span class="p" data-group-id="4567662699-2">(</span><span class="ss">mod</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4567662699-3">{</span><span class="w">
-    </span><span class="ss">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="4567662699-4">[</span><span class="p" data-group-id="4567662699-4">]</span><span class="p">,</span><span class="w">
+</span><span class="p">-</span><span class="na">record</span><span class="p" data-group-id="5955046688-2">(</span><span class="ss">mod</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5955046688-3">{</span><span class="w">
+    </span><span class="ss">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="5955046688-4">[</span><span class="p" data-group-id="5955046688-4">]</span><span class="p">,</span><span class="w">
     </span><span class="ss">socket_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">ip_comm</span><span class="p">,</span><span class="w">
     </span><span class="ss">socket</span><span class="p">,</span><span class="w">
     </span><span class="ss">config_db</span><span class="p">,</span><span class="w">
@@ -311,10 +311,10 @@ reported. Default is <code class="inline">30</code>.</p></li></ul><h2 id="module
     </span><span class="ss">request_uri</span><span class="p">,</span><span class="w">
     </span><span class="ss">http_version</span><span class="p">,</span><span class="w">
     </span><span class="ss">request_line</span><span class="p">,</span><span class="w">
-    </span><span class="ss">parsed_header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="4567662699-5">[</span><span class="p" data-group-id="4567662699-5">]</span><span class="p">,</span><span class="w">
+    </span><span class="ss">parsed_header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="5955046688-5">[</span><span class="p" data-group-id="5955046688-5">]</span><span class="p">,</span><span class="w">
     </span><span class="ss">entity_body</span><span class="p">,</span><span class="w">
     </span><span class="ss">connection</span><span class="w">
-</span><span class="p" data-group-id="4567662699-3">}</span><span class="p" data-group-id="4567662699-2">)</span><span class="p">.</span></code></pre><p>To access the record in your callback-module use:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="3048680987-1">(</span><span class="s">&quot;inets/include/httpd.hrl&quot;</span><span class="p" data-group-id="3048680987-1">)</span><span class="p">.</span></code></pre><p>The fields of record <code class="inline">mod</code> have the following meaning:</p><ul><li><p><strong><code class="inline">data</code></strong> - Type <code class="inline">[{InteractionKey,InteractionValue}]</code> is used to propagate
+</span><span class="p" data-group-id="5955046688-3">}</span><span class="p" data-group-id="5955046688-2">)</span><span class="p">.</span></code></pre><p>To access the record in your callback-module use:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="4679569111-1">(</span><span class="s">&quot;inets/include/httpd.hrl&quot;</span><span class="p" data-group-id="4679569111-1">)</span><span class="p">.</span></code></pre><p>The fields of record <code class="inline">mod</code> have the following meaning:</p><ul><li><p><strong><code class="inline">data</code></strong> - Type <code class="inline">[{InteractionKey,InteractionValue}]</code> is used to propagate
 data between modules. Depicted <code class="inline">interaction_data()</code> in function type
 declarations.</p></li><li><p><strong><code class="inline">socket_type</code></strong> - <code class="inline">socket_type()</code> indicates whether it is an IP socket or an
 <code class="inline">ssl</code> socket.</p></li><li><p><strong><code class="inline">socket</code></strong> - The socket, in format <code class="inline">ip_comm</code> or <code class="inline">ssl</code>, depending on
@@ -338,7 +338,7 @@ case. <code class="inline">httpd</code> ensures that all header field names are 
 <a href="http://www.ietf.org/rfc/rfc2616.txt">RFC 2616</a>, for example, data sent from a
 CGI script using the POST method.</p></li><li><p><strong><code class="inline">connection</code></strong> - <code class="inline">true | false</code>. If set to <code class="inline">true</code>, the connection to the
 client is a persistent connection and is not closed when the request is
-served.</p></li></ul><h3 id="module-see-also" class="section-heading"><a href="#module-see-also" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">See also</span></h3><p><a href="http://www.ietf.org/rfc/rfc2616.txt">RFC 2616</a>, <a href="inets.html"><code class="inline">inets</code></a>, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html"><code class="inline">ssl</code></a></p>
+served.</p></li></ul><h3 id="module-see-also" class="section-heading"><a href="#module-see-also" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">See also</span></h3><p><a href="http://www.ietf.org/rfc/rfc2616.txt">RFC 2616</a>, <a href="inets.html"><code class="inline">inets</code></a>, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html"><code class="inline">ssl</code></a></p>
     </section>
 
 </div>
@@ -525,7 +525,7 @@ requests are answered with a temporary down message during the reload time.</p><
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L835" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L835" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -536,7 +536,7 @@ requests are answered with a temporary down message during the reload time.</p><
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> property() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> property() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -553,7 +553,7 @@ requests are answered with a temporary down message during the reload time.</p><
       <h1 class="signature" translate="no">socket_type()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L836" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L836" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -593,7 +593,7 @@ requests are answered with a temporary down message during the reload time.</p><
       <h1 class="signature" translate="no">do(ModData)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L869" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L869" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -607,15 +607,15 @@ requests are answered with a temporary down message during the reload time.</p><
           <pre translate="no"><span class="attribute">-callback</span> do(ModData) -> {proceed, OldData} | {proceed, NewData} | {break, NewData} | done
                 when
                     ModData :: [{data, NewData} | {'Body', Body} | {'Head', Head}],
-                    OldData :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>(),
+                    OldData :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>(),
                     NewData :: [{response, {StatusCode, Body}}],
-                    StatusCode :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-                    Body :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:iolist/0">iolist</a>() | nobody | {Fun, FunArg},
+                    StatusCode :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+                    Body :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:iolist/0">iolist</a>() | nobody | {Fun, FunArg},
                     Head :: [HeaderOption],
                     HeaderOption :: {Option, Value} | {code, StatusCode},
                     Option :: accept_ranges | allow,
-                    Value :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-                    FunArg :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()],
+                    Value :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+                    FunArg :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()],
                     Fun :: fun((FunArg) -> sent | close | Body).</pre>
 
       </div>
@@ -632,7 +632,7 @@ header from this data. See <a href="http://www.ietf.org/rfc/rfc2616.txt">RFC 261
 the appropriate value for each header field. If the client is an HTTP/1.0
 client, the server filters the list so that only HTTP/1.0 header fields are sent
 back to the client.</p><p>If <code class="inline">Body</code> is returned and equal to <code class="inline">{Fun,Arg}</code>, the web server tries
-<a href="../../../../erts-16.2/doc/html/erlang.html#apply/2"><code class="inline">apply/2</code></a> on <code class="inline">Fun</code> with <code class="inline">Arg</code> as argument. The web server expects
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#apply/2"><code class="inline">apply/2</code></a> on <code class="inline">Fun</code> with <code class="inline">Arg</code> as argument. The web server expects
 that the fun either returns a list <code class="inline">(Body)</code> that is an HTTP response, or the
 atom <code class="inline">sent</code> if the HTTP response is sent back to the client. If <code class="inline">close</code> is
 returned from the fun, something has gone wrong and the server signals this to
@@ -651,7 +651,7 @@ the client by closing the connection.</p>
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L888" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L888" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -662,7 +662,7 @@ the client by closing the connection.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-callback</span> remove(ConfigDB) -> ok | {error, Reason} when ConfigDB :: <a href="../../../../lib/stdlib-7.2/doc/html/ets.html#t:tid/0">ets:tid</a>(), Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-callback</span> remove(ConfigDB) -> ok | {error, Reason} when ConfigDB :: <a href="../../../../lib/stdlib-7.2.1/doc/html/ets.html#t:tid/0">ets:tid</a>(), Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -683,7 +683,7 @@ clean up resources created in the store function.</p>
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L900" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L900" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -698,9 +698,9 @@ clean up resources created in the store function.</p>
                    when
                        Option :: <a href="#t:property/0">property</a>(),
                        Config :: [{Option, Value}],
-                       Value :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                       NewValue :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                       Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                       Value :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                       NewValue :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                       Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -734,7 +734,7 @@ this particular callback module.</p>
       <h1 class="signature" translate="no">parse_query(QueryString)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L923" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L923" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -749,10 +749,10 @@ this particular callback module.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> parse_query(QueryString) -> QueryList | <a href="../../../../lib/stdlib-7.2/doc/html/uri_string.html#t:error/0">uri_string:error</a>()
+          <pre translate="no"><span class="attribute">-spec</span> parse_query(QueryString) -> QueryList | <a href="../../../../lib/stdlib-7.2.1/doc/html/uri_string.html#t:error/0">uri_string:error</a>()
                      when
-                         QueryString :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-                         QueryList :: [{<a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), <a href="../../../../lib/stdlib-7.2/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>() | true}].</pre>
+                         QueryString :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+                         QueryList :: [{<a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>(), <a href="../../../../lib/stdlib-7.2.1/doc/html/unicode.html#t:chardata/0">unicode:chardata</a>() | true}].</pre>
 
       </div>
 
@@ -783,7 +783,7 @@ becomes 'space' and decoding of hexadecimal characters (<code class="inline">%xx
       <h1 class="signature" translate="no">info(Pid)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L996" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L996" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -796,7 +796,7 @@ becomes 'space' and decoding of hexadecimal characters (<code class="inline">%xx
 
           <pre translate="no"><span class="attribute">-spec</span> info(Pid) -> HttpInformation
               when
-                  Pid :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>(),
+                  Pid :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>(),
                   Path :: <a href="../../../../lib/kernel-10.5/doc/html/file.html#t:name_all/0">file:name_all</a>(),
                   HttpInformation ::
                       [CommonOption] |
@@ -805,39 +805,39 @@ becomes 'space' and decoding of hexadecimal characters (<code class="inline">%xx
                       [LimitOption] |
                       [AdminOption],
                   CommonOption ::
-                      {port, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-                      {server_name, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {port, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+                      {server_name, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_root, Path} |
                       {document_root, Path},
                   CommunicationOption ::
                       {bind_address, <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:hostname/0">inet:hostname</a>() | any} |
-                      {profile, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {profile, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
                       {socket_type,
                        ip_comm |
-                       {ip_comm, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
-                       {ssl, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
+                       {ip_comm, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
+                       {ssl, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
                       {ipfamily, inet | inet6} |
-                      {minimum_bytes_per_second, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
-                  ModOption :: {modules, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()},
+                      {minimum_bytes_per_second, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
+                  ModOption :: {modules, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()},
                   LimitOption ::
-                      {customize, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
-                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive_timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_body_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_clients, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_header_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_content_length, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_uri_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_keep_alive_request, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_client_body_chunk, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
+                      {customize, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive_timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_body_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_clients, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_header_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_content_length, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_uri_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_keep_alive_request, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_client_body_chunk, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
                   AdminOption ::
-                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
-                      {mime_type, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-                      {server_admin, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
+                      {mime_type, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {server_admin, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_tokens,
-                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}} |
-                      {logger, Options :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>()} |
+                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}} |
+                      {logger, Options :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>()} |
                       {log_format, common | combined} |
                       {error_log_format, pretty | compact}.</pre>
 
@@ -856,7 +856,7 @@ becomes 'space' and decoding of hexadecimal characters (<code class="inline">%xx
       <h1 class="signature" translate="no">info/2</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L1086" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L1086" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -869,8 +869,8 @@ becomes 'space' and decoding of hexadecimal characters (<code class="inline">%xx
 
           <pre translate="no"><span class="attribute">-spec</span> info(Pid, Properties) -> HttpInformation
               when
-                  Pid :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>(),
-                  Properties :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()],
+                  Pid :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>(),
+                  Properties :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()],
                   HttpInformation ::
                       [CommonOption] |
                       [CommunicationOption] |
@@ -878,45 +878,45 @@ becomes 'space' and decoding of hexadecimal characters (<code class="inline">%xx
                       [LimitOption] |
                       [AdminOption],
                   CommonOption ::
-                      {port, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-                      {server_name, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {port, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+                      {server_name, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_root, Path} |
                       {document_root, Path},
                   CommunicationOption ::
                       {bind_address, <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:hostname/0">inet:hostname</a>() | any} |
-                      {profile, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {profile, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
                       {socket_type,
                        ip_comm |
-                       {ip_comm, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
-                       {ssl, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
+                       {ip_comm, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
+                       {ssl, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
                       {ipfamily, inet | inet6} |
-                      {minimum_bytes_per_second, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
-                  ModOption :: {modules, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()},
+                      {minimum_bytes_per_second, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
+                  ModOption :: {modules, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()},
                   LimitOption ::
-                      {customize, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
-                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive_timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_body_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_clients, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_header_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_content_length, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_uri_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_keep_alive_request, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_client_body_chunk, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
+                      {customize, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive_timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_body_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_clients, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_header_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_content_length, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_uri_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_keep_alive_request, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_client_body_chunk, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
                   AdminOption ::
-                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
-                      {mime_type, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-                      {server_admin, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
+                      {mime_type, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {server_admin, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_tokens,
-                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}} |
-                      {logger, Options :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>()} |
+                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}} |
+                      {logger, Options :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>()} |
                       {log_format, common | combined} |
                       {error_log_format, pretty | compact};
           (Address, Port) -> HttpInformation
               when
                   Address :: <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>(),
-                  Port :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
+                  Port :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
                   Path :: <a href="../../../../lib/kernel-10.5/doc/html/file.html#t:name_all/0">file:name_all</a>(),
                   HttpInformation ::
                       [CommonOption] |
@@ -925,39 +925,39 @@ becomes 'space' and decoding of hexadecimal characters (<code class="inline">%xx
                       [LimitOption] |
                       [AdminOption],
                   CommonOption ::
-                      {port, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-                      {server_name, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {port, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+                      {server_name, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_root, Path} |
                       {document_root, Path},
                   CommunicationOption ::
                       {bind_address, <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:hostname/0">inet:hostname</a>() | any} |
-                      {profile, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {profile, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
                       {socket_type,
                        ip_comm |
-                       {ip_comm, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
-                       {ssl, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
+                       {ip_comm, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
+                       {ssl, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
                       {ipfamily, inet | inet6} |
-                      {minimum_bytes_per_second, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
-                  ModOption :: {modules, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()},
+                      {minimum_bytes_per_second, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
+                  ModOption :: {modules, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()},
                   LimitOption ::
-                      {customize, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
-                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive_timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_body_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_clients, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_header_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_content_length, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_uri_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_keep_alive_request, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_client_body_chunk, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
+                      {customize, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive_timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_body_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_clients, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_header_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_content_length, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_uri_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_keep_alive_request, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_client_body_chunk, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
                   AdminOption ::
-                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
-                      {mime_type, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-                      {server_admin, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
+                      {mime_type, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {server_admin, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_tokens,
-                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}} |
-                      {logger, Options :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>()} |
+                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}} |
+                      {logger, Options :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>()} |
                       {log_format, common | combined} |
                       {error_log_format, pretty | compact}.</pre>
 
@@ -980,7 +980,7 @@ server.</p><section role="note" class="admonition info"><h4 class="admonition-ti
       <h1 class="signature" translate="no">info/3</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L1180" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L1180" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -994,8 +994,8 @@ server.</p><section role="note" class="admonition info"><h4 class="admonition-ti
           <pre translate="no"><span class="attribute">-spec</span> info(Address, Port, Profile) -> HttpInformation
               when
                   Address :: <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | any,
-                  Port :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-                  Profile :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
+                  Port :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+                  Profile :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
                   Path :: <a href="../../../../lib/kernel-10.5/doc/html/file.html#t:name_all/0">file:name_all</a>(),
                   HttpInformation ::
                       [CommonOption] |
@@ -1004,46 +1004,46 @@ server.</p><section role="note" class="admonition info"><h4 class="admonition-ti
                       [LimitOption] |
                       [AdminOption],
                   CommonOption ::
-                      {port, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-                      {server_name, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {port, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+                      {server_name, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_root, Path} |
                       {document_root, Path},
                   CommunicationOption ::
                       {bind_address, <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:hostname/0">inet:hostname</a>() | any} |
-                      {profile, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {profile, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
                       {socket_type,
                        ip_comm |
-                       {ip_comm, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
-                       {ssl, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
+                       {ip_comm, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
+                       {ssl, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
                       {ipfamily, inet | inet6} |
-                      {minimum_bytes_per_second, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
-                  ModOption :: {modules, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()},
+                      {minimum_bytes_per_second, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
+                  ModOption :: {modules, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()},
                   LimitOption ::
-                      {customize, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
-                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive_timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_body_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_clients, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_header_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_content_length, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_uri_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_keep_alive_request, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_client_body_chunk, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
+                      {customize, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive_timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_body_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_clients, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_header_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_content_length, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_uri_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_keep_alive_request, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_client_body_chunk, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
                   AdminOption ::
-                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
-                      {mime_type, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-                      {server_admin, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
+                      {mime_type, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {server_admin, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_tokens,
-                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}} |
-                      {logger, Options :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>()} |
+                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}} |
+                      {logger, Options :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>()} |
                       {log_format, common | combined} |
                       {error_log_format, pretty | compact};
           (Address, Port, Properties) -> HttpInformation
               when
                   Address :: <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | any,
-                  Port :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-                  Properties :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()],
+                  Port :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+                  Properties :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()],
                   Path :: <a href="../../../../lib/kernel-10.5/doc/html/file.html#t:name_all/0">file:name_all</a>(),
                   HttpInformation ::
                       [CommonOption] |
@@ -1052,39 +1052,39 @@ server.</p><section role="note" class="admonition info"><h4 class="admonition-ti
                       [LimitOption] |
                       [AdminOption],
                   CommonOption ::
-                      {port, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-                      {server_name, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {port, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+                      {server_name, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_root, Path} |
                       {document_root, Path},
                   CommunicationOption ::
                       {bind_address, <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:hostname/0">inet:hostname</a>() | any} |
-                      {profile, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {profile, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
                       {socket_type,
                        ip_comm |
-                       {ip_comm, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
-                       {ssl, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
+                       {ip_comm, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
+                       {ssl, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
                       {ipfamily, inet | inet6} |
-                      {minimum_bytes_per_second, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
-                  ModOption :: {modules, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()},
+                      {minimum_bytes_per_second, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
+                  ModOption :: {modules, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()},
                   LimitOption ::
-                      {customize, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
-                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive_timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_body_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_clients, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_header_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_content_length, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_uri_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_keep_alive_request, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_client_body_chunk, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
+                      {customize, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive_timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_body_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_clients, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_header_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_content_length, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_uri_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_keep_alive_request, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_client_body_chunk, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
                   AdminOption ::
-                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
-                      {mime_type, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-                      {server_admin, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
+                      {mime_type, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {server_admin, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_tokens,
-                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}} |
-                      {logger, Options :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>()} |
+                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}} |
+                      {logger, Options :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>()} |
                       {log_format, common | combined} |
                       {error_log_format, pretty | compact}.</pre>
 
@@ -1105,7 +1105,7 @@ server.</p><section role="note" class="admonition info"><h4 class="admonition-ti
         <span class="note">(since OTP 18.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L1238" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L1238" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1119,9 +1119,9 @@ server.</p><section role="note" class="admonition info"><h4 class="admonition-ti
           <pre translate="no"><span class="attribute">-spec</span> info(Address, Port, Profile, Properties) -> HttpInformation
               when
                   Address :: <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | any,
-                  Port :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-                  Profile :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                  Properties :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()],
+                  Port :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+                  Profile :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                  Properties :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()],
                   Path :: <a href="../../../../lib/kernel-10.5/doc/html/file.html#t:name_all/0">file:name_all</a>(),
                   HttpInformation ::
                       [CommonOption] |
@@ -1130,39 +1130,39 @@ server.</p><section role="note" class="admonition info"><h4 class="admonition-ti
                       [LimitOption] |
                       [AdminOption],
                   CommonOption ::
-                      {port, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-                      {server_name, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {port, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+                      {server_name, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_root, Path} |
                       {document_root, Path},
                   CommunicationOption ::
                       {bind_address, <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>() | <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:hostname/0">inet:hostname</a>() | any} |
-                      {profile, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {profile, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
                       {socket_type,
                        ip_comm |
-                       {ip_comm, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
-                       {ssl, <a href="../../../../lib/ssl-11.5/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
+                       {ip_comm, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()} |
+                       {ssl, <a href="../../../../lib/ssl-11.5.1/doc/html/ssl.html#t:tls_option/0">ssl:tls_option</a>() | <a href="../../../../lib/kernel-10.5/doc/html/gen_tcp.html#t:option/0">gen_tcp:option</a>()}} |
                       {ipfamily, inet | inet6} |
-                      {minimum_bytes_per_second, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
-                  ModOption :: {modules, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()},
+                      {minimum_bytes_per_second, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
+                  ModOption :: {modules, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()},
                   LimitOption ::
-                      {customize, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
-                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-                      {keep_alive_timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_body_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_clients, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_header_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_content_length, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_uri_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_keep_alive_request, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-                      {max_client_body_chunk, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()},
+                      {customize, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
+                      {disable_chunked_transfer_encoding_send, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                      {keep_alive_timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_body_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_clients, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_header_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_content_length, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_uri_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_keep_alive_request, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+                      {max_client_body_chunk, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()},
                   AdminOption ::
-                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
-                      {mime_type, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-                      {server_admin, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {mime_types, [{MimeType :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Extension :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}] | Path} |
+                      {mime_type, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+                      {server_admin, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
                       {server_tokens,
-                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}} |
-                      {logger, Options :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>()} |
+                       none | prod | major | minor | minimal | os | full | {private, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}} |
+                      {logger, Options :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>()} |
                       {log_format, common | combined} |
                       {error_log_format, pretty | compact}.</pre>
 
@@ -1184,7 +1184,7 @@ options of the server.</p><section role="note" class="admonition info"><h4 class
       <h1 class="signature" translate="no">reload_config(Config, Mode)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/httpd.erl#L946" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/httpd.erl#L946" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1195,13 +1195,13 @@ options of the server.</p><section role="note" class="admonition info"><h4 class
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> reload_config(Config, Mode) -> ok | {error, Reason} | <a href="../../../../erts-16.2/doc/html/erlang.html#t:no_return/0">no_return</a>()
+          <pre translate="no"><span class="attribute">-spec</span> reload_config(Config, Mode) -> ok | {error, Reason} | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:no_return/0">no_return</a>()
                        when
                            Config :: <a href="../../../../lib/kernel-10.5/doc/html/file.html#t:name_all/0">file:name_all</a>() | [{Option, Value}],
                            Mode :: non_disturbing | disturbing | blocked,
-                           Option :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                           Value :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                           Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                           Option :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                           Value :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                           Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1239,7 +1239,7 @@ the reload is done.</p>
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

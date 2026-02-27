@@ -1,0 +1,438 @@
+.TH gb_trees 3 "stdlib 7.2.1" "Ericsson AB" "Erlang Module Definition"
+.SH NAME
+gb_trees \- General balanced trees.
+
+.SH DESCRIPTION
+.PP
+This module provides Prof. Arne Andersson's General Balanced Trees. These have no storage overhead compared to unbalanced binary trees, and their performance is better than AVL trees.
+
+.PP
+This module considers two keys as different if and only if they do not compare equal (\fI==\fR).
+
+.SS "Data Structure"
+
+.PP
+Trees and iterators are built using opaque data structures that should not be pattern-matched from outside this module.
+
+.PP
+There is no attempt to balance trees after deletions. As deletions do not increase the height of a tree, this should be OK.
+
+.PP
+The original balance condition \fIh(T) <= ceil(c * log(|T|))\fR has been changed to the similar (but not quite equivalent) condition \fI2 ^ h(T) <= |T| ^ c\fR. This should also be OK.
+
+.SS "See Also"
+
+.PP
+\fIdict\fR, \fIgb_sets\fR
+
+.SH DATA TYPES
+.LP
+.B
+\fBiter() :: iter(_, _).\fR
+
+.br
+.RS
+
+.RE
+.B
+\fB-opaque iter(Key, Value) \fR
+
+.br
+.RS
+.PP
+A general balanced tree iterator.
+
+
+.RE
+.B
+\fBtree() :: tree(_, _).\fR
+
+.br
+.RS
+
+.RE
+.B
+\fB-opaque tree(Key, Value) \fR
+
+.br
+.RS
+.PP
+A general balanced tree.
+
+
+.RE
+.SH FUNCTIONS
+.LP
+.B
+\fBbalance(Tree1) -> Tree2\fR
+\fB                 when\fR
+\fB                     Tree1 :: tree(Key, Value),\fR
+\fB                     Tree2 :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Rebalances \fITree1\fR.
+
+.PP
+Notice that this is rarely necessary, but can be motivated when many nodes have been deleted from the tree without further insertions. Rebalancing can then be forced to minimize lookup times, as deletion does not rebalance the tree.
+
+
+.RE
+.B
+\fBdelete(Key, Tree1) -> Tree2\fR
+\fB                when\fR
+\fB                    Tree1 :: tree(Key, Value), Tree2 :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Removes the node with key \fIKey\fR from \fITree1\fR and returns the new tree. Assumes that the key is present in the tree, crashes otherwise.
+
+
+.RE
+.B
+\fBdelete_any(Key, Tree1) -> Tree2\fR
+\fB                    when\fR
+\fB                        Tree1 :: tree(Key, Value),\fR
+\fB                        Tree2 :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Removes the node with key \fIKey\fR from \fITree1\fR if the key is present in the tree, otherwise does nothing. Returns the new tree.
+
+
+.RE
+.B
+\fBempty() -> tree(none(), none()).\fR
+
+.br
+.RS
+.PP
+Returns a new empty tree.
+
+
+.RE
+.B
+\fBenter(Key, Value, Tree1) -> Tree2\fR
+\fB               when Tree1 :: tree(Key, Value), Tree2 :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Inserts \fIKey\fR with value \fIValue\fR into \fITree1\fR if the key is not present in the tree, otherwise updates \fIKey\fR to value \fIValue\fR in \fITree1\fR. Returns the new tree.
+
+
+.RE
+.B
+\fBfrom_orddict(List) -> Tree\fR
+\fB                      when\fR
+\fB                          List :: [{Key, Value}],\fR
+\fB                          Tree :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Turns an ordered list \fIList\fR of key-value tuples into a tree. The list must not contain duplicate keys.
+
+
+.RE
+.B
+\fBget(Key, Tree) -> Value when Tree :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Retrieves the value stored with \fIKey\fR in \fITree\fR. Assumes that the key is present in the tree, crashes otherwise.
+
+
+.RE
+.B
+\fBinsert(Key, Value, Tree1) -> Tree2\fR
+\fB                when\fR
+\fB                    Tree1 :: tree(Key, Value), Tree2 :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Inserts \fIKey\fR with value \fIValue\fR into \fITree1\fR and returns the new tree. Assumes that the key is not present in the tree, crashes otherwise.
+
+
+.RE
+.B
+\fBis_defined(Key, Tree) -> boolean()\fR
+\fB                    when Tree :: tree(Key, Value :: term()).\fR
+
+.br
+.RS
+.PP
+Returns \fItrue\fR if \fIKey\fR is present in \fITree\fR, otherwise \fIfalse\fR.
+
+
+.RE
+.B
+\fBis_empty(Tree) -> boolean() when Tree :: tree().\fR
+
+.br
+.RS
+.PP
+Returns \fItrue\fR if \fITree\fR is an empty tree, othwewise \fIfalse\fR.
+
+
+.RE
+.B
+\fBiterator(Tree) -> Iter\fR
+\fB                  when\fR
+\fB                      Tree :: tree(Key, Value), Iter :: iter(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns an iterator that can be used for traversing the entries of \fITree\fR; see \fInext/1\fR.
+
+.PP
+Equivalent to \fIiterator(Tree, ordered)\fR.
+
+
+.RE
+.B
+\fBiterator(Tree, Order) -> Iter\fR
+\fB                  when\fR
+\fB                      Tree :: tree(Key, Value),\fR
+\fB                      Iter :: iter(Key, Value),\fR
+\fB                      Order :: ordered | reversed.\fR
+
+.br
+.RS
+.PP
+Returns an iterator that can be used for traversing the entries of \fITree\fR in either \fIordered\fR or \fIreversed\fR direction; see \fInext/1\fR.
+
+.PP
+The implementation of this is very efficient; traversing the whole tree using \fInext/1\fR is only slightly slower than getting the list of all elements using \fIto_list/1\fR and traversing that. The main advantage of the iterator approach is that it does not require the complete list of all elements to be built in memory at one time.
+
+
+.RE
+.B
+\fBiterator_from(Key, Tree) -> Iter\fR
+\fB                       when\fR
+\fB                           Tree :: tree(Key, Value),\fR
+\fB                           Iter :: iter(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns an iterator that can be used for traversing the entries of \fITree\fR; see \fInext/1\fR. The difference as compared to the iterator returned by \fIiterator/1\fR is that the iterator starts with the first key greater than or equal to \fIKey\fR.
+
+.PP
+Equivalent to \fIiterator_from(Key, Tree, ordered)\fR.
+
+
+.RE
+.B
+\fBiterator_from(Key, Tree, Order) -> Iter\fR
+\fB                       when\fR
+\fB                           Tree :: tree(Key, Value),\fR
+\fB                           Iter :: iter(Key, Value),\fR
+\fB                           Order :: ordered | reversed.\fR
+
+.br
+.RS
+.PP
+Returns an iterator that can be used for traversing the entries of \fITree\fR in either \fIordered\fR or \fIreversed\fR direction; see \fInext/1\fR. The difference as compared to the iterator returned by \fIiterator/2\fR is that the iterator starts with the first key next to or equal to \fIKey\fR.
+
+
+.RE
+.B
+\fBkeys(Tree) -> [Key] when Tree :: tree(Key, Value :: term()).\fR
+
+.br
+.RS
+.PP
+Returns the keys in \fITree\fR as an ordered list.
+
+
+.RE
+.B
+\fBlarger(Key1, Tree) -> none | {Key2, Value}\fR
+\fB                when Key1 :: Key, Key2 :: Key, Tree :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns \fI{Key2, Value}\fR, where \fIKey2\fR is the least key strictly greater than \fIKey1\fR, \fIValue\fR is the value associated with this key.
+
+.PP
+Returns \fInone\fR if no such pair exists.
+
+
+.RE
+.B
+\fBlargest(Tree) -> {Key, Value} when Tree :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns \fI{Key, Value}\fR, where \fIKey\fR is the largest key in \fITree\fR, and \fIValue\fR is the value associated with this key. Assumes that the tree is not empty.
+
+
+.RE
+.B
+\fBlookup(Key, Tree) -> none | {value, Value}\fR
+\fB                when Tree :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Looks up \fIKey\fR in \fITree\fR. Returns \fI{value, Value}\fR, or \fInone\fR if \fIKey\fR is not present.
+
+
+.RE
+.B
+\fBmap(Function, Tree1) -> Tree2\fR
+\fB             when\fR
+\fB                 Function ::\fR
+\fB                     fun((K :: Key, V1 :: Value1) -> V2 :: Value2),\fR
+\fB                 Tree1 :: tree(Key, Value1),\fR
+\fB                 Tree2 :: tree(Key, Value2).\fR
+
+.br
+.RS
+.PP
+Maps function F(K, V1) -> V2 to all key-value pairs of tree \fITree1\fR. Returns a new tree \fITree2\fR with the same set of keys as \fITree1\fR and the new set of values \fIV2\fR.
+
+
+.RE
+.B
+\fBnext(Iter1) -> none | {Key, Value, Iter2}\fR
+\fB              when Iter1 :: iter(Key, Value), Iter2 :: iter(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns \fI{Key, Value, Iter2}\fR, where \fIKey\fR is the next key referred to by iterator \fIIter1\fR, and \fIIter2\fR is the new iterator to be used for traversing the remaining nodes, or the atom \fInone\fR if no nodes remain.
+
+
+.RE
+.B
+\fBsize(Tree) -> non_neg_integer() when Tree :: tree().\fR
+
+.br
+.RS
+.PP
+Returns the number of nodes in \fITree\fR.
+
+
+.RE
+.B
+\fBsmaller(Key1, Tree) -> none | {Key2, Value}\fR
+\fB                 when Key1 :: Key, Key2 :: Key, Tree :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns \fI{Key2, Value}\fR, where \fIKey2\fR is the greatest key strictly less than \fIKey1\fR, \fIValue\fR is the value associated with this key.
+
+.PP
+Returns \fInone\fR if no such pair exists.
+
+
+.RE
+.B
+\fBsmallest(Tree) -> {Key, Value} when Tree :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns \fI{Key, Value}\fR, where \fIKey\fR is the smallest key in \fITree\fR, and \fIValue\fR is the value associated with this key. Assumes that the tree is not empty.
+
+
+.RE
+.B
+\fBtake(Key, Tree1) -> {Value, Tree2}\fR
+\fB              when\fR
+\fB                  Tree1 :: tree(Key, _),\fR
+\fB                  Tree2 :: tree(Key, _),\fR
+\fB                  Key :: term(),\fR
+\fB                  Value :: term().\fR
+
+.br
+.RS
+.PP
+Returns a value \fIValue\fR from node with key \fIKey\fR and new \fITree2\fR without the node with this value. Assumes that the node with key is present in the tree, crashes otherwise.
+
+
+.RE
+.B
+\fBtake_any(Key, Tree1) -> {Value, Tree2} | error\fR
+\fB                  when\fR
+\fB                      Tree1 :: tree(Key, _),\fR
+\fB                      Tree2 :: tree(Key, _),\fR
+\fB                      Key :: term(),\fR
+\fB                      Value :: term().\fR
+
+.br
+.RS
+.PP
+Returns a value \fIValue\fR from node with key \fIKey\fR and new \fITree2\fR without the node with this value. Returns \fIerror\fR if the node with the key is not present in the tree.
+
+
+.RE
+.B
+\fBtake_largest(Tree1) -> {Key, Value, Tree2}\fR
+\fB                      when\fR
+\fB                          Tree1 :: tree(Key, Value),\fR
+\fB                          Tree2 :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns \fI{Key, Value, Tree2}\fR, where \fIKey\fR is the largest key in \fITree1\fR, \fIValue\fR is the value associated with this key, and \fITree2\fR is this tree with the corresponding node deleted. Assumes that the tree is not empty.
+
+
+.RE
+.B
+\fBtake_smallest(Tree1) -> {Key, Value, Tree2}\fR
+\fB                       when\fR
+\fB                           Tree1 :: tree(Key, Value),\fR
+\fB                           Tree2 :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Returns \fI{Key, Value, Tree2}\fR, where \fIKey\fR is the smallest key in \fITree1\fR, \fIValue\fR is the value associated with this key, and \fITree2\fR is this tree with the corresponding node deleted. Assumes that the tree is not empty.
+
+
+.RE
+.B
+\fBto_list(Tree) -> [{Key, Value}] when Tree :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Converts a tree into an ordered list of key-value tuples.
+
+
+.RE
+.B
+\fBupdate(Key, Value, Tree1) -> Tree2\fR
+\fB                when\fR
+\fB                    Tree1 :: tree(Key, Value), Tree2 :: tree(Key, Value).\fR
+
+.br
+.RS
+.PP
+Updates \fIKey\fR to value \fIValue\fR in \fITree1\fR and returns the new tree. Assumes that the key is present in the tree.
+
+
+.RE
+.B
+\fBvalues(Tree) -> [Value] when Tree :: tree(Key :: term(), Value).\fR
+
+.br
+.RS
+.PP
+Returns the values in \fITree\fR as an ordered list, sorted by their corresponding keys. Duplicates are not removed.
+
+
+.RE

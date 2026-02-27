@@ -84,7 +84,7 @@ diameter
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/diameter/src/base/diameter_codec.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/diameter/src/base/diameter_codec.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -104,7 +104,7 @@ consequence of configuration passed to <a href="diameter.html#start_service/2"><
 results may differ from those returned by the functions documented here,
 depending on configuration.</p></section><p>The <a href="diameter_codec.html#header">header()</a> and
 <a href="diameter_codec.html#packet">packet()</a> records below are defined in diameter.hrl,
-which can be included as follows.</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="7230011763-1">(</span><span class="s">&quot;diameter/include/diameter.hrl&quot;</span><span class="p" data-group-id="7230011763-1">)</span><span class="p">.</span></code></pre><p>Application-specific records are defined in the hrl files resulting from
+which can be included as follows.</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="2198606909-1">(</span><span class="s">&quot;diameter/include/diameter.hrl&quot;</span><span class="p" data-group-id="2198606909-1">)</span><span class="p">.</span></code></pre><p>Application-specific records are defined in the hrl files resulting from
 dictionary file compilation.</p><h2 id="module-data-types" class="section-heading"><a href="#module-data-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">DATA TYPES</span></h2><ul><li><p><strong><code class="inline" id="integers">uint8()  = 0..255</code></strong></p></li><li><p><strong><code class="inline">uint24() = 0..16777215</code></strong></p></li><li><p><strong><code class="inline">uint32() = 0..4294967295</code></strong> - 8-bit, 24-bit and 32-bit integers occurring
 in Diameter and AVP headers.</p></li><li><p><strong><code class="inline" id="avp">avp() = #diameter_avp{}</code></strong> - The application-neutral
 representation of an AVP. Primarily intended for use by relay applications
@@ -294,7 +294,7 @@ Diameter messages.</p></div>
         <span class="note">(since OTP R15B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/diameter/src/base/diameter_codec.erl#L245" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/diameter/src/base/diameter_codec.erl#L245" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -305,7 +305,7 @@ Diameter messages.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> dictionary() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> dictionary() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>().</pre>
 
       </div>
 
@@ -327,7 +327,7 @@ implementation detail that may change.</p>
         <span class="note">(since OTP R15B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/diameter/src/base/diameter_codec.erl#L252" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/diameter/src/base/diameter_codec.erl#L252" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -338,7 +338,7 @@ implementation detail that may change.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> message() :: record() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:maybe_improper_list/0">maybe_improper_list</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> message() :: record() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:maybe_improper_list/0">maybe_improper_list</a>().</pre>
 
       </div>
 
@@ -359,7 +359,7 @@ as passed to <a href="diameter.html#call/4"><code class="inline">diameter:call/4
         <span class="note">(since OTP R15B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/diameter/src/base/diameter_codec.erl#L258" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/diameter/src/base/diameter_codec.erl#L258" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -371,12 +371,12 @@ as passed to <a href="diameter.html#call/4"><code class="inline">diameter:call/4
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> packet() ::
-          #diameter_packet{header :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                           avps :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                           msg :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                           bin :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                           errors :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                           transport_data :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          #diameter_packet{header :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                           avps :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                           msg :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                           bin :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                           errors :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                           transport_data :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -398,7 +398,7 @@ Diameter messages.</p>
         <span class="note">(since OTP R15B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/diameter/src/base/diameter_codec.erl#L237" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/diameter/src/base/diameter_codec.erl#L237" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -409,7 +409,7 @@ Diameter messages.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> record() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> record() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -440,7 +440,7 @@ Diameter messages.</p>
         <span class="note">(since OTP R15B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/diameter/src/base/diameter_codec.erl#L489" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/diameter/src/base/diameter_codec.erl#L489" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -451,7 +451,7 @@ Diameter messages.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> decode(Mod, Bin) -> Pkt when Mod :: <a href="#t:dictionary/0">dictionary</a>(), Bin :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>(), Pkt :: <a href="#t:packet/0">packet</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> decode(Mod, Bin) -> Pkt when Mod :: <a href="#t:dictionary/0">dictionary</a>(), Bin :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>(), Pkt :: <a href="#t:packet/0">packet</a>().</pre>
 
       </div>
 
@@ -470,7 +470,7 @@ Diameter messages.</p>
         <span class="note">(since OTP R15B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/diameter/src/base/diameter_codec.erl#L300" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/diameter/src/base/diameter_codec.erl#L300" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -514,7 +514,7 @@ Diameter messages.</p>
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

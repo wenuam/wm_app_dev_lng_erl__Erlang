@@ -84,7 +84,7 @@ os_mon
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/os_mon/src/os_sup.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/os_mon/src/os_sup.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -112,7 +112,7 @@ that the start functions of <code class="inline">nteventlog</code> does not need
 case the process is started automatically as part of the OS_Mon supervision
 tree.</p><p>OS messages are formatted as a tuple
 <code class="inline">{Time, Category, Facility, Severity, Message}</code>:</p><ul><li><p><strong><code class="inline">Time = {MegaSecs, Secs, MicroSecs}</code></strong> - A time stamp as returned by the BIF
-<a href="../../../../erts-16.2/doc/html/erlang.html#now/0"><code class="inline">now/0</code></a>.</p></li><li><p><strong><code class="inline">Category = string()</code></strong> - Usually one of <code class="inline">&quot;System&quot;</code>, <code class="inline">&quot;Application&quot;</code> or
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#now/0"><code class="inline">now/0</code></a>.</p></li><li><p><strong><code class="inline">Category = string()</code></strong> - Usually one of <code class="inline">&quot;System&quot;</code>, <code class="inline">&quot;Application&quot;</code> or
 <code class="inline">&quot;Security&quot;</code>. Note that the NT eventlog viewer has another notion of category,
 which in most cases is totally meaningless and therefore not imported into
 Erlang. What is called a category here is one of the main three types of
@@ -125,7 +125,7 @@ Windows NT version <code class="inline">&quot;Severity_Unknown&quot;</code>.</p>
 viewer. Binary data is not imported into Erlang.</p></li></ul><p><a href="" id="config"></a></p><h2 id="module-configuration" class="section-heading"><a href="#module-configuration" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Configuration</span></h2><ul><li><p><strong><code class="inline">os_sup_mfa = {Module, Function, Args}</code></strong> - The callback function to use.
 <code class="inline">Module</code> and <code class="inline">Function</code> are atoms and <code class="inline">Args</code> is a list of terms. When an OS
 message <code class="inline">Msg</code> is received, this function is called as
-<a href="../../../../erts-16.2/doc/html/erlang.html#apply/3"><code class="inline">apply(Module, Function, [Msg | Args])</code></a>.</p><p>Default is <code class="inline">{os_sup, error_report, [Tag]}</code> which will send the event to the
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#apply/3"><code class="inline">apply(Module, Function, [Msg | Args])</code></a>.</p><p>Default is <code class="inline">{os_sup, error_report, [Tag]}</code> which will send the event to the
 error logger using
 <a href="../../../../lib/kernel-10.5/doc/html/error_logger.html#error_report/2">error_logger:error_report(Tag, Msg)</a>. <code class="inline">Tag</code> is
 the value of <code class="inline">os_sup_errortag</code>, see below.</p></li><li><p><strong><code class="inline">os_sup_errortag = atom()</code></strong> - This parameter defines the error report type
@@ -219,7 +219,7 @@ the configuration file for <code class="inline">syslogd</code>. Default is <code
       <h1 class="signature" translate="no">disable()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/os_mon/src/os_sup.erl#L211" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/os_mon/src/os_sup.erl#L211" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -230,7 +230,7 @@ the configuration file for <code class="inline">syslogd</code>. Default is <code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> disable() -> ok | {error, Res} when Res :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> disable() -> ok | {error, Res} when Res :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -247,7 +247,7 @@ the configuration file for <code class="inline">syslogd</code>. Default is <code
       <h1 class="signature" translate="no">disable(Dir, Conf)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/os_mon/src/os_sup.erl#L246" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/os_mon/src/os_sup.erl#L246" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -258,7 +258,7 @@ the configuration file for <code class="inline">syslogd</code>. Default is <code
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> disable(Dir, Conf) -> ok | {error, Res} when Dir :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Conf :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Res :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> disable(Dir, Conf) -> ok | {error, Res} when Dir :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Conf :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Res :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -283,7 +283,7 @@ yields anything else.</p><section role="note" class="admonition info"><h4 class=
       <h1 class="signature" translate="no">enable()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/os_mon/src/os_sup.erl#L170" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/os_mon/src/os_sup.erl#L170" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -294,7 +294,7 @@ yields anything else.</p><section role="note" class="admonition info"><h4 class=
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enable() -> ok | {error, Res} when Res :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> enable() -> ok | {error, Res} when Res :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -311,7 +311,7 @@ yields anything else.</p><section role="note" class="admonition info"><h4 class=
       <h1 class="signature" translate="no">enable(Dir, Conf)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/os_mon/src/os_sup.erl#L205" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/os_mon/src/os_sup.erl#L205" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -322,7 +322,7 @@ yields anything else.</p><section role="note" class="admonition info"><h4 class=
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enable(Dir, Conf) -> ok | {error, Res} when Dir :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Conf :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Res :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> enable(Dir, Conf) -> ok | {error, Res} when Dir :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Conf :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Res :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -363,7 +363,7 @@ yields anything else.</p><section role="note" class="admonition info"><h4 class=
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

@@ -84,7 +84,7 @@ kernel
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -95,27 +95,27 @@ kernel
     <section id="moduledoc">
 <p>Interface to TCP/IP sockets.</p><p>This module provides functions for communicating over TCP/IP
 protocol sockets.</p><p>The following code fragment is a simple example of a client connecting to a
-server at port 5678, transferring a binary, and closing the connection:</p><pre><code class="makeup erlang" translate="no"><span class="nf">client</span><span class="p" data-group-id="8344708139-1">(</span><span class="p" data-group-id="8344708139-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+server at port 5678, transferring a binary, and closing the connection:</p><pre><code class="makeup erlang" translate="no"><span class="nf">client</span><span class="p" data-group-id="9449032387-1">(</span><span class="p" data-group-id="9449032387-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="n">SomeHostInNet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;localhost&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1">% to make it runnable on one machine</span><span class="w">
-    </span><span class="p" data-group-id="8344708139-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Sock</span><span class="p" data-group-id="8344708139-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="8344708139-3">(</span><span class="n">SomeHostInNet</span><span class="p">,</span><span class="w"> </span><span class="mi">5678</span><span class="p">,</span><span class="w">
-                                 </span><span class="p" data-group-id="8344708139-4">[</span><span class="ss">binary</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8344708139-5">{</span><span class="ss">packet</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="8344708139-5">}</span><span class="p" data-group-id="8344708139-4">]</span><span class="p" data-group-id="8344708139-3">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="8344708139-6">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Some Data&quot;</span><span class="p" data-group-id="8344708139-6">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="8344708139-7">(</span><span class="n">Sock</span><span class="p" data-group-id="8344708139-7">)</span><span class="p">.</span></code></pre><p>At the other end, a server is listening on port 5678, accepts the connection,
-and receives the binary:</p><pre><code class="makeup erlang" translate="no"><span class="nf">server</span><span class="p" data-group-id="5791472465-1">(</span><span class="p" data-group-id="5791472465-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="5791472465-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">LSock</span><span class="p" data-group-id="5791472465-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">listen</span><span class="p" data-group-id="5791472465-3">(</span><span class="mi">5678</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5791472465-4">[</span><span class="ss">binary</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5791472465-5">{</span><span class="ss">packet</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="5791472465-5">}</span><span class="p">,</span><span class="w">
-                                        </span><span class="p" data-group-id="5791472465-6">{</span><span class="ss">active</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="5791472465-6">}</span><span class="p" data-group-id="5791472465-4">]</span><span class="p" data-group-id="5791472465-3">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="5791472465-7">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Sock</span><span class="p" data-group-id="5791472465-7">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">accept</span><span class="p" data-group-id="5791472465-8">(</span><span class="n">LSock</span><span class="p" data-group-id="5791472465-8">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="5791472465-9">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Bin</span><span class="p" data-group-id="5791472465-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">do_recv</span><span class="p" data-group-id="5791472465-10">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5791472465-11">[</span><span class="p" data-group-id="5791472465-11">]</span><span class="p" data-group-id="5791472465-10">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="5791472465-12">(</span><span class="n">Sock</span><span class="p" data-group-id="5791472465-12">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="5791472465-13">(</span><span class="n">LSock</span><span class="p" data-group-id="5791472465-13">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="9449032387-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Sock</span><span class="p" data-group-id="9449032387-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="9449032387-3">(</span><span class="n">SomeHostInNet</span><span class="p">,</span><span class="w"> </span><span class="mi">5678</span><span class="p">,</span><span class="w">
+                                 </span><span class="p" data-group-id="9449032387-4">[</span><span class="ss">binary</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9449032387-5">{</span><span class="ss">packet</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="9449032387-5">}</span><span class="p" data-group-id="9449032387-4">]</span><span class="p" data-group-id="9449032387-3">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="9449032387-6">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Some Data&quot;</span><span class="p" data-group-id="9449032387-6">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="9449032387-7">(</span><span class="n">Sock</span><span class="p" data-group-id="9449032387-7">)</span><span class="p">.</span></code></pre><p>At the other end, a server is listening on port 5678, accepts the connection,
+and receives the binary:</p><pre><code class="makeup erlang" translate="no"><span class="nf">server</span><span class="p" data-group-id="3935783041-1">(</span><span class="p" data-group-id="3935783041-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="3935783041-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">LSock</span><span class="p" data-group-id="3935783041-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">listen</span><span class="p" data-group-id="3935783041-3">(</span><span class="mi">5678</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3935783041-4">[</span><span class="ss">binary</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3935783041-5">{</span><span class="ss">packet</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="3935783041-5">}</span><span class="p">,</span><span class="w">
+                                        </span><span class="p" data-group-id="3935783041-6">{</span><span class="ss">active</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="3935783041-6">}</span><span class="p" data-group-id="3935783041-4">]</span><span class="p" data-group-id="3935783041-3">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="3935783041-7">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Sock</span><span class="p" data-group-id="3935783041-7">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">accept</span><span class="p" data-group-id="3935783041-8">(</span><span class="n">LSock</span><span class="p" data-group-id="3935783041-8">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="3935783041-9">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Bin</span><span class="p" data-group-id="3935783041-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">do_recv</span><span class="p" data-group-id="3935783041-10">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3935783041-11">[</span><span class="p" data-group-id="3935783041-11">]</span><span class="p" data-group-id="3935783041-10">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="3935783041-12">(</span><span class="n">Sock</span><span class="p" data-group-id="3935783041-12">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="3935783041-13">(</span><span class="n">LSock</span><span class="p" data-group-id="3935783041-13">)</span><span class="p">,</span><span class="w">
     </span><span class="n">Bin</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">do_recv</span><span class="p" data-group-id="5791472465-14">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="n">Bs</span><span class="p" data-group-id="5791472465-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="k">case</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="5791472465-15">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="5791472465-15">)</span><span class="w"> </span><span class="k">of</span><span class="w">
-        </span><span class="p" data-group-id="5791472465-16">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p" data-group-id="5791472465-16">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="nf">do_recv</span><span class="p" data-group-id="5791472465-17">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5791472465-18">[</span><span class="n">Bs</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p" data-group-id="5791472465-18">]</span><span class="p" data-group-id="5791472465-17">)</span><span class="p">;</span><span class="w">
-        </span><span class="p" data-group-id="5791472465-19">{</span><span class="ss">error</span><span class="p">,</span><span class="w"> </span><span class="ss">closed</span><span class="p" data-group-id="5791472465-19">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="p" data-group-id="5791472465-20">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="nf">list_to_binary</span><span class="p" data-group-id="5791472465-21">(</span><span class="n">Bs</span><span class="p" data-group-id="5791472465-21">)</span><span class="p" data-group-id="5791472465-20">}</span><span class="w">
+</span><span class="nf">do_recv</span><span class="p" data-group-id="3935783041-14">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="n">Bs</span><span class="p" data-group-id="3935783041-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="k">case</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="3935783041-15">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="3935783041-15">)</span><span class="w"> </span><span class="k">of</span><span class="w">
+        </span><span class="p" data-group-id="3935783041-16">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p" data-group-id="3935783041-16">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="nf">do_recv</span><span class="p" data-group-id="3935783041-17">(</span><span class="n">Sock</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3935783041-18">[</span><span class="n">Bs</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p" data-group-id="3935783041-18">]</span><span class="p" data-group-id="3935783041-17">)</span><span class="p">;</span><span class="w">
+        </span><span class="p" data-group-id="3935783041-19">{</span><span class="ss">error</span><span class="p">,</span><span class="w"> </span><span class="ss">closed</span><span class="p" data-group-id="3935783041-19">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="p" data-group-id="3935783041-20">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="nf">list_to_binary</span><span class="p" data-group-id="3935783041-21">(</span><span class="n">Bs</span><span class="p" data-group-id="3935783041-21">)</span><span class="p" data-group-id="3935783041-20">}</span><span class="w">
     </span><span class="k">end</span><span class="p">.</span></code></pre><p>For more examples, see section <a href="#module-examples">Examples</a>.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>Functions that create sockets can take an optional option;
 <code class="inline">{inet_backend, Backend}</code> that, if specified, has to be the first option. This
 selects the implementation backend towards the platform's socket API.</p><p>This is a <em>temporary</em> option that will be ignored in a future release.</p><p>The default is <code class="inline">Backend = inet</code> that selects the traditional <code class="inline">inet_drv.c</code>
@@ -148,48 +148,48 @@ accepts by implementing a server as a number of worker processes doing accept on
 a single listening socket. Function <code class="inline">start/2</code> takes the number of worker
 processes and the port number on which to listen for incoming connections. If
 <code class="inline">LPort</code> is specified as <code class="inline">0</code>, an ephemeral port number is used, which is why the
-start function returns the actual port number allocated:</p><pre><code class="makeup erlang" translate="no"><span class="nf">start</span><span class="p" data-group-id="4841062924-1">(</span><span class="n">Num</span><span class="p">,</span><span class="n">LPort</span><span class="p" data-group-id="4841062924-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="k">case</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">listen</span><span class="p" data-group-id="4841062924-2">(</span><span class="n">LPort</span><span class="p">,</span><span class="p" data-group-id="4841062924-3">[</span><span class="p" data-group-id="4841062924-4">{</span><span class="ss">active</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="4841062924-4">}</span><span class="p">,</span><span class="p" data-group-id="4841062924-5">{</span><span class="ss">packet</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="4841062924-5">}</span><span class="p" data-group-id="4841062924-3">]</span><span class="p" data-group-id="4841062924-2">)</span><span class="w"> </span><span class="k">of</span><span class="w">
-        </span><span class="p" data-group-id="4841062924-6">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">ListenSock</span><span class="p" data-group-id="4841062924-6">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="nf">start_servers</span><span class="p" data-group-id="4841062924-7">(</span><span class="n">Num</span><span class="p">,</span><span class="n">ListenSock</span><span class="p" data-group-id="4841062924-7">)</span><span class="p">,</span><span class="w">
-            </span><span class="p" data-group-id="4841062924-8">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Port</span><span class="p" data-group-id="4841062924-8">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">inet</span><span class="p">:</span><span class="nf">port</span><span class="p" data-group-id="4841062924-9">(</span><span class="n">ListenSock</span><span class="p" data-group-id="4841062924-9">)</span><span class="p">,</span><span class="w">
+start function returns the actual port number allocated:</p><pre><code class="makeup erlang" translate="no"><span class="nf">start</span><span class="p" data-group-id="2654090837-1">(</span><span class="n">Num</span><span class="p">,</span><span class="n">LPort</span><span class="p" data-group-id="2654090837-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="k">case</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">listen</span><span class="p" data-group-id="2654090837-2">(</span><span class="n">LPort</span><span class="p">,</span><span class="p" data-group-id="2654090837-3">[</span><span class="p" data-group-id="2654090837-4">{</span><span class="ss">active</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="2654090837-4">}</span><span class="p">,</span><span class="p" data-group-id="2654090837-5">{</span><span class="ss">packet</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="2654090837-5">}</span><span class="p" data-group-id="2654090837-3">]</span><span class="p" data-group-id="2654090837-2">)</span><span class="w"> </span><span class="k">of</span><span class="w">
+        </span><span class="p" data-group-id="2654090837-6">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">ListenSock</span><span class="p" data-group-id="2654090837-6">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="nf">start_servers</span><span class="p" data-group-id="2654090837-7">(</span><span class="n">Num</span><span class="p">,</span><span class="n">ListenSock</span><span class="p" data-group-id="2654090837-7">)</span><span class="p">,</span><span class="w">
+            </span><span class="p" data-group-id="2654090837-8">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Port</span><span class="p" data-group-id="2654090837-8">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">inet</span><span class="p">:</span><span class="nf">port</span><span class="p" data-group-id="2654090837-9">(</span><span class="n">ListenSock</span><span class="p" data-group-id="2654090837-9">)</span><span class="p">,</span><span class="w">
             </span><span class="n">Port</span><span class="p">;</span><span class="w">
-        </span><span class="p" data-group-id="4841062924-10">{</span><span class="ss">error</span><span class="p">,</span><span class="n">Reason</span><span class="p" data-group-id="4841062924-10">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="p" data-group-id="4841062924-11">{</span><span class="ss">error</span><span class="p">,</span><span class="n">Reason</span><span class="p" data-group-id="4841062924-11">}</span><span class="w">
+        </span><span class="p" data-group-id="2654090837-10">{</span><span class="ss">error</span><span class="p">,</span><span class="n">Reason</span><span class="p" data-group-id="2654090837-10">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="p" data-group-id="2654090837-11">{</span><span class="ss">error</span><span class="p">,</span><span class="n">Reason</span><span class="p" data-group-id="2654090837-11">}</span><span class="w">
     </span><span class="k">end</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">start_servers</span><span class="p" data-group-id="4841062924-12">(</span><span class="mi">0</span><span class="p">,</span><span class="p">_</span><span class="p" data-group-id="4841062924-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">start_servers</span><span class="p" data-group-id="2654090837-12">(</span><span class="mi">0</span><span class="p">,</span><span class="p">_</span><span class="p" data-group-id="2654090837-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">;</span><span class="w">
-</span><span class="nf">start_servers</span><span class="p" data-group-id="4841062924-13">(</span><span class="n">Num</span><span class="p">,</span><span class="n">LS</span><span class="p" data-group-id="4841062924-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nf">spawn</span><span class="p" data-group-id="4841062924-14">(</span><span class="o">?</span><span class="n">MODULE</span><span class="p">,</span><span class="ss">server</span><span class="p">,</span><span class="p" data-group-id="4841062924-15">[</span><span class="n">LS</span><span class="p" data-group-id="4841062924-15">]</span><span class="p" data-group-id="4841062924-14">)</span><span class="p">,</span><span class="w">
-    </span><span class="nf">start_servers</span><span class="p" data-group-id="4841062924-16">(</span><span class="n">Num</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">LS</span><span class="p" data-group-id="4841062924-16">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">start_servers</span><span class="p" data-group-id="2654090837-13">(</span><span class="n">Num</span><span class="p">,</span><span class="n">LS</span><span class="p" data-group-id="2654090837-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nf">spawn</span><span class="p" data-group-id="2654090837-14">(</span><span class="o">?</span><span class="n">MODULE</span><span class="p">,</span><span class="ss">server</span><span class="p">,</span><span class="p" data-group-id="2654090837-15">[</span><span class="n">LS</span><span class="p" data-group-id="2654090837-15">]</span><span class="p" data-group-id="2654090837-14">)</span><span class="p">,</span><span class="w">
+    </span><span class="nf">start_servers</span><span class="p" data-group-id="2654090837-16">(</span><span class="n">Num</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">LS</span><span class="p" data-group-id="2654090837-16">)</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">server</span><span class="p" data-group-id="4841062924-17">(</span><span class="n">LS</span><span class="p" data-group-id="4841062924-17">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="k">case</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">accept</span><span class="p" data-group-id="4841062924-18">(</span><span class="n">LS</span><span class="p" data-group-id="4841062924-18">)</span><span class="w"> </span><span class="k">of</span><span class="w">
-        </span><span class="p" data-group-id="4841062924-19">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">S</span><span class="p" data-group-id="4841062924-19">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="nf">loop</span><span class="p" data-group-id="4841062924-20">(</span><span class="n">S</span><span class="p" data-group-id="4841062924-20">)</span><span class="p">,</span><span class="w">
-            </span><span class="nf">server</span><span class="p" data-group-id="4841062924-21">(</span><span class="n">LS</span><span class="p" data-group-id="4841062924-21">)</span><span class="p">;</span><span class="w">
+</span><span class="nf">server</span><span class="p" data-group-id="2654090837-17">(</span><span class="n">LS</span><span class="p" data-group-id="2654090837-17">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="k">case</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">accept</span><span class="p" data-group-id="2654090837-18">(</span><span class="n">LS</span><span class="p" data-group-id="2654090837-18">)</span><span class="w"> </span><span class="k">of</span><span class="w">
+        </span><span class="p" data-group-id="2654090837-19">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">S</span><span class="p" data-group-id="2654090837-19">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="nf">loop</span><span class="p" data-group-id="2654090837-20">(</span><span class="n">S</span><span class="p" data-group-id="2654090837-20">)</span><span class="p">,</span><span class="w">
+            </span><span class="nf">server</span><span class="p" data-group-id="2654090837-21">(</span><span class="n">LS</span><span class="p" data-group-id="2654090837-21">)</span><span class="p">;</span><span class="w">
         </span><span class="n">Other</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="4841062924-22">(</span><span class="s">&quot;accept returned </span><span class="si">~w</span><span class="s"> - goodbye!</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="p" data-group-id="4841062924-23">[</span><span class="n">Other</span><span class="p" data-group-id="4841062924-23">]</span><span class="p" data-group-id="4841062924-22">)</span><span class="p">,</span><span class="w">
+            </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="2654090837-22">(</span><span class="s">&quot;accept returned </span><span class="si">~w</span><span class="s"> - goodbye!</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="p" data-group-id="2654090837-23">[</span><span class="n">Other</span><span class="p" data-group-id="2654090837-23">]</span><span class="p" data-group-id="2654090837-22">)</span><span class="p">,</span><span class="w">
             </span><span class="ss">ok</span><span class="w">
     </span><span class="k">end</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">loop</span><span class="p" data-group-id="4841062924-24">(</span><span class="n">S</span><span class="p" data-group-id="4841062924-24">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nc">inet</span><span class="p">:</span><span class="nf">setopts</span><span class="p" data-group-id="4841062924-25">(</span><span class="n">S</span><span class="p">,</span><span class="p" data-group-id="4841062924-26">[</span><span class="p" data-group-id="4841062924-27">{</span><span class="ss">active</span><span class="p">,</span><span class="ss">once</span><span class="p" data-group-id="4841062924-27">}</span><span class="p" data-group-id="4841062924-26">]</span><span class="p" data-group-id="4841062924-25">)</span><span class="p">,</span><span class="w">
+</span><span class="nf">loop</span><span class="p" data-group-id="2654090837-24">(</span><span class="n">S</span><span class="p" data-group-id="2654090837-24">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nc">inet</span><span class="p">:</span><span class="nf">setopts</span><span class="p" data-group-id="2654090837-25">(</span><span class="n">S</span><span class="p">,</span><span class="p" data-group-id="2654090837-26">[</span><span class="p" data-group-id="2654090837-27">{</span><span class="ss">active</span><span class="p">,</span><span class="ss">once</span><span class="p" data-group-id="2654090837-27">}</span><span class="p" data-group-id="2654090837-26">]</span><span class="p" data-group-id="2654090837-25">)</span><span class="p">,</span><span class="w">
     </span><span class="k">receive</span><span class="w">
-        </span><span class="p" data-group-id="4841062924-28">{</span><span class="ss">tcp</span><span class="p">,</span><span class="n">S</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="4841062924-28">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="n">Answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">process</span><span class="p" data-group-id="4841062924-29">(</span><span class="n">Data</span><span class="p" data-group-id="4841062924-29">)</span><span class="p">,</span><span class="w"> </span><span class="c1">% Not implemented in this example</span><span class="w">
-            </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="4841062924-30">(</span><span class="n">S</span><span class="p">,</span><span class="n">Answer</span><span class="p" data-group-id="4841062924-30">)</span><span class="p">,</span><span class="w">
-            </span><span class="nf">loop</span><span class="p" data-group-id="4841062924-31">(</span><span class="n">S</span><span class="p" data-group-id="4841062924-31">)</span><span class="p">;</span><span class="w">
-        </span><span class="p" data-group-id="4841062924-32">{</span><span class="ss">tcp_closed</span><span class="p">,</span><span class="n">S</span><span class="p" data-group-id="4841062924-32">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="4841062924-33">(</span><span class="s">&quot;Socket </span><span class="si">~w</span><span class="s"> closed [</span><span class="si">~w</span><span class="s">]</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="p" data-group-id="4841062924-34">[</span><span class="n">S</span><span class="p">,</span><span class="nf">self</span><span class="p" data-group-id="4841062924-35">(</span><span class="p" data-group-id="4841062924-35">)</span><span class="p" data-group-id="4841062924-34">]</span><span class="p" data-group-id="4841062924-33">)</span><span class="p">,</span><span class="w">
+        </span><span class="p" data-group-id="2654090837-28">{</span><span class="ss">tcp</span><span class="p">,</span><span class="n">S</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="2654090837-28">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="n">Answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">process</span><span class="p" data-group-id="2654090837-29">(</span><span class="n">Data</span><span class="p" data-group-id="2654090837-29">)</span><span class="p">,</span><span class="w"> </span><span class="c1">% Not implemented in this example</span><span class="w">
+            </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="2654090837-30">(</span><span class="n">S</span><span class="p">,</span><span class="n">Answer</span><span class="p" data-group-id="2654090837-30">)</span><span class="p">,</span><span class="w">
+            </span><span class="nf">loop</span><span class="p" data-group-id="2654090837-31">(</span><span class="n">S</span><span class="p" data-group-id="2654090837-31">)</span><span class="p">;</span><span class="w">
+        </span><span class="p" data-group-id="2654090837-32">{</span><span class="ss">tcp_closed</span><span class="p">,</span><span class="n">S</span><span class="p" data-group-id="2654090837-32">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="2654090837-33">(</span><span class="s">&quot;Socket </span><span class="si">~w</span><span class="s"> closed [</span><span class="si">~w</span><span class="s">]</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="p" data-group-id="2654090837-34">[</span><span class="n">S</span><span class="p">,</span><span class="nf">self</span><span class="p" data-group-id="2654090837-35">(</span><span class="p" data-group-id="2654090837-35">)</span><span class="p" data-group-id="2654090837-34">]</span><span class="p" data-group-id="2654090837-33">)</span><span class="p">,</span><span class="w">
             </span><span class="ss">ok</span><span class="w">
-    </span><span class="k">end</span><span class="p">.</span></code></pre><p>Example of a simple client:</p><pre><code class="makeup erlang" translate="no"><span class="nf">client</span><span class="p" data-group-id="2320265054-1">(</span><span class="n">PortNo</span><span class="p">,</span><span class="n">Message</span><span class="p" data-group-id="2320265054-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="2320265054-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">Sock</span><span class="p" data-group-id="2320265054-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="2320265054-3">(</span><span class="s">&quot;localhost&quot;</span><span class="p">,</span><span class="n">PortNo</span><span class="p">,</span><span class="p" data-group-id="2320265054-4">[</span><span class="p" data-group-id="2320265054-5">{</span><span class="ss">active</span><span class="p">,</span><span class="ss">false</span><span class="p" data-group-id="2320265054-5">}</span><span class="p">,</span><span class="w">
-                                                    </span><span class="p" data-group-id="2320265054-6">{</span><span class="ss">packet</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="2320265054-6">}</span><span class="p" data-group-id="2320265054-4">]</span><span class="p" data-group-id="2320265054-3">)</span><span class="p">,</span><span class="w">
-    </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="2320265054-7">(</span><span class="n">Sock</span><span class="p">,</span><span class="n">Message</span><span class="p" data-group-id="2320265054-7">)</span><span class="p">,</span><span class="w">
-    </span><span class="n">A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="2320265054-8">(</span><span class="n">Sock</span><span class="p">,</span><span class="mi">0</span><span class="p" data-group-id="2320265054-8">)</span><span class="p">,</span><span class="w">
-    </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="2320265054-9">(</span><span class="n">Sock</span><span class="p" data-group-id="2320265054-9">)</span><span class="p">,</span><span class="w">
+    </span><span class="k">end</span><span class="p">.</span></code></pre><p>Example of a simple client:</p><pre><code class="makeup erlang" translate="no"><span class="nf">client</span><span class="p" data-group-id="9631417711-1">(</span><span class="n">PortNo</span><span class="p">,</span><span class="n">Message</span><span class="p" data-group-id="9631417711-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="9631417711-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">Sock</span><span class="p" data-group-id="9631417711-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="9631417711-3">(</span><span class="s">&quot;localhost&quot;</span><span class="p">,</span><span class="n">PortNo</span><span class="p">,</span><span class="p" data-group-id="9631417711-4">[</span><span class="p" data-group-id="9631417711-5">{</span><span class="ss">active</span><span class="p">,</span><span class="ss">false</span><span class="p" data-group-id="9631417711-5">}</span><span class="p">,</span><span class="w">
+                                                    </span><span class="p" data-group-id="9631417711-6">{</span><span class="ss">packet</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="9631417711-6">}</span><span class="p" data-group-id="9631417711-4">]</span><span class="p" data-group-id="9631417711-3">)</span><span class="p">,</span><span class="w">
+    </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="9631417711-7">(</span><span class="n">Sock</span><span class="p">,</span><span class="n">Message</span><span class="p" data-group-id="9631417711-7">)</span><span class="p">,</span><span class="w">
+    </span><span class="n">A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="9631417711-8">(</span><span class="n">Sock</span><span class="p">,</span><span class="mi">0</span><span class="p" data-group-id="9631417711-8">)</span><span class="p">,</span><span class="w">
+    </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="9631417711-9">(</span><span class="n">Sock</span><span class="p" data-group-id="9631417711-9">)</span><span class="p">,</span><span class="w">
     </span><span class="n">A</span><span class="p">.</span></code></pre><p>The <code class="inline">send</code> call does not accept a time-out option because time-outs on send is
 handled through socket option <code class="inline">send_timeout</code>. The behavior of a send operation
 with no receiver is mainly defined by the underlying TCP stack and the network
@@ -199,32 +199,32 @@ server on the network. The process is connected to the server through TCP/IP and
 does not get any acknowledge for each message it sends, but has to rely on the
 send time-out option to detect that the other end is unresponsive. Option
 <code class="inline">send_timeout</code> can be used when connecting:</p><pre><code class="makeup erlang" translate="no"><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="8769990111-1">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">Sock</span><span class="p" data-group-id="8769990111-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="8769990111-2">(</span><span class="n">HostAddress</span><span class="p">,</span><span class="w"> </span><span class="n">Port</span><span class="p">,</span><span class="w">
-                            </span><span class="p" data-group-id="8769990111-3">[</span><span class="p" data-group-id="8769990111-4">{</span><span class="ss">active</span><span class="p">,</span><span class="ss">false</span><span class="p" data-group-id="8769990111-4">}</span><span class="p">,</span><span class="w">
-                             </span><span class="p" data-group-id="8769990111-5">{</span><span class="ss">send_timeout</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p" data-group-id="8769990111-5">}</span><span class="p">,</span><span class="w">
-                             </span><span class="p" data-group-id="8769990111-6">{</span><span class="ss">packet</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="8769990111-6">}</span><span class="p" data-group-id="8769990111-3">]</span><span class="p" data-group-id="8769990111-2">)</span><span class="p">,</span><span class="w">
-                </span><span class="nf">loop</span><span class="p" data-group-id="8769990111-7">(</span><span class="n">Sock</span><span class="p" data-group-id="8769990111-7">)</span><span class="p">,</span><span class="w"> </span><span class="c1">% See below</span><span class="w">
-</span><span class="p">.</span><span class="p">.</span><span class="p">.</span></code></pre><p>In the loop where requests are handled, send time-outs can now be detected:</p><pre><code class="makeup erlang" translate="no"><span class="nf">loop</span><span class="p" data-group-id="6788334256-1">(</span><span class="n">Sock</span><span class="p" data-group-id="6788334256-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="p" data-group-id="8531171363-1">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">Sock</span><span class="p" data-group-id="8531171363-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="8531171363-2">(</span><span class="n">HostAddress</span><span class="p">,</span><span class="w"> </span><span class="n">Port</span><span class="p">,</span><span class="w">
+                            </span><span class="p" data-group-id="8531171363-3">[</span><span class="p" data-group-id="8531171363-4">{</span><span class="ss">active</span><span class="p">,</span><span class="ss">false</span><span class="p" data-group-id="8531171363-4">}</span><span class="p">,</span><span class="w">
+                             </span><span class="p" data-group-id="8531171363-5">{</span><span class="ss">send_timeout</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p" data-group-id="8531171363-5">}</span><span class="p">,</span><span class="w">
+                             </span><span class="p" data-group-id="8531171363-6">{</span><span class="ss">packet</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="8531171363-6">}</span><span class="p" data-group-id="8531171363-3">]</span><span class="p" data-group-id="8531171363-2">)</span><span class="p">,</span><span class="w">
+                </span><span class="nf">loop</span><span class="p" data-group-id="8531171363-7">(</span><span class="n">Sock</span><span class="p" data-group-id="8531171363-7">)</span><span class="p">,</span><span class="w"> </span><span class="c1">% See below</span><span class="w">
+</span><span class="p">.</span><span class="p">.</span><span class="p">.</span></code></pre><p>In the loop where requests are handled, send time-outs can now be detected:</p><pre><code class="makeup erlang" translate="no"><span class="nf">loop</span><span class="p" data-group-id="7700001240-1">(</span><span class="n">Sock</span><span class="p" data-group-id="7700001240-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="k">receive</span><span class="w">
-        </span><span class="p" data-group-id="6788334256-2">{</span><span class="n">Client</span><span class="p">,</span><span class="w"> </span><span class="ss">send_data</span><span class="p">,</span><span class="w"> </span><span class="n">Binary</span><span class="p" data-group-id="6788334256-2">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="k">case</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="6788334256-3">(</span><span class="n">Sock</span><span class="p">,</span><span class="p" data-group-id="6788334256-4">[</span><span class="n">Binary</span><span class="p" data-group-id="6788334256-4">]</span><span class="p" data-group-id="6788334256-3">)</span><span class="w"> </span><span class="k">of</span><span class="w">
-                </span><span class="p" data-group-id="6788334256-5">{</span><span class="ss">error</span><span class="p">,</span><span class="w"> </span><span class="ss">timeout</span><span class="p" data-group-id="6788334256-5">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-                    </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="6788334256-6">(</span><span class="s">&quot;Send timeout, closing!</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="w">
-                              </span><span class="p" data-group-id="6788334256-7">[</span><span class="p" data-group-id="6788334256-7">]</span><span class="p" data-group-id="6788334256-6">)</span><span class="p">,</span><span class="w">
-                    </span><span class="nf">handle_send_timeout</span><span class="p" data-group-id="6788334256-8">(</span><span class="p" data-group-id="6788334256-8">)</span><span class="p">,</span><span class="w"> </span><span class="c1">% Not implemented here</span><span class="w">
-                    </span><span class="n">Client</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p" data-group-id="6788334256-9">{</span><span class="nf">self</span><span class="p" data-group-id="6788334256-10">(</span><span class="p" data-group-id="6788334256-10">)</span><span class="p">,</span><span class="p" data-group-id="6788334256-11">{</span><span class="ss">error_sending</span><span class="p">,</span><span class="w"> </span><span class="ss">timeout</span><span class="p" data-group-id="6788334256-11">}</span><span class="p" data-group-id="6788334256-9">}</span><span class="p">,</span><span class="w">
+        </span><span class="p" data-group-id="7700001240-2">{</span><span class="n">Client</span><span class="p">,</span><span class="w"> </span><span class="ss">send_data</span><span class="p">,</span><span class="w"> </span><span class="n">Binary</span><span class="p" data-group-id="7700001240-2">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="k">case</span><span class="w"> </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="7700001240-3">(</span><span class="n">Sock</span><span class="p">,</span><span class="p" data-group-id="7700001240-4">[</span><span class="n">Binary</span><span class="p" data-group-id="7700001240-4">]</span><span class="p" data-group-id="7700001240-3">)</span><span class="w"> </span><span class="k">of</span><span class="w">
+                </span><span class="p" data-group-id="7700001240-5">{</span><span class="ss">error</span><span class="p">,</span><span class="w"> </span><span class="ss">timeout</span><span class="p" data-group-id="7700001240-5">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+                    </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="7700001240-6">(</span><span class="s">&quot;Send timeout, closing!</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="w">
+                              </span><span class="p" data-group-id="7700001240-7">[</span><span class="p" data-group-id="7700001240-7">]</span><span class="p" data-group-id="7700001240-6">)</span><span class="p">,</span><span class="w">
+                    </span><span class="nf">handle_send_timeout</span><span class="p" data-group-id="7700001240-8">(</span><span class="p" data-group-id="7700001240-8">)</span><span class="p">,</span><span class="w"> </span><span class="c1">% Not implemented here</span><span class="w">
+                    </span><span class="n">Client</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p" data-group-id="7700001240-9">{</span><span class="nf">self</span><span class="p" data-group-id="7700001240-10">(</span><span class="p" data-group-id="7700001240-10">)</span><span class="p">,</span><span class="p" data-group-id="7700001240-11">{</span><span class="ss">error_sending</span><span class="p">,</span><span class="w"> </span><span class="ss">timeout</span><span class="p" data-group-id="7700001240-11">}</span><span class="p" data-group-id="7700001240-9">}</span><span class="p">,</span><span class="w">
                     </span><span class="c1">%% Usually, it&#39;s a good idea to give up in case of a</span><span class="w">
                     </span><span class="c1">%% send timeout, as you never know how much actually</span><span class="w">
                     </span><span class="c1">%% reached the server, maybe only a packet header?!</span><span class="w">
-                    </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="6788334256-12">(</span><span class="n">Sock</span><span class="p" data-group-id="6788334256-12">)</span><span class="p">;</span><span class="w">
-                </span><span class="p" data-group-id="6788334256-13">{</span><span class="ss">error</span><span class="p">,</span><span class="w"> </span><span class="n">OtherSendError</span><span class="p" data-group-id="6788334256-13">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-                    </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="6788334256-14">(</span><span class="s">&quot;Some other error on socket (</span><span class="si">~p</span><span class="s">), closing&quot;</span><span class="p">,</span><span class="w">
-                              </span><span class="p" data-group-id="6788334256-15">[</span><span class="n">OtherSendError</span><span class="p" data-group-id="6788334256-15">]</span><span class="p" data-group-id="6788334256-14">)</span><span class="p">,</span><span class="w">
-                    </span><span class="n">Client</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p" data-group-id="6788334256-16">{</span><span class="nf">self</span><span class="p" data-group-id="6788334256-17">(</span><span class="p" data-group-id="6788334256-17">)</span><span class="p">,</span><span class="p" data-group-id="6788334256-18">{</span><span class="ss">error_sending</span><span class="p">,</span><span class="w"> </span><span class="n">OtherSendError</span><span class="p" data-group-id="6788334256-18">}</span><span class="p" data-group-id="6788334256-16">}</span><span class="p">,</span><span class="w">
-                    </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="6788334256-19">(</span><span class="n">Sock</span><span class="p" data-group-id="6788334256-19">)</span><span class="p">;</span><span class="w">
+                    </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="7700001240-12">(</span><span class="n">Sock</span><span class="p" data-group-id="7700001240-12">)</span><span class="p">;</span><span class="w">
+                </span><span class="p" data-group-id="7700001240-13">{</span><span class="ss">error</span><span class="p">,</span><span class="w"> </span><span class="n">OtherSendError</span><span class="p" data-group-id="7700001240-13">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+                    </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="7700001240-14">(</span><span class="s">&quot;Some other error on socket (</span><span class="si">~p</span><span class="s">), closing&quot;</span><span class="p">,</span><span class="w">
+                              </span><span class="p" data-group-id="7700001240-15">[</span><span class="n">OtherSendError</span><span class="p" data-group-id="7700001240-15">]</span><span class="p" data-group-id="7700001240-14">)</span><span class="p">,</span><span class="w">
+                    </span><span class="n">Client</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p" data-group-id="7700001240-16">{</span><span class="nf">self</span><span class="p" data-group-id="7700001240-17">(</span><span class="p" data-group-id="7700001240-17">)</span><span class="p">,</span><span class="p" data-group-id="7700001240-18">{</span><span class="ss">error_sending</span><span class="p">,</span><span class="w"> </span><span class="n">OtherSendError</span><span class="p" data-group-id="7700001240-18">}</span><span class="p" data-group-id="7700001240-16">}</span><span class="p">,</span><span class="w">
+                    </span><span class="nc">gen_tcp</span><span class="p">:</span><span class="nf">close</span><span class="p" data-group-id="7700001240-19">(</span><span class="n">Sock</span><span class="p" data-group-id="7700001240-19">)</span><span class="p">;</span><span class="w">
                 </span><span class="ss">ok</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-                    </span><span class="n">Client</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p" data-group-id="6788334256-20">{</span><span class="nf">self</span><span class="p" data-group-id="6788334256-21">(</span><span class="p" data-group-id="6788334256-21">)</span><span class="p">,</span><span class="w"> </span><span class="ss">data_sent</span><span class="p" data-group-id="6788334256-20">}</span><span class="p">,</span><span class="w">
-                    </span><span class="nf">loop</span><span class="p" data-group-id="6788334256-22">(</span><span class="n">Sock</span><span class="p" data-group-id="6788334256-22">)</span><span class="w">
+                    </span><span class="n">Client</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p" data-group-id="7700001240-20">{</span><span class="nf">self</span><span class="p" data-group-id="7700001240-21">(</span><span class="p" data-group-id="7700001240-21">)</span><span class="p">,</span><span class="w"> </span><span class="ss">data_sent</span><span class="p" data-group-id="7700001240-20">}</span><span class="p">,</span><span class="w">
+                    </span><span class="nf">loop</span><span class="p" data-group-id="7700001240-22">(</span><span class="n">Sock</span><span class="p" data-group-id="7700001240-22">)</span><span class="w">
             </span><span class="k">end</span><span class="w">
     </span><span class="k">end</span><span class="p">.</span></code></pre><p>Usually it suffices to detect time-outs on receive, as most protocols include
 some sort of acknowledgment from the server, but if the protocol is strictly one
@@ -446,7 +446,7 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
       <h1 class="signature" translate="no">connect_option()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L377" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L377" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -458,14 +458,14 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> connect_option() ::
-          {fd, Fd :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {fd, Fd :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
           <a href="inet.html#t:address_family/0">inet:address_family</a>() |
           {ifaddr, <a href="socket.html#t:sockaddr_in/0">socket:sockaddr_in</a>() | <a href="socket.html#t:sockaddr_in6/0">socket:sockaddr_in6</a>() | <a href="inet.html#t:socket_address/0">inet:socket_address</a>()} |
           {ip, <a href="inet.html#t:socket_address/0">inet:socket_address</a>()} |
           {port, <a href="inet.html#t:port_number/0">inet:port_number</a>()} |
-          {tcp_module, <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()} |
+          {tcp_module, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()} |
           {netns, <a href="file.html#t:filename_all/0">file:filename_all</a>()} |
-          {bind_to_device, <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>()} |
+          {bind_to_device, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>()} |
           <a href="#t:option/0">option</a>().</pre>
 
       </div>
@@ -483,7 +483,7 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
       <h1 class="signature" translate="no">listen_option()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L388" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L388" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -495,15 +495,15 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> listen_option() ::
-          {fd, Fd :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {fd, Fd :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
           <a href="inet.html#t:address_family/0">inet:address_family</a>() |
           {ifaddr, <a href="socket.html#t:sockaddr_in/0">socket:sockaddr_in</a>() | <a href="socket.html#t:sockaddr_in6/0">socket:sockaddr_in6</a>() | <a href="inet.html#t:socket_address/0">inet:socket_address</a>()} |
           {ip, <a href="inet.html#t:socket_address/0">inet:socket_address</a>()} |
           {port, <a href="inet.html#t:port_number/0">inet:port_number</a>()} |
-          {backlog, B :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {tcp_module, <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()} |
+          {backlog, B :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {tcp_module, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()} |
           {netns, <a href="file.html#t:filename_all/0">file:filename_all</a>()} |
-          {bind_to_device, <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>()} |
+          {bind_to_device, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>()} |
           <a href="#t:option/0">option</a>().</pre>
 
       </div>
@@ -521,7 +521,7 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
       <h1 class="signature" translate="no">option()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L264" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L264" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -534,48 +534,48 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
 
           <pre translate="no"><span class="attribute">-type</span> option() ::
           {active, true | false | once | -32768..32767} |
-          {buffer, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {debug, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {delay_send, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {buffer, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {debug, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {delay_send, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
           {deliver, port | term} |
-          {dontroute, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {exit_on_close, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {exclusiveaddruse, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {header, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {high_msgq_watermark, <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()} |
-          {high_watermark, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {keepalive, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {keepcnt, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-          {keepidle, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-          {keepintvl, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-          {linger, {<a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()}} |
-          {low_msgq_watermark, <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()} |
-          {low_watermark, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {dontroute, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {exit_on_close, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {exclusiveaddruse, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {header, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {high_msgq_watermark, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()} |
+          {high_watermark, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {keepalive, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {keepcnt, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+          {keepidle, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+          {keepintvl, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+          {linger, {<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()}} |
+          {low_msgq_watermark, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()} |
+          {low_watermark, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
           {mode, list | binary} |
           list | binary |
-          {nodelay, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {nodelay, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
           {packet,
            0 | 1 | 2 | 4 | raw | sunrm | asn1 | cdr | fcgi | line | tpkt | http | httph | http_bin |
            httph_bin} |
-          {packet_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {priority, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {raw, Protocol :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), OptionNum :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), ValueBin :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>()} |
-          {recbuf, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {reuseaddr, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {reuseport, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {reuseport_lb, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {send_timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} |
-          {send_timeout_close, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {show_econnreset, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {sndbuf, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {tos, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {tclass, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {ttl, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {recvtos, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {recvtclass, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {recvttl, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {user_timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {ipv6_v6only, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
+          {packet_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {priority, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {raw, Protocol :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), OptionNum :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), ValueBin :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>()} |
+          {recbuf, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {reuseaddr, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {reuseport, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {reuseport_lb, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {send_timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>()} |
+          {send_timeout_close, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {show_econnreset, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {sndbuf, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {tos, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {tclass, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {ttl, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {recvtos, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {recvtclass, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {recvttl, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {user_timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {ipv6_v6only, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
 
       </div>
 
@@ -592,7 +592,7 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
       <h1 class="signature" translate="no">option_name()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L331" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L331" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -609,9 +609,9 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
           keepidle | keepintvl | linger | low_msgq_watermark | low_watermark | mode | nodelay | packet |
           packet_size | priority |
           {raw,
-           Protocol :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
-           OptionNum :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
-           ValueSpec :: (ValueSize :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()) | (ValueBin :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>())} |
+           Protocol :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
+           OptionNum :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
+           ValueSpec :: (ValueSize :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()) | (ValueBin :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>())} |
           recbuf | reuseaddr | reuseport | reuseport_lb | send_timeout | send_timeout_close |
           show_econnreset | sndbuf | tos | tclass | ttl | recvtos | recvtclass | recvttl | pktoptions |
           user_timeout | ipv6_v6only.</pre>
@@ -631,7 +631,7 @@ way, option <code class="inline">send_timeout</code> comes in handy.</p>
       <h1 class="signature" translate="no">pktoptions_value()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L328" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L328" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -667,7 +667,7 @@ FreeBSD 10.</p></section>
       <h1 class="signature" translate="no">socket()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L403" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L403" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -707,7 +707,7 @@ FreeBSD 10.</p></section>
       <h1 class="signature" translate="no">accept(ListenSocket)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L731" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L731" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -739,7 +739,7 @@ FreeBSD 10.</p></section>
       <h1 class="signature" translate="no">accept(ListenSocket, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L778" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L778" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -753,7 +753,7 @@ FreeBSD 10.</p></section>
           <pre translate="no"><span class="attribute">-spec</span> accept(ListenSocket, Timeout) -> {ok, Socket} | {error, Reason}
                 when
                     ListenSocket :: <a href="#t:socket/0">socket</a>(),
-                    Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                    Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                     Socket :: <a href="#t:socket/0">socket</a>(),
                     Reason :: closed | timeout | system_limit | <a href="inet.html#t:posix/0">inet:posix</a>().</pre>
 
@@ -782,7 +782,7 @@ acceptor processes handling incoming connections.</p></section>
       <h1 class="signature" translate="no">close(Socket)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L867" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L867" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -822,7 +822,7 @@ may be useful.</li></ol>
         <span class="note">(since OTP 24.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L424" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L424" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -855,7 +855,7 @@ may be useful.</li></ol>
       <h1 class="signature" translate="no">connect/3</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L458" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L458" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -877,7 +877,7 @@ may be useful.</li></ol>
                  when
                      SockAddr :: <a href="socket.html#t:sockaddr_in/0">socket:sockaddr_in</a>() | <a href="socket.html#t:sockaddr_in6/0">socket:sockaddr_in6</a>(),
                      Opts :: [<a href="inet.html#t:inet_backend/0">inet:inet_backend</a>() | <a href="#t:connect_option/0">connect_option</a>()],
-                     Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                     Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                      Socket :: <a href="#t:socket/0">socket</a>(),
                      Reason :: timeout | <a href="inet.html#t:posix/0">inet:posix</a>().</pre>
 
@@ -886,7 +886,7 @@ may be useful.</li></ol>
 <p>Create a socket connected to the specified address.</p><h3 id="connect/3-with-arguments-address-and-port" class="section-heading"><a href="#connect/3-with-arguments-address-and-port" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">With arguments <code class="inline">Address</code> and <code class="inline">Port</code></span></h3><p>Equivalent to <a href="#connect/4"><code class="inline">connect(Address, Port, Opts, infinity)</code></a>.</p><h3 id="connect/3-with-argument-sockaddr-since-otp-24-3" class="section-heading"><a href="#connect/3-with-argument-sockaddr-since-otp-24-3" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">With argument <code class="inline">SockAddr</code> <strong>(since OTP 24.3)</strong></span></h3><p>Connects to a remote listen socket specified by <code class="inline">SockAddr</code>
 where <a href="socket.html#t:sockaddr_in6/0"><code class="inline">socket:sockaddr_in6/0</code></a> for example allows specifying
 the <code class="inline">scope_id</code> for link local IPv6 addresses.</p><p><a href="socket.html#t:sockaddr_in/0">IPv4 addresses</a> on the same
-<a href="../../../../erts-16.2/doc/html/erlang.html#t:map/0"><code class="inline">map/0</code></a> format is also allowed.</p><p>Equivalent to <a href="#connect/4"><code class="inline">connect/4</code></a>, besides the format of the destination address.</p>
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:map/0"><code class="inline">map/0</code></a> format is also allowed.</p><p>Equivalent to <a href="#connect/4"><code class="inline">connect/4</code></a>, besides the format of the destination address.</p>
   </section>
 </section>
 <section class="detail" id="connect/4">
@@ -899,7 +899,7 @@ the <code class="inline">scope_id</code> for link local IPv6 addresses.</p><p><a
       <h1 class="signature" translate="no">connect(Address, Port, Opts, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L587" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L587" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -915,7 +915,7 @@ the <code class="inline">scope_id</code> for link local IPv6 addresses.</p><p><a
                      Address :: <a href="inet.html#t:socket_address/0">inet:socket_address</a>() | <a href="inet.html#t:hostname/0">inet:hostname</a>(),
                      Port :: <a href="inet.html#t:port_number/0">inet:port_number</a>(),
                      Opts :: [<a href="inet.html#t:inet_backend/0">inet:inet_backend</a>() | <a href="#t:connect_option/0">connect_option</a>()],
-                     Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                     Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                      Socket :: <a href="#t:socket/0">socket</a>(),
                      Reason :: timeout | <a href="inet.html#t:posix/0">inet:posix</a>().</pre>
 
@@ -965,7 +965,7 @@ For details, see <a href="inet.html"><code class="inline">inet</code></a>.</p></
       <h1 class="signature" translate="no">controlling_process(Socket, Pid)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L1028" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L1028" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -979,7 +979,7 @@ For details, see <a href="inet.html"><code class="inline">inet</code></a>.</p></
           <pre translate="no"><span class="attribute">-spec</span> controlling_process(Socket, Pid) -> ok | {error, Reason}
                              when
                                  Socket :: <a href="#t:socket/0">socket</a>(),
-                                 Pid :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>(),
+                                 Pid :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>(),
                                  Reason :: closed | not_owner | badarg | <a href="inet.html#t:posix/0">inet:posix</a>().</pre>
 
       </div>
@@ -987,7 +987,7 @@ For details, see <a href="inet.html"><code class="inline">inet</code></a>.</p></
 <p>Change the controlling process (owner) of a socket.</p><p>Assigns a new controlling process <code class="inline">Pid</code> to <code class="inline">Socket</code>. The controlling process
 is the process that the socket sends messages to.  If this function
 is called from any other process than the current controlling process,
-<code class="inline">{error, not_owner}</code> is returned.</p><p>If the process identified by <code class="inline">Pid</code> is not an existing local <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a>,
+<code class="inline">{error, not_owner}</code> is returned.</p><p>If the process identified by <code class="inline">Pid</code> is not an existing local <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a>,
 <code class="inline">{error, badarg}</code> is returned. <code class="inline">{error, badarg}</code> may also be returned
 in some cases when <code class="inline">Socket</code> is closed during the execution of this function.</p><p>If the socket is in <em>active mode</em>, this function will transfer any messages
 from the socket in the mailbox of the caller to the new controlling process.</p><p>If any other process is interacting with the socket during the transfer,
@@ -1006,7 +1006,7 @@ could cause this.</p>
       <h1 class="signature" translate="no">listen(Port, Options)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L701" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L701" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1028,7 +1028,7 @@ could cause this.</p>
 
 <p>Create a listen socket.</p><p>Creates a socket and sets it to listen on port <code class="inline">Port</code> on the local host.</p><p>If <code class="inline">Port == 0</code>, the underlying OS assigns an available (ephemeral)
 port number, use <a href="inet.html#port/1"><code class="inline">inet:port/1</code></a> to retrieve it.</p><p>The following options are available:</p><ul><li><p><strong><code class="inline">list</code></strong> - Received <code class="inline">Packet</code>s are delivered as lists of bytes,
-<code class="inline">[</code><a href="../../../../erts-16.2/doc/html/erlang.html#t:byte/0"><code class="inline">byte/0</code></a><code class="inline">]</code>.</p></li><li><p><strong><code class="inline">binary</code></strong> - Received <code class="inline">Packet</code>s are delivered as <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0"><code class="inline">binary/0</code></a>s.</p></li><li><p><strong><code class="inline">{backlog, B}</code></strong> - <code class="inline">B ::</code> <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0"><code class="inline">non_neg_integer/0</code></a>. The backlog value
+<code class="inline">[</code><a href="../../../../erts-16.2.1/doc/html/erlang.html#t:byte/0"><code class="inline">byte/0</code></a><code class="inline">]</code>.</p></li><li><p><strong><code class="inline">binary</code></strong> - Received <code class="inline">Packet</code>s are delivered as <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0"><code class="inline">binary/0</code></a>s.</p></li><li><p><strong><code class="inline">{backlog, B}</code></strong> - <code class="inline">B ::</code> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0"><code class="inline">non_neg_integer/0</code></a>. The backlog value
 defines the maximum length that the queue of pending connections
 can grow to. Defaults to <code class="inline">5</code>.</p></li><li><p><strong><code class="inline">inet6</code></strong> - Sets up the socket for IPv6.</p></li><li><p><strong><code class="inline">inet</code></strong> - Sets up the socket for IPv4.</p></li><li><p><strong><code class="inline">{fd, Fd}</code></strong> - If a socket has somehow been created without using
 <code class="inline">gen_tcp</code>, use this option to pass the file descriptor for it.</p></li><li><p><strong><code class="inline">{ip, Address}</code></strong> - If the host has many IP addresses, this option
@@ -1058,7 +1058,7 @@ Kernel configuration parameter <code class="inline">inet_default_listen_options<
       <h1 class="signature" translate="no">recv(Socket, Length)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L938" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L938" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1072,10 +1072,10 @@ Kernel configuration parameter <code class="inline">inet_default_listen_options<
           <pre translate="no"><span class="attribute">-spec</span> recv(Socket, Length) -> {ok, Packet} | {error, Reason}
               when
                   Socket :: <a href="#t:socket/0">socket</a>(),
-                  Length :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
-                  Packet :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>() | HttpPacket,
+                  Length :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
+                  Packet :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>() | HttpPacket,
                   Reason :: closed | <a href="inet.html#t:posix/0">inet:posix</a>(),
-                  HttpPacket :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                  HttpPacket :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1092,7 +1092,7 @@ Kernel configuration parameter <code class="inline">inet_default_listen_options<
       <h1 class="signature" translate="no">recv(Socket, Length, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L978" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L978" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1106,11 +1106,11 @@ Kernel configuration parameter <code class="inline">inet_default_listen_options<
           <pre translate="no"><span class="attribute">-spec</span> recv(Socket, Length, Timeout) -> {ok, Packet} | {error, Reason}
               when
                   Socket :: <a href="#t:socket/0">socket</a>(),
-                  Length :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
-                  Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
-                  Packet :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>() | HttpPacket,
+                  Length :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
+                  Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                  Packet :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>() | HttpPacket,
                   Reason :: closed | timeout | <a href="inet.html#t:posix/0">inet:posix</a>(),
-                  HttpPacket :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                  HttpPacket :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1138,7 +1138,7 @@ and could return errors such as <code class="inline">{error, ealready}</code>.<
       <h1 class="signature" translate="no">send(Socket, Packet)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L916" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L916" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1152,9 +1152,9 @@ and could return errors such as <code class="inline">{error, ealready}</code>.<
           <pre translate="no"><span class="attribute">-spec</span> send(Socket, Packet) -> ok | {error, Reason}
               when
                   Socket :: <a href="#t:socket/0">socket</a>(),
-                  Packet :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:iodata/0">iodata</a>(),
+                  Packet :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:iodata/0">iodata</a>(),
                   Reason :: closed | {timeout, RestData} | <a href="inet.html#t:posix/0">inet:posix</a>(),
-                  RestData :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:iovec/0">erlang:iovec</a>().</pre>
+                  RestData :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:iovec/0">erlang:iovec</a>().</pre>
 
       </div>
 
@@ -1186,7 +1186,7 @@ rest data (as raw data) and then set <code class="inline">packet</code> back to 
       <h1 class="signature" translate="no">shutdown(Socket, How)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/gen_tcp.erl#L830" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/gen_tcp.erl#L830" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1243,7 +1243,7 @@ with <code class="inline">How :: write | read_write</code> will always be perfor
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

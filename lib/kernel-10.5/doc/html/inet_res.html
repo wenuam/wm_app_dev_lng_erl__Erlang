@@ -84,7 +84,7 @@ kernel
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L24" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L24" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -93,7 +93,7 @@ kernel
 
 
     <section id="moduledoc">
-<p>A rudimentary DNS client.</p><p>This module performs DNS name resolving towards recursive name servers.</p><p>See also <a href="../../../../erts-16.2/doc/html/inet_cfg.html">ERTS User's Guide: Inet Configuration</a>
+<p>A rudimentary DNS client.</p><p>This module performs DNS name resolving towards recursive name servers.</p><p>See also <a href="../../../../erts-16.2.1/doc/html/inet_cfg.html">ERTS User's Guide: Inet Configuration</a>
 or more information about how to configure an Erlang runtime system for IP
 communication, and how to enable this DNS client by defining <code class="inline">'dns'</code>
 as a lookup method. The DNS client then acts as a backend for
@@ -120,15 +120,15 @@ to do a retry, the resolver call may return before the call's time-out
 has expired.</p><p>For queries not using the <code class="inline">search</code> list, if the query to all <code class="inline">nameservers</code>
 results in <code class="inline">{error,nxdomain}</code> or an empty answer, the same query is tried for
 <code class="inline">alt_nameservers</code>.</p><h2 id="module-resolver-types" class="section-heading"><a href="#module-resolver-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Resolver Types</span></h2><p>The following data types concern the resolver:</p><h2 id="module-dns-types" class="section-heading"><a href="#module-dns-types" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">DNS Types</span></h2><p>The following data types concern the DNS client:</p><h2 id="module-example" class="section-heading"><a href="#module-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Example</span></h2><p>This access functions example shows how <a href="#lookup/3"><code class="inline">lookup/3</code></a> can be implemented using
-<a href="#resolve/3"><code class="inline">resolve/3</code></a> from outside the module:</p><pre><code class="makeup erlang" translate="no"><span class="nf">example_lookup</span><span class="p" data-group-id="7765306023-1">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Class</span><span class="p">,</span><span class="w"> </span><span class="n">Type</span><span class="p" data-group-id="7765306023-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="k">case</span><span class="w"> </span><span class="nc">inet_res</span><span class="p">:</span><span class="nf">resolve</span><span class="p" data-group-id="7765306023-2">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Class</span><span class="p">,</span><span class="w"> </span><span class="n">Type</span><span class="p" data-group-id="7765306023-2">)</span><span class="w"> </span><span class="k">of</span><span class="w">
-        </span><span class="p" data-group-id="7765306023-3">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">Msg</span><span class="p" data-group-id="7765306023-3">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="p" data-group-id="7765306023-4">[</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="7765306023-5">(</span><span class="n">RR</span><span class="p">,</span><span class="w"> </span><span class="ss">data</span><span class="p" data-group-id="7765306023-5">)</span><span class="w">
-             </span><span class="p">||</span><span class="w"> </span><span class="n">RR</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">msg</span><span class="p" data-group-id="7765306023-6">(</span><span class="n">Msg</span><span class="p">,</span><span class="w"> </span><span class="ss">anlist</span><span class="p" data-group-id="7765306023-6">)</span><span class="p">,</span><span class="w">
-                 </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="7765306023-7">(</span><span class="n">RR</span><span class="p">,</span><span class="w"> </span><span class="ss">type</span><span class="p" data-group-id="7765306023-7">)</span><span class="w"> </span><span class="o">=:=</span><span class="w"> </span><span class="n">Type</span><span class="p">,</span><span class="w">
-                 </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="7765306023-8">(</span><span class="n">RR</span><span class="p">,</span><span class="w"> </span><span class="ss">class</span><span class="p" data-group-id="7765306023-8">)</span><span class="w"> </span><span class="o">=:=</span><span class="w"> </span><span class="n">Class</span><span class="p" data-group-id="7765306023-4">]</span><span class="p">;</span><span class="w">
-        </span><span class="p" data-group-id="7765306023-9">{</span><span class="ss">error</span><span class="p">,</span><span class="p">_</span><span class="p" data-group-id="7765306023-9">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="p" data-group-id="7765306023-10">[</span><span class="p" data-group-id="7765306023-10">]</span><span class="w">
+<a href="#resolve/3"><code class="inline">resolve/3</code></a> from outside the module:</p><pre><code class="makeup erlang" translate="no"><span class="nf">example_lookup</span><span class="p" data-group-id="5916646232-1">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Class</span><span class="p">,</span><span class="w"> </span><span class="n">Type</span><span class="p" data-group-id="5916646232-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="k">case</span><span class="w"> </span><span class="nc">inet_res</span><span class="p">:</span><span class="nf">resolve</span><span class="p" data-group-id="5916646232-2">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Class</span><span class="p">,</span><span class="w"> </span><span class="n">Type</span><span class="p" data-group-id="5916646232-2">)</span><span class="w"> </span><span class="k">of</span><span class="w">
+        </span><span class="p" data-group-id="5916646232-3">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">Msg</span><span class="p" data-group-id="5916646232-3">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="p" data-group-id="5916646232-4">[</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="5916646232-5">(</span><span class="n">RR</span><span class="p">,</span><span class="w"> </span><span class="ss">data</span><span class="p" data-group-id="5916646232-5">)</span><span class="w">
+             </span><span class="p">||</span><span class="w"> </span><span class="n">RR</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">msg</span><span class="p" data-group-id="5916646232-6">(</span><span class="n">Msg</span><span class="p">,</span><span class="w"> </span><span class="ss">anlist</span><span class="p" data-group-id="5916646232-6">)</span><span class="p">,</span><span class="w">
+                 </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="5916646232-7">(</span><span class="n">RR</span><span class="p">,</span><span class="w"> </span><span class="ss">type</span><span class="p" data-group-id="5916646232-7">)</span><span class="w"> </span><span class="o">=:=</span><span class="w"> </span><span class="n">Type</span><span class="p">,</span><span class="w">
+                 </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="5916646232-8">(</span><span class="n">RR</span><span class="p">,</span><span class="w"> </span><span class="ss">class</span><span class="p" data-group-id="5916646232-8">)</span><span class="w"> </span><span class="o">=:=</span><span class="w"> </span><span class="n">Class</span><span class="p" data-group-id="5916646232-4">]</span><span class="p">;</span><span class="w">
+        </span><span class="p" data-group-id="5916646232-9">{</span><span class="ss">error</span><span class="p">,</span><span class="p">_</span><span class="p" data-group-id="5916646232-9">}</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="p" data-group-id="5916646232-10">[</span><span class="p" data-group-id="5916646232-10">]</span><span class="w">
      </span><span class="k">end</span><span class="p">.</span></code></pre>
     </section>
 
@@ -463,7 +463,7 @@ results in <code class="inline">{error,nxdomain}</code> or an empty answer, the 
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L161" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L161" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -493,7 +493,7 @@ results in <code class="inline">{error,nxdomain}</code> or an empty answer, the 
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L244" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L244" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -510,28 +510,28 @@ results in <code class="inline">{error,nxdomain}</code> or an empty answer, the 
           <a href="inet.html#t:ip6_address/0">inet:ip6_address</a>() |
           {MName :: <a href="#t:dns_name/0">dns_name</a>(),
            RName :: <a href="#t:dns_name/0">dns_name</a>(),
-           Serial :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-           Refresh :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-           Retry :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-           Expiry :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-           Minimum :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-          {<a href="inet.html#t:ip4_address/0">inet:ip4_address</a>(), Proto :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(), BitMap :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>()} |
-          {CpuString :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), OsString :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+           Serial :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+           Refresh :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+           Retry :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+           Expiry :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+           Minimum :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+          {<a href="inet.html#t:ip4_address/0">inet:ip4_address</a>(), Proto :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(), BitMap :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>()} |
+          {CpuString :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), OsString :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
           {RM :: <a href="#t:dns_name/0">dns_name</a>(), EM :: <a href="#t:dns_name/0">dns_name</a>()} |
-          {Prio :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(), <a href="#t:dns_name/0">dns_name</a>()} |
-          {Prio :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(), Weight :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(), Port :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(), <a href="#t:dns_name/0">dns_name</a>()} |
-          {Order :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-           Preference :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
-           Flags :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-           Services :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-           Regexp :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+          {Prio :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(), <a href="#t:dns_name/0">dns_name</a>()} |
+          {Prio :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(), Weight :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(), Port :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(), <a href="#t:dns_name/0">dns_name</a>()} |
+          {Order :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+           Preference :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
+           Flags :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+           Services :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+           Regexp :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
            <a href="#t:dns_name/0">dns_name</a>()} |
-          [<a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()] |
-          <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>().</pre>
+          [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()] |
+          <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>().</pre>
 
       </div>
 
-<p>DNS record data (content)</p><p>The basic type of each data element is specified in this type.</p><p><code class="inline">Regexp</code> is a UTF-8 <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a>.  The other <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a>s
+<p>DNS record data (content)</p><p>The basic type of each data element is specified in this type.</p><p><code class="inline">Regexp</code> is a UTF-8 <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a>.  The other <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a>s
 are actually Latin-1 strings.</p>
   </section>
 </section>
@@ -547,7 +547,7 @@ are actually Latin-1 strings.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L234" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L234" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -558,64 +558,64 @@ are actually Latin-1 strings.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> dns_msg() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> dns_msg() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
 <p>A DNS message.</p><p>This is the start of a hierarchy of opaque data structures that can be
 examined with access functions in <code class="inline">inet_dns</code>, which return lists of
 <code class="inline">{Field,Value}</code> tuples. The arity 2 functions return the value
-for a specified field.</p><pre><code class="makeup erlang" translate="no"><span class="nf">dns_msg</span><span class="p" data-group-id="7720852904-1">(</span><span class="p" data-group-id="7720852904-1">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DnsMsg</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">msg</span><span class="p" data-group-id="7720852904-2">(</span><span class="n">DnsMsg</span><span class="p" data-group-id="7720852904-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-        </span><span class="p" data-group-id="7720852904-3">[</span><span class="w"> </span><span class="p" data-group-id="7720852904-4">{</span><span class="ss">header</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_header</span><span class="p" data-group-id="7720852904-5">(</span><span class="p" data-group-id="7720852904-5">)</span><span class="p" data-group-id="7720852904-4">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-6">{</span><span class="ss">qdlist</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_query</span><span class="p" data-group-id="7720852904-7">(</span><span class="p" data-group-id="7720852904-7">)</span><span class="p" data-group-id="7720852904-6">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-8">{</span><span class="ss">anlist</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_rr</span><span class="p" data-group-id="7720852904-9">(</span><span class="p" data-group-id="7720852904-9">)</span><span class="p" data-group-id="7720852904-8">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-10">{</span><span class="ss">nslist</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_rr</span><span class="p" data-group-id="7720852904-11">(</span><span class="p" data-group-id="7720852904-11">)</span><span class="p" data-group-id="7720852904-10">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-12">{</span><span class="ss">arlist</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_rr</span><span class="p" data-group-id="7720852904-13">(</span><span class="p" data-group-id="7720852904-13">)</span><span class="p" data-group-id="7720852904-12">}</span><span class="w"> </span><span class="p" data-group-id="7720852904-3">]</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">msg</span><span class="p" data-group-id="7720852904-14">(</span><span class="n">DnsMsg</span><span class="p">,</span><span class="w"> </span><span class="ss">header</span><span class="p" data-group-id="7720852904-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nf">dns_header</span><span class="p" data-group-id="7720852904-15">(</span><span class="p" data-group-id="7720852904-15">)</span><span class="w"> </span><span class="c1">% for example</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">msg</span><span class="p" data-group-id="7720852904-16">(</span><span class="n">DnsMsg</span><span class="p">,</span><span class="w"> </span><span class="n">Field</span><span class="p" data-group-id="7720852904-16">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Value</span><span class="w">
+for a specified field.</p><pre><code class="makeup erlang" translate="no"><span class="nf">dns_msg</span><span class="p" data-group-id="9448732950-1">(</span><span class="p" data-group-id="9448732950-1">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DnsMsg</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">msg</span><span class="p" data-group-id="9448732950-2">(</span><span class="n">DnsMsg</span><span class="p" data-group-id="9448732950-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+        </span><span class="p" data-group-id="9448732950-3">[</span><span class="w"> </span><span class="p" data-group-id="9448732950-4">{</span><span class="ss">header</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_header</span><span class="p" data-group-id="9448732950-5">(</span><span class="p" data-group-id="9448732950-5">)</span><span class="p" data-group-id="9448732950-4">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-6">{</span><span class="ss">qdlist</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_query</span><span class="p" data-group-id="9448732950-7">(</span><span class="p" data-group-id="9448732950-7">)</span><span class="p" data-group-id="9448732950-6">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-8">{</span><span class="ss">anlist</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_rr</span><span class="p" data-group-id="9448732950-9">(</span><span class="p" data-group-id="9448732950-9">)</span><span class="p" data-group-id="9448732950-8">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-10">{</span><span class="ss">nslist</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_rr</span><span class="p" data-group-id="9448732950-11">(</span><span class="p" data-group-id="9448732950-11">)</span><span class="p" data-group-id="9448732950-10">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-12">{</span><span class="ss">arlist</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_rr</span><span class="p" data-group-id="9448732950-13">(</span><span class="p" data-group-id="9448732950-13">)</span><span class="p" data-group-id="9448732950-12">}</span><span class="w"> </span><span class="p" data-group-id="9448732950-3">]</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">msg</span><span class="p" data-group-id="9448732950-14">(</span><span class="n">DnsMsg</span><span class="p">,</span><span class="w"> </span><span class="ss">header</span><span class="p" data-group-id="9448732950-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nf">dns_header</span><span class="p" data-group-id="9448732950-15">(</span><span class="p" data-group-id="9448732950-15">)</span><span class="w"> </span><span class="c1">% for example</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">msg</span><span class="p" data-group-id="9448732950-16">(</span><span class="n">DnsMsg</span><span class="p">,</span><span class="w"> </span><span class="n">Field</span><span class="p" data-group-id="9448732950-16">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Value</span><span class="w">
 
-</span><span class="nf">dns_header</span><span class="p" data-group-id="7720852904-17">(</span><span class="p" data-group-id="7720852904-17">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DnsHeader</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">header</span><span class="p" data-group-id="7720852904-18">(</span><span class="n">DnsHeader</span><span class="p" data-group-id="7720852904-18">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-        </span><span class="p" data-group-id="7720852904-19">[</span><span class="w"> </span><span class="p" data-group-id="7720852904-20">{</span><span class="ss">id</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="7720852904-21">(</span><span class="p" data-group-id="7720852904-21">)</span><span class="p" data-group-id="7720852904-20">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-22">{</span><span class="ss">qr</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="7720852904-23">(</span><span class="p" data-group-id="7720852904-23">)</span><span class="p" data-group-id="7720852904-22">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-24">{</span><span class="ss">opcode</span><span class="p">,</span><span class="w"> </span><span class="k">query</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">iquery</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">status</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="7720852904-25">(</span><span class="p" data-group-id="7720852904-25">)</span><span class="p" data-group-id="7720852904-24">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-26">{</span><span class="ss">aa</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="7720852904-27">(</span><span class="p" data-group-id="7720852904-27">)</span><span class="p" data-group-id="7720852904-26">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-28">{</span><span class="ss">tc</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="7720852904-29">(</span><span class="p" data-group-id="7720852904-29">)</span><span class="p" data-group-id="7720852904-28">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-30">{</span><span class="ss">rd</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="7720852904-31">(</span><span class="p" data-group-id="7720852904-31">)</span><span class="p" data-group-id="7720852904-30">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-32">{</span><span class="ss">ra</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="7720852904-33">(</span><span class="p" data-group-id="7720852904-33">)</span><span class="p" data-group-id="7720852904-32">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-34">{</span><span class="ss">pr</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="7720852904-35">(</span><span class="p" data-group-id="7720852904-35">)</span><span class="p" data-group-id="7720852904-34">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-36">{</span><span class="ss">rcode</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="7720852904-37">(</span><span class="mi">0</span><span class="p">.</span><span class="p">.</span><span class="mi">16</span><span class="p" data-group-id="7720852904-37">)</span><span class="p" data-group-id="7720852904-36">}</span><span class="w"> </span><span class="p" data-group-id="7720852904-19">]</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">header</span><span class="p" data-group-id="7720852904-38">(</span><span class="n">DnsHeader</span><span class="p">,</span><span class="w"> </span><span class="n">Field</span><span class="p" data-group-id="7720852904-38">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Value</span><span class="w">
+</span><span class="nf">dns_header</span><span class="p" data-group-id="9448732950-17">(</span><span class="p" data-group-id="9448732950-17">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DnsHeader</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">header</span><span class="p" data-group-id="9448732950-18">(</span><span class="n">DnsHeader</span><span class="p" data-group-id="9448732950-18">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+        </span><span class="p" data-group-id="9448732950-19">[</span><span class="w"> </span><span class="p" data-group-id="9448732950-20">{</span><span class="ss">id</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="9448732950-21">(</span><span class="p" data-group-id="9448732950-21">)</span><span class="p" data-group-id="9448732950-20">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-22">{</span><span class="ss">qr</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="9448732950-23">(</span><span class="p" data-group-id="9448732950-23">)</span><span class="p" data-group-id="9448732950-22">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-24">{</span><span class="ss">opcode</span><span class="p">,</span><span class="w"> </span><span class="k">query</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">iquery</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">status</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="9448732950-25">(</span><span class="p" data-group-id="9448732950-25">)</span><span class="p" data-group-id="9448732950-24">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-26">{</span><span class="ss">aa</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="9448732950-27">(</span><span class="p" data-group-id="9448732950-27">)</span><span class="p" data-group-id="9448732950-26">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-28">{</span><span class="ss">tc</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="9448732950-29">(</span><span class="p" data-group-id="9448732950-29">)</span><span class="p" data-group-id="9448732950-28">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-30">{</span><span class="ss">rd</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="9448732950-31">(</span><span class="p" data-group-id="9448732950-31">)</span><span class="p" data-group-id="9448732950-30">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-32">{</span><span class="ss">ra</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="9448732950-33">(</span><span class="p" data-group-id="9448732950-33">)</span><span class="p" data-group-id="9448732950-32">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-34">{</span><span class="ss">pr</span><span class="p">,</span><span class="w"> </span><span class="nf">boolean</span><span class="p" data-group-id="9448732950-35">(</span><span class="p" data-group-id="9448732950-35">)</span><span class="p" data-group-id="9448732950-34">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-36">{</span><span class="ss">rcode</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="9448732950-37">(</span><span class="mi">0</span><span class="p">.</span><span class="p">.</span><span class="mi">16</span><span class="p" data-group-id="9448732950-37">)</span><span class="p" data-group-id="9448732950-36">}</span><span class="w"> </span><span class="p" data-group-id="9448732950-19">]</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">header</span><span class="p" data-group-id="9448732950-38">(</span><span class="n">DnsHeader</span><span class="p">,</span><span class="w"> </span><span class="n">Field</span><span class="p" data-group-id="9448732950-38">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Value</span><span class="w">
 
-</span><span class="nf">query_type</span><span class="p" data-group-id="7720852904-39">(</span><span class="p" data-group-id="7720852904-39">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">axfr</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">mailb</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">maila</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">any</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">dns_rr_type</span><span class="p" data-group-id="7720852904-40">(</span><span class="p" data-group-id="7720852904-40">)</span><span class="w">
+</span><span class="nf">query_type</span><span class="p" data-group-id="9448732950-39">(</span><span class="p" data-group-id="9448732950-39">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">axfr</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">mailb</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">maila</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="ss">any</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">dns_rr_type</span><span class="p" data-group-id="9448732950-40">(</span><span class="p" data-group-id="9448732950-40">)</span><span class="w">
 
-</span><span class="nf">dns_query</span><span class="p" data-group-id="7720852904-41">(</span><span class="p" data-group-id="7720852904-41">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DnsQuery</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">dns_query</span><span class="p" data-group-id="7720852904-42">(</span><span class="n">DnsQuery</span><span class="p" data-group-id="7720852904-42">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-        </span><span class="p" data-group-id="7720852904-43">[</span><span class="w"> </span><span class="p" data-group-id="7720852904-44">{</span><span class="ss">domain</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_name</span><span class="p" data-group-id="7720852904-45">(</span><span class="p" data-group-id="7720852904-45">)</span><span class="p" data-group-id="7720852904-44">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-46">{</span><span class="ss">type</span><span class="p">,</span><span class="w"> </span><span class="nf">query_type</span><span class="p" data-group-id="7720852904-47">(</span><span class="p" data-group-id="7720852904-47">)</span><span class="p" data-group-id="7720852904-46">}</span><span class="w">
-        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-48">{</span><span class="ss">class</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_class</span><span class="p" data-group-id="7720852904-49">(</span><span class="p" data-group-id="7720852904-49">)</span><span class="p" data-group-id="7720852904-48">}</span><span class="w"> </span><span class="p" data-group-id="7720852904-43">]</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">dns_query</span><span class="p" data-group-id="7720852904-50">(</span><span class="n">DnsQuery</span><span class="p">,</span><span class="w"> </span><span class="n">Field</span><span class="p" data-group-id="7720852904-50">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Value</span><span class="w">
+</span><span class="nf">dns_query</span><span class="p" data-group-id="9448732950-41">(</span><span class="p" data-group-id="9448732950-41">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DnsQuery</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">dns_query</span><span class="p" data-group-id="9448732950-42">(</span><span class="n">DnsQuery</span><span class="p" data-group-id="9448732950-42">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+        </span><span class="p" data-group-id="9448732950-43">[</span><span class="w"> </span><span class="p" data-group-id="9448732950-44">{</span><span class="ss">domain</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_name</span><span class="p" data-group-id="9448732950-45">(</span><span class="p" data-group-id="9448732950-45">)</span><span class="p" data-group-id="9448732950-44">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-46">{</span><span class="ss">type</span><span class="p">,</span><span class="w"> </span><span class="nf">query_type</span><span class="p" data-group-id="9448732950-47">(</span><span class="p" data-group-id="9448732950-47">)</span><span class="p" data-group-id="9448732950-46">}</span><span class="w">
+        </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-48">{</span><span class="ss">class</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_class</span><span class="p" data-group-id="9448732950-49">(</span><span class="p" data-group-id="9448732950-49">)</span><span class="p" data-group-id="9448732950-48">}</span><span class="w"> </span><span class="p" data-group-id="9448732950-43">]</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">dns_query</span><span class="p" data-group-id="9448732950-50">(</span><span class="n">DnsQuery</span><span class="p">,</span><span class="w"> </span><span class="n">Field</span><span class="p" data-group-id="9448732950-50">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Value</span><span class="w">
 
-</span><span class="nf">dns_rr</span><span class="p" data-group-id="7720852904-51">(</span><span class="p" data-group-id="7720852904-51">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DnsRr</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="7720852904-52">(</span><span class="n">DnsRr</span><span class="p" data-group-id="7720852904-52">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">DnsRrFields</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="n">DnsRrOptFields</span><span class="w">
-    </span><span class="n">DnsRrFields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="7720852904-53">[</span><span class="w"> </span><span class="p" data-group-id="7720852904-54">{</span><span class="ss">domain</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_name</span><span class="p" data-group-id="7720852904-55">(</span><span class="p" data-group-id="7720852904-55">)</span><span class="p" data-group-id="7720852904-54">}</span><span class="w">
-                  </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-56">{</span><span class="ss">type</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_rr_type</span><span class="p" data-group-id="7720852904-57">(</span><span class="p" data-group-id="7720852904-57">)</span><span class="p" data-group-id="7720852904-56">}</span><span class="w">
-                  </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-58">{</span><span class="ss">class</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_class</span><span class="p" data-group-id="7720852904-59">(</span><span class="p" data-group-id="7720852904-59">)</span><span class="p" data-group-id="7720852904-58">}</span><span class="w">
-                  </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-60">{</span><span class="ss">ttl</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="7720852904-61">(</span><span class="p" data-group-id="7720852904-61">)</span><span class="p" data-group-id="7720852904-60">}</span><span class="w">
-                  </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-62">{</span><span class="ss">data</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_data</span><span class="p" data-group-id="7720852904-63">(</span><span class="p" data-group-id="7720852904-63">)</span><span class="p" data-group-id="7720852904-62">}</span><span class="w"> </span><span class="p" data-group-id="7720852904-53">]</span><span class="w">
-    </span><span class="n">DnsRrOptFields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="7720852904-64">[</span><span class="w"> </span><span class="p" data-group-id="7720852904-65">{</span><span class="ss">domain</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_name</span><span class="p" data-group-id="7720852904-66">(</span><span class="p" data-group-id="7720852904-66">)</span><span class="p" data-group-id="7720852904-65">}</span><span class="w">
-                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-67">{</span><span class="ss">type</span><span class="p">,</span><span class="w"> </span><span class="ss">opt</span><span class="p" data-group-id="7720852904-67">}</span><span class="w">
-                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-68">{</span><span class="ss">udp_payload_size</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="7720852904-69">(</span><span class="p" data-group-id="7720852904-69">)</span><span class="p" data-group-id="7720852904-68">}</span><span class="w">
-                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-70">{</span><span class="ss">ext_rcode</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="7720852904-71">(</span><span class="p" data-group-id="7720852904-71">)</span><span class="p" data-group-id="7720852904-70">}</span><span class="w">
-                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-72">{</span><span class="ss">version</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="7720852904-73">(</span><span class="p" data-group-id="7720852904-73">)</span><span class="p" data-group-id="7720852904-72">}</span><span class="w">
-                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-74">{</span><span class="ss">z</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="7720852904-75">(</span><span class="p" data-group-id="7720852904-75">)</span><span class="p" data-group-id="7720852904-74">}</span><span class="w">
-                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="7720852904-76">{</span><span class="ss">data</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_data</span><span class="p" data-group-id="7720852904-77">(</span><span class="p" data-group-id="7720852904-77">)</span><span class="p" data-group-id="7720852904-76">}</span><span class="w"> </span><span class="p" data-group-id="7720852904-64">]</span><span class="w">
-    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="7720852904-78">(</span><span class="n">DnsRr</span><span class="p">,</span><span class="w"> </span><span class="n">Field</span><span class="p" data-group-id="7720852904-78">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Value</span></code></pre><p>There is an information function for the types above:</p><pre><code class="makeup erlang" translate="no"><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8415497774-1">(</span><span class="nf">dns_msg</span><span class="p" data-group-id="8415497774-2">(</span><span class="p" data-group-id="8415497774-2">)</span><span class="p" data-group-id="8415497774-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">msg</span><span class="p">;</span><span class="w">
-</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8415497774-3">(</span><span class="nf">dns_header</span><span class="p" data-group-id="8415497774-4">(</span><span class="p" data-group-id="8415497774-4">)</span><span class="p" data-group-id="8415497774-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">header</span><span class="p">;</span><span class="w">
-</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8415497774-5">(</span><span class="nf">dns_query</span><span class="p" data-group-id="8415497774-6">(</span><span class="p" data-group-id="8415497774-6">)</span><span class="p" data-group-id="8415497774-5">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">dns_query</span><span class="p">;</span><span class="w">
-</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8415497774-7">(</span><span class="nf">dns_rr</span><span class="p" data-group-id="8415497774-8">(</span><span class="p" data-group-id="8415497774-8">)</span><span class="p" data-group-id="8415497774-7">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">rr</span><span class="p">;</span><span class="w">
-</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8415497774-9">(</span><span class="p">_</span><span class="p" data-group-id="8415497774-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">undefined</span><span class="p">.</span></code></pre><p>So, <code class="inline">inet_dns:(inet_dns:record_type(X))(X)</code> converts any of these data
+</span><span class="nf">dns_rr</span><span class="p" data-group-id="9448732950-51">(</span><span class="p" data-group-id="9448732950-51">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DnsRr</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="9448732950-52">(</span><span class="n">DnsRr</span><span class="p" data-group-id="9448732950-52">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">DnsRrFields</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="n">DnsRrOptFields</span><span class="w">
+    </span><span class="n">DnsRrFields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="9448732950-53">[</span><span class="w"> </span><span class="p" data-group-id="9448732950-54">{</span><span class="ss">domain</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_name</span><span class="p" data-group-id="9448732950-55">(</span><span class="p" data-group-id="9448732950-55">)</span><span class="p" data-group-id="9448732950-54">}</span><span class="w">
+                  </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-56">{</span><span class="ss">type</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_rr_type</span><span class="p" data-group-id="9448732950-57">(</span><span class="p" data-group-id="9448732950-57">)</span><span class="p" data-group-id="9448732950-56">}</span><span class="w">
+                  </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-58">{</span><span class="ss">class</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_class</span><span class="p" data-group-id="9448732950-59">(</span><span class="p" data-group-id="9448732950-59">)</span><span class="p" data-group-id="9448732950-58">}</span><span class="w">
+                  </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-60">{</span><span class="ss">ttl</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="9448732950-61">(</span><span class="p" data-group-id="9448732950-61">)</span><span class="p" data-group-id="9448732950-60">}</span><span class="w">
+                  </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-62">{</span><span class="ss">data</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_data</span><span class="p" data-group-id="9448732950-63">(</span><span class="p" data-group-id="9448732950-63">)</span><span class="p" data-group-id="9448732950-62">}</span><span class="w"> </span><span class="p" data-group-id="9448732950-53">]</span><span class="w">
+    </span><span class="n">DnsRrOptFields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="9448732950-64">[</span><span class="w"> </span><span class="p" data-group-id="9448732950-65">{</span><span class="ss">domain</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_name</span><span class="p" data-group-id="9448732950-66">(</span><span class="p" data-group-id="9448732950-66">)</span><span class="p" data-group-id="9448732950-65">}</span><span class="w">
+                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-67">{</span><span class="ss">type</span><span class="p">,</span><span class="w"> </span><span class="ss">opt</span><span class="p" data-group-id="9448732950-67">}</span><span class="w">
+                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-68">{</span><span class="ss">udp_payload_size</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="9448732950-69">(</span><span class="p" data-group-id="9448732950-69">)</span><span class="p" data-group-id="9448732950-68">}</span><span class="w">
+                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-70">{</span><span class="ss">ext_rcode</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="9448732950-71">(</span><span class="p" data-group-id="9448732950-71">)</span><span class="p" data-group-id="9448732950-70">}</span><span class="w">
+                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-72">{</span><span class="ss">version</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="9448732950-73">(</span><span class="p" data-group-id="9448732950-73">)</span><span class="p" data-group-id="9448732950-72">}</span><span class="w">
+                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-74">{</span><span class="ss">z</span><span class="p">,</span><span class="w"> </span><span class="nf">integer</span><span class="p" data-group-id="9448732950-75">(</span><span class="p" data-group-id="9448732950-75">)</span><span class="p" data-group-id="9448732950-74">}</span><span class="w">
+                     </span><span class="p">|</span><span class="w"> </span><span class="p" data-group-id="9448732950-76">{</span><span class="ss">data</span><span class="p">,</span><span class="w"> </span><span class="nf">dns_data</span><span class="p" data-group-id="9448732950-77">(</span><span class="p" data-group-id="9448732950-77">)</span><span class="p" data-group-id="9448732950-76">}</span><span class="w"> </span><span class="p" data-group-id="9448732950-64">]</span><span class="w">
+    </span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">rr</span><span class="p" data-group-id="9448732950-78">(</span><span class="n">DnsRr</span><span class="p">,</span><span class="w"> </span><span class="n">Field</span><span class="p" data-group-id="9448732950-78">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Value</span></code></pre><p>There is an information function for the types above:</p><pre><code class="makeup erlang" translate="no"><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8604457170-1">(</span><span class="nf">dns_msg</span><span class="p" data-group-id="8604457170-2">(</span><span class="p" data-group-id="8604457170-2">)</span><span class="p" data-group-id="8604457170-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">msg</span><span class="p">;</span><span class="w">
+</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8604457170-3">(</span><span class="nf">dns_header</span><span class="p" data-group-id="8604457170-4">(</span><span class="p" data-group-id="8604457170-4">)</span><span class="p" data-group-id="8604457170-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">header</span><span class="p">;</span><span class="w">
+</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8604457170-5">(</span><span class="nf">dns_query</span><span class="p" data-group-id="8604457170-6">(</span><span class="p" data-group-id="8604457170-6">)</span><span class="p" data-group-id="8604457170-5">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">dns_query</span><span class="p">;</span><span class="w">
+</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8604457170-7">(</span><span class="nf">dns_rr</span><span class="p" data-group-id="8604457170-8">(</span><span class="p" data-group-id="8604457170-8">)</span><span class="p" data-group-id="8604457170-7">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">rr</span><span class="p">;</span><span class="w">
+</span><span class="nc">inet_dns</span><span class="p">:</span><span class="nf">record_type</span><span class="p" data-group-id="8604457170-9">(</span><span class="p">_</span><span class="p" data-group-id="8604457170-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">undefined</span><span class="p">.</span></code></pre><p>So, <code class="inline">inet_dns:(inet_dns:record_type(X))(X)</code> converts any of these data
 structures into a <code class="inline">{Field,Value}</code> list.</p>
   </section>
 </section>
@@ -631,7 +631,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L155" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L155" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -642,7 +642,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> dns_name() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> dns_name() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -661,7 +661,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L157" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L157" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -691,7 +691,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
       <h1 class="signature" translate="no">hostent()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L764" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L764" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -708,7 +708,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
            H_name :: <a href="inet.html#t:hostname/0">inet:hostname</a>(),
            H_aliases :: [<a href="inet.html#t:hostname/0">inet:hostname</a>()],
            H_addrtype :: <a href="#t:dns_rr_type/0">dns_rr_type</a>(),
-           H_length :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
+           H_length :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
            H_addr_list :: [<a href="#t:dns_data/0">dns_data</a>()]}.</pre>
 
       </div>
@@ -729,7 +729,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
       <h1 class="signature" translate="no">nameserver()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L149" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L149" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -757,7 +757,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
       <h1 class="signature" translate="no">res_error()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L151" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L151" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -785,7 +785,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
       <h1 class="signature" translate="no">res_option()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L136" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L136" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -799,15 +799,15 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
           <pre translate="no"><span class="attribute">-type</span> res_option() ::
           {alt_nameservers, [<a href="#t:nameserver/0">nameserver</a>()]} |
           {edns, 0 | false} |
-          {inet6, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {inet6, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
           {nameservers, [<a href="#t:nameserver/0">nameserver</a>()]} |
-          {recurse, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {retry, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-          {timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-          {udp_payload_size, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-          {dnssec_ok, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {usevc, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-          {nxdomain_reply, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
+          {recurse, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {retry, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+          {timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+          {udp_payload_size, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+          {dnssec_ok, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {usevc, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {nxdomain_reply, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
 
       </div>
 
@@ -836,7 +836,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
       <h1 class="signature" translate="no">nnslookup(Name, Class, Type, Nameservers)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L475" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L475" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -870,7 +870,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
       <h1 class="signature" translate="no">nnslookup(Name, Class, Type, Nameservers, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L494" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L494" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -886,7 +886,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
                        Name :: <a href="#t:dns_name/0">dns_name</a>() | <a href="inet.html#t:ip_address/0">inet:ip_address</a>(),
                        Class :: <a href="#t:dns_class/0">dns_class</a>(),
                        Type :: <a href="#t:dns_rr_type/0">dns_rr_type</a>(),
-                       Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                       Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                        Nameservers :: [<a href="#t:nameserver/0">nameserver</a>()],
                        Reason :: <a href="inet.html#t:posix/0">inet:posix</a>().</pre>
 
@@ -906,7 +906,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
       <h1 class="signature" translate="no">nslookup(Name, Class, Type)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L427" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L427" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -939,7 +939,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
       <h1 class="signature" translate="no">nslookup/4</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L458" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L458" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -955,7 +955,7 @@ structures into a <code class="inline">{Field,Value}</code> list.</p>
                       Name :: <a href="#t:dns_name/0">dns_name</a>() | <a href="inet.html#t:ip_address/0">inet:ip_address</a>(),
                       Class :: <a href="#t:dns_class/0">dns_class</a>(),
                       Type :: <a href="#t:dns_rr_type/0">dns_rr_type</a>(),
-                      Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                      Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                       Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>();
               (Name, Class, Type, Nameservers) -> {ok, <a href="#t:dns_msg/0">dns_msg</a>()} | {error, Reason}
                   when
@@ -995,7 +995,7 @@ or <code class="inline">{error, einval}</code>.</p><p>With argument <code class
       <h1 class="signature" translate="no">getbyname(Name, Type)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L779" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L779" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1028,7 +1028,7 @@ or <code class="inline">{error, einval}</code>.</p><p>With argument <code class
       <h1 class="signature" translate="no">getbyname(Name, Type, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L789" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L789" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1043,7 +1043,7 @@ or <code class="inline">{error, einval}</code>.</p><p>With argument <code class
                    when
                        Name :: <a href="#t:dns_name/0">dns_name</a>(),
                        Type :: <a href="#t:dns_rr_type/0">dns_rr_type</a>(),
-                       Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                       Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                        Hostent :: <a href="inet.html#t:hostent/0">inet:hostent</a>() | <a href="#t:hostent/0">hostent</a>(),
                        Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>().</pre>
 
@@ -1064,7 +1064,7 @@ or <code class="inline">{error, einval}</code>.</p><p>With argument <code class
         <span class="note">(since OTP 28.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L823" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L823" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1080,8 +1080,8 @@ or <code class="inline">{error, einval}</code>.</p><p>With argument <code class
                        Name :: <a href="#t:dns_name/0">dns_name</a>(),
                        Type :: <a href="#t:dns_rr_type/0">dns_rr_type</a>(),
                        Opts :: [Opt],
-                       Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                       Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                       Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                       Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                        Hostent :: <a href="inet.html#t:hostent/0">inet:hostent</a>() | <a href="#t:hostent/0">hostent</a>(),
                        Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>().</pre>
 
@@ -1110,7 +1110,7 @@ to be an absolute name and the search list is not used.</p><p>See <a href="#reso
       <h1 class="signature" translate="no">gethostbyaddr(Address)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L587" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L587" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1142,7 +1142,7 @@ to be an absolute name and the search list is not used.</p><p>See <a href="#reso
       <h1 class="signature" translate="no">gethostbyaddr(Address, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L596" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L596" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1156,7 +1156,7 @@ to be an absolute name and the search list is not used.</p><p>See <a href="#reso
           <pre translate="no"><span class="attribute">-spec</span> gethostbyaddr(Address, Timeout) -> {ok, Hostent} | {error, Reason}
                        when
                            Address :: <a href="inet.html#t:ip_address/0">inet:ip_address</a>(),
-                           Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                           Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                            Hostent :: <a href="inet.html#t:hostent/0">inet:hostent</a>(),
                            Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>().</pre>
 
@@ -1177,7 +1177,7 @@ to be an absolute name and the search list is not used.</p><p>See <a href="#reso
         <span class="note">(since OTP 28.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L610" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L610" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1192,8 +1192,8 @@ to be an absolute name and the search list is not used.</p><p>See <a href="#reso
                        when
                            Address :: <a href="inet.html#t:ip_address/0">inet:ip_address</a>(),
                            Opts :: [Opt],
-                           Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                           Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                           Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                           Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                            Hostent :: <a href="inet.html#t:hostent/0">inet:hostent</a>(),
                            Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>().</pre>
 
@@ -1212,7 +1212,7 @@ to be an absolute name and the search list is not used.</p><p>See <a href="#reso
       <h1 class="signature" translate="no">gethostbyname(Name)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L683" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L683" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1246,7 +1246,7 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
       <h1 class="signature" translate="no">gethostbyname(Name, Family)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L697" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L697" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1279,7 +1279,7 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
       <h1 class="signature" translate="no">gethostbyname(Name, Family, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L708" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L708" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1294,7 +1294,7 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
                        when
                            Name :: <a href="#t:dns_name/0">dns_name</a>(),
                            Family :: <a href="inet.html#t:address_family/0">inet:address_family</a>(),
-                           Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                           Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                            Hostent :: <a href="inet.html#t:hostent/0">inet:hostent</a>(),
                            Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>().</pre>
 
@@ -1315,7 +1315,7 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
         <span class="note">(since OTP 28.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L727" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L727" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1331,8 +1331,8 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
                            Name :: <a href="#t:dns_name/0">dns_name</a>(),
                            Family :: <a href="inet.html#t:address_family/0">inet:address_family</a>(),
                            Opts :: [Opt],
-                           Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                           Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                           Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                           Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                            Hostent :: <a href="inet.html#t:hostent/0">inet:hostent</a>(),
                            Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>().</pre>
 
@@ -1352,7 +1352,7 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
       <h1 class="signature" translate="no">lookup(Name, Class, Type)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L367" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L367" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1381,7 +1381,7 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
       <h1 class="signature" translate="no">lookup(Name, Class, Type, Opts)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L377" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L377" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1414,7 +1414,7 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
       <h1 class="signature" translate="no">lookup(Name, Class, Type, Opts, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L400" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L400" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1431,7 +1431,7 @@ otherwise <a href="#gethostbyname/3"><code class="inline">gethostbyname(Name, i
                     Class :: <a href="#t:dns_class/0">dns_class</a>(),
                     Type :: <a href="#t:dns_rr_type/0">dns_rr_type</a>(),
                     Opts :: [<a href="#t:res_option/0">res_option</a>() | verbose],
-                    Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>().</pre>
+                    Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>().</pre>
 
       </div>
 
@@ -1454,7 +1454,7 @@ so <code class="inline">Opts</code> is described for those functions.</p>
       <h1 class="signature" translate="no">resolve(Name, Class, Type)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L279" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L279" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1488,7 +1488,7 @@ so <code class="inline">Opts</code> is described for those functions.</p>
       <h1 class="signature" translate="no">resolve(Name, Class, Type, Opts)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L293" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L293" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1505,7 +1505,7 @@ so <code class="inline">Opts</code> is described for those functions.</p>
                      Class :: <a href="#t:dns_class/0">dns_class</a>(),
                      Type :: <a href="#t:dns_rr_type/0">dns_rr_type</a>(),
                      Opts :: [Opt],
-                     Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
+                     Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
                      Error :: {error, Reason} | {error, {Reason, <a href="#t:dns_msg/0">dns_msg</a>()}},
                      Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>().</pre>
 
@@ -1524,7 +1524,7 @@ so <code class="inline">Opts</code> is described for those functions.</p>
       <h1 class="signature" translate="no">resolve(Name, Class, Type, Opts, Timeout)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet_res.erl#L343" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet_res.erl#L343" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1541,8 +1541,8 @@ so <code class="inline">Opts</code> is described for those functions.</p>
                      Class :: <a href="#t:dns_class/0">dns_class</a>(),
                      Type :: <a href="#t:dns_rr_type/0">dns_rr_type</a>(),
                      Opts :: [Opt],
-                     Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                     Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                     Opt :: <a href="#t:res_option/0">res_option</a>() | verbose | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                     Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                      Error :: {error, Reason} | {error, {Reason, <a href="#t:dns_msg/0">dns_msg</a>()}},
                      Reason :: <a href="inet.html#t:posix/0">inet:posix</a>() | <a href="#t:res_error/0">res_error</a>().</pre>
 
@@ -1558,7 +1558,7 @@ want to use <code class="inline">Class = in</code> and <code class="inline">Type
 is specified, it is assumed that it is the complete list of name serves,
 so resolver option <code class="inline">alt_nameserves</code> is ignored. However, if option
 <code class="inline">alt_nameserves</code> is also specified to this function, it is used.</p><p>Option <code class="inline">verbose</code> (or rather <code class="inline">{verbose,true}</code>) causes diagnostics printout
-through <a href="../../../../lib/stdlib-7.2/doc/html/io.html#format/3"><code class="inline">io:format/2</code></a> of queries, replies, retransmissions,
+through <a href="../../../../lib/stdlib-7.2.1/doc/html/io.html#format/3"><code class="inline">io:format/2</code></a> of queries, replies, retransmissions,
 and so on, similar to utilities such as <code class="inline">dig</code> and <code class="inline">nslookup</code>.</p><p>Option <code class="inline">nxdomain_reply</code> (or rather <code class="inline">{nxdomain_reply, true}</code>) causes NXDOMAIN
 errors from DNS servers to be returned as <code class="inline">{error, {nxdomain, dns_msg()}}</code>.
 <a href="#t:dns_msg/0"><code class="inline">dns_msg/0</code></a> contains the additional sections that where included by the
@@ -1596,7 +1596,7 @@ is an alias for <code class="inline">{usevc, false}</code>.</p><p>Option <code 
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

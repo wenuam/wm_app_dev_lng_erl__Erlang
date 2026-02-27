@@ -84,7 +84,7 @@ kernel
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -403,7 +403,7 @@ kernel
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L182" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L182" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -416,7 +416,7 @@ kernel
 
           <pre translate="no"><span class="attribute">-type</span> address_info() ::
           #{family := <a href="socket.html#t:domain/0">socket:domain</a>(),
-            socktype := any | <a href="socket.html#t:type/0">socket:type</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>(),
+            socktype := any | <a href="socket.html#t:type/0">socket:type</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>(),
             protocol := <a href="socket.html#t:protocol/0">socket:protocol</a>(),
             address := <a href="socket.html#t:sockaddr/0">socket:sockaddr</a>()}.</pre>
 
@@ -437,7 +437,7 @@ kernel
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L104" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L104" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -449,7 +449,7 @@ kernel
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> ifaddrs() ::
-          #{name := <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+          #{name := <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
             flags := <a href="#t:ifaddrs_flags/0">ifaddrs_flags</a>(),
             addr => <a href="socket.html#t:sockaddr/0">socket:sockaddr</a>(),
             netmask => <a href="socket.html#t:sockaddr/0">socket:sockaddr</a>(),
@@ -477,7 +477,7 @@ the <code class="inline">broadcast</code> flag is present in flags.</p></section
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L122" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L122" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -513,7 +513,7 @@ address family</p></li><li><p><strong>hwaddr</strong> - Interfaces with address 
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L168" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L168" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -524,19 +524,19 @@ address family</p></li><li><p><strong>hwaddr</strong> - Interfaces with address 
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> ifaddrs_filter_fun() :: fun((<a href="#t:ifaddrs/0">ifaddrs</a>()) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()).</pre>
+          <pre translate="no"><span class="attribute">-type</span> ifaddrs_filter_fun() :: fun((<a href="#t:ifaddrs/0">ifaddrs</a>()) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()).</pre>
 
       </div>
 
-<p>Interface address filtering selector <a href="../../../../erts-16.2/doc/html/erlang.html#t:function/0"><code class="inline">function/0</code></a>.</p><p>For each <code class="inline">ifaddrs</code> entry, return either <code class="inline">true</code> to keep the entry
+<p>Interface address filtering selector <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:function/0"><code class="inline">function/0</code></a>.</p><p>For each <code class="inline">ifaddrs</code> entry, return either <code class="inline">true</code> to keep the entry
 or <code class="inline">false</code> to discard the entry.</p><p>For example, to get an interface list which only contains
-non-<code class="inline">loopback</code> <code class="inline">inet</code> interfaces:</p><pre><code class="makeup erlang" translate="no"><span class="nc">net</span><span class="p">:</span><span class="nf">getifaddrs</span><span class="p" data-group-id="9850548551-1">(</span><span class="w">
-    </span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="9850548551-2">(</span><span class="p" data-group-id="9850548551-3">#{</span><span class="w"> </span><span class="ss">addr</span><span class="w">  </span><span class="p">:=</span><span class="w"> </span><span class="p" data-group-id="9850548551-4">#{</span><span class="ss">family</span><span class="w"> </span><span class="p">:=</span><span class="w"> </span><span class="ss">inet</span><span class="p" data-group-id="9850548551-4">}</span><span class="p">,</span><span class="w">
-            </span><span class="ss">flags</span><span class="w"> </span><span class="p">:=</span><span class="w"> </span><span class="n">Flags</span><span class="p" data-group-id="9850548551-3">}</span><span class="p" data-group-id="9850548551-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-          </span><span class="ow">not</span><span class="w"> </span><span class="nc">lists</span><span class="p">:</span><span class="nf">member</span><span class="p" data-group-id="9850548551-5">(</span><span class="ss">loopback</span><span class="p">,</span><span class="w"> </span><span class="n">Flags</span><span class="p" data-group-id="9850548551-5">)</span><span class="p">;</span><span class="w">
-        </span><span class="p" data-group-id="9850548551-6">(</span><span class="p">_</span><span class="p" data-group-id="9850548551-6">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+non-<code class="inline">loopback</code> <code class="inline">inet</code> interfaces:</p><pre><code class="makeup erlang" translate="no"><span class="nc">net</span><span class="p">:</span><span class="nf">getifaddrs</span><span class="p" data-group-id="1949051540-1">(</span><span class="w">
+    </span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="1949051540-2">(</span><span class="p" data-group-id="1949051540-3">#{</span><span class="w"> </span><span class="ss">addr</span><span class="w">  </span><span class="p">:=</span><span class="w"> </span><span class="p" data-group-id="1949051540-4">#{</span><span class="ss">family</span><span class="w"> </span><span class="p">:=</span><span class="w"> </span><span class="ss">inet</span><span class="p" data-group-id="1949051540-4">}</span><span class="p">,</span><span class="w">
+            </span><span class="ss">flags</span><span class="w"> </span><span class="p">:=</span><span class="w"> </span><span class="n">Flags</span><span class="p" data-group-id="1949051540-3">}</span><span class="p" data-group-id="1949051540-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+          </span><span class="ow">not</span><span class="w"> </span><span class="nc">lists</span><span class="p">:</span><span class="nf">member</span><span class="p" data-group-id="1949051540-5">(</span><span class="ss">loopback</span><span class="p">,</span><span class="w"> </span><span class="n">Flags</span><span class="p" data-group-id="1949051540-5">)</span><span class="p">;</span><span class="w">
+        </span><span class="p" data-group-id="1949051540-6">(</span><span class="p">_</span><span class="p" data-group-id="1949051540-6">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
           </span><span class="ss">false</span><span class="w">
-    </span><span class="k">end</span><span class="p" data-group-id="9850548551-1">)</span><span class="p">.</span></code></pre>
+    </span><span class="k">end</span><span class="p" data-group-id="1949051540-1">)</span><span class="p">.</span></code></pre>
   </section>
 </section>
 <section class="detail" id="t:ifaddrs_filter_map/0">
@@ -553,7 +553,7 @@ non-<code class="inline">loopback</code> <code class="inline">inet</code> interf
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L144" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L144" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -595,7 +595,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L83" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L83" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -627,7 +627,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L87" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L87" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -657,7 +657,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L180" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L180" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -668,7 +668,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> name_info() :: #{host := <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), service := <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> name_info() :: #{host := <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), service := <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
 
       </div>
 
@@ -687,7 +687,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L171" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L171" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -717,7 +717,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L179" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L179" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -747,7 +747,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L170" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L170" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -777,7 +777,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L187" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L187" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -788,7 +788,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> network_interface_index() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> network_interface_index() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
 
       </div>
 
@@ -807,7 +807,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L186" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L186" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -818,7 +818,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> network_interface_name() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> network_interface_name() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -849,7 +849,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L308" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L308" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -861,7 +861,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> getaddrinfo(Host) -> {ok, Info} | {error, Reason}
-                     when Host :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Info :: [<a href="#t:address_info/0">address_info</a>()], Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                     when Host :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Info :: [<a href="#t:address_info/0">address_info</a>()], Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -880,7 +880,7 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L333" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L333" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -892,15 +892,15 @@ and the flags <code class="inline">broadcast</code> and <code class="inline">mul
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> getaddrinfo(Host, undefined) -> {ok, Info} | {error, Reason}
-                     when Host :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Info :: [<a href="#t:address_info/0">address_info</a>()], Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>();
+                     when Host :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Info :: [<a href="#t:address_info/0">address_info</a>()], Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>();
                  (undefined, Service) -> {ok, Info} | {error, Reason}
-                     when Service :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Info :: [<a href="#t:address_info/0">address_info</a>()], Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>();
+                     when Service :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Info :: [<a href="#t:address_info/0">address_info</a>()], Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>();
                  (Host, Service) -> {ok, Info} | {error, Reason}
                      when
-                         Host :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-                         Service :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                         Host :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+                         Service :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                          Info :: [<a href="#t:address_info/0">address_info</a>()],
-                         Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                         Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -920,7 +920,7 @@ host and service to a corresponding socket address.</p><p>One of the <code class
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L261" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L261" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -931,7 +931,7 @@ host and service to a corresponding socket address.</p><p>One of the <code class
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> gethostname() -> {ok, HostName} | {error, Reason} when HostName :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> gethostname() -> {ok, HostName} | {error, Reason} when HostName :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -950,7 +950,7 @@ host and service to a corresponding socket address.</p><p>One of the <code class
         <span class="note">(since OTP 22.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L350" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L350" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -961,7 +961,7 @@ host and service to a corresponding socket address.</p><p>One of the <code class
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> getifaddrs() -> {ok, IfAddrs} | {error, Reason} when IfAddrs :: [<a href="#t:ifaddrs/0">ifaddrs</a>()], Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> getifaddrs() -> {ok, IfAddrs} | {error, Reason} when IfAddrs :: [<a href="#t:ifaddrs/0">ifaddrs</a>()], Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -980,7 +980,7 @@ host and service to a corresponding socket address.</p><p>One of the <code class
         <span class="note">(since OTP 22.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L371" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L371" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -992,9 +992,9 @@ host and service to a corresponding socket address.</p><p>One of the <code class
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> getifaddrs(Filter) -> {ok, IfAddrs} | {error, Reason}
-                    when Filter :: <a href="#t:ifaddrs_filter/0">ifaddrs_filter</a>(), IfAddrs :: [<a href="#t:ifaddrs/0">ifaddrs</a>()], Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>();
+                    when Filter :: <a href="#t:ifaddrs_filter/0">ifaddrs_filter</a>(), IfAddrs :: [<a href="#t:ifaddrs/0">ifaddrs</a>()], Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>();
                 (Namespace) -> {ok, IfAddrs} | {error, Reason}
-                    when Namespace :: <a href="file.html#t:filename_all/0">file:filename_all</a>(), IfAddrs :: [<a href="#t:ifaddrs/0">ifaddrs</a>()], Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                    when Namespace :: <a href="file.html#t:filename_all/0">file:filename_all</a>(), IfAddrs :: [<a href="#t:ifaddrs/0">ifaddrs</a>()], Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1015,7 +1015,7 @@ filtered according to <code class="inline">Filter</code>.</p><p>With argument <c
         <span class="note">(since OTP 22.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L391" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L391" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1031,7 +1031,7 @@ filtered according to <code class="inline">Filter</code>.</p><p>With argument <c
                         Filter :: <a href="#t:ifaddrs_filter/0">ifaddrs_filter</a>(),
                         Namespace :: <a href="file.html#t:filename_all/0">file:filename_all</a>(),
                         IfAddrs :: [<a href="#t:ifaddrs/0">ifaddrs</a>()],
-                        Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                        Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1051,7 +1051,7 @@ in the specified <code class="inline">Namespace</code>.</p>
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L276" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L276" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1063,7 +1063,7 @@ in the specified <code class="inline">Namespace</code>.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> getnameinfo(SockAddr) -> {ok, Info} | {error, Reason}
-                     when SockAddr :: <a href="socket.html#t:sockaddr/0">socket:sockaddr</a>(), Info :: <a href="#t:name_info/0">name_info</a>(), Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                     when SockAddr :: <a href="socket.html#t:sockaddr/0">socket:sockaddr</a>(), Info :: <a href="#t:name_info/0">name_info</a>(), Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1082,7 +1082,7 @@ in the specified <code class="inline">Namespace</code>.</p>
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L291" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L291" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1098,7 +1098,7 @@ in the specified <code class="inline">Namespace</code>.</p>
                          SockAddr :: <a href="socket.html#t:sockaddr/0">socket:sockaddr</a>(),
                          Flags :: <a href="#t:name_info_flags/0">name_info_flags</a>() | undefined,
                          Info :: <a href="#t:name_info/0">name_info</a>(),
-                         Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                         Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1118,7 +1118,7 @@ socket address to a corresponding host and service.</p>
         <span class="note">(since OTP 27.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L960" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L960" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1131,9 +1131,9 @@ socket address to a corresponding host and service.</p>
 
           <pre translate="no"><span class="attribute">-spec</span> getservbyname(Name) -> {ok, PortNumber} | {error, Reason}
                        when
-                           Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                           Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                            PortNumber :: <a href="socket.html#t:port_number/0">socket:port_number</a>(),
-                           Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                           Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1152,7 +1152,7 @@ socket address to a corresponding host and service.</p>
         <span class="note">(since OTP 27.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L976" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L976" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1165,10 +1165,10 @@ socket address to a corresponding host and service.</p>
 
           <pre translate="no"><span class="attribute">-spec</span> getservbyname(Name, Protocol) -> {ok, PortNumber} | {error, Reason}
                        when
-                           Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
+                           Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
                            PortNumber :: <a href="socket.html#t:port_number/0">socket:port_number</a>(),
                            Protocol :: any | <a href="socket.html#t:protocol/0">socket:protocol</a>(),
-                           Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                           Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1188,7 +1188,7 @@ for the named service.</p>
         <span class="note">(since OTP 27.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L998" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L998" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1202,8 +1202,8 @@ for the named service.</p>
           <pre translate="no"><span class="attribute">-spec</span> getservbyport(PortNumber) -> {ok, Name} | {error, Reason}
                        when
                            PortNumber :: <a href="socket.html#t:port_number/0">socket:port_number</a>(),
-                           Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-                           Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                           Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+                           Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1222,7 +1222,7 @@ for the named service.</p>
         <span class="note">(since OTP 27.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L1014" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L1014" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1237,8 +1237,8 @@ for the named service.</p>
                        when
                            PortNumber :: <a href="socket.html#t:port_number/0">socket:port_number</a>(),
                            Protocol :: any | <a href="socket.html#t:protocol/0">socket:protocol</a>(),
-                           Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(),
-                           Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                           Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(),
+                           Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1258,7 +1258,7 @@ for the given port number.</p>
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L1061" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L1061" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1273,7 +1273,7 @@ for the given port number.</p>
                        when
                            Idx :: <a href="#t:network_interface_index/0">network_interface_index</a>(),
                            Name :: <a href="#t:network_interface_name/0">network_interface_name</a>(),
-                           Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                           Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1292,7 +1292,7 @@ for the given port number.</p>
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L1032" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L1032" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1307,7 +1307,7 @@ for the given port number.</p>
                        when
                            Name :: <a href="#t:network_interface_name/0">network_interface_name</a>(),
                            Idx :: <a href="#t:network_interface_index/0">network_interface_index</a>(),
-                           Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                           Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1326,7 +1326,7 @@ for the given port number.</p>
         <span class="note">(since OTP 22.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/net.erl#L1089" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/net.erl#L1089" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1342,7 +1342,7 @@ for the given port number.</p>
                       Names :: [{Idx, If}],
                       Idx :: <a href="#t:network_interface_index/0">network_interface_index</a>(),
                       If :: <a href="#t:network_interface_name/0">network_interface_name</a>(),
-                      Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                      Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1375,7 +1375,7 @@ for the given port number.</p>
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

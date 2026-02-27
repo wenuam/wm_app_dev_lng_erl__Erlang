@@ -84,7 +84,7 @@ common_test
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/unix_telnet.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/unix_telnet.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -94,14 +94,14 @@ common_test
 
     <section id="moduledoc">
 <p>Callback module for <a href="ct_telnet.html"><code class="inline">ct_telnet</code></a>, for connecting to a Telnet server on a UNIX
-host.</p><p>It requires the following entry in the configuration file:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="0067424973-1">{</span><span class="ss">unix</span><span class="p">,</span><span class="p" data-group-id="0067424973-2">[</span><span class="p" data-group-id="0067424973-3">{</span><span class="ss">telnet</span><span class="p">,</span><span class="n">HostNameOrIpAddress</span><span class="p" data-group-id="0067424973-3">}</span><span class="p">,</span><span class="w">
-       </span><span class="p" data-group-id="0067424973-4">{</span><span class="ss">port</span><span class="p">,</span><span class="n">PortNum</span><span class="p" data-group-id="0067424973-4">}</span><span class="p">,</span><span class="w">                 </span><span class="c1">% optional</span><span class="w">
-       </span><span class="p" data-group-id="0067424973-5">{</span><span class="ss">username</span><span class="p">,</span><span class="n">UserName</span><span class="p" data-group-id="0067424973-5">}</span><span class="p">,</span><span class="w">
-       </span><span class="p" data-group-id="0067424973-6">{</span><span class="ss">password</span><span class="p">,</span><span class="n">Password</span><span class="p" data-group-id="0067424973-6">}</span><span class="p">,</span><span class="w">
-       </span><span class="p" data-group-id="0067424973-7">{</span><span class="ss">keep_alive</span><span class="p">,</span><span class="n">Bool</span><span class="p" data-group-id="0067424973-7">}</span><span class="p" data-group-id="0067424973-2">]</span><span class="p" data-group-id="0067424973-1">}</span><span class="p">.</span><span class="w">            </span><span class="c1">% optional</span></code></pre><p>To communicate through Telnet to the host specified by <code class="inline">HostNameOrIpAddress</code>,
+host.</p><p>It requires the following entry in the configuration file:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="8407738316-1">{</span><span class="ss">unix</span><span class="p">,</span><span class="p" data-group-id="8407738316-2">[</span><span class="p" data-group-id="8407738316-3">{</span><span class="ss">telnet</span><span class="p">,</span><span class="n">HostNameOrIpAddress</span><span class="p" data-group-id="8407738316-3">}</span><span class="p">,</span><span class="w">
+       </span><span class="p" data-group-id="8407738316-4">{</span><span class="ss">port</span><span class="p">,</span><span class="n">PortNum</span><span class="p" data-group-id="8407738316-4">}</span><span class="p">,</span><span class="w">                 </span><span class="c1">% optional</span><span class="w">
+       </span><span class="p" data-group-id="8407738316-5">{</span><span class="ss">username</span><span class="p">,</span><span class="n">UserName</span><span class="p" data-group-id="8407738316-5">}</span><span class="p">,</span><span class="w">
+       </span><span class="p" data-group-id="8407738316-6">{</span><span class="ss">password</span><span class="p">,</span><span class="n">Password</span><span class="p" data-group-id="8407738316-6">}</span><span class="p">,</span><span class="w">
+       </span><span class="p" data-group-id="8407738316-7">{</span><span class="ss">keep_alive</span><span class="p">,</span><span class="n">Bool</span><span class="p" data-group-id="8407738316-7">}</span><span class="p" data-group-id="8407738316-2">]</span><span class="p" data-group-id="8407738316-1">}</span><span class="p">.</span><span class="w">            </span><span class="c1">% optional</span></code></pre><p>To communicate through Telnet to the host specified by <code class="inline">HostNameOrIpAddress</code>,
 use the interface functions in <a href="ct_telnet.html"><code class="inline">ct_telnet</code></a>, for example, <code class="inline">open(Name)</code> and
 <code class="inline">cmd(Name,Cmd)</code>.</p><p><code class="inline">Name</code> is the name you allocated to the Unix host in your <code class="inline">require</code> statement,
-for example:</p><pre><code class="makeup erlang" translate="no"><span class="nf">suite</span><span class="p" data-group-id="0636670034-1">(</span><span class="p" data-group-id="0636670034-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="0636670034-2">[</span><span class="p" data-group-id="0636670034-3">{</span><span class="ss">require</span><span class="p">,</span><span class="n">Name</span><span class="p">,</span><span class="p" data-group-id="0636670034-4">{</span><span class="ss">unix</span><span class="p">,</span><span class="p" data-group-id="0636670034-5">[</span><span class="ss">telnet</span><span class="p" data-group-id="0636670034-5">]</span><span class="p" data-group-id="0636670034-4">}</span><span class="p" data-group-id="0636670034-3">}</span><span class="p" data-group-id="0636670034-2">]</span><span class="p">.</span></code></pre><p>or</p><pre><code class="makeup erlang" translate="no"><span class="nc">ct</span><span class="p">:</span><span class="nf">require</span><span class="p" data-group-id="5927914361-1">(</span><span class="n">Name</span><span class="p">,</span><span class="p" data-group-id="5927914361-2">{</span><span class="ss">unix</span><span class="p">,</span><span class="p" data-group-id="5927914361-3">[</span><span class="ss">telnet</span><span class="p" data-group-id="5927914361-3">]</span><span class="p" data-group-id="5927914361-2">}</span><span class="p" data-group-id="5927914361-1">)</span><span class="p">.</span></code></pre><p>The &quot;keep alive&quot; activity (that is, that <code class="inline">Common Test</code> sends NOP to the server
+for example:</p><pre><code class="makeup erlang" translate="no"><span class="nf">suite</span><span class="p" data-group-id="6706468644-1">(</span><span class="p" data-group-id="6706468644-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="6706468644-2">[</span><span class="p" data-group-id="6706468644-3">{</span><span class="ss">require</span><span class="p">,</span><span class="n">Name</span><span class="p">,</span><span class="p" data-group-id="6706468644-4">{</span><span class="ss">unix</span><span class="p">,</span><span class="p" data-group-id="6706468644-5">[</span><span class="ss">telnet</span><span class="p" data-group-id="6706468644-5">]</span><span class="p" data-group-id="6706468644-4">}</span><span class="p" data-group-id="6706468644-3">}</span><span class="p" data-group-id="6706468644-2">]</span><span class="p">.</span></code></pre><p>or</p><pre><code class="makeup erlang" translate="no"><span class="nc">ct</span><span class="p">:</span><span class="nf">require</span><span class="p" data-group-id="2884572162-1">(</span><span class="n">Name</span><span class="p">,</span><span class="p" data-group-id="2884572162-2">{</span><span class="ss">unix</span><span class="p">,</span><span class="p" data-group-id="2884572162-3">[</span><span class="ss">telnet</span><span class="p" data-group-id="2884572162-3">]</span><span class="p" data-group-id="2884572162-2">}</span><span class="p" data-group-id="2884572162-1">)</span><span class="p">.</span></code></pre><p>The &quot;keep alive&quot; activity (that is, that <code class="inline">Common Test</code> sends NOP to the server
 every 10 seconds if the connection is idle) can be enabled or disabled for one
 particular connection as described here. It can be disabled for all connections
 using <code class="inline">telnet_settings</code> (see <a href="ct_telnet.html"><code class="inline">ct_telnet</code></a>).</p><p>The <code class="inline">{port,PortNum}</code> tuple is optional and if omitted, default Telnet port 23 is
@@ -168,7 +168,7 @@ used. Also the <code class="inline">keep_alive</code> tuple is optional, and the
         <span class="note">(since OTP 18.3.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/unix_telnet.erl#L110" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/unix_telnet.erl#L110" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -185,15 +185,15 @@ used. Also the <code class="inline">keep_alive</code> tuple is optional, and the
                      ConnName :: <a href="ct.html#t:target_name/0">ct:target_name</a>(),
                      Ip :: <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:socket_address/0">inet:socket_address</a>() | <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:hostname/0">inet:hostname</a>(),
                      Port :: <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:port_number/0">inet:port_number</a>(),
-                     Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
-                     KeepAlive :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
-                     TCPNoDelay :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
+                     Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                     KeepAlive :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>(),
+                     TCPNoDelay :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>(),
                      Extra :: {Username, Password} | KeyOrName,
-                     Username :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:iodata/0">iodata</a>(),
-                     Password :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:iodata/0">iodata</a>(),
+                     Username :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:iodata/0">iodata</a>(),
+                     Password :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:iodata/0">iodata</a>(),
                      KeyOrName :: <a href="ct.html#t:key_or_name/0">ct:key_or_name</a>(),
                      Handle :: <a href="ct_telnet.html#t:handle/0">ct_telnet:handle</a>(),
-                     Reason :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                     Reason :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -210,7 +210,7 @@ used. Also the <code class="inline">keep_alive</code> tuple is optional, and the
       <h1 class="signature" translate="no">get_prompt_regexp()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/unix_telnet.erl#L85" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/unix_telnet.erl#L85" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -255,7 +255,7 @@ hosts.</p>
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

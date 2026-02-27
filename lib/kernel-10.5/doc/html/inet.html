@@ -84,7 +84,7 @@ kernel
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -96,7 +96,7 @@ kernel
 <p>Access to Network protocols.</p><p>This module, together with <a href="gen_tcp.html"><code class="inline">gen_tcp</code></a>, <a href="gen_udp.html"><code class="inline">gen_udp</code></a> and <a href="gen_sctp.html"><code class="inline">gen_sctp</code></a>
 provides access to the Network protocols TCP, SCTP and UDP over IP,
 as well as stream and datagram protocols over the local (unix)
-address domain / protocol domain.</p><p>See also <a href="../../../../erts-16.2/doc/html/inet_cfg.html">ERTS User's Guide: Inet Configuration</a>
+address domain / protocol domain.</p><p>See also <a href="../../../../erts-16.2.1/doc/html/inet_cfg.html">ERTS User's Guide: Inet Configuration</a>
 or more information about how to configure an Erlang runtime system
 for IP communication.</p><p>The following four Kernel configuration parameters affect the behavior of all
 <a href="gen_tcp.html"><code class="inline">gen_tcp</code></a>, <a href="gen_udp.html"><code class="inline">gen_udp</code></a> and <a href="gen_sctp.html"><code class="inline">gen_sctp</code></a> sockets opened on an Erlang node:</p><ul><li><code class="inline">inet_default_connect_options</code> can contain a list of
@@ -120,19 +120,19 @@ For example, the IP address 150.236.20.73 can be passed to
 or as a tuple <code class="inline">{150, 236, 20, 73}</code>.</p><p><em>IPv4 address examples:</em></p><pre><code class="text">Address          ip_address()
 -------          ------------
 127.0.0.1        {127,0,0,1}
-192.168.42.2     {192,168,42,2}</code></pre><p><em>IPv6 address examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="n">Address</span><span class="w">          </span><span class="nf">ip_address</span><span class="p" data-group-id="4910826956-1">(</span><span class="p" data-group-id="4910826956-1">)</span><span class="w">
+192.168.42.2     {192,168,42,2}</code></pre><p><em>IPv6 address examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="n">Address</span><span class="w">          </span><span class="nf">ip_address</span><span class="p" data-group-id="6373056168-1">(</span><span class="p" data-group-id="6373056168-1">)</span><span class="w">
 </span><span class="o">--</span><span class="o">--</span><span class="o">--</span><span class="o">-</span><span class="w">          </span><span class="o">--</span><span class="o">--</span><span class="o">--</span><span class="o">--</span><span class="o">--</span><span class="o">--</span><span class="w">
-</span><span class="p">:</span><span class="p">:</span><span class="mi">1</span><span class="w">             </span><span class="p" data-group-id="4910826956-2">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p" data-group-id="4910826956-2">}</span><span class="w">
-</span><span class="p">:</span><span class="p">:</span><span class="mf">192.168</span><span class="p">.</span><span class="mf">42.2</span><span class="w">  </span><span class="p" data-group-id="4910826956-3">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="p" data-group-id="4910826956-4">(</span><span class="mi">192</span><span class="w"> </span><span class="ow">bsl</span><span class="w"> </span><span class="mi">8</span><span class="p" data-group-id="4910826956-4">)</span><span class="w"> </span><span class="ow">bor</span><span class="w"> </span><span class="mi">168</span><span class="p">,</span><span class="p" data-group-id="4910826956-5">(</span><span class="mi">42</span><span class="w"> </span><span class="ow">bsl</span><span class="w"> </span><span class="mi">8</span><span class="p" data-group-id="4910826956-5">)</span><span class="w"> </span><span class="ow">bor</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="4910826956-3">}</span><span class="w">
+</span><span class="p">:</span><span class="p">:</span><span class="mi">1</span><span class="w">             </span><span class="p" data-group-id="6373056168-2">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p" data-group-id="6373056168-2">}</span><span class="w">
+</span><span class="p">:</span><span class="p">:</span><span class="mf">192.168</span><span class="p">.</span><span class="mf">42.2</span><span class="w">  </span><span class="p" data-group-id="6373056168-3">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="p" data-group-id="6373056168-4">(</span><span class="mi">192</span><span class="w"> </span><span class="ow">bsl</span><span class="w"> </span><span class="mi">8</span><span class="p" data-group-id="6373056168-4">)</span><span class="w"> </span><span class="ow">bor</span><span class="w"> </span><span class="mi">168</span><span class="p">,</span><span class="p" data-group-id="6373056168-5">(</span><span class="mi">42</span><span class="w"> </span><span class="ow">bsl</span><span class="w"> </span><span class="mi">8</span><span class="p" data-group-id="6373056168-5">)</span><span class="w"> </span><span class="ow">bor</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="6373056168-3">}</span><span class="w">
 </span><span class="p">:</span><span class="p">:</span><span class="n">FFFF</span><span class="p">:</span><span class="mf">192.168</span><span class="p">.</span><span class="mf">42.2</span><span class="w">
-                </span><span class="p" data-group-id="4910826956-6">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">16#FFFF</span><span class="p">,</span><span class="p" data-group-id="4910826956-7">(</span><span class="mi">192</span><span class="w"> </span><span class="ow">bsl</span><span class="w"> </span><span class="mi">8</span><span class="p" data-group-id="4910826956-7">)</span><span class="w"> </span><span class="ow">bor</span><span class="w"> </span><span class="mi">168</span><span class="p">,</span><span class="p" data-group-id="4910826956-8">(</span><span class="mi">42</span><span class="w"> </span><span class="ow">bsl</span><span class="w"> </span><span class="mi">8</span><span class="p" data-group-id="4910826956-8">)</span><span class="w"> </span><span class="ow">bor</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="4910826956-6">}</span><span class="w">
+                </span><span class="p" data-group-id="6373056168-6">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">16#FFFF</span><span class="p">,</span><span class="p" data-group-id="6373056168-7">(</span><span class="mi">192</span><span class="w"> </span><span class="ow">bsl</span><span class="w"> </span><span class="mi">8</span><span class="p" data-group-id="6373056168-7">)</span><span class="w"> </span><span class="ow">bor</span><span class="w"> </span><span class="mi">168</span><span class="p">,</span><span class="p" data-group-id="6373056168-8">(</span><span class="mi">42</span><span class="w"> </span><span class="ow">bsl</span><span class="w"> </span><span class="mi">8</span><span class="p" data-group-id="6373056168-8">)</span><span class="w"> </span><span class="ow">bor</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="6373056168-6">}</span><span class="w">
 </span><span class="mi">3</span><span class="nc">ffe</span><span class="p">:</span><span class="nc">b80</span><span class="p">:</span><span class="mi">1</span><span class="nc">f8d</span><span class="p">:</span><span class="mi">2</span><span class="p">:</span><span class="mi">204</span><span class="p">:</span><span class="nc">acff</span><span class="p">:</span><span class="nc">fe17</span><span class="p">:</span><span class="ss">bf38</span><span class="w">
-                </span><span class="p" data-group-id="4910826956-9">{</span><span class="mi">16#3ffe</span><span class="p">,</span><span class="mi">16#b80</span><span class="p">,</span><span class="mi">16#1f8d</span><span class="p">,</span><span class="mi">16#2</span><span class="p">,</span><span class="mi">16#204</span><span class="p">,</span><span class="mi">16#acff</span><span class="p">,</span><span class="mi">16#fe17</span><span class="p">,</span><span class="mi">16#bf38</span><span class="p" data-group-id="4910826956-9">}</span><span class="w">
+                </span><span class="p" data-group-id="6373056168-9">{</span><span class="mi">16#3ffe</span><span class="p">,</span><span class="mi">16#b80</span><span class="p">,</span><span class="mi">16#1f8d</span><span class="p">,</span><span class="mi">16#2</span><span class="p">,</span><span class="mi">16#204</span><span class="p">,</span><span class="mi">16#acff</span><span class="p">,</span><span class="mi">16#fe17</span><span class="p">,</span><span class="mi">16#bf38</span><span class="p" data-group-id="6373056168-9">}</span><span class="w">
 </span><span class="nc">fe80</span><span class="p">:</span><span class="p">:</span><span class="mi">204</span><span class="p">:</span><span class="nc">acff</span><span class="p">:</span><span class="nc">fe17</span><span class="p">:</span><span class="ss">bf38</span><span class="w">
-                </span><span class="p" data-group-id="4910826956-10">{</span><span class="mi">16#fe80</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">16#204</span><span class="p">,</span><span class="mi">16#acff</span><span class="p">,</span><span class="mi">16#fe17</span><span class="p">,</span><span class="mi">16#bf38</span><span class="p" data-group-id="4910826956-10">}</span></code></pre><p>Function <a href="#parse_address/1"><code class="inline">parse_address/1</code></a> can be useful:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">inet</span><span class="p">:</span><span class="nf">parse_address</span><span class="p" data-group-id="4873690380-1">(</span><span class="s">&quot;192.168.42.2&quot;</span><span class="p" data-group-id="4873690380-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="4873690380-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="p" data-group-id="4873690380-3">{</span><span class="mi">192</span><span class="p">,</span><span class="mi">168</span><span class="p">,</span><span class="mi">42</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="4873690380-3">}</span><span class="p" data-group-id="4873690380-2">}</span><span class="gp unselectable">
-2&gt; </span><span class="nc">inet</span><span class="p">:</span><span class="nf">parse_address</span><span class="p" data-group-id="4873690380-4">(</span><span class="s">&quot;::FFFF:192.168.42.2&quot;</span><span class="p" data-group-id="4873690380-4">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="4873690380-5">{</span><span class="ss">ok</span><span class="p">,</span><span class="p" data-group-id="4873690380-6">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">65535</span><span class="p">,</span><span class="mi">49320</span><span class="p">,</span><span class="mi">10754</span><span class="p" data-group-id="4873690380-6">}</span><span class="p" data-group-id="4873690380-5">}</span></code></pre><h2 id="module-posix-error-codes" class="section-heading"><a href="#module-posix-error-codes" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text"><a href="" id="posix-error-codes"></a> POSIX Error Codes</span></h2><ul><li><code class="inline">e2big</code> - Too long argument list</li><li><code class="inline">eacces</code> - Permission denied</li><li><code class="inline">eaddrinuse</code> - Address already in use</li><li><code class="inline">eaddrnotavail</code> - Cannot assign requested address</li><li><code class="inline">eadv</code> - Advertise error</li><li><code class="inline">eafnosupport</code> - Address family not supported by protocol family</li><li><code class="inline">eagain</code> - Resource temporarily unavailable</li><li><code class="inline">ealign</code> - EALIGN</li><li><code class="inline">ealready</code> - Operation already in progress</li><li><code class="inline">ebade</code> - Bad exchange descriptor</li><li><code class="inline">ebadf</code> - Bad file number</li><li><code class="inline">ebadfd</code> - File descriptor in bad state</li><li><code class="inline">ebadmsg</code> - Not a data message</li><li><code class="inline">ebadr</code> - Bad request descriptor</li><li><code class="inline">ebadrpc</code> - Bad RPC structure</li><li><code class="inline">ebadrqc</code> - Bad request code</li><li><code class="inline">ebadslt</code> - Invalid slot</li><li><code class="inline">ebfont</code> - Bad font file format</li><li><code class="inline">ebusy</code> - File busy</li><li><code class="inline">echild</code> - No children</li><li><code class="inline">echrng</code> - Channel number out of range</li><li><code class="inline">ecomm</code> - Communication error on send</li><li><code class="inline">econnaborted</code> - Software caused connection abort</li><li><code class="inline">econnrefused</code> - Connection refused</li><li><code class="inline">econnreset</code> - Connection reset by peer</li><li><code class="inline">edeadlk</code> - Resource deadlock avoided</li><li><code class="inline">edeadlock</code> - Resource deadlock avoided</li><li><code class="inline">edestaddrreq</code> - Destination address required</li><li><code class="inline">edirty</code> - Mounting a dirty fs without force</li><li><code class="inline">edom</code> - Math argument out of range</li><li><code class="inline">edotdot</code> - Cross mount point</li><li><code class="inline">edquot</code> - Disk quota exceeded</li><li><code class="inline">eduppkg</code> - Duplicate package name</li><li><code class="inline">eexist</code> - File already exists</li><li><code class="inline">efault</code> - Bad address in system call argument</li><li><code class="inline">efbig</code> - File too large</li><li><code class="inline">ehostdown</code> - Host is down</li><li><code class="inline">ehostunreach</code> - Host is unreachable</li><li><code class="inline">eidrm</code> - Identifier removed</li><li><code class="inline">einit</code> - Initialization error</li><li><code class="inline">einprogress</code> - Operation now in progress</li><li><code class="inline">eintr</code> - Interrupted system call</li><li><code class="inline">einval</code> - Invalid argument</li><li><code class="inline">eio</code> - I/O error</li><li><code class="inline">eisconn</code> - Socket is already connected</li><li><code class="inline">eisdir</code> - Illegal operation on a directory</li><li><code class="inline">eisnam</code> - Is a named file</li><li><code class="inline">el2hlt</code> - Level 2 halted</li><li><code class="inline">el2nsync</code> - Level 2 not synchronized</li><li><code class="inline">el3hlt</code> - Level 3 halted</li><li><code class="inline">el3rst</code> - Level 3 reset</li><li><code class="inline">elbin</code> - ELBIN</li><li><code class="inline">elibacc</code> - Cannot access a needed shared library</li><li><code class="inline">elibbad</code> - Accessing a corrupted shared library</li><li><code class="inline">elibexec</code> - Cannot exec a shared library directly</li><li><code class="inline">elibmax</code> - Attempting to link in more shared libraries than system limit</li><li><code class="inline">elibscn</code> - <code class="inline">.lib</code> section in <code class="inline">a.out</code> corrupted</li><li><code class="inline">elnrng</code> - Link number out of range</li><li><code class="inline">eloop</code> - Too many levels of symbolic links</li><li><code class="inline">emfile</code> - Too many open files</li><li><code class="inline">emlink</code> - Too many links</li><li><code class="inline">emsgsize</code> - Message too long</li><li><code class="inline">emultihop</code> - Multihop attempted</li><li><code class="inline">enametoolong</code> - Filename too long</li><li><code class="inline">enavail</code> - Unavailable</li><li><code class="inline">enet</code> - ENET</li><li><code class="inline">enetdown</code> - Network is down</li><li><code class="inline">enetreset</code> - Network dropped connection on reset</li><li><code class="inline">enetunreach</code> - Network is unreachable</li><li><code class="inline">enfile</code> - File table overflow</li><li><code class="inline">enoano</code> - Anode table overflow</li><li><code class="inline">enobufs</code> - No buffer space available</li><li><code class="inline">enocsi</code> - No CSI structure available</li><li><code class="inline">enodata</code> - No data available</li><li><code class="inline">enodev</code> - No such device</li><li><code class="inline">enoent</code> - No such file or directory</li><li><code class="inline">enoexec</code> - Exec format error</li><li><code class="inline">enolck</code> - No locks available</li><li><code class="inline">enolink</code> - Link has been severed</li><li><code class="inline">enomem</code> - Not enough memory</li><li><code class="inline">enomsg</code> - No message of desired type</li><li><code class="inline">enonet</code> - Machine is not on the network</li><li><code class="inline">enopkg</code> - Package not installed</li><li><code class="inline">enoprotoopt</code> - Bad protocol option</li><li><code class="inline">enospc</code> - No space left on device</li><li><code class="inline">enosr</code> - Out of stream resources or not a stream device</li><li><code class="inline">enosym</code> - Unresolved symbol name</li><li><code class="inline">enosys</code> - Function not implemented</li><li><code class="inline">enotblk</code> - Block device required</li><li><code class="inline">enotconn</code> - Socket is not connected</li><li><code class="inline">enotdir</code> - Not a directory</li><li><code class="inline">enotempty</code> - Directory not empty</li><li><code class="inline">enotnam</code> - Not a named file</li><li><code class="inline">enotsock</code> - Socket operation on non-socket</li><li><code class="inline">enotsup</code> - Operation not supported</li><li><code class="inline">enotty</code> - Inappropriate device for <code class="inline">ioctl</code></li><li><code class="inline">enotuniq</code> - Name not unique on network</li><li><code class="inline">enxio</code> - No such device or address</li><li><code class="inline">eopnotsupp</code> - Operation not supported on socket</li><li><code class="inline">eperm</code> - Not owner</li><li><code class="inline">epfnosupport</code> - Protocol family not supported</li><li><code class="inline">epipe</code> - Broken pipe</li><li><code class="inline">eproclim</code> - Too many processes</li><li><code class="inline">eprocunavail</code> - Bad procedure for program</li><li><code class="inline">eprogmismatch</code> - Wrong program version</li><li><code class="inline">eprogunavail</code> - RPC program unavailable</li><li><code class="inline">eproto</code> - Protocol error</li><li><code class="inline">eprotonosupport</code> - Protocol not supported</li><li><code class="inline">eprototype</code> - Wrong protocol type for socket</li><li><code class="inline">erange</code> - Math result unrepresentable</li><li><code class="inline">erefused</code> - EREFUSED</li><li><code class="inline">eremchg</code> - Remote address changed</li><li><code class="inline">eremdev</code> - Remote device</li><li><code class="inline">eremote</code> - Pathname hit remote filesystem</li><li><code class="inline">eremoteio</code> - Remote I/O error</li><li><code class="inline">eremoterelease</code> - EREMOTERELEASE</li><li><code class="inline">erofs</code> - Read-only filesystem</li><li><code class="inline">erpcmismatch</code> - Wrong RPC version</li><li><code class="inline">erremote</code> - Object is remote</li><li><code class="inline">eshutdown</code> - Cannot send after socket shutdown</li><li><code class="inline">esocktnosupport</code> - Socket type not supported</li><li><code class="inline">espipe</code> - Invalid seek</li><li><code class="inline">esrch</code> - No such process</li><li><code class="inline">esrmnt</code> - Srmount error</li><li><code class="inline">estale</code> - Stale remote file handle</li><li><code class="inline">esuccess</code> - Error 0</li><li><code class="inline">etime</code> - Timer expired</li><li><code class="inline">etimedout</code> - Connection timed out</li><li><code class="inline">etoomanyrefs</code> - Too many references</li><li><code class="inline">etxtbsy</code> - Text file or pseudo-device busy</li><li><code class="inline">euclean</code> - Structure needs cleaning</li><li><code class="inline">eunatch</code> - Protocol driver not attached</li><li><code class="inline">eusers</code> - Too many users</li><li><code class="inline">eversion</code> - Version mismatch</li><li><code class="inline">ewouldblock</code> - Operation would block</li><li><code class="inline">exdev</code> - Cross-device link</li><li><code class="inline">exfull</code> - Message tables full</li><li><code class="inline">nxdomain</code> - Hostname or domain name cannot be found</li></ul>
+                </span><span class="p" data-group-id="6373056168-10">{</span><span class="mi">16#fe80</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">16#204</span><span class="p">,</span><span class="mi">16#acff</span><span class="p">,</span><span class="mi">16#fe17</span><span class="p">,</span><span class="mi">16#bf38</span><span class="p" data-group-id="6373056168-10">}</span></code></pre><p>Function <a href="#parse_address/1"><code class="inline">parse_address/1</code></a> can be useful:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">inet</span><span class="p">:</span><span class="nf">parse_address</span><span class="p" data-group-id="2623978408-1">(</span><span class="s">&quot;192.168.42.2&quot;</span><span class="p" data-group-id="2623978408-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="2623978408-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="p" data-group-id="2623978408-3">{</span><span class="mi">192</span><span class="p">,</span><span class="mi">168</span><span class="p">,</span><span class="mi">42</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="2623978408-3">}</span><span class="p" data-group-id="2623978408-2">}</span><span class="gp unselectable">
+2&gt; </span><span class="nc">inet</span><span class="p">:</span><span class="nf">parse_address</span><span class="p" data-group-id="2623978408-4">(</span><span class="s">&quot;::FFFF:192.168.42.2&quot;</span><span class="p" data-group-id="2623978408-4">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="2623978408-5">{</span><span class="ss">ok</span><span class="p">,</span><span class="p" data-group-id="2623978408-6">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">65535</span><span class="p">,</span><span class="mi">49320</span><span class="p">,</span><span class="mi">10754</span><span class="p" data-group-id="2623978408-6">}</span><span class="p" data-group-id="2623978408-5">}</span></code></pre><h2 id="module-posix-error-codes" class="section-heading"><a href="#module-posix-error-codes" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text"><a href="" id="posix-error-codes"></a> POSIX Error Codes</span></h2><ul><li><code class="inline">e2big</code> - Too long argument list</li><li><code class="inline">eacces</code> - Permission denied</li><li><code class="inline">eaddrinuse</code> - Address already in use</li><li><code class="inline">eaddrnotavail</code> - Cannot assign requested address</li><li><code class="inline">eadv</code> - Advertise error</li><li><code class="inline">eafnosupport</code> - Address family not supported by protocol family</li><li><code class="inline">eagain</code> - Resource temporarily unavailable</li><li><code class="inline">ealign</code> - EALIGN</li><li><code class="inline">ealready</code> - Operation already in progress</li><li><code class="inline">ebade</code> - Bad exchange descriptor</li><li><code class="inline">ebadf</code> - Bad file number</li><li><code class="inline">ebadfd</code> - File descriptor in bad state</li><li><code class="inline">ebadmsg</code> - Not a data message</li><li><code class="inline">ebadr</code> - Bad request descriptor</li><li><code class="inline">ebadrpc</code> - Bad RPC structure</li><li><code class="inline">ebadrqc</code> - Bad request code</li><li><code class="inline">ebadslt</code> - Invalid slot</li><li><code class="inline">ebfont</code> - Bad font file format</li><li><code class="inline">ebusy</code> - File busy</li><li><code class="inline">echild</code> - No children</li><li><code class="inline">echrng</code> - Channel number out of range</li><li><code class="inline">ecomm</code> - Communication error on send</li><li><code class="inline">econnaborted</code> - Software caused connection abort</li><li><code class="inline">econnrefused</code> - Connection refused</li><li><code class="inline">econnreset</code> - Connection reset by peer</li><li><code class="inline">edeadlk</code> - Resource deadlock avoided</li><li><code class="inline">edeadlock</code> - Resource deadlock avoided</li><li><code class="inline">edestaddrreq</code> - Destination address required</li><li><code class="inline">edirty</code> - Mounting a dirty fs without force</li><li><code class="inline">edom</code> - Math argument out of range</li><li><code class="inline">edotdot</code> - Cross mount point</li><li><code class="inline">edquot</code> - Disk quota exceeded</li><li><code class="inline">eduppkg</code> - Duplicate package name</li><li><code class="inline">eexist</code> - File already exists</li><li><code class="inline">efault</code> - Bad address in system call argument</li><li><code class="inline">efbig</code> - File too large</li><li><code class="inline">ehostdown</code> - Host is down</li><li><code class="inline">ehostunreach</code> - Host is unreachable</li><li><code class="inline">eidrm</code> - Identifier removed</li><li><code class="inline">einit</code> - Initialization error</li><li><code class="inline">einprogress</code> - Operation now in progress</li><li><code class="inline">eintr</code> - Interrupted system call</li><li><code class="inline">einval</code> - Invalid argument</li><li><code class="inline">eio</code> - I/O error</li><li><code class="inline">eisconn</code> - Socket is already connected</li><li><code class="inline">eisdir</code> - Illegal operation on a directory</li><li><code class="inline">eisnam</code> - Is a named file</li><li><code class="inline">el2hlt</code> - Level 2 halted</li><li><code class="inline">el2nsync</code> - Level 2 not synchronized</li><li><code class="inline">el3hlt</code> - Level 3 halted</li><li><code class="inline">el3rst</code> - Level 3 reset</li><li><code class="inline">elbin</code> - ELBIN</li><li><code class="inline">elibacc</code> - Cannot access a needed shared library</li><li><code class="inline">elibbad</code> - Accessing a corrupted shared library</li><li><code class="inline">elibexec</code> - Cannot exec a shared library directly</li><li><code class="inline">elibmax</code> - Attempting to link in more shared libraries than system limit</li><li><code class="inline">elibscn</code> - <code class="inline">.lib</code> section in <code class="inline">a.out</code> corrupted</li><li><code class="inline">elnrng</code> - Link number out of range</li><li><code class="inline">eloop</code> - Too many levels of symbolic links</li><li><code class="inline">emfile</code> - Too many open files</li><li><code class="inline">emlink</code> - Too many links</li><li><code class="inline">emsgsize</code> - Message too long</li><li><code class="inline">emultihop</code> - Multihop attempted</li><li><code class="inline">enametoolong</code> - Filename too long</li><li><code class="inline">enavail</code> - Unavailable</li><li><code class="inline">enet</code> - ENET</li><li><code class="inline">enetdown</code> - Network is down</li><li><code class="inline">enetreset</code> - Network dropped connection on reset</li><li><code class="inline">enetunreach</code> - Network is unreachable</li><li><code class="inline">enfile</code> - File table overflow</li><li><code class="inline">enoano</code> - Anode table overflow</li><li><code class="inline">enobufs</code> - No buffer space available</li><li><code class="inline">enocsi</code> - No CSI structure available</li><li><code class="inline">enodata</code> - No data available</li><li><code class="inline">enodev</code> - No such device</li><li><code class="inline">enoent</code> - No such file or directory</li><li><code class="inline">enoexec</code> - Exec format error</li><li><code class="inline">enolck</code> - No locks available</li><li><code class="inline">enolink</code> - Link has been severed</li><li><code class="inline">enomem</code> - Not enough memory</li><li><code class="inline">enomsg</code> - No message of desired type</li><li><code class="inline">enonet</code> - Machine is not on the network</li><li><code class="inline">enopkg</code> - Package not installed</li><li><code class="inline">enoprotoopt</code> - Bad protocol option</li><li><code class="inline">enospc</code> - No space left on device</li><li><code class="inline">enosr</code> - Out of stream resources or not a stream device</li><li><code class="inline">enosym</code> - Unresolved symbol name</li><li><code class="inline">enosys</code> - Function not implemented</li><li><code class="inline">enotblk</code> - Block device required</li><li><code class="inline">enotconn</code> - Socket is not connected</li><li><code class="inline">enotdir</code> - Not a directory</li><li><code class="inline">enotempty</code> - Directory not empty</li><li><code class="inline">enotnam</code> - Not a named file</li><li><code class="inline">enotsock</code> - Socket operation on non-socket</li><li><code class="inline">enotsup</code> - Operation not supported</li><li><code class="inline">enotty</code> - Inappropriate device for <code class="inline">ioctl</code></li><li><code class="inline">enotuniq</code> - Name not unique on network</li><li><code class="inline">enxio</code> - No such device or address</li><li><code class="inline">eopnotsupp</code> - Operation not supported on socket</li><li><code class="inline">eperm</code> - Not owner</li><li><code class="inline">epfnosupport</code> - Protocol family not supported</li><li><code class="inline">epipe</code> - Broken pipe</li><li><code class="inline">eproclim</code> - Too many processes</li><li><code class="inline">eprocunavail</code> - Bad procedure for program</li><li><code class="inline">eprogmismatch</code> - Wrong program version</li><li><code class="inline">eprogunavail</code> - RPC program unavailable</li><li><code class="inline">eproto</code> - Protocol error</li><li><code class="inline">eprotonosupport</code> - Protocol not supported</li><li><code class="inline">eprototype</code> - Wrong protocol type for socket</li><li><code class="inline">erange</code> - Math result unrepresentable</li><li><code class="inline">erefused</code> - EREFUSED</li><li><code class="inline">eremchg</code> - Remote address changed</li><li><code class="inline">eremdev</code> - Remote device</li><li><code class="inline">eremote</code> - Pathname hit remote filesystem</li><li><code class="inline">eremoteio</code> - Remote I/O error</li><li><code class="inline">eremoterelease</code> - EREMOTERELEASE</li><li><code class="inline">erofs</code> - Read-only filesystem</li><li><code class="inline">erpcmismatch</code> - Wrong RPC version</li><li><code class="inline">erremote</code> - Object is remote</li><li><code class="inline">eshutdown</code> - Cannot send after socket shutdown</li><li><code class="inline">esocktnosupport</code> - Socket type not supported</li><li><code class="inline">espipe</code> - Invalid seek</li><li><code class="inline">esrch</code> - No such process</li><li><code class="inline">esrmnt</code> - Srmount error</li><li><code class="inline">estale</code> - Stale remote file handle</li><li><code class="inline">esuccess</code> - Error 0</li><li><code class="inline">etime</code> - Timer expired</li><li><code class="inline">etimedout</code> - Connection timed out</li><li><code class="inline">etoomanyrefs</code> - Too many references</li><li><code class="inline">etxtbsy</code> - Text file or pseudo-device busy</li><li><code class="inline">euclean</code> - Structure needs cleaning</li><li><code class="inline">eunatch</code> - Protocol driver not attached</li><li><code class="inline">eusers</code> - Too many users</li><li><code class="inline">eversion</code> - Version mismatch</li><li><code class="inline">ewouldblock</code> - Operation would block</li><li><code class="inline">exdev</code> - Cross-device link</li><li><code class="inline">exfull</code> - Message tables full</li><li><code class="inline">nxdomain</code> - Hostname or domain name cannot be found</li></ul>
     </section>
 
 </div>
@@ -813,7 +813,7 @@ in a specific address family.</p></div>
       <h1 class="signature" translate="no">address_family()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L594" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L594" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -841,7 +841,7 @@ in a specific address family.</p></div>
       <h1 class="signature" translate="no">ancillary_data()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L625" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L625" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -852,7 +852,7 @@ in a specific address family.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> ancillary_data() :: [{tos, <a href="../../../../erts-16.2/doc/html/erlang.html#t:byte/0">byte</a>()} | {tclass, <a href="../../../../erts-16.2/doc/html/erlang.html#t:byte/0">byte</a>()} | {ttl, <a href="../../../../erts-16.2/doc/html/erlang.html#t:byte/0">byte</a>()}].</pre>
+          <pre translate="no"><span class="attribute">-type</span> ancillary_data() :: [{tos, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:byte/0">byte</a>()} | {tclass, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:byte/0">byte</a>()} | {ttl, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:byte/0">byte</a>()}].</pre>
 
       </div>
 
@@ -876,7 +876,7 @@ the currently active socket option(s).</p>
       <h1 class="signature" translate="no">family_address()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L391" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L391" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -907,7 +907,7 @@ an IP address with port number).</p>
       <h1 class="signature" translate="no">hostent()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L364" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L364" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -922,13 +922,13 @@ an IP address with port number).</p>
           #hostent{h_name :: <a href="inet.html#t:hostname/0">inet:hostname</a>(),
                    h_aliases :: [<a href="inet.html#t:hostname/0">inet:hostname</a>()],
                    h_addrtype :: inet | inet6,
-                   h_length :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
+                   h_length :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
                    h_addr_list :: [<a href="inet.html#t:ip_address/0">inet:ip_address</a>()]}.</pre>
 
       </div>
 
 <p>A record describing a host; name and address.</p><p>Corresponds to the <code class="inline">C</code>: <code class="inline">struct hostent</code> as returned by for example
-<code class="inline">gethostbyname(3)</code>.</p><p>The record is defined in the Kernel include file <code class="inline">&quot;inet.hrl&quot;</code>.</p><p>Add the following directive to the module:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="2374723251-1">(</span><span class="s">&quot;kernel/include/inet.hrl&quot;</span><span class="p" data-group-id="2374723251-1">)</span><span class="p">.</span></code></pre>
+<code class="inline">gethostbyname(3)</code>.</p><p>The record is defined in the Kernel include file <code class="inline">&quot;inet.hrl&quot;</code>.</p><p>Add the following directive to the module:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="9761808183-1">(</span><span class="s">&quot;kernel/include/inet.hrl&quot;</span><span class="p" data-group-id="9761808183-1">)</span><span class="p">.</span></code></pre>
   </section>
 </section>
 <section class="detail" id="t:hostname/0">
@@ -941,7 +941,7 @@ an IP address with port number).</p>
       <h1 class="signature" translate="no">hostname()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L367" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L367" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -952,7 +952,7 @@ an IP address with port number).</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> hostname() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> hostname() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -969,7 +969,7 @@ an IP address with port number).</p>
       <h1 class="signature" translate="no">inet_backend()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L499" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L499" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1000,7 +1000,7 @@ the <a href="socket.html"><code class="inline">socket</code></a> module and its 
       <h1 class="signature" translate="no">ip4_address()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L370" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L370" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1028,7 +1028,7 @@ the <a href="socket.html"><code class="inline">socket</code></a> module and its 
       <h1 class="signature" translate="no">ip6_address()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L373" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L373" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1056,7 +1056,7 @@ the <a href="socket.html"><code class="inline">socket</code></a> module and its 
       <h1 class="signature" translate="no">ip_address()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L377" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L377" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1084,7 +1084,7 @@ the <a href="socket.html"><code class="inline">socket</code></a> module and its 
       <h1 class="signature" translate="no">local_address()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L436" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L436" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1095,14 +1095,14 @@ the <a href="socket.html"><code class="inline">socket</code></a> module and its 
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> local_address() :: {local, File :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> local_address() :: {local, File :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
 
       </div>
 
 <p>A network address for the <code class="inline">local</code> family (<code class="inline">AF_LOCAL | AF_UNIX</code>)</p><p>This address family, also known as &quot;Unix domain sockets&quot; only works
 on Unix-like systems.</p><p><code class="inline">File</code> is normally a file pathname in a local filesystem. It is limited in
-length by the operating system, traditionally to 108 bytes.</p><p>A <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0"><code class="inline">binary/0</code></a> is passed as is to the operating system,
-but a <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a> is encoded according to the
+length by the operating system, traditionally to 108 bytes.</p><p>A <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0"><code class="inline">binary/0</code></a> is passed as is to the operating system,
+but a <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a> is encoded according to the
 <a href="file.html#native_name_encoding/0">system filename encoding mode.</a></p><p>Other addresses are possible, for example Linux implements
 &quot;Abstract Addresses&quot;.  See the documentation for Unix Domain Sockets
 on your system, normally <code class="inline">unix</code> in manual section 7.</p><p>In most API functions where you can use this address family
@@ -1119,7 +1119,7 @@ the port number must be <code class="inline">0</code>.</p>
       <h1 class="signature" translate="no">port_number()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L380" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L380" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1147,7 +1147,7 @@ the port number must be <code class="inline">0</code>.</p>
       <h1 class="signature" translate="no">posix()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L462" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L462" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1168,7 +1168,7 @@ the port number must be <code class="inline">0</code>.</p>
 
       </div>
 
-<p>POSIX Error Code <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>.</p><p>An atom that is named from the POSIX error codes used in Unix,
+<p>POSIX Error Code <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>.</p><p>An atom that is named from the POSIX error codes used in Unix,
 and in the runtime libraries of most C compilers.
 See section <a href="#posix-error-codes">POSIX Error Codes</a>.</p>
   </section>
@@ -1183,7 +1183,7 @@ See section <a href="#posix-error-codes">POSIX Error Codes</a>.</p>
       <h1 class="signature" translate="no">returned_non_ip_address()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L449" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L449" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1194,7 +1194,7 @@ See section <a href="#posix-error-codes">POSIX Error Codes</a>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> returned_non_ip_address() :: {local, <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>()} | {unspec, <<>>} | {undefined, <a href="../../../../erts-16.2/doc/html/erlang.html#t:any/0">any</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> returned_non_ip_address() :: {local, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>()} | {unspec, <<>>} | {undefined, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:any/0">any</a>()}.</pre>
 
       </div>
 
@@ -1216,7 +1216,7 @@ that the VM doesn't recognize.</p>
       <h1 class="signature" translate="no">socket()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L486" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L486" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1227,7 +1227,7 @@ that the VM doesn't recognize.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> socket() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:port/0">port</a>() | <a href="#t:module_socket/0">module_socket</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> socket() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:port/0">port</a>() | <a href="#t:module_socket/0">module_socket</a>().</pre>
 
       </div>
 
@@ -1244,7 +1244,7 @@ that the VM doesn't recognize.</p>
       <h1 class="signature" translate="no">socket_address()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L602" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L602" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1272,7 +1272,7 @@ that the VM doesn't recognize.</p>
       <h1 class="signature" translate="no">socket_getopt()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L511" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L511" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1300,7 +1300,7 @@ that the VM doesn't recognize.</p>
       <h1 class="signature" translate="no">socket_optval()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L506" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L506" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1329,7 +1329,7 @@ that the VM doesn't recognize.</p>
       <h1 class="signature" translate="no">socket_protocol()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L597" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L597" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1357,7 +1357,7 @@ that the VM doesn't recognize.</p>
       <h1 class="signature" translate="no">socket_setopt()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L502" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L502" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1385,7 +1385,7 @@ that the VM doesn't recognize.</p>
       <h1 class="signature" translate="no">stat_option()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L606" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L606" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1429,7 +1429,7 @@ that the VM doesn't recognize.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L584" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L584" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1447,7 +1447,7 @@ that the VM doesn't recognize.</p>
                {netmask, Netmask :: <a href="#t:ip_address/0">ip_address</a>()} |
                {broadaddr, Broadaddr :: <a href="#t:ip_address/0">ip_address</a>()} |
                {dstaddr, Dstaddr :: <a href="#t:ip_address/0">ip_address</a>()} |
-               {hwaddr, Hwaddr :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:byte/0">byte</a>()]}].</pre>
+               {hwaddr, Hwaddr :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:byte/0">byte</a>()]}].</pre>
 
       </div>
 
@@ -1483,7 +1483,7 @@ values.</p></section>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L412" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L412" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1514,7 +1514,7 @@ to make all address families have a <code class="inline">{Family, Destination}<
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L401" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L401" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1557,7 +1557,7 @@ to make all address families have a <code class="inline">{Family, Destination}<
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L514" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L514" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1587,7 +1587,7 @@ to make all address families have a <code class="inline">{Family, Destination}<
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L4177" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L4177" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1600,9 +1600,9 @@ to make all address families have a <code class="inline">{Family, Destination}<
 
           <pre translate="no"><span class="attribute">-type</span> i_option() ::
           port | module | recv | sent | owner | local_address |
-          {local_address, ShowPorts :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {local_address, ShowPorts :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
           foreign_address |
-          {foreign_address, ShowPorts :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {foreign_address, ShowPorts :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
           state | type.</pre>
 
       </div>
@@ -1623,7 +1623,7 @@ defaults to <code class="inline">false</code>.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L477" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L477" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1634,7 +1634,7 @@ defaults to <code class="inline">false</code>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> module_socket() :: {'$inet', Handler :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Handle :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> module_socket() :: {'$inet', Handler :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Handle :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -1665,7 +1665,7 @@ defaults to <code class="inline">false</code>.</p>
         <span class="note">(since OTP 24.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L740" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L740" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1676,7 +1676,7 @@ defaults to <code class="inline">false</code>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> cancel_monitor(MRef) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when MRef :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:reference/0">reference</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> cancel_monitor(MRef) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when MRef :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:reference/0">reference</a>().</pre>
 
       </div>
 
@@ -1699,7 +1699,7 @@ a corresponding <code class="inline">'DOWN'</code> message in the caller message
       <h1 class="signature" translate="no">close(Socket)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L651" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L651" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1727,7 +1727,7 @@ a corresponding <code class="inline">'DOWN'</code> message in the caller message
       <h1 class="signature" translate="no">format_error(Reason)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L4540" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L4540" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1738,11 +1738,11 @@ a corresponding <code class="inline">'DOWN'</code> message in the caller message
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> format_error(Reason) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>() when Reason :: <a href="#t:posix/0">posix</a>() | system_limit.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> format_error(Reason) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>() when Reason :: <a href="#t:posix/0">posix</a>() | system_limit.</pre>
 
       </div>
 
-<p>Format an error code into a <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a>.</p><p>Returns a diagnostic error string. For possible POSIX values
+<p>Format an error code into a <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0"><code class="inline">string/0</code></a>.</p><p>Returns a diagnostic error string. For possible POSIX values
 and corresponding strings, see section
 <a href="#posix-error-codes">POSIX Error Codes</a>.</p>
   </section>
@@ -1757,7 +1757,7 @@ and corresponding strings, see section
       <h1 class="signature" translate="no">get_rc()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L644" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L644" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1768,13 +1768,13 @@ and corresponding strings, see section
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_rc() -> [{Par :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Val :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:any/0">any</a>()} | {Par :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Val1 :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:any/0">any</a>(), Val2 :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:any/0">any</a>()}].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_rc() -> [{Par :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Val :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:any/0">any</a>()} | {Par :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Val1 :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:any/0">any</a>(), Val2 :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:any/0">any</a>()}].</pre>
 
       </div>
 
 <p>Get the <code class="inline">inet</code> configuration.</p><p>Returns the state of the <code class="inline">inet</code> configuration database in form of
 a list of recorded configuration parameters. For more information, see
-<a href="../../../../erts-16.2/doc/html/inet_cfg.html">ERTS User's Guide: Inet Configuration</a>.</p><p>Only actual parameters with other than default values are returned,
+<a href="../../../../erts-16.2.1/doc/html/inet_cfg.html">ERTS User's Guide: Inet Configuration</a>.</p><p>Only actual parameters with other than default values are returned,
 for example not directives that specify other sources for configuration
 parameters nor directives that clear parameters.</p>
   </section>
@@ -1789,7 +1789,7 @@ parameters nor directives that clear parameters.</p>
       <h1 class="signature" translate="no">getaddr(Host, Family)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2839" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2839" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1823,7 +1823,7 @@ or a fully qualified <a href="#t:hostname/0"><code class="inline">hostname/0</co
       <h1 class="signature" translate="no">getaddrs(Host, Family)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2881" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2881" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1857,7 +1857,7 @@ a single <a href="#t:hostname/0"><code class="inline">hostname/0</code></a>, or 
       <h1 class="signature" translate="no">gethostbyaddr(Address)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2646" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2646" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1869,7 +1869,7 @@ a single <a href="#t:hostname/0"><code class="inline">hostname/0</code></a>, or 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> gethostbyaddr(Address) -> {ok, Hostent} | {error, <a href="#t:posix/0">posix</a>()}
-                       when Address :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="#t:ip_address/0">ip_address</a>(), Hostent :: <a href="#t:hostent/0">hostent</a>().</pre>
+                       when Address :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="#t:ip_address/0">ip_address</a>(), Hostent :: <a href="#t:hostent/0">hostent</a>().</pre>
 
       </div>
 
@@ -1887,7 +1887,7 @@ with the specified address.</p>
       <h1 class="signature" translate="no">gethostbyname(Hostname)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2580" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2580" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1904,7 +1904,7 @@ with the specified address.</p>
       </div>
 
 <p>Resolve a hostname to a <a href="#t:hostent/0"><code class="inline">#hostent{}</code></a> record.</p><p>Returns a <a href="#t:hostent/0"><code class="inline">#hostent{}</code></a> record for the host
-with the specified <code class="inline">Hostname</code>.</p><p>This function uses the resolver, which is often the native (OS) resolver.</p><p>If resolver option <code class="inline">inet6</code> is <code class="inline">true</code>, an IPv6 address is looked up.</p><p>See <a href="../../../../erts-16.2/doc/html/inet_cfg.html">ERTS User's Guide: Inet Configuration</a> for
+with the specified <code class="inline">Hostname</code>.</p><p>This function uses the resolver, which is often the native (OS) resolver.</p><p>If resolver option <code class="inline">inet6</code> is <code class="inline">true</code>, an IPv6 address is looked up.</p><p>See <a href="../../../../erts-16.2.1/doc/html/inet_cfg.html">ERTS User's Guide: Inet Configuration</a> for
 information about the resolver configuration.</p><p>A quirk of many resolvers is that an integer string is interpreted
 as an IP address. For instance, the integer string &quot;3232235521&quot;
 and the string &quot;192.168.0.1&quot; are both translated
@@ -1921,7 +1921,7 @@ to the IP address <code class="inline">{192,168,0,1}</code>.</p>
       <h1 class="signature" translate="no">gethostbyname(Hostname, Family)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2603" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2603" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1952,7 +1952,7 @@ with the specified <code class="inline">Hostname</code>, restricted to the speci
       <h1 class="signature" translate="no">gethostname()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2466" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2466" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1963,7 +1963,7 @@ with the specified <code class="inline">Hostname</code>, restricted to the speci
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> gethostname() -> {ok, Hostname} when Hostname :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> gethostname() -> {ok, Hostname} when Hostname :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -1982,7 +1982,7 @@ with the specified <code class="inline">Hostname</code>, restricted to the speci
         <span class="note">(since OTP R14B01)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L1992" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L1992" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1993,7 +1993,7 @@ with the specified <code class="inline">Hostname</code>, restricted to the speci
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> getifaddrs() -> {ok, [{Ifname :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Ifopts :: <a href="#t:getifaddrs_ifopts/0">getifaddrs_ifopts</a>()}]} | {error, <a href="#t:posix/0">posix</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> getifaddrs() -> {ok, [{Ifname :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Ifopts :: <a href="#t:getifaddrs_ifopts/0">getifaddrs_ifopts</a>()}]} | {error, <a href="#t:posix/0">posix</a>()}.</pre>
 
       </div>
 
@@ -2015,7 +2015,7 @@ the type of the <a href="#t:getifaddrs_ifopts/0"><code class="inline">Ifopts</co
         <span class="note">(since OTP 21.2)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L1691" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L1691" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2027,7 +2027,7 @@ the type of the <a href="#t:getifaddrs_ifopts/0"><code class="inline">Ifopts</co
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> getifaddrs([Option :: <a href="#t:inet_backend/0">inet_backend</a>() | {netns, Namespace :: <a href="file.html#t:filename_all/0">file:filename_all</a>()}] | <a href="#t:socket/0">socket</a>()) ->
-                    {ok, [{Ifname :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Ifopts :: <a href="#t:getifaddrs_ifopts/0">getifaddrs_ifopts</a>()}]} | {error, <a href="#t:posix/0">posix</a>()}.</pre>
+                    {ok, [{Ifname :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Ifopts :: <a href="#t:getifaddrs_ifopts/0">getifaddrs_ifopts</a>()}]} | {error, <a href="#t:posix/0">posix</a>()}.</pre>
 
       </div>
 
@@ -2051,7 +2051,7 @@ under <a href="#setopts/2"><code class="inline">setopts/2</code></a>.</p>
       <h1 class="signature" translate="no">getopts(Socket, Options)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L1649" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L1649" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2095,9 +2095,9 @@ statistics for a socket. Assume you are interested in field <code class="inline"
 this information, you need to know the following:</p><ul><li>The numeric value of protocol level <code class="inline">IPPROTO_TCP</code></li><li>The numeric value of option <code class="inline">TCP_INFO</code></li><li>The size of <code class="inline">struct tcp_info</code></li><li>The size and offset of the specific field</li></ul><p>By inspecting the headers or writing a small C program, it is found that
 <code class="inline">IPPROTO_TCP</code> is 6, <code class="inline">TCP_INFO</code> is 11, the structure size is 92 (bytes), the
 offset of <code class="inline">tcpi_sacked</code> is 28 bytes, and the value is a 32-bit integer. The
-following code can be used to retrieve the value:</p><pre><code class="makeup erlang" translate="no"><span class="nf">get_tcpi_sacked</span><span class="p" data-group-id="3101785536-1">(</span><span class="n">Sock</span><span class="p" data-group-id="3101785536-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="3101785536-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="p" data-group-id="3101785536-3">[</span><span class="p" data-group-id="3101785536-4">{</span><span class="ss">raw</span><span class="p">,</span><span class="p">_</span><span class="p">,</span><span class="p">_</span><span class="p">,</span><span class="n">Info</span><span class="p" data-group-id="3101785536-4">}</span><span class="p" data-group-id="3101785536-3">]</span><span class="p" data-group-id="3101785536-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">inet</span><span class="p">:</span><span class="nf">getopts</span><span class="p" data-group-id="3101785536-5">(</span><span class="n">Sock</span><span class="p">,</span><span class="p" data-group-id="3101785536-6">[</span><span class="p" data-group-id="3101785536-7">{</span><span class="ss">raw</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">92</span><span class="p" data-group-id="3101785536-7">}</span><span class="p" data-group-id="3101785536-6">]</span><span class="p" data-group-id="3101785536-5">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="3101785536-8">&lt;&lt;</span><span class="p">_</span><span class="p">:</span><span class="mi">28</span><span class="o">/</span><span class="ss">binary</span><span class="p">,</span><span class="n">TcpiSacked</span><span class="p">:</span><span class="mi">32</span><span class="o">/</span><span class="ss">native</span><span class="p">,</span><span class="p">_</span><span class="o">/</span><span class="ss">binary</span><span class="p" data-group-id="3101785536-8">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Info</span><span class="p">,</span><span class="w">
+following code can be used to retrieve the value:</p><pre><code class="makeup erlang" translate="no"><span class="nf">get_tcpi_sacked</span><span class="p" data-group-id="9233106119-1">(</span><span class="n">Sock</span><span class="p" data-group-id="9233106119-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="9233106119-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="p" data-group-id="9233106119-3">[</span><span class="p" data-group-id="9233106119-4">{</span><span class="ss">raw</span><span class="p">,</span><span class="p">_</span><span class="p">,</span><span class="p">_</span><span class="p">,</span><span class="n">Info</span><span class="p" data-group-id="9233106119-4">}</span><span class="p" data-group-id="9233106119-3">]</span><span class="p" data-group-id="9233106119-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">inet</span><span class="p">:</span><span class="nf">getopts</span><span class="p" data-group-id="9233106119-5">(</span><span class="n">Sock</span><span class="p">,</span><span class="p" data-group-id="9233106119-6">[</span><span class="p" data-group-id="9233106119-7">{</span><span class="ss">raw</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">92</span><span class="p" data-group-id="9233106119-7">}</span><span class="p" data-group-id="9233106119-6">]</span><span class="p" data-group-id="9233106119-5">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="9233106119-8">&lt;&lt;</span><span class="p">_</span><span class="p">:</span><span class="mi">28</span><span class="o">/</span><span class="ss">binary</span><span class="p">,</span><span class="n">TcpiSacked</span><span class="p">:</span><span class="mi">32</span><span class="o">/</span><span class="ss">native</span><span class="p">,</span><span class="p">_</span><span class="o">/</span><span class="ss">binary</span><span class="p" data-group-id="9233106119-8">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Info</span><span class="p">,</span><span class="w">
     </span><span class="n">TcpiSacked</span><span class="p">.</span></code></pre><p>Preferably, you would check the machine type, the operating system, and the
 Kernel version before executing anything similar to this code.</p>
   </section>
@@ -2112,7 +2112,7 @@ Kernel version before executing anything similar to this code.</p>
       <h1 class="signature" translate="no">getstat(Socket)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2511" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2511" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2124,7 +2124,7 @@ Kernel version before executing anything similar to this code.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> getstat(Socket) -> {ok, OptionValues} | {error, <a href="#t:posix/0">posix</a>()}
-                 when Socket :: <a href="#t:socket/0">socket</a>(), OptionValues :: [{<a href="#t:stat_option/0">stat_option</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()}].</pre>
+                 when Socket :: <a href="#t:socket/0">socket</a>(), OptionValues :: [{<a href="#t:stat_option/0">stat_option</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()}].</pre>
 
       </div>
 
@@ -2141,7 +2141,7 @@ Kernel version before executing anything similar to this code.</p>
       <h1 class="signature" translate="no">getstat(Socket, Options)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2549" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2549" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2156,7 +2156,7 @@ Kernel version before executing anything similar to this code.</p>
                  when
                      Socket :: <a href="#t:socket/0">socket</a>(),
                      Options :: [<a href="#t:stat_option/0">stat_option</a>()],
-                     OptionValues :: [{<a href="#t:stat_option/0">stat_option</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()}].</pre>
+                     OptionValues :: [{<a href="#t:stat_option/0">stat_option</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()}].</pre>
 
       </div>
 
@@ -2177,7 +2177,7 @@ socket.</p></li><li><p><strong><code class="inline">recv_max</code></strong> - S
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L4200" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L4200" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2207,7 +2207,7 @@ socket.</p></li><li><p><strong><code class="inline">recv_max</code></strong> - S
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L4218" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L4218" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2223,7 +2223,7 @@ socket.</p></li><li><p><strong><code class="inline">recv_max</code></strong> - S
       </div>
 
 <p>List network sockets.</p><p>With argument <code class="inline">Proto</code> equivalent to <a href="#i/2"><code class="inline">i(Proto, Options)</code></a>
-where <code class="inline">Options</code> is a list of all <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>s in <a href="#t:i_option/0"><code class="inline">i_option/0</code></a>.</p><p>With argument <code class="inline">Options</code>, equivalent to <a href="#i/2">`i(Proto, Options)</a>
+where <code class="inline">Options</code> is a list of all <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>s in <a href="#t:i_option/0"><code class="inline">i_option/0</code></a>.</p><p>With argument <code class="inline">Options</code>, equivalent to <a href="#i/2">`i(Proto, Options)</a>
 for <code class="inline">Proto</code>: <code class="inline">tcp</code>, <code class="inline">udp</code>, and <code class="inline">sctp</code>.
 
 With argument <code class="inline">show_ports</code> <strong>(since OTP 27.0)</strong> equivalent to
@@ -2243,7 +2243,7 @@ options in <a href="#t:i_option/0"><code class="inline">i_option/0</code></a> wi
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L4261" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L4261" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2276,7 +2276,7 @@ connection.</p></li><li><p><strong><code class="inline">state</code></strong> - 
         <span class="note">(since OTP 24.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2687" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2687" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2287,7 +2287,7 @@ connection.</p></li><li><p><strong><code class="inline">state</code></strong> - 
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> info(Socket) -> Info when Socket :: <a href="#t:socket/0">socket</a>(), Info :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> info(Socket) -> Info when Socket :: <a href="#t:socket/0">socket</a>(), Info :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -2306,7 +2306,7 @@ connection.</p></li><li><p><strong><code class="inline">state</code></strong> - 
         <span class="note">(since OTP 21.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L3072" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L3072" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2339,7 +2339,7 @@ than IPv4-mapped.</p>
         <span class="note">(since OTP 25.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2798" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2798" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2350,7 +2350,7 @@ than IPv4-mapped.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_ip_address(IPAddress) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when IPAddress :: <a href="#t:ip_address/0">ip_address</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_ip_address(IPAddress) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when IPAddress :: <a href="#t:ip_address/0">ip_address</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -2370,7 +2370,7 @@ and if so returns <code class="inline">true</code>, otherwise <code class="inlin
         <span class="note">(since OTP 25.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2770" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2770" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2381,7 +2381,7 @@ and if so returns <code class="inline">true</code>, otherwise <code class="inlin
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_ipv4_address(IPv4Address) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when IPv4Address :: <a href="#t:ip4_address/0">ip4_address</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_ipv4_address(IPv4Address) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when IPv4Address :: <a href="#t:ip4_address/0">ip4_address</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -2401,7 +2401,7 @@ and if so returns <code class="inline">true</code>, otherwise <code class="inlin
         <span class="note">(since OTP 25.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2784" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2784" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2412,7 +2412,7 @@ and if so returns <code class="inline">true</code>, otherwise <code class="inlin
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_ipv6_address(IPv6Address) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when IPv6Address :: <a href="#t:ip6_address/0">ip6_address</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_ipv6_address(IPv6Address) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when IPv6Address :: <a href="#t:ip6_address/0">ip6_address</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -2432,7 +2432,7 @@ and if so returns <code class="inline">true</code>, otherwise <code class="inlin
         <span class="note">(since OTP 24.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L695" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L695" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2443,13 +2443,13 @@ and if so returns <code class="inline">true</code>, otherwise <code class="inlin
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> monitor(Socket) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:reference/0">reference</a>() when Socket :: <a href="#t:socket/0">socket</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> monitor(Socket) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:reference/0">reference</a>() when Socket :: <a href="#t:socket/0">socket</a>().</pre>
 
       </div>
 
 <p>Start a socket monitor.</p><p>If the <code class="inline">Socket</code> to monitor doesn't exist or when the monitor is triggered,
-a <code class="inline">'DOWN'</code> message is sent that has the following pattern:</p><pre><code class="makeup erlang" translate="no"><span class="w">	    </span><span class="p" data-group-id="6376992263-1">{</span><span class="ss">&#39;DOWN&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">MonitorRef</span><span class="p">,</span><span class="w"> </span><span class="n">Type</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="p">,</span><span class="w"> </span><span class="n">Info</span><span class="p" data-group-id="6376992263-1">}</span></code></pre><ul><li><p><strong><code class="inline">MonitorRef</code></strong> - The return value from this function.</p></li><li><p><strong><code class="inline">Type</code></strong> - The type of socket, can be one of the following
-<a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>s: <code class="inline">port</code> or <code class="inline">socket</code>.</p></li><li><p><strong><code class="inline">Object</code></strong> - The monitored entity, the socket, which triggered the event.</p></li><li><p><strong><code class="inline">Info</code></strong> - Either the termination reason of the socket or <code class="inline">nosock</code>
+a <code class="inline">'DOWN'</code> message is sent that has the following pattern:</p><pre><code class="makeup erlang" translate="no"><span class="w">	    </span><span class="p" data-group-id="7939872351-1">{</span><span class="ss">&#39;DOWN&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">MonitorRef</span><span class="p">,</span><span class="w"> </span><span class="n">Type</span><span class="p">,</span><span class="w"> </span><span class="n">Object</span><span class="p">,</span><span class="w"> </span><span class="n">Info</span><span class="p" data-group-id="7939872351-1">}</span></code></pre><ul><li><p><strong><code class="inline">MonitorRef</code></strong> - The return value from this function.</p></li><li><p><strong><code class="inline">Type</code></strong> - The type of socket, can be one of the following
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>s: <code class="inline">port</code> or <code class="inline">socket</code>.</p></li><li><p><strong><code class="inline">Object</code></strong> - The monitored entity, the socket, which triggered the event.</p></li><li><p><strong><code class="inline">Info</code></strong> - Either the termination reason of the socket or <code class="inline">nosock</code>
 (the <code class="inline">Socket</code> did not exist when this function was called).</p></li></ul><p>Making several calls to <a href="#monitor/1"><code class="inline">inet:monitor/1</code></a> for the same <code class="inline">Socket</code>
 is not an error; one monitor is created per call.</p><p>The monitor is triggered when the socket is closed in any way such as
 an API call, remote end close, closed by signal when owner exits, ...</p>
@@ -2467,7 +2467,7 @@ an API call, remote end close, closed by signal when owner exits, ...</p>
         <span class="note">(since OTP R16B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2945" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2945" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2478,7 +2478,7 @@ an API call, remote end close, closed by signal when owner exits, ...</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> ntoa(IpAddress) -> Address | {error, einval} when Address :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), IpAddress :: <a href="#t:ip_address/0">ip_address</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> ntoa(IpAddress) -> Address | {error, einval} when Address :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), IpAddress :: <a href="#t:ip_address/0">ip_address</a>().</pre>
 
       </div>
 
@@ -2497,7 +2497,7 @@ an API call, remote end close, closed by signal when owner exits, ...</p>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L3018" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L3018" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2509,7 +2509,7 @@ an API call, remote end close, closed by signal when owner exits, ...</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> parse_address(Address) -> {ok, IPAddress} | {error, einval}
-                       when Address :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), IPAddress :: <a href="#t:ip_address/0">ip_address</a>().</pre>
+                       when Address :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), IPAddress :: <a href="#t:ip_address/0">ip_address</a>().</pre>
 
       </div>
 
@@ -2529,7 +2529,7 @@ on which parsing that succeeds.</p><p>Accepts a short form IPv4 address string l
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2959" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2959" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2541,7 +2541,7 @@ on which parsing that succeeds.</p><p>Accepts a short form IPv4 address string l
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> parse_ipv4_address(Address) -> {ok, IPv4Address} | {error, einval}
-                            when Address :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), IPv4Address :: <a href="#t:ip4_address/0">ip4_address</a>().</pre>
+                            when Address :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), IPv4Address :: <a href="#t:ip4_address/0">ip4_address</a>().</pre>
 
       </div>
 
@@ -2561,7 +2561,7 @@ such as <code class="inline">&quot;127.1&quot;</code> or <code class="inline">&q
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2987" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2987" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2573,7 +2573,7 @@ such as <code class="inline">&quot;127.1&quot;</code> or <code class="inline">&q
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> parse_ipv4strict_address(Address) -> {ok, IPv4Address} | {error, einval}
-                                  when Address :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), IPv4Address :: <a href="#t:ip4_address/0">ip4_address</a>().</pre>
+                                  when Address :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), IPv4Address :: <a href="#t:ip4_address/0">ip4_address</a>().</pre>
 
       </div>
 
@@ -2593,7 +2593,7 @@ that is; <em>not</em> a short form address string.</p>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L2973" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L2973" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2605,7 +2605,7 @@ that is; <em>not</em> a short form address string.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> parse_ipv6_address(Address) -> {ok, IPv6Address} | {error, einval}
-                            when Address :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), IPv6Address :: <a href="#t:ip6_address/0">ip6_address</a>().</pre>
+                            when Address :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), IPv6Address :: <a href="#t:ip6_address/0">ip6_address</a>().</pre>
 
       </div>
 
@@ -2625,7 +2625,7 @@ and returns an IPv4-mapped IPv6 address.</p>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L3002" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L3002" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2637,7 +2637,7 @@ and returns an IPv4-mapped IPv6 address.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> parse_ipv6strict_address(Address) -> {ok, IPv6Address} | {error, einval}
-                                  when Address :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), IPv6Address :: <a href="#t:ip6_address/0">ip6_address</a>().</pre>
+                                  when Address :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), IPv6Address :: <a href="#t:ip6_address/0">ip6_address</a>().</pre>
 
       </div>
 
@@ -2658,7 +2658,7 @@ allows an IPv4 tail like this: <code class="inline">&quot;::127.0.0.1&quot;</cod
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L3045" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L3045" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2670,7 +2670,7 @@ allows an IPv4 tail like this: <code class="inline">&quot;::127.0.0.1&quot;</cod
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> parse_strict_address(Address) -> {ok, IPAddress} | {error, einval}
-                              when Address :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), IPAddress :: <a href="#t:ip_address/0">ip_address</a>().</pre>
+                              when Address :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), IPAddress :: <a href="#t:ip_address/0">ip_address</a>().</pre>
 
       </div>
 
@@ -2687,7 +2687,7 @@ allows an IPv4 tail like this: <code class="inline">&quot;::127.0.0.1&quot;</cod
       <h1 class="signature" translate="no">peername(Socket)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L770" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L770" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2720,7 +2720,7 @@ returns all.</p>
         <span class="note">(since OTP R16B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L803" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L803" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2753,7 +2753,7 @@ is not defined by the
         <span class="note">(since OTP R16B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L829" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L829" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2768,14 +2768,14 @@ is not defined by the
                    when
                        Socket :: <a href="#t:socket/0">socket</a>(),
                        Assoc ::
-                           #sctp_assoc_change{state :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                              error :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                              outbound_streams :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                              inbound_streams :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                              assoc_id :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} |
+                           #sctp_assoc_change{state :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                              error :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                              outbound_streams :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                              inbound_streams :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                              assoc_id :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} |
                            <a href="gen_sctp.html#t:assoc_id/0">gen_sctp:assoc_id</a>(),
                        Address :: <a href="#t:ip_address/0">ip_address</a>(),
-                       Port :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
+                       Port :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
 
       </div>
 
@@ -2798,7 +2798,7 @@ and hence the behavior for one-to-many style sockets.</p>
       <h1 class="signature" translate="no">port(Socket)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L910" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L910" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2809,7 +2809,7 @@ and hence the behavior for one-to-many style sockets.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> port(Socket) -> {ok, Port} | {error, <a href="../../../../erts-16.2/doc/html/erlang.html#t:any/0">any</a>()} when Socket :: <a href="#t:socket/0">socket</a>(), Port :: <a href="#t:port_number/0">port_number</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> port(Socket) -> {ok, Port} | {error, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:any/0">any</a>()} when Socket :: <a href="#t:socket/0">socket</a>(), Port :: <a href="#t:port_number/0">port_number</a>().</pre>
 
       </div>
 
@@ -2826,7 +2826,7 @@ and hence the behavior for one-to-many style sockets.</p>
       <h1 class="signature" translate="no">setopts(Socket, Options)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L1570" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L1570" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2923,7 +2923,7 @@ socket implementation. Defaults to 8 kB.</p><p>Senders of data to the socket are
 is busy or the socket itself is busy.</p><p>For more information, see options <code class="inline">low_msgq_watermark</code>, <code class="inline">high_watermark</code>, and
 <code class="inline">low_watermark</code>.</p><p>Notice that distribution sockets disable the use of <code class="inline">high_msgq_watermark</code> and
 <code class="inline">low_msgq_watermark</code>. Instead use the
-<a href="../../../../erts-16.2/doc/html/erlang.html#system_info_dist_buf_busy_limit">distribution buffer busy limit</a>,
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#system_info_dist_buf_busy_limit">distribution buffer busy limit</a>,
 which is a similar feature.</p></li><li><p><strong><code class="inline">{high_watermark, Size}</code> (TCP/IP sockets)</strong> - The socket is set to a busy
 state when the amount of data queued internally by the ERTS socket
 implementation reaches this limit. Defaults to 8 kB.</p><p>Senders of data to the socket are suspended if either the socket message queue
@@ -2970,7 +2970,7 @@ implementation. Defaults to 4 kB.</p><p>Senders that are suspended because of ei
 socket are resumed when the socket message queue and the socket are not busy.</p><p>For more information, see options <code class="inline">high_msgq_watermark</code>, <code class="inline">high_watermark</code>, and
 <code class="inline">low_watermark</code>.</p><p>Notice that distribution sockets disable the use of <code class="inline">high_msgq_watermark</code> and
 <code class="inline">low_msgq_watermark</code>. Instead they use the
-<a href="../../../../erts-16.2/doc/html/erlang.html#system_info_dist_buf_busy_limit">distribution buffer busy limit</a>,
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#system_info_dist_buf_busy_limit">distribution buffer busy limit</a>,
 which is a similar feature.</p></li><li><p><strong><code class="inline">{low_watermark, Size}</code> (TCP/IP sockets)</strong> - If the socket is in a busy
 state, the socket is set in a not busy state when the amount of data queued
 internally by the ERTS socket implementation falls below this limit. Defaults
@@ -3028,7 +3028,7 @@ similarly, each call to <code class="inline">gen_tcp:recv/2,3</code> returns one
 header is <em>not</em> stripped off.</p><p>The meanings of the packet types are as follows:</p><ul><li><code class="inline">asn1</code> - ASN.1 BER</li><li><code class="inline">sunrm</code> - Sun's RPC encoding</li><li><code class="inline">cdr</code> - CORBA (GIOP 1.1)</li><li><code class="inline">fcgi</code> - Fast CGI</li><li><code class="inline">tpkt</code> - TPKT format [RFC1006]</li><li><code class="inline">line</code> - Line mode, a packet is a line-terminated with newline, lines
 longer than the receive buffer are truncated</li></ul></li><li><p><strong><code class="inline">http | http_bin</code></strong> - The Hypertext Transfer Protocol. The packets are
 returned with the format according to <code class="inline">HttpPacket</code> described in
-<a href="../../../../erts-16.2/doc/html/erlang.html#decode_packet/3"><code class="inline">erlang:decode_packet/3</code></a> in ERTS. A socket in passive mode returns
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#decode_packet/3"><code class="inline">erlang:decode_packet/3</code></a> in ERTS. A socket in passive mode returns
 <code class="inline">{ok, HttpPacket}</code> from <code class="inline">gen_tcp:recv</code> while an active socket sends messages
 like <code class="inline">{http, Socket, HttpPacket}</code>.</p></li><li><p><strong><code class="inline">httph | httph_bin</code></strong> - These two types are often not needed, as the
 socket automatically switches from <code class="inline">http</code>/<code class="inline">http_bin</code> to <code class="inline">httph</code>/<code class="inline">httph_bin</code>
@@ -3193,7 +3193,7 @@ Kernel configuration parameters mentioned in the beginning of this manual page.<
       <h1 class="signature" translate="no">sockname(Socket)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L845" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L845" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3225,7 +3225,7 @@ addresses. Function <a href="#socknames/1"><code class="inline">socknames/1,2</c
         <span class="note">(since OTP R16B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L872" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L872" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3256,7 +3256,7 @@ addresses. Function <a href="#socknames/1"><code class="inline">socknames/1,2</c
         <span class="note">(since OTP R16B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/inet.erl#L901" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/inet.erl#L901" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3271,14 +3271,14 @@ addresses. Function <a href="#socknames/1"><code class="inline">socknames/1,2</c
                    when
                        Socket :: <a href="#t:socket/0">socket</a>(),
                        Assoc ::
-                           #sctp_assoc_change{state :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                              error :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                              outbound_streams :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                              inbound_streams :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                              assoc_id :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} |
+                           #sctp_assoc_change{state :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                              error :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                              outbound_streams :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                              inbound_streams :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                              assoc_id :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} |
                            <a href="gen_sctp.html#t:assoc_id/0">gen_sctp:assoc_id</a>(),
                        Address :: <a href="#t:ip_address/0">ip_address</a>(),
-                       Port :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
+                       Port :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
 
       </div>
 
@@ -3318,7 +3318,7 @@ interpret this varies somewhat.</p>
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

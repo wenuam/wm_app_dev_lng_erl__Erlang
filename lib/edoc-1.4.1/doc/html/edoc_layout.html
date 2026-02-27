@@ -84,7 +84,7 @@ edoc
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/edoc/src/edoc_layout.erl#L43" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/edoc/src/edoc_layout.erl#L43" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -189,7 +189,7 @@ edoc
       <h1 class="signature" translate="no">options/0</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/edoc/src/edoc_layout.erl#L70" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/edoc/src/edoc_layout.erl#L70" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -201,11 +201,11 @@ edoc
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> options() ::
-          [{index_columns, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-           {pretty_printer, <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
-           {stylesheet, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-           {sort_functions, <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
-           {xml_export, <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()}].</pre>
+          [{index_columns, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+           {pretty_printer, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>()} |
+           {stylesheet, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+           {sort_functions, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+           {xml_export, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()}].</pre>
 
       </div>
 
@@ -234,7 +234,7 @@ edoc
       <h1 class="signature" translate="no">module/2</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/edoc/src/edoc_layout.erl#L49" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/edoc/src/edoc_layout.erl#L49" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -245,7 +245,7 @@ edoc
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-callback</span> module(<a href="edoc.html#t:edoc_module/0">edoc:edoc_module</a>(), _) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>().</pre>
+          <pre translate="no"><span class="attribute">-callback</span> module(<a href="edoc.html#t:edoc_module/0">edoc:edoc_module</a>(), _) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>().</pre>
 
       </div>
 
@@ -274,7 +274,7 @@ Layout entrypoint.
       <h1 class="signature" translate="no">module(Element, Options)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/edoc/src/edoc_layout.erl#L118" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/edoc/src/edoc_layout.erl#L118" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -285,11 +285,11 @@ Layout entrypoint.
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> module(Element, Options) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>() when Element :: <a href="edoc.html#t:edoc_module/0">edoc:edoc_module</a>(), Options :: <a href="#t:options/0">options</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> module(Element, Options) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>() when Element :: <a href="edoc.html#t:edoc_module/0">edoc:edoc_module</a>(), Options :: <a href="#t:options/0">options</a>().</pre>
 
       </div>
 
-<p>The layout function.</p><p>Options to the standard layout:</p><dl><dt><code>{index_columns, integer()}</code></dt><dd>Specifies the number of column pairs used for the function index tables. The default value is 1.</dd><dt><code>{pretty_printer, atom()}</code></dt><dd>Specifies how types and specifications are pretty printed. If the value <code>erl_pp</code> is specified the Erlang pretty printer (the module <code>erl_pp</code>) will be used. The default is to do no pretty printing which implies that lines can be very long.</dd><dt><code>{stylesheet, string()}</code></dt><dd>Specifies the URI used for referencing the stylesheet. The default value is <code>&quot;stylesheet.css&quot;</code>. If an empty string is specified, no stylesheet reference will be generated.</dd><dt><code>{sort_functions, boolean()}</code></dt><dd>If <code>true</code>, the detailed function descriptions are listed by name, otherwise they are listed in the order of occurrence in the source file. The default value is <code>true</code>.</dd><dt><code>{xml_export, Module::atom()}</code></dt><dd>Specifies an <a href="../../../../lib/xmerl-2.1.7/doc/html/xmerl.html"><code>xmerl</code></a> callback module to be used for exporting the documentation. See <a href="../../../../lib/xmerl-2.1.7/doc/html/xmerl.html#export_simple/3"><code>xmerl:export_simple/3</code></a> for details.</dd></dl><p><em>See also: </em><a href="edoc.html#layout/2">edoc:layout/2</a>.</p>
+<p>The layout function.</p><p>Options to the standard layout:</p><dl><dt><code>{index_columns, integer()}</code></dt><dd>Specifies the number of column pairs used for the function index tables. The default value is 1.</dd><dt><code>{pretty_printer, atom()}</code></dt><dd>Specifies how types and specifications are pretty printed. If the value <code>erl_pp</code> is specified the Erlang pretty printer (the module <code>erl_pp</code>) will be used. The default is to do no pretty printing which implies that lines can be very long.</dd><dt><code>{stylesheet, string()}</code></dt><dd>Specifies the URI used for referencing the stylesheet. The default value is <code>&quot;stylesheet.css&quot;</code>. If an empty string is specified, no stylesheet reference will be generated.</dd><dt><code>{sort_functions, boolean()}</code></dt><dd>If <code>true</code>, the detailed function descriptions are listed by name, otherwise they are listed in the order of occurrence in the source file. The default value is <code>true</code>.</dd><dt><code>{xml_export, Module::atom()}</code></dt><dd>Specifies an <a href="../../../../lib/xmerl-2.1.8/doc/html/xmerl.html"><code>xmerl</code></a> callback module to be used for exporting the documentation. See <a href="../../../../lib/xmerl-2.1.8/doc/html/xmerl.html#export_simple/3"><code>xmerl:export_simple/3</code></a> for details.</dd></dl><p><em>See also: </em><a href="edoc.html#layout/2">edoc:layout/2</a>.</p>
   </section>
 </section>
 <section class="detail" id="overview/2">
@@ -302,7 +302,7 @@ Layout entrypoint.
       <h1 class="signature" translate="no">overview(Element, Options)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/edoc/src/edoc_layout.erl#L1078" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/edoc/src/edoc_layout.erl#L1078" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -313,7 +313,7 @@ Layout entrypoint.
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> overview(Element :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(), Options :: <a href="#t:options/0">options</a>()) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> overview(Element :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(), Options :: <a href="#t:options/0">options</a>()) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -330,7 +330,7 @@ Layout entrypoint.
       <h1 class="signature" translate="no">type(Element)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/edoc/src/edoc_layout.erl#L1069" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/edoc/src/edoc_layout.erl#L1069" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -341,7 +341,7 @@ Layout entrypoint.
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> type(Element :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> type(Element :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -370,7 +370,7 @@ Layout entrypoint.
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

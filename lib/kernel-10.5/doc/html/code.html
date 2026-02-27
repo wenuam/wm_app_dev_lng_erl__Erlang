@@ -84,7 +84,7 @@ kernel
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -136,21 +136,21 @@ cached by default. Many of the functions that manipulate the code path
 accept the <code class="inline">cache</code> atom as an optional argument to enable caching
 selectively.</p><h2 id="module-loading-of-code-from-archive-files" class="section-heading"><a href="#module-loading-of-code-from-archive-files" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Loading of Code From Archive Files</span></h2><section role="note" class="admonition info"><h4 class="admonition-title info">Change</h4><p>The existing experimental support for archive files will be changed
 in a future release. As of Erlang/OTP 27, the function <a href="#lib_dir/2"><code class="inline">code:lib_dir/2</code></a>,
-the <code class="inline">-code_path_choice</code> flag, and using <a href="../../../../erts-16.2/doc/html/erl_prim_loader.html"><code class="inline">erl_prim_loader</code></a> for
+the <code class="inline">-code_path_choice</code> flag, and using <a href="../../../../erts-16.2.1/doc/html/erl_prim_loader.html"><code class="inline">erl_prim_loader</code></a> for
 reading files from an archive are deprecated.</p><p><code class="inline">escript</code> scripts that use archive files should use
-<a href="../../../../lib/stdlib-7.2/doc/html/escript.html#extract/2"><code class="inline">escript:extract/2</code></a> to read data files from its archive instead of using
-<a href="#lib_dir/2"><code class="inline">code:lib_dir/2</code></a> and <a href="../../../../erts-16.2/doc/html/erl_prim_loader.html"><code class="inline">erl_prim_loader</code></a>.</p></section><p>The Erlang archives are <code class="inline">ZIP</code> files with extension <code class="inline">.ez</code>. Erlang archives can
-also be <a href="../../../../lib/stdlib-7.2/doc/html/escript.html">enclosed in <code class="inline">escript</code></a> files whose file extension is arbitrary.</p><p>Erlang archive files can contain entire Erlang applications or parts of
+<a href="../../../../lib/stdlib-7.2.1/doc/html/escript.html#extract/2"><code class="inline">escript:extract/2</code></a> to read data files from its archive instead of using
+<a href="#lib_dir/2"><code class="inline">code:lib_dir/2</code></a> and <a href="../../../../erts-16.2.1/doc/html/erl_prim_loader.html"><code class="inline">erl_prim_loader</code></a>.</p></section><p>The Erlang archives are <code class="inline">ZIP</code> files with extension <code class="inline">.ez</code>. Erlang archives can
+also be <a href="../../../../lib/stdlib-7.2.1/doc/html/escript.html">enclosed in <code class="inline">escript</code></a> files whose file extension is arbitrary.</p><p>Erlang archive files can contain entire Erlang applications or parts of
 applications. The structure in an archive file is the same as the directory
 structure for an application. If you, for example, create an archive of
 <code class="inline">mnesia-4.4.7</code>, the archive file must be named <code class="inline">mnesia-4.4.7.ez</code> and it must
 contain a top directory named <code class="inline">mnesia-4.4.7</code>. If the version part of the name is
 omitted, it must also be omitted in the archive. That is, a <code class="inline">mnesia.ez</code> archive
-must contain a <code class="inline">mnesia</code> top directory.</p><p>An archive file for an application can, for example, be created like this:</p><pre><code class="makeup erlang" translate="no"><span class="nc">zip</span><span class="p">:</span><span class="nf">create</span><span class="p" data-group-id="0499493352-1">(</span><span class="s">&quot;mnesia-4.4.7.ez&quot;</span><span class="p">,</span><span class="w">
-	</span><span class="p" data-group-id="0499493352-2">[</span><span class="s">&quot;mnesia-4.4.7&quot;</span><span class="p" data-group-id="0499493352-2">]</span><span class="p">,</span><span class="w">
-	</span><span class="p" data-group-id="0499493352-3">[</span><span class="p" data-group-id="0499493352-4">{</span><span class="ss">cwd</span><span class="p">,</span><span class="w"> </span><span class="nc">code</span><span class="p">:</span><span class="nf">lib_dir</span><span class="p" data-group-id="0499493352-5">(</span><span class="p" data-group-id="0499493352-5">)</span><span class="p" data-group-id="0499493352-4">}</span><span class="p">,</span><span class="w">
-	 </span><span class="p" data-group-id="0499493352-6">{</span><span class="ss">compress</span><span class="p">,</span><span class="w"> </span><span class="ss">all</span><span class="p" data-group-id="0499493352-6">}</span><span class="p">,</span><span class="w">
-	 </span><span class="p" data-group-id="0499493352-7">{</span><span class="ss">uncompress</span><span class="p">,</span><span class="p" data-group-id="0499493352-8">[</span><span class="s">&quot;.beam&quot;</span><span class="p">,</span><span class="s">&quot;.app&quot;</span><span class="p" data-group-id="0499493352-8">]</span><span class="p" data-group-id="0499493352-7">}</span><span class="p" data-group-id="0499493352-3">]</span><span class="p" data-group-id="0499493352-1">)</span><span class="p">.</span></code></pre><p>Any file in the archive can be compressed, but to speed up the access of
+must contain a <code class="inline">mnesia</code> top directory.</p><p>An archive file for an application can, for example, be created like this:</p><pre><code class="makeup erlang" translate="no"><span class="nc">zip</span><span class="p">:</span><span class="nf">create</span><span class="p" data-group-id="9514486354-1">(</span><span class="s">&quot;mnesia-4.4.7.ez&quot;</span><span class="p">,</span><span class="w">
+	</span><span class="p" data-group-id="9514486354-2">[</span><span class="s">&quot;mnesia-4.4.7&quot;</span><span class="p" data-group-id="9514486354-2">]</span><span class="p">,</span><span class="w">
+	</span><span class="p" data-group-id="9514486354-3">[</span><span class="p" data-group-id="9514486354-4">{</span><span class="ss">cwd</span><span class="p">,</span><span class="w"> </span><span class="nc">code</span><span class="p">:</span><span class="nf">lib_dir</span><span class="p" data-group-id="9514486354-5">(</span><span class="p" data-group-id="9514486354-5">)</span><span class="p" data-group-id="9514486354-4">}</span><span class="p">,</span><span class="w">
+	 </span><span class="p" data-group-id="9514486354-6">{</span><span class="ss">compress</span><span class="p">,</span><span class="w"> </span><span class="ss">all</span><span class="p" data-group-id="9514486354-6">}</span><span class="p">,</span><span class="w">
+	 </span><span class="p" data-group-id="9514486354-7">{</span><span class="ss">uncompress</span><span class="p">,</span><span class="p" data-group-id="9514486354-8">[</span><span class="s">&quot;.beam&quot;</span><span class="p">,</span><span class="s">&quot;.app&quot;</span><span class="p" data-group-id="9514486354-8">]</span><span class="p" data-group-id="9514486354-7">}</span><span class="p" data-group-id="9514486354-3">]</span><span class="p" data-group-id="9514486354-1">)</span><span class="p">.</span></code></pre><p>Any file in the archive can be compressed, but to speed up the access of
 frequently read files, it can be a good idea to store <code class="inline">beam</code> and <code class="inline">app</code> files
 uncompressed in the archive.</p><p>Normally the top directory of an application is located in library directory
 <code class="inline">$OTPROOT/lib</code> or in a directory referred to by environment variable <code class="inline">ERL_LIBS</code>.
@@ -164,7 +164,7 @@ look like <code class="inline">$OTPROOT/lib/mnesia.ez/mnesia/ebin</code> or
 archives. For example, the call
 <code class="inline">erl_prim_loader:list_dir( &quot;/otp/root/lib/mnesia-4.4.7.ez/mnesia-4.4.7/examples/bench)&quot;</code>
 would list the contents of a directory inside an archive. See
-<a href="../../../../erts-16.2/doc/html/erl_prim_loader.html"><code class="inline">erl_prim_loader</code></a>.</p><p>An application archive file and a regular application directory can coexist.
+<a href="../../../../erts-16.2.1/doc/html/erl_prim_loader.html"><code class="inline">erl_prim_loader</code></a>.</p><p>An application archive file and a regular application directory can coexist.
 This can be useful when it is needed to have parts of the application as regular
 files. A typical case is the <code class="inline">priv</code> directory, which must reside as a regular
 directory to link in drivers dynamically and start port programs. For other
@@ -184,8 +184,8 @@ name of the <code class="inline">escript</code> and no restrictions on how many 
 stored in the embedded archive. Single Beam files can also reside on the top
 level in the archive. At startup, the top directory in the embedded archive and
 all (second level) <code class="inline">ebin</code> directories in the embedded archive are added to the
-code path. See <a href="../../../../erts-16.2/doc/html/escript_cmd.html"><code class="inline">escript</code></a>.</p><p>A future-proof way for <code class="inline">escript</code> scripts to read data files from the archive is
-to use the <a href="../../../../lib/stdlib-7.2/doc/html/escript.html#extract/2"><code class="inline">escript:extract/2</code></a> function.</p><p>When the choice of directories in the code path is <code class="inline">strict</code> (which is
+code path. See <a href="../../../../erts-16.2.1/doc/html/escript_cmd.html"><code class="inline">escript</code></a>.</p><p>A future-proof way for <code class="inline">escript</code> scripts to read data files from the archive is
+to use the <a href="../../../../lib/stdlib-7.2.1/doc/html/escript.html#extract/2"><code class="inline">escript:extract/2</code></a> function.</p><p>When the choice of directories in the code path is <code class="inline">strict</code> (which is
 the default as of Erlang/OTP 27), the directory that ends up in the
 code path is exactly the stated one. This means that if, for example,
 the directory <code class="inline">$OTPROOT/lib/mnesia-4.4.7/ebin</code> is explicitly added to
@@ -200,7 +200,7 @@ interprets the <code class="inline">boot script</code>. The interpretation of th
 the <code class="inline">boot script</code> can be <code class="inline">strict</code> or <code class="inline">relaxed</code>. It is particularly useful to set
 the flag to <code class="inline">relaxed</code> when elaborating with code loading from archives without
 editing the <code class="inline">boot script</code>. The default has changed to <code class="inline">strict</code> in OTP 27 and the
-option is scheduled for removal in OTP 28. See module <a href="../../../../erts-16.2/doc/html/init.html"><code class="inline">init</code></a> in the
+option is scheduled for removal in OTP 28. See module <a href="../../../../erts-16.2.1/doc/html/init.html"><code class="inline">init</code></a> in the
 Erts application.</p><h2 id="module-current-and-old-code" class="section-heading"><a href="#module-current-and-old-code" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Current and Old Code</span></h2><p>The code for a module can exist in two variants in a system: <em>current code</em> and
 <em>old code</em>. When a module is loaded into the system for the first time, the
 module code becomes <em>current</em> and the global <em>export table</em> is updated with
@@ -225,7 +225,7 @@ mode</a> <code class="inline">function</code> that only keeps track of which
 functions that have been executed.</p><p>The <a href="../../../../lib/tools-4.1.3/doc/html/cover.html"><code class="inline">cover</code></a> tool in the Tools application will automatically use the
 native coverage support if the runtime system supports it.</p><p>It is only necessary to use the functionality described next if
 <a href="../../../../lib/tools-4.1.3/doc/html/cover.html"><code class="inline">cover</code></a> is not sufficient, for example:</p><ul><li><p>If one wants to collect coverage information for the code that runs
-when the runtime system is starting (module <a href="../../../../erts-16.2/doc/html/init.html"><code class="inline">init</code></a> and so on).
+when the runtime system is starting (module <a href="../../../../erts-16.2.1/doc/html/init.html"><code class="inline">init</code></a> and so on).
 <a href="../../../../lib/tools-4.1.3/doc/html/cover.html"><code class="inline">cover</code></a> can only be used when the Erlang system has started, and
 it will reload every module that is to be analyzed.</p></li><li><p>If it is necessary to collect coverage information with the absolute
 minimum disturbance of the test system. <a href="../../../../lib/tools-4.1.3/doc/html/cover.html"><code class="inline">cover</code></a> always counts how
@@ -235,7 +235,7 @@ mode such as <code class="inline">function</code>, which has almost negligible o
 the code to be tested must be compiled with option
 <a href="../../../../lib/compiler-9.0.4/doc/html/compile.html#line_coverage"><code class="inline">line_coverage</code></a>.</p><p>Use <a href="#set_coverage_mode/1">set_coverage_mode(Mode)</a> to set a
 <a href="#t:coverage_mode/0">coverage mode</a> for all code subsequently
-loaded, or set it with option <a href="../../../../erts-16.2/doc/html/erl_cmd.html#%2BJPcover">+JPcover</a>
+loaded, or set it with option <a href="../../../../erts-16.2.1/doc/html/erl_cmd.html#%2BJPcover">+JPcover</a>
 for <code class="inline">erl</code>.</p><p>Optionally reset coverage information for all
 modules that are to be tested by calling
 <a href="#reset_coverage/1">reset_coverage(Module)</a>.</p><p>Run the code whose coverage information is to be collected.</p><p>Read out the counters for all interesting modules by calling
@@ -1064,7 +1064,7 @@ file containing object code for <code class="inline">Module</code> and returns t
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1058" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1058" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1094,7 +1094,7 @@ file containing object code for <code class="inline">Module</code> and returns t
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L449" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L449" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1122,7 +1122,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">coverage_mode()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L422" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L422" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1150,7 +1150,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">debug_frame()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L429" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L429" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1161,7 +1161,7 @@ file containing object code for <code class="inline">Module</code> and returns t
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-nominal</span> debug_frame() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>() | entry | none.</pre>
+          <pre translate="no"><span class="attribute">-nominal</span> debug_frame() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>() | entry | none.</pre>
 
       </div>
 
@@ -1178,7 +1178,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">debug_info()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L435" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L435" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1206,7 +1206,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">debug_line()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L428" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L428" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1217,7 +1217,7 @@ file containing object code for <code class="inline">Module</code> and returns t
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-nominal</span> debug_line() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-nominal</span> debug_line() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>().</pre>
 
       </div>
 
@@ -1234,7 +1234,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">debug_name()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L430" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L430" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1245,7 +1245,7 @@ file containing object code for <code class="inline">Module</code> and returns t
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-nominal</span> debug_name() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>() | 1..255.</pre>
+          <pre translate="no"><span class="attribute">-nominal</span> debug_name() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>() | 1..255.</pre>
 
       </div>
 
@@ -1262,7 +1262,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">debug_source()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L431" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L431" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1273,7 +1273,7 @@ file containing object code for <code class="inline">Module</code> and returns t
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-nominal</span> debug_source() :: {x, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} | {y, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} | {value, _}.</pre>
+          <pre translate="no"><span class="attribute">-nominal</span> debug_source() :: {x, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} | {y, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} | {value, _}.</pre>
 
       </div>
 
@@ -1290,7 +1290,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">debug_value()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L434" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L434" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1318,7 +1318,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">load_error_rsn()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L450" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L450" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1346,7 +1346,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">load_ret()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L455" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L455" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1357,7 +1357,7 @@ file containing object code for <code class="inline">Module</code> and returns t
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> load_ret() :: {error, What :: <a href="#t:load_error_rsn/0">load_error_rsn</a>()} | {module, Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> load_ret() :: {error, What :: <a href="#t:load_error_rsn/0">load_error_rsn</a>()} | {module, Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()}.</pre>
 
       </div>
 
@@ -1376,7 +1376,7 @@ file containing object code for <code class="inline">Module</code> and returns t
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L458" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L458" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1406,7 +1406,7 @@ file containing object code for <code class="inline">Module</code> and returns t
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L457" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L457" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1434,7 +1434,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">module_status()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2040" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2040" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1462,7 +1462,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">prepared_code()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L462" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L462" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1492,7 +1492,7 @@ file containing object code for <code class="inline">Module</code> and returns t
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1219" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1219" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1522,7 +1522,7 @@ file containing object code for <code class="inline">Module</code> and returns t
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1009" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1009" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1562,7 +1562,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">add_path(Dir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1062" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1062" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1592,7 +1592,7 @@ file containing object code for <code class="inline">Module</code> and returns t
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1068" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1068" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1620,7 +1620,7 @@ file containing object code for <code class="inline">Module</code> and returns t
       <h1 class="signature" translate="no">add_patha(Dir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1097" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1097" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1650,7 +1650,7 @@ file containing object code for <code class="inline">Module</code> and returns t
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1114" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1114" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1681,7 +1681,7 @@ not the name of a directory.</p>
       <h1 class="signature" translate="no">add_paths(Dirs)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1121" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1121" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1711,7 +1711,7 @@ not the name of a directory.</p>
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1127" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1127" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1739,7 +1739,7 @@ not the name of a directory.</p>
       <h1 class="signature" translate="no">add_pathsa(Dirs)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1156" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1156" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1769,7 +1769,7 @@ not the name of a directory.</p>
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1176" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1176" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1801,7 +1801,7 @@ contents will be cached; if <code class="inline">Cache</code> is <code class="in
       <h1 class="signature" translate="no">add_pathsz(Dirs)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1133" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1133" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1831,7 +1831,7 @@ contents will be cached; if <code class="inline">Cache</code> is <code class="in
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1149" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1149" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1861,7 +1861,7 @@ contents will be cached; if <code class="inline">Cache</code> is <code class="in
       <h1 class="signature" translate="no">add_pathz(Dir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1073" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1073" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1891,7 +1891,7 @@ contents will be cached; if <code class="inline">Cache</code> is <code class="in
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1090" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1090" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1924,7 +1924,7 @@ not the name of a directory.</p>
         <span class="note">(since OTP 23.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L802" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L802" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1936,7 +1936,7 @@ not the name of a directory.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> all_available() -> [{Module, Filename, Loaded}]
-                       when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>(), Filename :: <a href="#t:loaded_filename/0">loaded_filename</a>(), Loaded :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
+                       when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>(), Filename :: <a href="#t:loaded_filename/0">loaded_filename</a>(), Loaded :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
 
       </div>
 
@@ -1955,7 +1955,7 @@ if called. <code class="inline">Filename</code> is normally the absolute filenam
       <h1 class="signature" translate="no">all_loaded()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L788" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L788" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1966,7 +1966,7 @@ if called. <code class="inline">Filename</code> is normally the absolute filenam
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> all_loaded() -> [{Module, Loaded}] when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Loaded :: <a href="#t:loaded_filename/0">loaded_filename</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> all_loaded() -> [{Module, Loaded}] when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Loaded :: <a href="#t:loaded_filename/0">loaded_filename</a>().</pre>
 
       </div>
 
@@ -1985,7 +1985,7 @@ if called. <code class="inline">Filename</code> is normally the absolute filenam
         <span class="note">(since OTP 19.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1400" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1400" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1999,9 +1999,9 @@ if called. <code class="inline">Filename</code> is normally the absolute filenam
           <pre translate="no"><span class="attribute">-spec</span> atomic_load(Modules) -> ok | {error, [{Module, What}]}
                      when
                          Modules :: [Module | {Module, Filename, Binary}],
-                         Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(),
+                         Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(),
                          Filename :: <a href="file.html#t:filename/0">file:filename</a>(),
-                         Binary :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>(),
+                         Binary :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>(),
                          What ::
                              badfile | nofile | on_load_not_allowed | duplicated | not_purged |
                              sticky_directory | pending_on_load.</pre>
@@ -2016,10 +2016,10 @@ the object code is not the expected module name.</p></li><li><p><strong><code cl
 the code already exists.</p></li><li><p><strong><code class="inline">sticky_directory</code></strong> - The object code resides in a sticky directory.</p></li><li><p><strong><code class="inline">pending_on_load</code></strong> - A previously loaded module contains an <code class="inline">-on_load</code>
 function that never finished.</p></li></ul><p>If it is important to minimize the time that an application is inactive while
 changing code, use <a href="#prepare_loading/1"><code class="inline">prepare_loading/1</code></a> and <a href="#finish_loading/1"><code class="inline">finish_loading/1</code></a> instead of
-<a href="#atomic_load/1"><code class="inline">atomic_load/1</code></a>. Here is an example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="6508012624-1">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">Prepared</span><span class="p" data-group-id="6508012624-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">code</span><span class="p">:</span><span class="nf">prepare_loading</span><span class="p" data-group-id="6508012624-2">(</span><span class="n">Modules</span><span class="p" data-group-id="6508012624-2">)</span><span class="p">,</span><span class="w">
+<a href="#atomic_load/1"><code class="inline">atomic_load/1</code></a>. Here is an example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="8651575313-1">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">Prepared</span><span class="p" data-group-id="8651575313-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">code</span><span class="p">:</span><span class="nf">prepare_loading</span><span class="p" data-group-id="8651575313-2">(</span><span class="n">Modules</span><span class="p" data-group-id="8651575313-2">)</span><span class="p">,</span><span class="w">
 </span><span class="c1">%% Put the application into an inactive state or do any</span><span class="w">
 </span><span class="c1">%% other preparation needed before changing the code.</span><span class="w">
-</span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">code</span><span class="p">:</span><span class="nf">finish_loading</span><span class="p" data-group-id="6508012624-3">(</span><span class="n">Prepared</span><span class="p" data-group-id="6508012624-3">)</span><span class="p">,</span><span class="w">
+</span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">code</span><span class="p">:</span><span class="nf">finish_loading</span><span class="p" data-group-id="8651575313-3">(</span><span class="n">Prepared</span><span class="p" data-group-id="8651575313-3">)</span><span class="p">,</span><span class="w">
 </span><span class="c1">%% Resume the application.</span></code></pre>
   </section>
 </section>
@@ -2033,7 +2033,7 @@ changing code, use <a href="#prepare_loading/1"><code class="inline">prepare_loa
       <h1 class="signature" translate="no">clash()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1975" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1975" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2064,7 +2064,7 @@ and writes a report to <code class="inline">stdout</code>.</p>
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1287" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1287" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2096,7 +2096,7 @@ the code path with <code class="inline">code:set_path(code:get_path())</code>.</
       <h1 class="signature" translate="no">compiler_dir()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L958" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L958" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2126,7 +2126,7 @@ the code path with <code class="inline">code:set_path(code:get_path())</code>.</
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2351" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2351" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2137,7 +2137,7 @@ the code path with <code class="inline">code:set_path(code:get_path())</code>.</
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> coverage_support() -> Supported when Supported :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> coverage_support() -> Supported when Supported :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
 
       </div>
 
@@ -2154,7 +2154,7 @@ the code path with <code class="inline">code:set_path(code:get_path())</code>.</
       <h1 class="signature" translate="no">del_path(NameOrDir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1200" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1200" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2165,8 +2165,8 @@ the code path with <code class="inline">code:set_path(code:get_path())</code>.</
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> del_path(NameOrDir) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() | {error, What}
-                  when NameOrDir :: Name | Dir, Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Dir :: <a href="file.html#t:filename/0">file:filename</a>(), What :: bad_name.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> del_path(NameOrDir) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() | {error, What}
+                  when NameOrDir :: Name | Dir, Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Dir :: <a href="file.html#t:filename/0">file:filename</a>(), What :: bad_name.</pre>
 
       </div>
 
@@ -2187,7 +2187,7 @@ the complete directory name <code class="inline">Dir</code> can be specified as 
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1217" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1217" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2199,7 +2199,7 @@ the complete directory name <code class="inline">Dir</code> can be specified as 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> del_paths(NamesOrDirs) -> ok
-                   when NamesOrDirs :: [Name | Dir], Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Dir :: <a href="file.html#t:filename/0">file:filename</a>().</pre>
+                   when NamesOrDirs :: [Name | Dir], Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Dir :: <a href="file.html#t:filename/0">file:filename</a>().</pre>
 
       </div>
 
@@ -2219,7 +2219,7 @@ deleted from the code path.</p><p>Always returns <code class="inline">ok</code>,
       <h1 class="signature" translate="no">delete(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L693" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L693" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2230,7 +2230,7 @@ deleted from the code path.</p><p>Always returns <code class="inline">ok</code>,
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> delete(Module) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> delete(Module) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>().</pre>
 
       </div>
 
@@ -2250,7 +2250,7 @@ must be purged first, or if <code class="inline">Module</code> is not a (loaded)
       <h1 class="signature" translate="no">ensure_loaded(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L572" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L572" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2262,7 +2262,7 @@ must be purged first, or if <code class="inline">Module</code> is not a (loaded)
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> ensure_loaded(Module) -> {module, Module} | {error, What}
-                       when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), What :: embedded | badfile | nofile | on_load_failure.</pre>
+                       when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), What :: embedded | badfile | nofile | on_load_failure.</pre>
 
       </div>
 
@@ -2286,7 +2286,7 @@ description of other possible error reasons.</p>
         <span class="note">(since OTP 19.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1310" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1310" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2298,7 +2298,7 @@ description of other possible error reasons.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> ensure_modules_loaded([Module]) -> ok | {error, [{Module, What}]}
-                               when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), What :: badfile | nofile | on_load_failure.</pre>
+                               when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), What :: badfile | nofile | on_load_failure.</pre>
 
       </div>
 
@@ -2321,7 +2321,7 @@ description of other possible error reasons.</p>
         <span class="note">(since OTP 19.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1471" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1471" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2335,7 +2335,7 @@ description of other possible error reasons.</p>
           <pre translate="no"><span class="attribute">-spec</span> finish_loading(Prepared) -> ok | {error, [{Module, What}]}
                         when
                             Prepared :: <a href="#t:prepared_code/0">prepared_code</a>(),
-                            Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(),
+                            Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(),
                             What :: not_purged | sticky_directory | pending_on_load.</pre>
 
       </div>
@@ -2359,7 +2359,7 @@ function that never finished.</p></li></ul>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2222" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2222" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2370,18 +2370,18 @@ function that never finished.</p></li></ul>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_coverage(Level, <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()) -> Result
+          <pre translate="no"><span class="attribute">-spec</span> get_coverage(Level, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()) -> Result
                       when
                           Level :: function | line | cover_id_line,
                           Result :: [{Entity, CoverageInfo}],
                           Entity :: {Function, Arity} | Line | CoverId,
                           CoverageInfo :: Covered | Counter,
-                          Function :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(),
-                          Arity :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:arity/0">arity</a>(),
-                          Line :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
-                          CoverId :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>(),
-                          Covered :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
-                          Counter :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
+                          Function :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(),
+                          Arity :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:arity/0">arity</a>(),
+                          Line :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(),
+                          CoverId :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>(),
+                          Covered :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>(),
+                          Counter :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
 
       </div>
 
@@ -2412,7 +2412,7 @@ giving the number of times that line was executed is returned.</p></li></ul><p>L
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2238" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2238" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2428,7 +2428,7 @@ giving the number of times that line was executed is returned.</p></li></ul><p>L
       </div>
 
 <p>Returns the coverage mode as set by option
-<a href="../../../../erts-16.2/doc/html/erl_cmd.html#%2BJPcover">+JPcover</a> for <code class="inline">erl</code> or <a href="#set_coverage_mode/1"><code class="inline">set_coverage_mode/1</code></a>.</p><p>Failure:</p><ul><li><strong><code class="inline">badarg</code></strong> - If the runtime system does not support coverage.</li></ul><p><em>See also:</em> <a href="#module-native-coverage-support">Native Coverage Support</a></p>
+<a href="../../../../erts-16.2.1/doc/html/erl_cmd.html#%2BJPcover">+JPcover</a> for <code class="inline">erl</code> or <a href="#set_coverage_mode/1"><code class="inline">set_coverage_mode/1</code></a>.</p><p>Failure:</p><ul><li><strong><code class="inline">badarg</code></strong> - If the runtime system does not support coverage.</li></ul><p><em>See also:</em> <a href="#module-native-coverage-support">Native Coverage Support</a></p>
   </section>
 </section>
 <section class="detail" id="get_coverage_mode/1">
@@ -2443,7 +2443,7 @@ giving the number of times that line was executed is returned.</p></li></ul><p>L
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2258" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2258" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2454,7 +2454,7 @@ giving the number of times that line was executed is returned.</p></li></ul><p>L
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_coverage_mode(Module) -> Mode when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Mode :: <a href="#t:coverage_mode/0">coverage_mode</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_coverage_mode(Module) -> Mode when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Mode :: <a href="#t:coverage_mode/0">coverage_mode</a>().</pre>
 
       </div>
 
@@ -2473,7 +2473,7 @@ giving the number of times that line was executed is returned.</p></li></ul><p>L
         <span class="note">(since OTP 28.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2358" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2358" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2484,7 +2484,7 @@ giving the number of times that line was executed is returned.</p></li></ul><p>L
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_debug_info(Module) -> DebugInfo when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), DebugInfo :: <a href="#t:debug_info/0">debug_info</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_debug_info(Module) -> DebugInfo when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), DebugInfo :: <a href="#t:debug_info/0">debug_info</a>().</pre>
 
       </div>
 
@@ -2503,7 +2503,7 @@ giving the number of times that line was executed is returned.</p></li></ul><p>L
         <span class="note">(since OTP 23.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1851" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1851" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2516,14 +2516,14 @@ giving the number of times that line was executed is returned.</p></li></ul><p>L
 
           <pre translate="no"><span class="attribute">-spec</span> get_doc(Mod) -> {ok, Res} | {error, Reason}
                  when
-                     Mod :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(),
+                     Mod :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(),
                      Res ::
-                         #docs_v1{anno :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                  beam_language :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                  format :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                  module_doc :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                  metadata :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>(),
-                                  docs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()},
+                         #docs_v1{anno :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                  beam_language :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                  format :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                  module_doc :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                  metadata :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>(),
+                                  docs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()},
                      Reason :: non_existing | missing | <a href="file.html#t:posix/0">file:posix</a>().</pre>
 
       </div>
@@ -2549,7 +2549,7 @@ Kernel's User's Guide.</p>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1270" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1270" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2581,7 +2581,7 @@ in embedded mode, the code must be loaded with <a href="#load_binary/3"><code cl
       <h1 class="signature" translate="no">get_object_code(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L769" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L769" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2593,7 +2593,7 @@ in embedded mode, the code must be loaded with <a href="#load_binary/3"><code cl
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> get_object_code(Module) -> {Module, Binary, Filename} | error
-                         when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Binary :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>(), Filename :: <a href="file.html#t:filename/0">file:filename</a>().</pre>
+                         when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Binary :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>(), Filename :: <a href="file.html#t:filename/0">file:filename</a>().</pre>
 
       </div>
 
@@ -2602,8 +2602,8 @@ in embedded mode, the code must be loaded with <a href="#load_binary/3"><code cl
 code for the module. This is useful if code is to be loaded on a
 remote node in a distributed system. For example, loading module
 <code class="inline">Module</code> on a node <code class="inline">Node</code> is done as follows:</p><pre><code class="makeup erlang" translate="no"><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="4948187513-1">{</span><span class="p">_</span><span class="n">Module</span><span class="p">,</span><span class="w"> </span><span class="n">Binary</span><span class="p">,</span><span class="w"> </span><span class="n">Filename</span><span class="p" data-group-id="4948187513-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">code</span><span class="p">:</span><span class="nf">get_object_code</span><span class="p" data-group-id="4948187513-2">(</span><span class="n">Module</span><span class="p" data-group-id="4948187513-2">)</span><span class="p">,</span><span class="w">
-</span><span class="nc">erpc</span><span class="p">:</span><span class="nf">call</span><span class="p" data-group-id="4948187513-3">(</span><span class="n">Node</span><span class="p">,</span><span class="w"> </span><span class="ss">code</span><span class="p">,</span><span class="w"> </span><span class="ss">load_binary</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4948187513-4">[</span><span class="n">Module</span><span class="p">,</span><span class="w"> </span><span class="n">Filename</span><span class="p">,</span><span class="w"> </span><span class="n">Binary</span><span class="p" data-group-id="4948187513-4">]</span><span class="p" data-group-id="4948187513-3">)</span><span class="p">,</span><span class="w">
+</span><span class="p" data-group-id="9674408946-1">{</span><span class="p">_</span><span class="n">Module</span><span class="p">,</span><span class="w"> </span><span class="n">Binary</span><span class="p">,</span><span class="w"> </span><span class="n">Filename</span><span class="p" data-group-id="9674408946-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">code</span><span class="p">:</span><span class="nf">get_object_code</span><span class="p" data-group-id="9674408946-2">(</span><span class="n">Module</span><span class="p" data-group-id="9674408946-2">)</span><span class="p">,</span><span class="w">
+</span><span class="nc">erpc</span><span class="p">:</span><span class="nf">call</span><span class="p" data-group-id="9674408946-3">(</span><span class="n">Node</span><span class="p">,</span><span class="w"> </span><span class="ss">code</span><span class="p">,</span><span class="w"> </span><span class="ss">load_binary</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9674408946-4">[</span><span class="n">Module</span><span class="p">,</span><span class="w"> </span><span class="n">Filename</span><span class="p">,</span><span class="w"> </span><span class="n">Binary</span><span class="p" data-group-id="9674408946-4">]</span><span class="p" data-group-id="9674408946-3">)</span><span class="p">,</span><span class="w">
 </span><span class="p">.</span><span class="p">.</span><span class="p">.</span></code></pre>
   </section>
 </section>
@@ -2617,7 +2617,7 @@ remote node in a distributed system. For example, loading module
       <h1 class="signature" translate="no">get_path()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1056" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1056" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2645,7 +2645,7 @@ remote node in a distributed system. For example, loading module
       <h1 class="signature" translate="no">is_loaded(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L746" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L746" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2656,7 +2656,7 @@ remote node in a distributed system. For example, loading module
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_loaded(Module) -> {file, Loaded} | false when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Loaded :: <a href="#t:loaded_filename/0">loaded_filename</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_loaded(Module) -> {file, Loaded} | false when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Loaded :: <a href="#t:loaded_filename/0">loaded_filename</a>().</pre>
 
       </div>
 
@@ -2676,7 +2676,7 @@ obtained. If the module is preloaded (see <a href="../../../../lib/sasl-4.3/doc/
       <h1 class="signature" translate="no">is_sticky(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1006" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1006" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2687,7 +2687,7 @@ obtained. If the module is preloaded (see <a href="../../../../lib/sasl-4.3/doc/
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_sticky(Module) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_sticky(Module) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>().</pre>
 
       </div>
 
@@ -2706,7 +2706,7 @@ sticky directory (in other words: an attempt to reload the module will fail), or
       <h1 class="signature" translate="no">lib_dir()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L876" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L876" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2722,7 +2722,7 @@ sticky directory (in other words: an attempt to reload the module will fail), or
       </div>
 
 <p>Returns the library directory, <code class="inline">$OTPROOT/lib</code>, where <code class="inline">$OTPROOT</code> is the root
-directory of Erlang/OTP.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">code</span><span class="p">:</span><span class="nf">lib_dir</span><span class="p" data-group-id="3756308486-1">(</span><span class="p" data-group-id="3756308486-1">)</span><span class="p">.</span><span class="w">
+directory of Erlang/OTP.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">code</span><span class="p">:</span><span class="nf">lib_dir</span><span class="p" data-group-id="7594099878-1">(</span><span class="p" data-group-id="7594099878-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/local/otp/lib&quot;</span></code></pre>
   </section>
 </section>
@@ -2736,7 +2736,7 @@ directory of Erlang/OTP.</p><p><em>Example:</em></p><pre><code class="makeup erl
       <h1 class="signature" translate="no">lib_dir(Name)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L918" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L918" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2747,7 +2747,7 @@ directory of Erlang/OTP.</p><p><em>Example:</em></p><pre><code class="makeup erl
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> lib_dir(Name) -> <a href="file.html#t:filename/0">file:filename</a>() | {error, bad_name} when Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> lib_dir(Name) -> <a href="file.html#t:filename/0">file:filename</a>() | {error, bad_name} when Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -2761,7 +2761,7 @@ stripped away before the path is returned. For example, if directory
 <code class="inline">/usr/local/otp/lib/mnesia-4.2.2/ebin</code> is returned. This means that the library
 directory for an application is the same, regardless if the application resides
 in an archive or not.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Warning</h4><p>Archives are experimental. In a future release, they can be removed or
-their behavior can change.</p></section><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">code</span><span class="p">:</span><span class="nf">lib_dir</span><span class="p" data-group-id="5707700490-1">(</span><span class="ss">mnesia</span><span class="p" data-group-id="5707700490-1">)</span><span class="p">.</span><span class="w">
+their behavior can change.</p></section><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">code</span><span class="p">:</span><span class="nf">lib_dir</span><span class="p" data-group-id="0897085612-1">(</span><span class="ss">mnesia</span><span class="p" data-group-id="0897085612-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/local/otp/lib/mnesia-4.23&quot;</span></code></pre><p>Returns <code class="inline">{error, bad_name}</code> if <code class="inline">Name</code> is not the name of an application under
 <code class="inline">$OTPROOT/lib</code> or on a directory referred to through environment variable
 <code class="inline">ERL_LIBS</code>. Fails with an exception if <code class="inline">Name</code> has the wrong type.</p><section role="note" class="admonition warning"><h4 class="admonition-title warning">Warning</h4><p>For backward compatibility, <code class="inline">Name</code> is also allowed to be a string. That will
@@ -2778,7 +2778,7 @@ probably change in a future release.</p></section>
       <h1 class="signature" translate="no">lib_dir(Name, SubDir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L950" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L950" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2793,7 +2793,7 @@ probably change in a future release.</p></section>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> lib_dir(Name, SubDir) -> <a href="file.html#t:filename/0">file:filename</a>() | {error, bad_name} when Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), SubDir :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> lib_dir(Name, SubDir) -> <a href="file.html#t:filename/0">file:filename</a>() | {error, bad_name} when Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), SubDir :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -2804,7 +2804,7 @@ application, but when applications at least partly reside in an archive, the
 situation is different. Some of the subdirectories can reside as regular
 directories while others reside in an archive file. It is not checked whether
 this directory exists.</p><p>Instead of using this function, use <a href="#lib_dir/1"><code class="inline">code:lib_dir/1</code></a>
-and <a href="../../../../lib/stdlib-7.2/doc/html/filename.html#join/2"><code class="inline">filename:join/2</code></a>.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">join</span><span class="p" data-group-id="1030188780-1">(</span><span class="nc">code</span><span class="p">:</span><span class="nf">lib_dir</span><span class="p" data-group-id="1030188780-2">(</span><span class="ss">megaco</span><span class="p" data-group-id="1030188780-2">)</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;priv&quot;</span><span class="p" data-group-id="1030188780-1">)</span><span class="p">.</span><span class="w">
+and <a href="../../../../lib/stdlib-7.2.1/doc/html/filename.html#join/2"><code class="inline">filename:join/2</code></a>.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">join</span><span class="p" data-group-id="8408960214-1">(</span><span class="nc">code</span><span class="p">:</span><span class="nf">lib_dir</span><span class="p" data-group-id="8408960214-2">(</span><span class="ss">megaco</span><span class="p" data-group-id="8408960214-2">)</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;priv&quot;</span><span class="p" data-group-id="8408960214-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/local/otp/lib/megaco-3.9.1.1/priv&quot;</span></code></pre><p>Fails with an exception if <code class="inline">Name</code> or <code class="inline">SubDir</code> has the wrong type.</p>
   </section>
 </section>
@@ -2818,7 +2818,7 @@ and <a href="../../../../lib/stdlib-7.2/doc/html/filename.html#join/2"><code cla
       <h1 class="signature" translate="no">load_abs(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L618" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L618" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2850,7 +2850,7 @@ correct extension.</p>
       <h1 class="signature" translate="no">load_binary(Module, Filename, Binary)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L658" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L658" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2863,9 +2863,9 @@ correct extension.</p>
 
           <pre translate="no"><span class="attribute">-spec</span> load_binary(Module, Filename, Binary) -> {module, Module} | {error, What}
                      when
-                         Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(),
+                         Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(),
                          Filename :: <a href="#t:loaded_filename/0">loaded_filename</a>(),
-                         Binary :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>(),
+                         Binary :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>(),
                          What :: badarg | <a href="#t:load_error_rsn/0">load_error_rsn</a>().</pre>
 
       </div>
@@ -2888,7 +2888,7 @@ description of the possible error reasons.</p>
       <h1 class="signature" translate="no">load_file(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L550" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L550" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2899,7 +2899,7 @@ description of the possible error reasons.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> load_file(Module) -> <a href="#t:load_ret/0">load_ret</a>() when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> load_file(Module) -> <a href="#t:load_ret/0">load_ret</a>() when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>().</pre>
 
       </div>
 
@@ -2924,7 +2924,7 @@ description of the possible error reasons.</p>
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2144" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2144" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2935,7 +2935,7 @@ description of the possible error reasons.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> modified_modules() -> [<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> modified_modules() -> [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()].</pre>
 
       </div>
 
@@ -2955,7 +2955,7 @@ returns <code class="inline">modified</code>.</p><p>See also <a href="#all_loade
         <span class="note">(since OTP 23.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2046" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2046" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2966,7 +2966,7 @@ returns <code class="inline">modified</code>.</p><p>See also <a href="#all_loade
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> module_status() -> [{<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:module_status/0">module_status</a>()}].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> module_status() -> [{<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:module_status/0">module_status</a>()}].</pre>
 
       </div>
 
@@ -2985,7 +2985,7 @@ returns <code class="inline">modified</code>.</p><p>See also <a href="#all_loade
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2076" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2076" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2996,7 +2996,7 @@ returns <code class="inline">modified</code>.</p><p>See also <a href="#all_loade
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> module_status(Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>() | [<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>()]) -> <a href="#t:module_status/0">module_status</a>() | [{<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:module_status/0">module_status</a>()}].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> module_status(Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>() | [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>()]) -> <a href="#t:module_status/0">module_status</a>() | [{<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:module_status/0">module_status</a>()}].</pre>
 
       </div>
 
@@ -3020,7 +3020,7 @@ reported as <code class="inline">loaded</code> or <code class="inline">not_loade
       <h1 class="signature" translate="no">objfile_extension()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L532" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L532" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3031,7 +3031,7 @@ reported as <code class="inline">loaded</code> or <code class="inline">not_loade
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> objfile_extension() -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:nonempty_string/0">nonempty_string</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> objfile_extension() -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:nonempty_string/0">nonempty_string</a>().</pre>
 
       </div>
 
@@ -3050,7 +3050,7 @@ reported as <code class="inline">loaded</code> or <code class="inline">not_loade
         <span class="note">(since OTP 19.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1438" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1438" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3064,9 +3064,9 @@ reported as <code class="inline">loaded</code> or <code class="inline">not_loade
           <pre translate="no"><span class="attribute">-spec</span> prepare_loading(Modules) -> {ok, Prepared} | {error, [{Module, What}]}
                          when
                              Modules :: [Module | {Module, Filename, Binary}],
-                             Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(),
+                             Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(),
                              Filename :: <a href="file.html#t:filename/0">file:filename</a>(),
-                             Binary :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>(),
+                             Binary :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>(),
                              Prepared :: <a href="#t:prepared_code/0">prepared_code</a>(),
                              What :: badfile | nofile | on_load_not_allowed | duplicated.</pre>
 
@@ -3088,7 +3088,7 @@ the object code is not the expected module name.</p></li><li><p><strong><code cl
       <h1 class="signature" translate="no">priv_dir(Name)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L971" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L971" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3099,7 +3099,7 @@ the object code is not the expected module name.</p></li><li><p><strong><code cl
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> priv_dir(Name) -> <a href="file.html#t:filename/0">file:filename</a>() | {error, bad_name} when Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> priv_dir(Name) -> <a href="file.html#t:filename/0">file:filename</a>() | {error, bad_name} when Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -3117,7 +3117,7 @@ probably change in a future release.</p></section>
       <h1 class="signature" translate="no">purge(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L713" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L713" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3128,14 +3128,14 @@ probably change in a future release.</p></section>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> purge(Module) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> purge(Module) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>().</pre>
 
       </div>
 
 <p>Purges the code for <code class="inline">Module</code>, that is, removes code marked as old.</p><p>If some processes still linger in the old code, these processes are
 killed before the code is removed.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Change</h4><p>As of Erlang/OTP 20.0, a process is only considered to be lingering in the
 code if it has direct references to the code. For more information see
-documentation of <a href="../../../../erts-16.2/doc/html/erlang.html#check_process_code/3"><code class="inline">erlang:check_process_code/3</code></a>, which is used in order to
+documentation of <a href="../../../../erts-16.2.1/doc/html/erlang.html#check_process_code/3"><code class="inline">erlang:check_process_code/3</code></a>, which is used in order to
 determine whether a process is lingering.</p></section><p>Returns <code class="inline">true</code> if successful and any process is needed to be killed, otherwise
 <code class="inline">false</code>.</p>
   </section>
@@ -3150,7 +3150,7 @@ determine whether a process is lingering.</p></section><p>Returns <code class="i
       <h1 class="signature" translate="no">replace_path(Name, Dir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1225" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1225" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3161,7 +3161,7 @@ determine whether a process is lingering.</p></section><p>Returns <code class="i
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> replace_path(Name, Dir) -> <a href="#t:replace_path_ret/0">replace_path_ret</a>() when Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Dir :: <a href="file.html#t:filename/0">file:filename</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> replace_path(Name, Dir) -> <a href="#t:replace_path_ret/0">replace_path_ret</a>() when Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Dir :: <a href="file.html#t:filename/0">file:filename</a>().</pre>
 
       </div>
 
@@ -3180,7 +3180,7 @@ determine whether a process is lingering.</p></section><p>Returns <code class="i
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1255" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1255" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3191,7 +3191,7 @@ determine whether a process is lingering.</p></section><p>Returns <code class="i
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> replace_path(Name, Dir, <a href="#t:cache/0">cache</a>()) -> <a href="#t:replace_path_ret/0">replace_path_ret</a>() when Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Dir :: <a href="file.html#t:filename/0">file:filename</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> replace_path(Name, Dir, <a href="#t:cache/0">cache</a>()) -> <a href="#t:replace_path_ret/0">replace_path_ret</a>() when Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Dir :: <a href="file.html#t:filename/0">file:filename</a>().</pre>
 
       </div>
 
@@ -3216,7 +3216,7 @@ contents will be cached; if <code class="inline">Cache</code> is <code class="in
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2340" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2340" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3227,7 +3227,7 @@ contents will be cached; if <code class="inline">Cache</code> is <code class="in
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> reset_coverage(Module) -> ok when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> reset_coverage(Module) -> ok when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>().</pre>
 
       </div>
 
@@ -3247,7 +3247,7 @@ or lines are set to <code class="inline">false</code>.</p><p>If the coverage mod
       <h1 class="signature" translate="no">root_dir()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L862" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L862" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3263,7 +3263,7 @@ or lines are set to <code class="inline">false</code>.</p><p>If the coverage mod
       </div>
 
 <p>Returns the root directory of Erlang/OTP, which is the directory where it is
-installed.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">code</span><span class="p">:</span><span class="nf">root_dir</span><span class="p" data-group-id="8411863292-1">(</span><span class="p" data-group-id="8411863292-1">)</span><span class="p">.</span><span class="w">
+installed.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">code</span><span class="p">:</span><span class="nf">root_dir</span><span class="p" data-group-id="5992812325-1">(</span><span class="p" data-group-id="5992812325-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/local/otp&quot;</span></code></pre>
   </section>
 </section>
@@ -3279,7 +3279,7 @@ installed.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L2312" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L2312" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3295,7 +3295,7 @@ installed.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate
       </div>
 
 <p>Sets the coverage mode for modules that are subsequently loaded, similar to
-option <a href="../../../../erts-16.2/doc/html/erl_cmd.html#%2BJPcover">+JPcover</a> for <code class="inline">erl</code>.</p><p>The coverage mode will have the following effect on code that is
+option <a href="../../../../erts-16.2.1/doc/html/erl_cmd.html#%2BJPcover">+JPcover</a> for <code class="inline">erl</code>.</p><p>The coverage mode will have the following effect on code that is
 loaded following this call:</p><ul><li><p><strong><code class="inline">function</code></strong> - All modules that are loaded will be instrumented to keep
 track of which functions are executed. Information about which functions that
 have been executed can be retrieved by calling
@@ -3329,7 +3329,7 @@ retrieved).</p></li><li><p><strong><code class="inline">none</code></strong> - M
       <h1 class="signature" translate="no">set_path(Path)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1013" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1013" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3359,7 +3359,7 @@ retrieved).</p></li><li><p><strong><code class="inline">none</code></strong> - M
         <span class="note">(since OTP 26.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1031" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1031" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3389,7 +3389,7 @@ contents will be cached; if <code class="inline">Cache</code> is <code class="in
       <h1 class="signature" translate="no">soft_purge(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L731" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L731" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3400,14 +3400,14 @@ contents will be cached; if <code class="inline">Cache</code> is <code class="in
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> soft_purge(Module) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> soft_purge(Module) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>().</pre>
 
       </div>
 
 <p>Purges the code for <code class="inline">Module</code>, that is, removes code marked as old, but only if
 no processes linger in it.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Change</h4><p>As of Erlang/OTP 20.0, a process is only considered to be lingering in the
 code if it has direct references to the code. For more information see
-documentation of <a href="../../../../erts-16.2/doc/html/erlang.html#check_process_code/3"><code class="inline">erlang:check_process_code/3</code></a>, which is used in order to
+documentation of <a href="../../../../erts-16.2.1/doc/html/erlang.html#check_process_code/3"><code class="inline">erlang:check_process_code/3</code></a>, which is used in order to
 determine whether a process is lingering.</p></section><p>Returns <code class="inline">false</code> if the module cannot be purged because of processes lingering in
 old code, otherwise <code class="inline">true</code>.</p>
   </section>
@@ -3422,7 +3422,7 @@ old code, otherwise <code class="inline">true</code>.</p>
       <h1 class="signature" translate="no">stick_dir(Dir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L980" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L980" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3450,7 +3450,7 @@ old code, otherwise <code class="inline">true</code>.</p>
       <h1 class="signature" translate="no">unstick_dir(Dir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L989" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L989" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3478,7 +3478,7 @@ old code, otherwise <code class="inline">true</code>.</p>
       <h1 class="signature" translate="no">where_is_file(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1798" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1798" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3509,7 +3509,7 @@ locate application resource files.</p>
       <h1 class="signature" translate="no">which(Module)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/code.erl#L1773" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/code.erl#L1773" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3520,7 +3520,7 @@ locate application resource files.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> which(Module) -> Which when Module :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), Which :: <a href="#t:loaded_filename/0">loaded_filename</a>() | non_existing.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> which(Module) -> Which when Module :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), Which :: <a href="#t:loaded_filename/0">loaded_filename</a>() | non_existing.</pre>
 
       </div>
 
@@ -3555,7 +3555,7 @@ object code.</p></li><li><p>If the module is preloaded, <code class="inline">pre
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

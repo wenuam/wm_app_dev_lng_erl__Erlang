@@ -84,7 +84,7 @@ inets
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/mod_esi.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/mod_esi.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -189,7 +189,7 @@ them as common CGI scripts.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/mod_esi.erl#L88" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/mod_esi.erl#L88" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -201,16 +201,16 @@ them as common CGI scripts.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> env() ::
-          {server_software, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-          {server_name, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-          {gateway_interface, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-          {server_protocol, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-          {server_port, <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()} |
-          {request_method, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
+          {server_software, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+          {server_name, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+          {gateway_interface, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+          {server_protocol, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+          {server_port, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()} |
+          {request_method, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
           {remote_adress, <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:ip_address/0">inet:ip_address</a>()} |
-          {peer_cert, undefined | no_peercert | <a href="../../../../lib/public_key-1.20/doc/html/public_key.html#t:der_encoded/0">public_key:der_encoded</a>()} |
-          {script_name, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-          {http_LowerCaseHTTPHeaderName, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
+          {peer_cert, undefined | no_peercert | <a href="../../../../lib/public_key-1.20.1/doc/html/public_key.html#t:der_encoded/0">public_key:der_encoded</a>()} |
+          {script_name, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+          {http_LowerCaseHTTPHeaderName, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
 
       </div>
 
@@ -236,7 +236,7 @@ connection is lost due to network failure) the value will be <code class="inline
         <span class="note">(since OTP 28.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/mod_esi.erl#L104" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/mod_esi.erl#L104" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -278,7 +278,7 @@ connection is lost due to network failure) the value will be <code class="inline
         <span class="note">(optional)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/mod_esi.erl#L173" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/mod_esi.erl#L173" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -293,12 +293,12 @@ connection is lost due to network failure) the value will be <code class="inline
                         when
                             SessionID :: <a href="#t:session_id/0">session_id</a>(),
                             Env :: [<a href="#t:env/0">env</a>()],
-                            Input :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>() | ChunkedData,
+                            Input :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>() | ChunkedData,
                             ChunkedData ::
-                                {first, Data :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>()} |
-                                {continue, Data :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>(), State :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} |
-                                {last, Data :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:binary/0">binary</a>(), State :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()},
-                            State :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                                {first, Data :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>()} |
+                                {continue, Data :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>(), State :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} |
+                                {last, Data :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:binary/0">binary</a>(), State :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()},
+                            State :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -347,7 +347,7 @@ JSON response body, one could pass the following:</p><pre><code class="makeup er
       <h1 class="signature" translate="no">deliver(SessionID, Data)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/inets/src/http_server/mod_esi.erl#L224" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/inets/src/http_server/mod_esi.erl#L224" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -359,7 +359,7 @@ JSON response body, one could pass the following:</p><pre><code class="makeup er
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> deliver(SessionID, Data) -> ok | {error, Reason}
-                 when SessionID :: <a href="#t:session_id/0">session_id</a>(), Data :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:iolist/0">iolist</a>(), Reason :: bad_sessionID.</pre>
+                 when SessionID :: <a href="#t:session_id/0">session_id</a>(), Data :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:iolist/0">iolist</a>(), Reason :: bad_sessionID.</pre>
 
       </div>
 
@@ -398,7 +398,7 @@ you implemented.</p></section>
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

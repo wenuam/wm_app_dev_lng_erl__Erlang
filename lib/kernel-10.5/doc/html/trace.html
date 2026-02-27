@@ -84,7 +84,7 @@ kernel
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -105,35 +105,35 @@ dynamically. Each session has its own tracer that will receive all trace
 messages. Several sessions can exist at the same time without interfering with
 each other. When a trace session is destroyed, all its trace settings are
 automatically cleaned up.</p><p><em>Example</em>:</p><pre><code class="makeup erlang" translate="no"><span class="c1">%% Create a tracer process that will receive the trace events</span><span class="gp unselectable">
-1&gt; </span><span class="n">Tracer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">spawn</span><span class="p" data-group-id="2097548472-1">(</span><span class="k">fun</span><span class="w"> </span><span class="n">F</span><span class="p" data-group-id="2097548472-2">(</span><span class="p" data-group-id="2097548472-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="k">receive</span><span class="w"> </span><span class="n">M</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="2097548472-3">(</span><span class="s">&quot;</span><span class="si">~p</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="p" data-group-id="2097548472-4">[</span><span class="n">M</span><span class="p" data-group-id="2097548472-4">]</span><span class="p" data-group-id="2097548472-3">)</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p" data-group-id="2097548472-5">(</span><span class="p" data-group-id="2097548472-5">)</span><span class="w"> </span><span class="k">end</span><span class="w"> </span><span class="k">end</span><span class="p" data-group-id="2097548472-1">)</span><span class="p">.</span><span class="w">
+1&gt; </span><span class="n">Tracer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">spawn</span><span class="p" data-group-id="5853819575-1">(</span><span class="k">fun</span><span class="w"> </span><span class="n">F</span><span class="p" data-group-id="5853819575-2">(</span><span class="p" data-group-id="5853819575-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="k">receive</span><span class="w"> </span><span class="n">M</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">io</span><span class="p">:</span><span class="nf">format</span><span class="p" data-group-id="5853819575-3">(</span><span class="s">&quot;</span><span class="si">~p</span><span class="si">~n</span><span class="s">&quot;</span><span class="p">,</span><span class="p" data-group-id="5853819575-4">[</span><span class="n">M</span><span class="p" data-group-id="5853819575-4">]</span><span class="p" data-group-id="5853819575-3">)</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p" data-group-id="5853819575-5">(</span><span class="p" data-group-id="5853819575-5">)</span><span class="w"> </span><span class="k">end</span><span class="w"> </span><span class="k">end</span><span class="p" data-group-id="5853819575-1">)</span><span class="p">.</span><span class="w">
 </span><span class="o">&lt;</span><span class="mf">0.91</span><span class="p">.</span><span class="mi">0</span><span class="o">&gt;</span><span class="w">
 </span><span class="c1">%% Create a session using the Tracer</span><span class="gp unselectable">
-2&gt; </span><span class="n">Session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">trace</span><span class="p">:</span><span class="nf">session_create</span><span class="p" data-group-id="2097548472-6">(</span><span class="ss">my_session</span><span class="p">,</span><span class="w"> </span><span class="n">Tracer</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2097548472-7">[</span><span class="p" data-group-id="2097548472-7">]</span><span class="p" data-group-id="2097548472-6">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="2097548472-8">{</span><span class="p">#</span><span class="n">Ref</span><span class="o">&lt;</span><span class="mf">0.1543805153</span><span class="p">.</span><span class="mf">1548353537.92331</span><span class="o">&gt;</span><span class="p">,</span><span class="p" data-group-id="2097548472-9">{</span><span class="ss">my_session</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="2097548472-9">}</span><span class="p" data-group-id="2097548472-8">}</span><span class="w">
+2&gt; </span><span class="n">Session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">trace</span><span class="p">:</span><span class="nf">session_create</span><span class="p" data-group-id="5853819575-6">(</span><span class="ss">my_session</span><span class="p">,</span><span class="w"> </span><span class="n">Tracer</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5853819575-7">[</span><span class="p" data-group-id="5853819575-7">]</span><span class="p" data-group-id="5853819575-6">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="5853819575-8">{</span><span class="p">#</span><span class="n">Ref</span><span class="o">&lt;</span><span class="mf">0.1543805153</span><span class="p">.</span><span class="mf">1548353537.92331</span><span class="o">&gt;</span><span class="p">,</span><span class="p" data-group-id="5853819575-9">{</span><span class="ss">my_session</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="5853819575-9">}</span><span class="p" data-group-id="5853819575-8">}</span><span class="w">
 </span><span class="c1">%% Setup call tracing on self()</span><span class="gp unselectable">
-3&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">process</span><span class="p" data-group-id="2097548472-10">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="nf">self</span><span class="p" data-group-id="2097548472-11">(</span><span class="p" data-group-id="2097548472-11">)</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2097548472-12">[</span><span class="ss">call</span><span class="p" data-group-id="2097548472-12">]</span><span class="p" data-group-id="2097548472-10">)</span><span class="p">.</span><span class="w">
+3&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">process</span><span class="p" data-group-id="5853819575-10">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="nf">self</span><span class="p" data-group-id="5853819575-11">(</span><span class="p" data-group-id="5853819575-11">)</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5853819575-12">[</span><span class="ss">call</span><span class="p" data-group-id="5853819575-12">]</span><span class="p" data-group-id="5853819575-10">)</span><span class="p">.</span><span class="w">
 </span><span class="mi">1</span><span class="w">
 </span><span class="c1">%% Setup call tracing on lists:seq/2</span><span class="gp unselectable">
-4&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">function</span><span class="p" data-group-id="2097548472-13">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2097548472-14">{</span><span class="ss">lists</span><span class="p">,</span><span class="ss">seq</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="2097548472-14">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2097548472-15">[</span><span class="p" data-group-id="2097548472-15">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2097548472-16">[</span><span class="p" data-group-id="2097548472-16">]</span><span class="p" data-group-id="2097548472-13">)</span><span class="p">.</span><span class="w">
+4&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">function</span><span class="p" data-group-id="5853819575-13">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5853819575-14">{</span><span class="ss">lists</span><span class="p">,</span><span class="ss">seq</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="5853819575-14">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5853819575-15">[</span><span class="p" data-group-id="5853819575-15">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5853819575-16">[</span><span class="p" data-group-id="5853819575-16">]</span><span class="p" data-group-id="5853819575-13">)</span><span class="p">.</span><span class="w">
 </span><span class="mi">1</span><span class="w">
 </span><span class="c1">%% Call the traced function</span><span class="gp unselectable">
-5&gt; </span><span class="nc">lists</span><span class="p">:</span><span class="nf">seq</span><span class="p" data-group-id="2097548472-17">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="2097548472-17">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="2097548472-18">{</span><span class="nb">trace</span><span class="p">,</span><span class="o">&lt;</span><span class="mf">0.89</span><span class="p">.</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span><span class="ss">call</span><span class="p">,</span><span class="p" data-group-id="2097548472-19">{</span><span class="ss">lists</span><span class="p">,</span><span class="ss">seq</span><span class="p">,</span><span class="p" data-group-id="2097548472-20">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p" data-group-id="2097548472-20">]</span><span class="p" data-group-id="2097548472-19">}</span><span class="p" data-group-id="2097548472-18">}</span><span class="w"> </span><span class="c1">% The trace message</span><span class="w">
-</span><span class="p" data-group-id="2097548472-21">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="mi">10</span><span class="p" data-group-id="2097548472-21">]</span><span class="w"> </span><span class="c1">% The return value</span><span class="w">
+5&gt; </span><span class="nc">lists</span><span class="p">:</span><span class="nf">seq</span><span class="p" data-group-id="5853819575-17">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p" data-group-id="5853819575-17">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="5853819575-18">{</span><span class="nb">trace</span><span class="p">,</span><span class="o">&lt;</span><span class="mf">0.89</span><span class="p">.</span><span class="mi">0</span><span class="o">&gt;</span><span class="p">,</span><span class="ss">call</span><span class="p">,</span><span class="p" data-group-id="5853819575-19">{</span><span class="ss">lists</span><span class="p">,</span><span class="ss">seq</span><span class="p">,</span><span class="p" data-group-id="5853819575-20">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p" data-group-id="5853819575-20">]</span><span class="p" data-group-id="5853819575-19">}</span><span class="p" data-group-id="5853819575-18">}</span><span class="w"> </span><span class="c1">% The trace message</span><span class="w">
+</span><span class="p" data-group-id="5853819575-21">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="mi">10</span><span class="p" data-group-id="5853819575-21">]</span><span class="w"> </span><span class="c1">% The return value</span><span class="w">
 </span><span class="c1">%% Cleanup the trace session</span><span class="gp unselectable">
-6&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">session_destroy</span><span class="p" data-group-id="2097548472-22">(</span><span class="n">Session</span><span class="p" data-group-id="2097548472-22">)</span><span class="p">.</span><span class="w">
+6&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">session_destroy</span><span class="p" data-group-id="5853819575-22">(</span><span class="n">Session</span><span class="p" data-group-id="5853819575-22">)</span><span class="p">.</span><span class="w">
 </span><span class="ss">ok</span></code></pre><h2 id="module-node-local-tracing-only" class="section-heading"><a href="#module-node-local-tracing-only" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Node Local Tracing Only</span></h2><p>The functions in this module only operates on the local node. That is, both the
 traced processes/ports as well as the tracer process/port/module must all reside
 on the same local node as the call is made. To trace remote nodes use <a href="../../../../lib/runtime_tools-2.3/doc/html/dbg.html"><code class="inline">dbg</code></a> or
 <a href="../../../../lib/observer-2.18.1/doc/html/ttb.html"><code class="inline">ttb</code></a>.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Change</h4><p>This <code class="inline">trace</code> module was introduced in OTP 27.0. The interface and semantics are
-similar to the older functions <a href="../../../../erts-16.2/doc/html/erlang.html#trace/3"><code class="inline">erlang:trace/3</code></a>, <a href="../../../../erts-16.2/doc/html/erlang.html#trace_pattern/3"><code class="inline">erlang:trace_pattern/3</code></a>,
-and <a href="../../../../erts-16.2/doc/html/erlang.html#trace_info/2"><code class="inline">erlang:trace_info/2</code></a>.</p><p>The main difference is the old functions operate on a single static
+similar to the older functions <a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3"><code class="inline">erlang:trace/3</code></a>, <a href="../../../../erts-16.2.1/doc/html/erlang.html#trace_pattern/3"><code class="inline">erlang:trace_pattern/3</code></a>,
+and <a href="../../../../erts-16.2.1/doc/html/erlang.html#trace_info/2"><code class="inline">erlang:trace_info/2</code></a>.</p><p>The main difference is the old functions operate on a single static
 trace session per node. That could impose the problem that different
 users and tools would interfere with each other's trace settings. The new trace
 functions in this module all operate on dynamically created trace sesssions
 isolated from each other. Also, this makes it easier to safely disable all trace
 settings when done by a single call to <a href="#session_destroy/1"><code class="inline">session_destroy/1</code></a>.</p><p>To change an existing tool to use the interface the following table can be
-useful:</p><table><thead><tr><th style="text-align: left;">Old function call</th><th style="text-align: left;">corresponds to</th></tr></thead><tbody><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(Pid, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, Pid, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(processes, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, all, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(existing_processes, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, existing, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(new_processes, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, new, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(Port, ...)</code></a></td><td style="text-align: left;"><a href="#port/4" title=""><code class="inline">port(S, Port, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(ports, ...)</code></a></td><td style="text-align: left;"><a href="#port/4" title=""><code class="inline">port(S, all, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(existing_ports, ...)</code></a></td><td style="text-align: left;"><a href="#port/4" title=""><code class="inline">port(S, existing, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(new_ports, ...)</code></a></td><td style="text-align: left;"><a href="#port/4" title=""><code class="inline">port(S, new, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(all, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, all, ...)</code></a> and <a href="#port/4" title=""><code class="inline">port(S, all, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(existing, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, existing, ...)</code></a> and <a href="#port/4" title=""><code class="inline">port(S, existing, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(new, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, new, ...)</code></a> and <a href="#port/4" title=""><code class="inline">port(S, new, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace_pattern/3" title=""><code class="inline">erlang:trace_pattern(MFA, ...)</code></a></td><td style="text-align: left;"><a href="#function/4" title=""><code class="inline">function(S, MFA, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace_pattern/3" title=""><code class="inline">erlang:trace_pattern(send, ...)</code></a></td><td style="text-align: left;"><a href="#send/3" title=""><code class="inline">send(S, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace_pattern/3" title=""><code class="inline">erlang:trace_pattern('receive', ...)</code></a></td><td style="text-align: left;"><a href="#recv/3" title=""><code class="inline">recv(S, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2/doc/html/erlang.html#trace_info/2" title=""><code class="inline">erlang:trace_info(...)</code></a></td><td style="text-align: left;"><a href="#info/3" title=""><code class="inline">info(S, ...)</code></a></td></tr></tbody></table><p>Argument <code class="inline">S</code> is the trace session that must first be created with
+useful:</p><table><thead><tr><th style="text-align: left;">Old function call</th><th style="text-align: left;">corresponds to</th></tr></thead><tbody><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(Pid, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, Pid, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(processes, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, all, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(existing_processes, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, existing, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(new_processes, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, new, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(Port, ...)</code></a></td><td style="text-align: left;"><a href="#port/4" title=""><code class="inline">port(S, Port, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(ports, ...)</code></a></td><td style="text-align: left;"><a href="#port/4" title=""><code class="inline">port(S, all, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(existing_ports, ...)</code></a></td><td style="text-align: left;"><a href="#port/4" title=""><code class="inline">port(S, existing, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(new_ports, ...)</code></a></td><td style="text-align: left;"><a href="#port/4" title=""><code class="inline">port(S, new, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(all, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, all, ...)</code></a> and <a href="#port/4" title=""><code class="inline">port(S, all, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(existing, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, existing, ...)</code></a> and <a href="#port/4" title=""><code class="inline">port(S, existing, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace/3" title=""><code class="inline">erlang:trace(new, ...)</code></a></td><td style="text-align: left;"><a href="#process/4" title=""><code class="inline">process(S, new, ...)</code></a> and <a href="#port/4" title=""><code class="inline">port(S, new, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace_pattern/3" title=""><code class="inline">erlang:trace_pattern(MFA, ...)</code></a></td><td style="text-align: left;"><a href="#function/4" title=""><code class="inline">function(S, MFA, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace_pattern/3" title=""><code class="inline">erlang:trace_pattern(send, ...)</code></a></td><td style="text-align: left;"><a href="#send/3" title=""><code class="inline">send(S, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace_pattern/3" title=""><code class="inline">erlang:trace_pattern('receive', ...)</code></a></td><td style="text-align: left;"><a href="#recv/3" title=""><code class="inline">recv(S, ...)</code></a></td></tr><tr><td style="text-align: left;"><a href="../../../../erts-16.2.1/doc/html/erlang.html#trace_info/2" title=""><code class="inline">erlang:trace_info(...)</code></a></td><td style="text-align: left;"><a href="#info/3" title=""><code class="inline">info(S, ...)</code></a></td></tr></tbody></table><p>Argument <code class="inline">S</code> is the trace session that must first be created with
 <a href="#session_create/3"><code class="inline">session_create/3</code></a>. The other arguments (implied by <code class="inline">...</code>) are mostly the
 same. The only other difference is that the tracer is always the tracer
 specified when the session was created. Options <code class="inline">{tracer,T}</code>, <code class="inline">{tracer,M,S}</code>,
@@ -418,7 +418,7 @@ functions.</p></div>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L195" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L195" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -429,7 +429,7 @@ functions.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> match_variable() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> match_variable() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -448,7 +448,7 @@ functions.</p></div>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L156" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L156" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -478,7 +478,7 @@ functions.</p></div>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L158" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L158" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -508,7 +508,7 @@ functions.</p></div>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L165" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L165" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -542,7 +542,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L237" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L237" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -575,7 +575,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L245" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L245" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -587,7 +587,7 @@ being destroyed when the last strong handle is garbage collected.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> system_value() ::
-          true | false | <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>() | {Disable :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), Enable :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()}.</pre>
+          true | false | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>() | {Disable :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), Enable :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()}.</pre>
 
       </div>
 
@@ -608,7 +608,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L189" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L189" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -640,7 +640,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L167" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L167" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -676,7 +676,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L206" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L206" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -690,13 +690,13 @@ being destroyed when the last strong handle is garbage collected.</p>
           <pre translate="no"><span class="attribute">-type</span> trace_info_item_result() ::
           {traced, global | local | false | undefined} |
           {match_spec, <a href="#t:trace_match_spec/0">trace_match_spec</a>() | false | undefined} |
-          {meta, <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:port/0">port</a>() | false | undefined | []} |
-          {meta, <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} |
+          {meta, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:port/0">port</a>() | false | undefined | []} |
+          {meta, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} |
           {meta_match_spec, <a href="#t:trace_match_spec/0">trace_match_spec</a>() | false | undefined} |
-          {call_count, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() | undefined} |
+          {call_count, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() | undefined} |
           {call_time,
-           [{<a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()}] | <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() | undefined} |
-          {call_memory, [{<a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()}] | <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() | undefined}.</pre>
+           [{<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()}] | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() | undefined} |
+          {call_memory, [{<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()}] | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() | undefined}.</pre>
 
       </div>
 
@@ -717,7 +717,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L227" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L227" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -731,8 +731,8 @@ being destroyed when the last strong handle is garbage collected.</p>
           <pre translate="no"><span class="attribute">-type</span> trace_info_return() ::
           undefined |
           {flags, [<a href="#t:trace_info_flag/0">trace_info_flag</a>()]} |
-          {tracer, <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:port/0">port</a>() | []} |
-          {tracer, <a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} |
+          {tracer, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:port/0">port</a>() | []} |
+          {tracer, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} |
           <a href="#t:trace_info_item_result/0">trace_info_item_result</a>() |
           {all, [<a href="#t:trace_info_item_result/0">trace_info_item_result</a>()] | false | undefined} |
           {system, [<a href="#t:trace_info_system_item/0">trace_info_system_item</a>()]}.</pre>
@@ -756,7 +756,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L218" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L218" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -769,10 +769,10 @@ being destroyed when the last strong handle is garbage collected.</p>
 
           <pre translate="no"><span class="attribute">-type</span> trace_info_system_item() ::
           busy_port | busy_dist_port |
-          {long_gc, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {long_message_queue, {Disable :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), Enable :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()}} |
-          {long_schedule, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          {large_heap, <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()}.</pre>
+          {long_gc, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {long_message_queue, {Disable :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), Enable :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()}} |
+          {long_schedule, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          {large_heap, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()}.</pre>
 
       </div>
 
@@ -793,7 +793,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L196" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L196" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -804,7 +804,7 @@ being destroyed when the last strong handle is garbage collected.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> trace_match_spec() :: [{[<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()] | '_' | <a href="#t:match_variable/0">match_variable</a>(), [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()], [<a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()]}].</pre>
+          <pre translate="no"><span class="attribute">-type</span> trace_match_spec() :: [{[<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()] | '_' | <a href="#t:match_variable/0">match_variable</a>(), [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()], [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()]}].</pre>
 
       </div>
 
@@ -825,7 +825,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L199" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L199" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -857,7 +857,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L192" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L192" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -868,7 +868,7 @@ being destroyed when the last strong handle is garbage collected.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> trace_pattern_mfa() :: {<a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:arity/0">arity</a>() | '_'}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> trace_pattern_mfa() :: {<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:arity/0">arity</a>() | '_'}.</pre>
 
       </div>
 
@@ -899,7 +899,7 @@ being destroyed when the last strong handle is garbage collected.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L1264" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L1264" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -910,11 +910,11 @@ being destroyed when the last strong handle is garbage collected.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> delivered(Session :: <a href="#t:session/0">session</a>(), Tracee :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>() | all) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:reference/0">reference</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> delivered(Session :: <a href="#t:session/0">session</a>(), Tracee :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>() | all) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:reference/0">reference</a>().</pre>
 
       </div>
 
-<p>Equivalent to <a href="../../../../erts-16.2/doc/html/erlang.html#trace_delivered/1"><code class="inline">erlang:trace_delivered(Tracee)</code></a>
+<p>Equivalent to <a href="../../../../erts-16.2.1/doc/html/erlang.html#trace_delivered/1"><code class="inline">erlang:trace_delivered(Tracee)</code></a>
 except that it is run within the given <a href="#t:session/0"><code class="inline">session/0</code></a>.</p>
   </section>
 </section>
@@ -930,7 +930,7 @@ except that it is run within the given <a href="#t:session/0"><code class="inlin
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L948" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L948" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -941,11 +941,11 @@ except that it is run within the given <a href="#t:session/0"><code class="inlin
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> function(Session, MFA, MatchSpec, FlagList) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()
+          <pre translate="no"><span class="attribute">-spec</span> function(Session, MFA, MatchSpec, FlagList) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()
                   when
                       Session :: <a href="#t:session/0">session</a>(),
                       MFA :: <a href="#t:trace_pattern_mfa/0">trace_pattern_mfa</a>() | on_load,
-                      MatchSpec :: <a href="#t:trace_match_spec/0">trace_match_spec</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>() | restart | pause,
+                      MatchSpec :: <a href="#t:trace_match_spec/0">trace_match_spec</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>() | restart | pause,
                       FlagList :: [<a href="#t:trace_pattern_flag/0">trace_pattern_flag</a>()].</pre>
 
       </div>
@@ -966,7 +966,7 @@ are used on all functions in all modules that are newly loaded.</p><p>Argument <
 specification is removed.</p></li><li><p><strong><code class="inline">false</code></strong> - Disable tracing for the matching functions. Any match
 specification is removed.</p></li><li><p><strong><code class="inline">MatchExpression</code></strong> - A match specification. An empty list is equivalent to
 <code class="inline">true</code>. For a description of match specifications, see section
-<a href="../../../../erts-16.2/doc/html/match_spec.html">Match Specifications in Erlang</a> in the User's Guide
+<a href="../../../../erts-16.2.1/doc/html/match_spec.html">Match Specifications in Erlang</a> in the User's Guide
 for the ERTS application.</p></li><li><p><strong><code class="inline">restart</code></strong> - For the <code class="inline">FlagList</code> options <code class="inline">call_count</code>, <code class="inline">call_time</code> and
 <code class="inline">call_memory</code>: restarts the existing counters. The behavior is undefined for
 other <code class="inline">FlagList</code> options.</p></li><li><p><strong><code class="inline">pause</code></strong> - For the <code class="inline">FlagList</code> options <code class="inline">call_count</code>, <code class="inline">call_time</code> and
@@ -1012,7 +1012,7 @@ be used to retrieve the existing match specification.</p><p>Returns the number o
 none matched or if <code class="inline">on_load</code> was specified.</p><p>Fails by raising an error exception with an error reason of:</p><ul><li><p><strong><code class="inline">badarg</code></strong> - If an argument is invalid.</p></li><li><p><strong><code class="inline">system_limit</code></strong> - If a match specification passed as argument has excessive
 nesting which causes scheduler stack exhaustion for the scheduler that the
 calling process is executing on.
-<a href="../../../../erts-16.2/doc/html/erl_cmd.html#sched_thread_stack_size">Scheduler stack size</a> can be configured
+<a href="../../../../erts-16.2.1/doc/html/erl_cmd.html#sched_thread_stack_size">Scheduler stack size</a> can be configured
 when starting the runtime system.</p></li></ul>
   </section>
 </section>
@@ -1028,7 +1028,7 @@ when starting the runtime system.</p></li></ul>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L1252" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L1252" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1043,10 +1043,10 @@ when starting the runtime system.</p></li></ul>
               when
                   Session :: <a href="#t:session/0">session</a>(),
                   PidPortFuncEvent ::
-                      <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>() |
-                      <a href="../../../../erts-16.2/doc/html/erlang.html#t:port/0">port</a>() |
+                      <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>() |
+                      <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:port/0">port</a>() |
                       new | new_processes | new_ports | MFA | on_load | send | 'receive' | system,
-                  MFA :: {<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:arity/0">arity</a>()},
+                  MFA :: {<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:arity/0">arity</a>()},
                   Item ::
                       flags | tracer | traced | match_spec | meta | meta_match_spec | call_count |
                       call_time | call_memory | all,
@@ -1114,7 +1114,7 @@ a non-existing function, <code class="inline">Value</code> is <code class="inlin
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L775" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L775" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1125,11 +1125,11 @@ a non-existing function, <code class="inline">Value</code> is <code class="inlin
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> port(Session, Ports, How, FlagList) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()
+          <pre translate="no"><span class="attribute">-spec</span> port(Session, Ports, How, FlagList) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()
               when
                   Session :: <a href="#t:session/0">session</a>(),
-                  Ports :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:port/0">port</a>() | all | existing | new,
-                  How :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
+                  Ports :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:port/0">port</a>() | all | existing | new,
+                  How :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>(),
                   FlagList :: [<a href="#t:trace_flag/0">trace_flag</a>()].</pre>
 
       </div>
@@ -1196,7 +1196,7 @@ existing ports. If <code class="inline">Ports</code> is <code class="inline">new
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L620" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L620" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1207,11 +1207,11 @@ existing ports. If <code class="inline">Ports</code> is <code class="inline">new
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> process(Session, Procs, How, FlagList) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:integer/0">integer</a>()
+          <pre translate="no"><span class="attribute">-spec</span> process(Session, Procs, How, FlagList) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:integer/0">integer</a>()
                  when
                      Session :: <a href="#t:session/0">session</a>(),
-                     Procs :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>() | all | existing | new,
-                     How :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
+                     Procs :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>() | all | existing | new,
+                     How :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>(),
                      FlagList :: [<a href="#t:trace_flag/0">trace_flag</a>()].</pre>
 
       </div>
@@ -1265,7 +1265,7 @@ within the context of a port without being scheduled out itself.</p><p>Message t
 <a href="#process_trace_messages_gc_max_heap_size"><code class="inline">gc_max_heap_size</code></a>, and
 <a href="#process_trace_messages_gc_minor_end"><code class="inline">gc_minor_end</code></a>.</p></li><li><p><strong><code class="inline" id="timestamp">timestamp</code></strong> - Includes a time stamp in all trace
 messages. The time stamp (Ts) has the same form as returned by
-<a href="../../../../erts-16.2/doc/html/erlang.html#now/0"><code class="inline">erlang:now/0</code></a>.</p></li><li><p><strong><code class="inline">cpu_timestamp</code></strong> - A global trace flag for the Erlang node that makes all
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#now/0"><code class="inline">erlang:now/0</code></a>.</p></li><li><p><strong><code class="inline">cpu_timestamp</code></strong> - A global trace flag for the Erlang node that makes all
 trace time stamps using flag <code class="inline">timestamp</code> to be in CPU time, not wall clock
 time. That is, <code class="inline">cpu_timestamp</code> is not be used if <code class="inline">monotonic_timestamp</code> or
 <code class="inline">strict_monotonic_timestamp</code> is enabled. Only allowed with <code class="inline">Procs==all</code>.
@@ -1273,15 +1273,15 @@ If the host machine OS does not support high-resolution CPU time measurements,
 <a href="#process/4"><code class="inline">process/4</code></a> exits with <code class="inline">badarg</code>. Notice that most OS do not
 synchronize this value across cores, so be prepared that time can seem to go
 backwards when using this option.</p></li><li><p><strong><code class="inline">monotonic_timestamp</code></strong> - Includes an
-<a href="../../../../erts-16.2/doc/html/time_correction.html#erlang-monotonic-time">Erlang monotonic time</a> time stamp
+<a href="../../../../erts-16.2.1/doc/html/time_correction.html#erlang-monotonic-time">Erlang monotonic time</a> time stamp
 in all trace messages. The time stamp (Ts) has the same format and value as
-produced by <a href="../../../../erts-16.2/doc/html/erlang.html#monotonic_time/1"><code class="inline">erlang:monotonic_time(nanosecond)</code></a>. This
+produced by <a href="../../../../erts-16.2.1/doc/html/erlang.html#monotonic_time/1"><code class="inline">erlang:monotonic_time(nanosecond)</code></a>. This
 flag overrides flag <code class="inline">cpu_timestamp</code>.</p></li><li><p><strong><code class="inline">strict_monotonic_timestamp</code></strong> - Includes an time stamp consisting of
-<a href="../../../../erts-16.2/doc/html/time_correction.html#erlang-monotonic-time">Erlang monotonic time</a> and a
+<a href="../../../../erts-16.2.1/doc/html/time_correction.html#erlang-monotonic-time">Erlang monotonic time</a> and a
 monotonically increasing integer in all trace messages. The time stamp (Ts)
 has the same format and value as produced by <code class="inline">{</code>
-<a href="../../../../erts-16.2/doc/html/erlang.html#monotonic_time/1"><code class="inline">erlang:monotonic_time(nanosecond)</code></a><code class="inline">,</code>
-<a href="../../../../erts-16.2/doc/html/erlang.html#unique_integer/1"><code class="inline">erlang:unique_integer([monotonic])</code></a><code class="inline">}</code>. This flag
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#monotonic_time/1"><code class="inline">erlang:monotonic_time(nanosecond)</code></a><code class="inline">,</code>
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#unique_integer/1"><code class="inline">erlang:unique_integer([monotonic])</code></a><code class="inline">}</code>. This flag
 overrides flag <code class="inline">cpu_timestamp</code>.</p><p>If multiple time stamp flags are passed, <code class="inline">timestamp</code> has precedence over
 <code class="inline">strict_monotonic_timestamp</code>, which in turn has precedence over
 <code class="inline">monotonic_timestamp</code>. All time stamp flags are remembered, so if two are
@@ -1354,7 +1354,7 @@ referenced from the process old heap.</p></li><li><p><strong><code class="inline
 virtual old heap in the process before doing a garbage collection.</p></li><li><p><strong><code class="inline">wordsize</code></strong> - For the <code class="inline">gc_minor_start</code> event it is the size of the need
 that triggered the GC. For the corresponding <code class="inline">gc_minor_end</code> event it is the
 size of reclaimed memory = start <code class="inline">heap_size</code> - end <code class="inline">heap_size</code>.</p></li></ul><p>All sizes are in words.</p></li><li><p><strong><code class="inline" id="process_trace_messages_gc_max_heap_size">{trace, Pid, gc_max_heap_size, Info}</code></strong> - Sent when the
-<a href="../../../../erts-16.2/doc/html/erlang.html#process_flag_max_heap_size"><code class="inline">max_heap_size</code></a> is reached during
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#process_flag_max_heap_size"><code class="inline">max_heap_size</code></a> is reached during
 garbage collection. <code class="inline">Info</code> contains the same kind of list as in message
 <code class="inline">gc_start</code>, but the sizes reflect the sizes that triggered <code class="inline">max_heap_size</code> to
 be reached.</p></li><li><p><strong><code class="inline" id="process_trace_messages_gc_minor_end">{trace, Pid, gc_minor_end, Info}</code></strong> - Sent when young garbage collection is finished. <code class="inline">Info</code> contains the same
@@ -1383,7 +1383,7 @@ processes running. If <code class="inline">Procs</code> is <code class="inline">
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L1134" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L1134" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1394,8 +1394,8 @@ processes running. If <code class="inline">Procs</code> is <code class="inline">
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> recv(Session, MatchSpec, FlagList) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()
-              when Session :: <a href="#t:session/0">session</a>(), MatchSpec :: <a href="#t:trace_match_spec/0">trace_match_spec</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>(), FlagList :: [].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> recv(Session, MatchSpec, FlagList) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()
+              when Session :: <a href="#t:session/0">session</a>(), MatchSpec :: <a href="#t:trace_match_spec/0">trace_match_spec</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>(), FlagList :: [].</pre>
 
       </div>
 
@@ -1410,20 +1410,20 @@ the list <code class="inline">[Node, Sender, Msg]</code>. <code class="inline">N
 <code class="inline">Sender</code> is the process or port identity of the sender, or the atom
 <code class="inline">undefined</code> if the sender is not known (which can be the case for remote
 senders). <code class="inline">Msg</code> is the message term. The pid of the receiving process can be
-accessed with the guard function <a href="../../../../erts-16.2/doc/html/erlang.html#self/0"><code class="inline">self/0</code></a>. An empty list is the same as
+accessed with the guard function <a href="../../../../erts-16.2.1/doc/html/erlang.html#self/0"><code class="inline">self/0</code></a>. An empty list is the same as
 <code class="inline">true</code>. For more information, see section
-<a href="../../../../erts-16.2/doc/html/match_spec.html">Match Specifications in Erlang</a> in the User's Guide
+<a href="../../../../erts-16.2.1/doc/html/match_spec.html">Match Specifications in Erlang</a> in the User's Guide
 for the ERTS application.</p></li><li><p><strong><code class="inline">true</code></strong> - Enable tracing for all received messages (to <code class="inline">'receive'</code> traced
 processes). Any match specification is removed. <em>This is the default</em>.</p></li><li><p><strong><code class="inline">false</code></strong> - Disable tracing for all received messages. Any match
-specification is removed.</p></li></ul><p>Argument <code class="inline">FlagList</code> must be <code class="inline">[]</code> for receive tracing.</p><p>The return value is always <code class="inline">1</code>.</p><p><em>Examples:</em></p><p>Only trace messages from a specific process <code class="inline">Pid</code>:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="1386049658-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1386049658-2">[</span><span class="p" data-group-id="1386049658-3">{</span><span class="p" data-group-id="1386049658-4">[</span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="n">Pid</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="1386049658-4">]</span><span class="p">,</span><span class="p" data-group-id="1386049658-5">[</span><span class="p" data-group-id="1386049658-5">]</span><span class="p">,</span><span class="p" data-group-id="1386049658-6">[</span><span class="p" data-group-id="1386049658-6">]</span><span class="p" data-group-id="1386049658-3">}</span><span class="p" data-group-id="1386049658-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1386049658-7">[</span><span class="p" data-group-id="1386049658-7">]</span><span class="p" data-group-id="1386049658-1">)</span><span class="p">.</span><span class="w">
-</span><span class="mi">1</span></code></pre><p>Only trace messages matching <code class="inline">{reply, _}</code>:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="0884410168-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0884410168-2">[</span><span class="p" data-group-id="0884410168-3">{</span><span class="p" data-group-id="0884410168-4">[</span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0884410168-5">{</span><span class="ss">reply</span><span class="p">,</span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="0884410168-5">}</span><span class="p" data-group-id="0884410168-4">]</span><span class="p">,</span><span class="p" data-group-id="0884410168-6">[</span><span class="p" data-group-id="0884410168-6">]</span><span class="p">,</span><span class="p" data-group-id="0884410168-7">[</span><span class="p" data-group-id="0884410168-7">]</span><span class="p" data-group-id="0884410168-3">}</span><span class="p" data-group-id="0884410168-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0884410168-8">[</span><span class="p" data-group-id="0884410168-8">]</span><span class="p" data-group-id="0884410168-1">)</span><span class="p">.</span><span class="w">
-</span><span class="mi">1</span></code></pre><p>Only trace messages from other nodes:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="1787465472-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1787465472-2">[</span><span class="p" data-group-id="1787465472-3">{</span><span class="p" data-group-id="1787465472-4">[</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="1787465472-4">]</span><span class="p">,</span><span class="p" data-group-id="1787465472-5">[</span><span class="p" data-group-id="1787465472-6">{</span><span class="ss">&#39;=/=&#39;</span><span class="p">,</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="p" data-group-id="1787465472-7">{</span><span class="nb">node</span><span class="p" data-group-id="1787465472-7">}</span><span class="p" data-group-id="1787465472-6">}</span><span class="p" data-group-id="1787465472-5">]</span><span class="p">,</span><span class="p" data-group-id="1787465472-8">[</span><span class="p" data-group-id="1787465472-8">]</span><span class="p" data-group-id="1787465472-3">}</span><span class="p" data-group-id="1787465472-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1787465472-9">[</span><span class="p" data-group-id="1787465472-9">]</span><span class="p" data-group-id="1787465472-1">)</span><span class="p">.</span><span class="w">
+specification is removed.</p></li></ul><p>Argument <code class="inline">FlagList</code> must be <code class="inline">[]</code> for receive tracing.</p><p>The return value is always <code class="inline">1</code>.</p><p><em>Examples:</em></p><p>Only trace messages from a specific process <code class="inline">Pid</code>:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="6609765807-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6609765807-2">[</span><span class="p" data-group-id="6609765807-3">{</span><span class="p" data-group-id="6609765807-4">[</span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="n">Pid</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="6609765807-4">]</span><span class="p">,</span><span class="p" data-group-id="6609765807-5">[</span><span class="p" data-group-id="6609765807-5">]</span><span class="p">,</span><span class="p" data-group-id="6609765807-6">[</span><span class="p" data-group-id="6609765807-6">]</span><span class="p" data-group-id="6609765807-3">}</span><span class="p" data-group-id="6609765807-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6609765807-7">[</span><span class="p" data-group-id="6609765807-7">]</span><span class="p" data-group-id="6609765807-1">)</span><span class="p">.</span><span class="w">
+</span><span class="mi">1</span></code></pre><p>Only trace messages matching <code class="inline">{reply, _}</code>:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="7241246965-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7241246965-2">[</span><span class="p" data-group-id="7241246965-3">{</span><span class="p" data-group-id="7241246965-4">[</span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7241246965-5">{</span><span class="ss">reply</span><span class="p">,</span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="7241246965-5">}</span><span class="p" data-group-id="7241246965-4">]</span><span class="p">,</span><span class="p" data-group-id="7241246965-6">[</span><span class="p" data-group-id="7241246965-6">]</span><span class="p">,</span><span class="p" data-group-id="7241246965-7">[</span><span class="p" data-group-id="7241246965-7">]</span><span class="p" data-group-id="7241246965-3">}</span><span class="p" data-group-id="7241246965-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7241246965-8">[</span><span class="p" data-group-id="7241246965-8">]</span><span class="p" data-group-id="7241246965-1">)</span><span class="p">.</span><span class="w">
+</span><span class="mi">1</span></code></pre><p>Only trace messages from other nodes:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">recv</span><span class="p" data-group-id="6402462660-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6402462660-2">[</span><span class="p" data-group-id="6402462660-3">{</span><span class="p" data-group-id="6402462660-4">[</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="6402462660-4">]</span><span class="p">,</span><span class="p" data-group-id="6402462660-5">[</span><span class="p" data-group-id="6402462660-6">{</span><span class="ss">&#39;=/=&#39;</span><span class="p">,</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="p" data-group-id="6402462660-7">{</span><span class="nb">node</span><span class="p" data-group-id="6402462660-7">}</span><span class="p" data-group-id="6402462660-6">}</span><span class="p" data-group-id="6402462660-5">]</span><span class="p">,</span><span class="p" data-group-id="6402462660-8">[</span><span class="p" data-group-id="6402462660-8">]</span><span class="p" data-group-id="6402462660-3">}</span><span class="p" data-group-id="6402462660-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6402462660-9">[</span><span class="p" data-group-id="6402462660-9">]</span><span class="p" data-group-id="6402462660-1">)</span><span class="p">.</span><span class="w">
 </span><span class="mi">1</span></code></pre><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>A match specification for <code class="inline">'receive'</code> trace can use all guard and body
 functions except <code class="inline">caller</code>, <code class="inline">is_seq_trace</code>, <code class="inline">get_seq_token</code>, <code class="inline">set_seq_token</code>,
 <code class="inline">enable_trace</code>, <code class="inline">disable_trace</code>, <code class="inline">trace</code>, <code class="inline">silent</code>, and <code class="inline">process_dump</code>.</p></section><p>Fails by raising an error exception with an error reason of:</p><ul><li><p><strong><code class="inline">badarg</code></strong> - If an argument is invalid.</p></li><li><p><strong><code class="inline">system_limit</code></strong> - If a match specification passed as argument has excessive
 nesting which causes scheduler stack exhaustion for the scheduler that the
 calling process is executing on.
-<a href="../../../../erts-16.2/doc/html/erl_cmd.html#sched_thread_stack_size">Scheduler stack size</a> can be configured
+<a href="../../../../erts-16.2.1/doc/html/erl_cmd.html#sched_thread_stack_size">Scheduler stack size</a> can be configured
 when starting the runtime system.</p></li></ul>
   </section>
 </section>
@@ -1439,7 +1439,7 @@ when starting the runtime system.</p></li></ul>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L1043" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L1043" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1450,8 +1450,8 @@ when starting the runtime system.</p></li></ul>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> send(Session, MatchSpec, FlagList) -> <a href="../../../../erts-16.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()
-              when Session :: <a href="#t:session/0">session</a>(), MatchSpec :: <a href="#t:trace_match_spec/0">trace_match_spec</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:boolean/0">boolean</a>(), FlagList :: [].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> send(Session, MatchSpec, FlagList) -> <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()
+              when Session :: <a href="#t:session/0">session</a>(), MatchSpec :: <a href="#t:trace_match_spec/0">trace_match_spec</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:boolean/0">boolean</a>(), FlagList :: [].</pre>
 
       </div>
 
@@ -1463,20 +1463,20 @@ enabled will be traced. Use this function to limit traced <code class="inline">s
 events based on the message content, the sender, and/or the receiver.</p><p>Argument <code class="inline">MatchSpec</code> can take the following forms:</p><ul><li><p><strong><code class="inline">MatchExpression</code></strong> - A match specification. The matching is done on
 the list <code class="inline">[Receiver, Msg]</code>. <code class="inline">Receiver</code> is the process or port identity of the
 receiver and <code class="inline">Msg</code> is the message term. The pid of the sending process can be
-accessed with the guard function <a href="../../../../erts-16.2/doc/html/erlang.html#self/0"><code class="inline">self/0</code></a>. An empty list is the same as
+accessed with the guard function <a href="../../../../erts-16.2.1/doc/html/erlang.html#self/0"><code class="inline">self/0</code></a>. An empty list is the same as
 <code class="inline">true</code>. For more information, see section
-<a href="../../../../erts-16.2/doc/html/match_spec.html">Match Specifications in Erlang</a> in the User's Guide
+<a href="../../../../erts-16.2.1/doc/html/match_spec.html">Match Specifications in Erlang</a> in the User's Guide
 for the ERTS application.</p></li><li><p><strong><code class="inline">true</code></strong> - Enable tracing for all sent messages (from <code class="inline">send</code> traced
 processes). Any match specification is removed.</p></li><li><p><strong><code class="inline">false</code></strong> - Disable tracing for all sent messages. Any match specification
-is removed.</p></li></ul><p>Argument <code class="inline">FlagList</code> must be <code class="inline">[]</code>.</p><p>The return value is always <code class="inline">1</code>.</p><p><em>Examples:</em></p><p>Only trace messages to a specific process <code class="inline">Pid</code>:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="9910038809-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9910038809-2">[</span><span class="p" data-group-id="9910038809-3">{</span><span class="p" data-group-id="9910038809-4">[</span><span class="n">Pid</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="9910038809-4">]</span><span class="p">,</span><span class="p" data-group-id="9910038809-5">[</span><span class="p" data-group-id="9910038809-5">]</span><span class="p">,</span><span class="p" data-group-id="9910038809-6">[</span><span class="p" data-group-id="9910038809-6">]</span><span class="p" data-group-id="9910038809-3">}</span><span class="p" data-group-id="9910038809-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9910038809-7">[</span><span class="p" data-group-id="9910038809-7">]</span><span class="p" data-group-id="9910038809-1">)</span><span class="p">.</span><span class="w">
-</span><span class="mi">1</span></code></pre><p>Only trace messages matching <code class="inline">{reply, _}</code>:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="5951660505-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5951660505-2">[</span><span class="p" data-group-id="5951660505-3">{</span><span class="p" data-group-id="5951660505-4">[</span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5951660505-5">{</span><span class="ss">reply</span><span class="p">,</span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="5951660505-5">}</span><span class="p" data-group-id="5951660505-4">]</span><span class="p">,</span><span class="p" data-group-id="5951660505-6">[</span><span class="p" data-group-id="5951660505-6">]</span><span class="p">,</span><span class="p" data-group-id="5951660505-7">[</span><span class="p" data-group-id="5951660505-7">]</span><span class="p" data-group-id="5951660505-3">}</span><span class="p" data-group-id="5951660505-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5951660505-8">[</span><span class="p" data-group-id="5951660505-8">]</span><span class="p" data-group-id="5951660505-1">)</span><span class="p">.</span><span class="w">
-</span><span class="mi">1</span></code></pre><p>Only trace messages sent to the sender itself:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="4307832882-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4307832882-2">[</span><span class="p" data-group-id="4307832882-3">{</span><span class="p" data-group-id="4307832882-4">[</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="4307832882-4">]</span><span class="p">,</span><span class="p" data-group-id="4307832882-5">[</span><span class="p" data-group-id="4307832882-6">{</span><span class="ss">&#39;=:=&#39;</span><span class="p">,</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="p" data-group-id="4307832882-7">{</span><span class="ss">self</span><span class="p" data-group-id="4307832882-7">}</span><span class="p" data-group-id="4307832882-6">}</span><span class="p" data-group-id="4307832882-5">]</span><span class="p">,</span><span class="p" data-group-id="4307832882-8">[</span><span class="p" data-group-id="4307832882-8">]</span><span class="p" data-group-id="4307832882-3">}</span><span class="p" data-group-id="4307832882-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4307832882-9">[</span><span class="p" data-group-id="4307832882-9">]</span><span class="p" data-group-id="4307832882-1">)</span><span class="p">.</span><span class="w">
-</span><span class="mi">1</span></code></pre><p>Only trace messages sent to other nodes:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="1461207604-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1461207604-2">[</span><span class="p" data-group-id="1461207604-3">{</span><span class="p" data-group-id="1461207604-4">[</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="1461207604-4">]</span><span class="p">,</span><span class="p" data-group-id="1461207604-5">[</span><span class="p" data-group-id="1461207604-6">{</span><span class="ss">&#39;=/=&#39;</span><span class="p">,</span><span class="p" data-group-id="1461207604-7">{</span><span class="nb">node</span><span class="p">,</span><span class="ss">&#39;$1&#39;</span><span class="p" data-group-id="1461207604-7">}</span><span class="p">,</span><span class="p" data-group-id="1461207604-8">{</span><span class="nb">node</span><span class="p" data-group-id="1461207604-8">}</span><span class="p" data-group-id="1461207604-6">}</span><span class="p" data-group-id="1461207604-5">]</span><span class="p">,</span><span class="p" data-group-id="1461207604-9">[</span><span class="p" data-group-id="1461207604-9">]</span><span class="p" data-group-id="1461207604-3">}</span><span class="p" data-group-id="1461207604-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1461207604-10">[</span><span class="p" data-group-id="1461207604-10">]</span><span class="p" data-group-id="1461207604-1">)</span><span class="p">.</span><span class="w">
+is removed.</p></li></ul><p>Argument <code class="inline">FlagList</code> must be <code class="inline">[]</code>.</p><p>The return value is always <code class="inline">1</code>.</p><p><em>Examples:</em></p><p>Only trace messages to a specific process <code class="inline">Pid</code>:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="7817261358-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7817261358-2">[</span><span class="p" data-group-id="7817261358-3">{</span><span class="p" data-group-id="7817261358-4">[</span><span class="n">Pid</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="7817261358-4">]</span><span class="p">,</span><span class="p" data-group-id="7817261358-5">[</span><span class="p" data-group-id="7817261358-5">]</span><span class="p">,</span><span class="p" data-group-id="7817261358-6">[</span><span class="p" data-group-id="7817261358-6">]</span><span class="p" data-group-id="7817261358-3">}</span><span class="p" data-group-id="7817261358-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7817261358-7">[</span><span class="p" data-group-id="7817261358-7">]</span><span class="p" data-group-id="7817261358-1">)</span><span class="p">.</span><span class="w">
+</span><span class="mi">1</span></code></pre><p>Only trace messages matching <code class="inline">{reply, _}</code>:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="7000800139-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7000800139-2">[</span><span class="p" data-group-id="7000800139-3">{</span><span class="p" data-group-id="7000800139-4">[</span><span class="ss">&#39;_&#39;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7000800139-5">{</span><span class="ss">reply</span><span class="p">,</span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="7000800139-5">}</span><span class="p" data-group-id="7000800139-4">]</span><span class="p">,</span><span class="p" data-group-id="7000800139-6">[</span><span class="p" data-group-id="7000800139-6">]</span><span class="p">,</span><span class="p" data-group-id="7000800139-7">[</span><span class="p" data-group-id="7000800139-7">]</span><span class="p" data-group-id="7000800139-3">}</span><span class="p" data-group-id="7000800139-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7000800139-8">[</span><span class="p" data-group-id="7000800139-8">]</span><span class="p" data-group-id="7000800139-1">)</span><span class="p">.</span><span class="w">
+</span><span class="mi">1</span></code></pre><p>Only trace messages sent to the sender itself:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="3593250538-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3593250538-2">[</span><span class="p" data-group-id="3593250538-3">{</span><span class="p" data-group-id="3593250538-4">[</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="3593250538-4">]</span><span class="p">,</span><span class="p" data-group-id="3593250538-5">[</span><span class="p" data-group-id="3593250538-6">{</span><span class="ss">&#39;=:=&#39;</span><span class="p">,</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="p" data-group-id="3593250538-7">{</span><span class="ss">self</span><span class="p" data-group-id="3593250538-7">}</span><span class="p" data-group-id="3593250538-6">}</span><span class="p" data-group-id="3593250538-5">]</span><span class="p">,</span><span class="p" data-group-id="3593250538-8">[</span><span class="p" data-group-id="3593250538-8">]</span><span class="p" data-group-id="3593250538-3">}</span><span class="p" data-group-id="3593250538-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3593250538-9">[</span><span class="p" data-group-id="3593250538-9">]</span><span class="p" data-group-id="3593250538-1">)</span><span class="p">.</span><span class="w">
+</span><span class="mi">1</span></code></pre><p>Only trace messages sent to other nodes:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="nc">trace</span><span class="p">:</span><span class="nf">send</span><span class="p" data-group-id="5731387929-1">(</span><span class="n">Session</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5731387929-2">[</span><span class="p" data-group-id="5731387929-3">{</span><span class="p" data-group-id="5731387929-4">[</span><span class="ss">&#39;$1&#39;</span><span class="p">,</span><span class="w"> </span><span class="ss">&#39;_&#39;</span><span class="p" data-group-id="5731387929-4">]</span><span class="p">,</span><span class="p" data-group-id="5731387929-5">[</span><span class="p" data-group-id="5731387929-6">{</span><span class="ss">&#39;=/=&#39;</span><span class="p">,</span><span class="p" data-group-id="5731387929-7">{</span><span class="nb">node</span><span class="p">,</span><span class="ss">&#39;$1&#39;</span><span class="p" data-group-id="5731387929-7">}</span><span class="p">,</span><span class="p" data-group-id="5731387929-8">{</span><span class="nb">node</span><span class="p" data-group-id="5731387929-8">}</span><span class="p" data-group-id="5731387929-6">}</span><span class="p" data-group-id="5731387929-5">]</span><span class="p">,</span><span class="p" data-group-id="5731387929-9">[</span><span class="p" data-group-id="5731387929-9">]</span><span class="p" data-group-id="5731387929-3">}</span><span class="p" data-group-id="5731387929-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5731387929-10">[</span><span class="p" data-group-id="5731387929-10">]</span><span class="p" data-group-id="5731387929-1">)</span><span class="p">.</span><span class="w">
 </span><span class="mi">1</span></code></pre><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>A match specification for <code class="inline">send</code> trace can use all guard and body functions
 except <code class="inline">caller</code>.</p></section><p>Fails by raising an error exception with an error reason of:</p><ul><li><p><strong><code class="inline">badarg</code></strong> - If an argument is invalid.</p></li><li><p><strong><code class="inline">system_limit</code></strong> - If a match specification passed as argument has excessive
 nesting which causes scheduler stack exhaustion for the scheduler that the
 calling process is executing on.
-<a href="../../../../erts-16.2/doc/html/erl_cmd.html#sched_thread_stack_size">Scheduler stack size</a> can be configured
+<a href="../../../../erts-16.2.1/doc/html/erl_cmd.html#sched_thread_stack_size">Scheduler stack size</a> can be configured
 when starting the runtime system.</p></li></ul>
   </section>
 </section>
@@ -1492,7 +1492,7 @@ when starting the runtime system.</p></li></ul>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L1430" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L1430" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1504,7 +1504,7 @@ when starting the runtime system.</p></li></ul>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> session_create(Name, Tracer, Opts) -> <a href="#t:session/0">session</a>()
-                        when Name :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), Tracer :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:port/0">port</a>() | {<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()}, Opts :: [].</pre>
+                        when Name :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), Tracer :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:port/0">port</a>() | {<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()}, Opts :: [].</pre>
 
       </div>
 
@@ -1514,7 +1514,7 @@ can be an identifier of a local process or port to receive all trace
 messages.</p><p><code class="inline">Tracer</code> can also be a tuple <code class="inline">{TracerModule, TracerState}</code> for a tracer module
 to be called instead of sending a trace message. The tracer module can then
 ignore or change the trace message. For more details on how to write a tracer
-module, see module <a href="../../../../erts-16.2/doc/html/erl_tracer.html"><code class="inline">erl_tracer</code></a>.</p><p>Argument <code class="inline">Opts</code> must be <code class="inline">[]</code>.</p><p>Returns an opaque handle to the trace session. The handle will keep the session
+module, see module <a href="../../../../erts-16.2.1/doc/html/erl_tracer.html"><code class="inline">erl_tracer</code></a>.</p><p>Argument <code class="inline">Opts</code> must be <code class="inline">[]</code>.</p><p>Returns an opaque handle to the trace session. The handle will keep the session
 alive. If the handle is dropped and garbage collected, the session will be
 destroyed and cleaned up as if <a href="#session_destroy/1"><code class="inline">session_destroy/1</code></a> was called.</p>
   </section>
@@ -1531,7 +1531,7 @@ destroyed and cleaned up as if <a href="#session_destroy/1"><code class="inline"
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L1451" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L1451" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1564,7 +1564,7 @@ collector.</p>
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L1475" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L1475" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1579,10 +1579,10 @@ collector.</p>
                       when
                           PidPortFuncEvent ::
                               all |
-                              <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0">pid</a>() |
-                              <a href="../../../../erts-16.2/doc/html/erlang.html#t:port/0">port</a>() |
+                              <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0">pid</a>() |
+                              <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:port/0">port</a>() |
                               new | new_processes | new_ports | MFA | on_load | send | 'receive',
-                          MFA :: {<a href="../../../../erts-16.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:arity/0">arity</a>()},
+                          MFA :: {<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:arity/0">arity</a>()},
                           Res :: undefined | [<a href="#t:session_weak_ref/0">session_weak_ref</a>()].</pre>
 
       </div>
@@ -1603,7 +1603,7 @@ process/port/function does not exists.</p>
         <span class="note">(since OTP 28.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/kernel/src/trace.erl#L1398" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/kernel/src/trace.erl#L1398" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1653,10 +1653,10 @@ length in order not to be flooded with <code class="inline">long_message_queue</
 uninterrupted for at least <code class="inline">Time</code> wall clock milliseconds, a message
 <code class="inline">{monitor, PidOrPort, long_schedule, Info}</code> is sent.
 <code class="inline">PidOrPort</code> is the process or port that was running. <code class="inline">Info</code> is a list of
-two-element tuples describing the event.</p><p>If a <a href="../../../../erts-16.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a>, the tuples <code class="inline">{timeout, Millis}</code>, <code class="inline">{in, Location}</code>, and
+two-element tuples describing the event.</p><p>If a <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a>, the tuples <code class="inline">{timeout, Millis}</code>, <code class="inline">{in, Location}</code>, and
 <code class="inline">{out, Location}</code> are present, where <code class="inline">Location</code> is either an MFA
 (<code class="inline">{Module, Function, Arity}</code>) describing the function where the process was
-scheduled in/out, or the atom <code class="inline">undefined</code>.</p><p>If a <a href="../../../../erts-16.2/doc/html/erlang.html#t:port/0"><code class="inline">port/0</code></a>, the tuples <code class="inline">{timeout, Millis}</code> and <code class="inline">{port_op,Op}</code> are
+scheduled in/out, or the atom <code class="inline">undefined</code>.</p><p>If a <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:port/0"><code class="inline">port/0</code></a>, the tuples <code class="inline">{timeout, Millis}</code> and <code class="inline">{port_op,Op}</code> are
 present. <code class="inline">Op</code> is one of <code class="inline">proc_sig</code>, <code class="inline">timeout</code>, <code class="inline">input</code>, <code class="inline">output</code>, <code class="inline">event</code>, or
 <code class="inline">dist_cmd</code>, depending on which driver callback was executing.</p><p><code class="inline">proc_sig</code> is an internal operation and is never to appear, while the others
 represent the corresponding driver callbacks <code class="inline">timeout</code>, <code class="inline">ready_input</code>,
@@ -1677,7 +1677,7 @@ as for <code class="inline">long_gc</code> described above, except that the tupl
 is not present.</p><p>The monitor message is sent if the sum of the sizes of all memory blocks
 allocated for all heap generations after a garbage collection is equal to or
 higher than <code class="inline">Size</code>.</p><p>When a process is killed by
-<a href="../../../../erts-16.2/doc/html/erlang.html#process_flag_max_heap_size"><code class="inline">max_heap_size</code></a>, it is killed before
+<a href="../../../../erts-16.2.1/doc/html/erlang.html#process_flag_max_heap_size"><code class="inline">max_heap_size</code></a>, it is killed before
 the garbage collection is complete and thus no large heap message is sent.</p></li><li><p><strong><code class="inline">busy_port, true</code></strong> - If a process in the system gets suspended because it sends
 to a busy port, a message <code class="inline">{monitor, SusPid, busy_port, Port}</code> is
 sent. <code class="inline">SusPid</code> is the pid that got suspended when sending to <code class="inline">Port</code>.</p></li><li><p><strong><code class="inline">busy_dist_port, true</code><a href="" id="busy_dist_port"></a> </strong>
@@ -1720,7 +1720,7 @@ tight.</p></section><p>Failures:</p><ul><li><strong><code class="inline">badarg<
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

@@ -84,7 +84,7 @@ common_test
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L64" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L64" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -102,7 +102,7 @@ establishes a new session on the same connection, and results in a hello message
 to the server.</p><p>Alternately, <a href="#open/1"><code class="inline">open/1,2</code></a> can be used to establish a single session on
 a dedicated connection. (Or, equivalently, <a href="#only_open/1"><code class="inline">only_open/1,2</code></a>
 followed by <a href="#hello/1"><code class="inline">hello/1-3</code></a>.)</p><p>Connect/session options can be specified in a configuration file with entries
-like the following.</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="0668824682-1">{</span><span class="nf">server_id</span><span class="p" data-group-id="0668824682-2">(</span><span class="p" data-group-id="0668824682-2">)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0668824682-3">[</span><span class="nf">option</span><span class="p" data-group-id="0668824682-4">(</span><span class="p" data-group-id="0668824682-4">)</span><span class="p" data-group-id="0668824682-3">]</span><span class="p" data-group-id="0668824682-1">}</span><span class="p">.</span></code></pre><p>The <a href="#t:server_id/0"><code class="inline">server_id/0</code></a> or an associated <a href="ct.html#t:target_name/0"><code class="inline">ct:target_name/0</code></a> can then be passed to
+like the following.</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="9283609315-1">{</span><span class="nf">server_id</span><span class="p" data-group-id="9283609315-2">(</span><span class="p" data-group-id="9283609315-2">)</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9283609315-3">[</span><span class="nf">option</span><span class="p" data-group-id="9283609315-4">(</span><span class="p" data-group-id="9283609315-4">)</span><span class="p" data-group-id="9283609315-3">]</span><span class="p" data-group-id="9283609315-1">}</span><span class="p">.</span></code></pre><p>The <a href="#t:server_id/0"><code class="inline">server_id/0</code></a> or an associated <a href="ct.html#t:target_name/0"><code class="inline">ct:target_name/0</code></a> can then be passed to
 the aforementioned functions to use the referenced configuration.</p><p><a href="" id="Signaling"></a></p><p><em>Signaling</em></p><p>Protocol operations in the NETCONF protocol are realized as remote procedure
 calls (RPCs) from client to server and a corresponding reply from server to
 client. RPCs are sent using like-named functions (eg.
@@ -115,8 +115,8 @@ one without, corresponding to an infinite timeout. The latter is inappropriate
 in most cases since a non-response by the server or a missing message-id causes
 the call to hang indefinitely.</p><p><a href="" id="Logging"></a></p><p><em>Logging</em></p><p>The NETCONF server uses <code class="inline">error_logger</code> for logging of NETCONF traffic. A special
 purpose error handler is implemented in <code class="inline">ct_conn_log_h</code>. To use this error
-handler, add the <code class="inline">cth_conn_log</code> hook in the test suite, for example:</p><pre><code class="makeup erlang" translate="no"><span class="nf">suite</span><span class="p" data-group-id="5847108033-1">(</span><span class="p" data-group-id="5847108033-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="5847108033-2">[</span><span class="p" data-group-id="5847108033-3">{</span><span class="ss">ct_hooks</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5847108033-4">[</span><span class="p" data-group-id="5847108033-5">{</span><span class="ss">cth_conn_log</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5847108033-6">[</span><span class="p" data-group-id="5847108033-7">{</span><span class="nc">ct</span><span class="p">:</span><span class="nf">conn_log_mod</span><span class="p" data-group-id="5847108033-8">(</span><span class="p" data-group-id="5847108033-8">)</span><span class="p">,</span><span class="w"> </span><span class="nc">ct</span><span class="p">:</span><span class="nf">conn_log_options</span><span class="p" data-group-id="5847108033-9">(</span><span class="p" data-group-id="5847108033-9">)</span><span class="p" data-group-id="5847108033-7">}</span><span class="p" data-group-id="5847108033-6">]</span><span class="p" data-group-id="5847108033-5">}</span><span class="p" data-group-id="5847108033-4">]</span><span class="p" data-group-id="5847108033-3">}</span><span class="p" data-group-id="5847108033-2">]</span><span class="p">.</span></code></pre><p><code class="inline">conn_log_mod()</code> is the name of the <code class="inline">Common Test</code> module implementing the
+handler, add the <code class="inline">cth_conn_log</code> hook in the test suite, for example:</p><pre><code class="makeup erlang" translate="no"><span class="nf">suite</span><span class="p" data-group-id="1447813650-1">(</span><span class="p" data-group-id="1447813650-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="1447813650-2">[</span><span class="p" data-group-id="1447813650-3">{</span><span class="ss">ct_hooks</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1447813650-4">[</span><span class="p" data-group-id="1447813650-5">{</span><span class="ss">cth_conn_log</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1447813650-6">[</span><span class="p" data-group-id="1447813650-7">{</span><span class="nc">ct</span><span class="p">:</span><span class="nf">conn_log_mod</span><span class="p" data-group-id="1447813650-8">(</span><span class="p" data-group-id="1447813650-8">)</span><span class="p">,</span><span class="w"> </span><span class="nc">ct</span><span class="p">:</span><span class="nf">conn_log_options</span><span class="p" data-group-id="1447813650-9">(</span><span class="p" data-group-id="1447813650-9">)</span><span class="p" data-group-id="1447813650-7">}</span><span class="p" data-group-id="1447813650-6">]</span><span class="p" data-group-id="1447813650-5">}</span><span class="p" data-group-id="1447813650-4">]</span><span class="p" data-group-id="1447813650-3">}</span><span class="p" data-group-id="1447813650-2">]</span><span class="p">.</span></code></pre><p><code class="inline">conn_log_mod()</code> is the name of the <code class="inline">Common Test</code> module implementing the
 connection protocol, for example, <code class="inline">ct_netconfc</code>.</p><p>Hook option <code class="inline">log_type</code> specifies the type of logging:</p><ul><li><p><strong><code class="inline">raw</code></strong> - The sent and received NETCONF data is logged to a separate text
 file &quot;as is&quot; without any formatting. A link to the file is added to the test
 case HTML log.</p></li><li><p><strong><code class="inline">pretty</code></strong> - The sent and received NETCONF data is logged to a separate text
@@ -127,17 +127,17 @@ different connections can be logged in separate files. To do this, use hook
 option <code class="inline">hosts</code> and list the names of the servers/connections to be used in the
 suite. The connections must be named for this to work, that is, they must be
 opened with <a href="#open/2"><code class="inline">open/2</code></a>.</p><p>Option <code class="inline">hosts</code> has no effect if <code class="inline">log_type</code> is set to <code class="inline">html</code> or <code class="inline">silent</code>.</p><p>The hook options can also be specified in a configuration file with
-configuration variable <code class="inline">ct_conn_log</code>:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="0445287165-1">{</span><span class="ss">ct_conn_log</span><span class="p">,</span><span class="p" data-group-id="0445287165-2">[</span><span class="p" data-group-id="0445287165-3">{</span><span class="nc">ct</span><span class="p">:</span><span class="nf">conn_log_mod</span><span class="p" data-group-id="0445287165-4">(</span><span class="p" data-group-id="0445287165-4">)</span><span class="p">,</span><span class="w"> </span><span class="nc">ct</span><span class="p">:</span><span class="nf">conn_log_options</span><span class="p" data-group-id="0445287165-5">(</span><span class="p" data-group-id="0445287165-5">)</span><span class="p" data-group-id="0445287165-3">}</span><span class="p" data-group-id="0445287165-2">]</span><span class="p" data-group-id="0445287165-1">}</span><span class="p">.</span></code></pre><p>For example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="1925221518-1">{</span><span class="ss">ct_conn_log</span><span class="p">,</span><span class="p" data-group-id="1925221518-2">[</span><span class="p" data-group-id="1925221518-3">{</span><span class="ss">ct_netconfc</span><span class="p">,</span><span class="p" data-group-id="1925221518-4">[</span><span class="p" data-group-id="1925221518-5">{</span><span class="ss">log_type</span><span class="p">,</span><span class="ss">pretty</span><span class="p" data-group-id="1925221518-5">}</span><span class="p">,</span><span class="w">
-                            </span><span class="p" data-group-id="1925221518-6">{</span><span class="ss">hosts</span><span class="p">,</span><span class="p" data-group-id="1925221518-7">[</span><span class="nc">ct</span><span class="p">:</span><span class="nf">key_or_name</span><span class="p" data-group-id="1925221518-8">(</span><span class="p" data-group-id="1925221518-8">)</span><span class="p" data-group-id="1925221518-7">]</span><span class="p" data-group-id="1925221518-6">}</span><span class="p" data-group-id="1925221518-4">]</span><span class="p" data-group-id="1925221518-3">}</span><span class="p" data-group-id="1925221518-2">]</span><span class="p" data-group-id="1925221518-1">}</span></code></pre><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>Hook options specified in a configuration file overwrite the hard-coded hook
+configuration variable <code class="inline">ct_conn_log</code>:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="6749463885-1">{</span><span class="ss">ct_conn_log</span><span class="p">,</span><span class="p" data-group-id="6749463885-2">[</span><span class="p" data-group-id="6749463885-3">{</span><span class="nc">ct</span><span class="p">:</span><span class="nf">conn_log_mod</span><span class="p" data-group-id="6749463885-4">(</span><span class="p" data-group-id="6749463885-4">)</span><span class="p">,</span><span class="w"> </span><span class="nc">ct</span><span class="p">:</span><span class="nf">conn_log_options</span><span class="p" data-group-id="6749463885-5">(</span><span class="p" data-group-id="6749463885-5">)</span><span class="p" data-group-id="6749463885-3">}</span><span class="p" data-group-id="6749463885-2">]</span><span class="p" data-group-id="6749463885-1">}</span><span class="p">.</span></code></pre><p>For example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="7461175482-1">{</span><span class="ss">ct_conn_log</span><span class="p">,</span><span class="p" data-group-id="7461175482-2">[</span><span class="p" data-group-id="7461175482-3">{</span><span class="ss">ct_netconfc</span><span class="p">,</span><span class="p" data-group-id="7461175482-4">[</span><span class="p" data-group-id="7461175482-5">{</span><span class="ss">log_type</span><span class="p">,</span><span class="ss">pretty</span><span class="p" data-group-id="7461175482-5">}</span><span class="p">,</span><span class="w">
+                            </span><span class="p" data-group-id="7461175482-6">{</span><span class="ss">hosts</span><span class="p">,</span><span class="p" data-group-id="7461175482-7">[</span><span class="nc">ct</span><span class="p">:</span><span class="nf">key_or_name</span><span class="p" data-group-id="7461175482-8">(</span><span class="p" data-group-id="7461175482-8">)</span><span class="p" data-group-id="7461175482-7">]</span><span class="p" data-group-id="7461175482-6">}</span><span class="p" data-group-id="7461175482-4">]</span><span class="p" data-group-id="7461175482-3">}</span><span class="p" data-group-id="7461175482-2">]</span><span class="p" data-group-id="7461175482-1">}</span></code></pre><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>Hook options specified in a configuration file overwrite the hard-coded hook
 options in the test suite.</p></section><p><em>Logging Example 1:</em></p><p><a href="" id="Logging_example_1"></a></p><p>The following <code class="inline">ct_hooks</code> statement causes pretty printing of NETCONF traffic to
 separate logs for the connections named <code class="inline">nc_server1</code> and <code class="inline">nc_server2</code>. Any other
-connections are logged to default NETCONF log.</p><pre><code class="makeup erlang" translate="no"><span class="nf">suite</span><span class="p" data-group-id="4547390555-1">(</span><span class="p" data-group-id="4547390555-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-   </span><span class="p" data-group-id="4547390555-2">[</span><span class="p" data-group-id="4547390555-3">{</span><span class="ss">ct_hooks</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4547390555-4">[</span><span class="p" data-group-id="4547390555-5">{</span><span class="ss">cth_conn_log</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4547390555-6">[</span><span class="p" data-group-id="4547390555-7">{</span><span class="ss">ct_netconfc</span><span class="p">,</span><span class="p" data-group-id="4547390555-8">[</span><span class="p" data-group-id="4547390555-9">{</span><span class="ss">log_type</span><span class="p">,</span><span class="ss">pretty</span><span class="p" data-group-id="4547390555-9">}</span><span class="p">}</span><span class="p">,</span><span class="w">
-                                              </span><span class="p" data-group-id="4547390555-10">{</span><span class="ss">hosts</span><span class="p">,</span><span class="p" data-group-id="4547390555-11">[</span><span class="ss">nc_server1</span><span class="p">,</span><span class="ss">nc_server2</span><span class="p" data-group-id="4547390555-11">]</span><span class="p" data-group-id="4547390555-10">}</span><span class="p" data-group-id="4547390555-8">]</span><span class="p" data-group-id="4547390555-7">}</span><span class="w">
-                               </span><span class="p" data-group-id="4547390555-6">]</span><span class="p" data-group-id="4547390555-5">}</span><span class="p" data-group-id="4547390555-4">]</span><span class="p" data-group-id="4547390555-3">}</span><span class="p" data-group-id="4547390555-2">]</span><span class="p">.</span></code></pre><p>Connections must be opened as follows:</p><pre><code class="makeup erlang" translate="no"><span class="nf">open</span><span class="p" data-group-id="8990439746-1">(</span><span class="ss">nc_server1</span><span class="p">,</span><span class="p" data-group-id="8990439746-2">[</span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p" data-group-id="8990439746-2">]</span><span class="p" data-group-id="8990439746-1">)</span><span class="p">,</span><span class="w">
-</span><span class="nf">open</span><span class="p" data-group-id="8990439746-3">(</span><span class="ss">nc_server2</span><span class="p">,</span><span class="p" data-group-id="8990439746-4">[</span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p" data-group-id="8990439746-4">]</span><span class="p" data-group-id="8990439746-3">)</span><span class="p">.</span></code></pre><p><em>Logging Example 2:</em></p><p><a href="" id="Logging_example_2"></a></p><p>The following configuration file causes raw logging of all NETCONF traffic in to
-one single text file:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="7511607395-1">{</span><span class="ss">ct_conn_log</span><span class="p">,</span><span class="p" data-group-id="7511607395-2">[</span><span class="p" data-group-id="7511607395-3">{</span><span class="ss">ct_netconfc</span><span class="p">,</span><span class="p" data-group-id="7511607395-4">[</span><span class="p" data-group-id="7511607395-5">{</span><span class="ss">log_type</span><span class="p">,</span><span class="ss">raw</span><span class="p" data-group-id="7511607395-5">}</span><span class="p" data-group-id="7511607395-4">]</span><span class="p" data-group-id="7511607395-3">}</span><span class="p" data-group-id="7511607395-2">]</span><span class="p" data-group-id="7511607395-1">}</span><span class="p">.</span></code></pre><p>The <code class="inline">ct_hooks</code> statement must look as follows:</p><pre><code class="makeup erlang" translate="no"><span class="nf">suite</span><span class="p" data-group-id="2284831880-1">(</span><span class="p" data-group-id="2284831880-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="2284831880-2">[</span><span class="p" data-group-id="2284831880-3">{</span><span class="ss">ct_hooks</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2284831880-4">[</span><span class="p" data-group-id="2284831880-5">{</span><span class="ss">cth_conn_log</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2284831880-6">[</span><span class="p" data-group-id="2284831880-6">]</span><span class="p" data-group-id="2284831880-5">}</span><span class="p" data-group-id="2284831880-4">]</span><span class="p" data-group-id="2284831880-3">}</span><span class="p" data-group-id="2284831880-2">]</span><span class="p">.</span></code></pre><p>The same <code class="inline">ct_hooks</code> statement without the configuration file would cause HTML
+connections are logged to default NETCONF log.</p><pre><code class="makeup erlang" translate="no"><span class="nf">suite</span><span class="p" data-group-id="9873013263-1">(</span><span class="p" data-group-id="9873013263-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+   </span><span class="p" data-group-id="9873013263-2">[</span><span class="p" data-group-id="9873013263-3">{</span><span class="ss">ct_hooks</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9873013263-4">[</span><span class="p" data-group-id="9873013263-5">{</span><span class="ss">cth_conn_log</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9873013263-6">[</span><span class="p" data-group-id="9873013263-7">{</span><span class="ss">ct_netconfc</span><span class="p">,</span><span class="p" data-group-id="9873013263-8">[</span><span class="p" data-group-id="9873013263-9">{</span><span class="ss">log_type</span><span class="p">,</span><span class="ss">pretty</span><span class="p" data-group-id="9873013263-9">}</span><span class="p">}</span><span class="p">,</span><span class="w">
+                                              </span><span class="p" data-group-id="9873013263-10">{</span><span class="ss">hosts</span><span class="p">,</span><span class="p" data-group-id="9873013263-11">[</span><span class="ss">nc_server1</span><span class="p">,</span><span class="ss">nc_server2</span><span class="p" data-group-id="9873013263-11">]</span><span class="p" data-group-id="9873013263-10">}</span><span class="p" data-group-id="9873013263-8">]</span><span class="p" data-group-id="9873013263-7">}</span><span class="w">
+                               </span><span class="p" data-group-id="9873013263-6">]</span><span class="p" data-group-id="9873013263-5">}</span><span class="p" data-group-id="9873013263-4">]</span><span class="p" data-group-id="9873013263-3">}</span><span class="p" data-group-id="9873013263-2">]</span><span class="p">.</span></code></pre><p>Connections must be opened as follows:</p><pre><code class="makeup erlang" translate="no"><span class="nf">open</span><span class="p" data-group-id="4614952025-1">(</span><span class="ss">nc_server1</span><span class="p">,</span><span class="p" data-group-id="4614952025-2">[</span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p" data-group-id="4614952025-2">]</span><span class="p" data-group-id="4614952025-1">)</span><span class="p">,</span><span class="w">
+</span><span class="nf">open</span><span class="p" data-group-id="4614952025-3">(</span><span class="ss">nc_server2</span><span class="p">,</span><span class="p" data-group-id="4614952025-4">[</span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p" data-group-id="4614952025-4">]</span><span class="p" data-group-id="4614952025-3">)</span><span class="p">.</span></code></pre><p><em>Logging Example 2:</em></p><p><a href="" id="Logging_example_2"></a></p><p>The following configuration file causes raw logging of all NETCONF traffic in to
+one single text file:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="2004145127-1">{</span><span class="ss">ct_conn_log</span><span class="p">,</span><span class="p" data-group-id="2004145127-2">[</span><span class="p" data-group-id="2004145127-3">{</span><span class="ss">ct_netconfc</span><span class="p">,</span><span class="p" data-group-id="2004145127-4">[</span><span class="p" data-group-id="2004145127-5">{</span><span class="ss">log_type</span><span class="p">,</span><span class="ss">raw</span><span class="p" data-group-id="2004145127-5">}</span><span class="p" data-group-id="2004145127-4">]</span><span class="p" data-group-id="2004145127-3">}</span><span class="p" data-group-id="2004145127-2">]</span><span class="p" data-group-id="2004145127-1">}</span><span class="p">.</span></code></pre><p>The <code class="inline">ct_hooks</code> statement must look as follows:</p><pre><code class="makeup erlang" translate="no"><span class="nf">suite</span><span class="p" data-group-id="0503209328-1">(</span><span class="p" data-group-id="0503209328-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="0503209328-2">[</span><span class="p" data-group-id="0503209328-3">{</span><span class="ss">ct_hooks</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0503209328-4">[</span><span class="p" data-group-id="0503209328-5">{</span><span class="ss">cth_conn_log</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0503209328-6">[</span><span class="p" data-group-id="0503209328-6">]</span><span class="p" data-group-id="0503209328-5">}</span><span class="p" data-group-id="0503209328-4">]</span><span class="p" data-group-id="0503209328-3">}</span><span class="p" data-group-id="0503209328-2">]</span><span class="p">.</span></code></pre><p>The same <code class="inline">ct_hooks</code> statement without the configuration file would cause HTML
 logging of all NETCONF connections in to the test case HTML log.</p>
     </section>
 
@@ -847,7 +847,7 @@ hello messages with the server.</p></div>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L367" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L367" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -879,7 +879,7 @@ hello messages with the server.</p></div>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L441" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L441" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -890,7 +890,7 @@ hello messages with the server.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> error_reason() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> error_reason() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -909,7 +909,7 @@ hello messages with the server.</p></div>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L374" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L374" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -944,7 +944,7 @@ hello messages with the server.</p></div>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L419" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L419" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -976,7 +976,7 @@ hello messages with the server.</p></div>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L460" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L460" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1006,7 +1006,7 @@ hello messages with the server.</p></div>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L425" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L425" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1039,7 +1039,7 @@ hello messages with the server.</p></div>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L408" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L408" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1053,15 +1053,15 @@ hello messages with the server.</p></div>
           <pre translate="no"><span class="attribute">-type</span> option() ::
           {host | ssh, <a href="#t:host/0">host</a>()} |
           {port, <a href="../../../../lib/kernel-10.5/doc/html/inet.html#t:port_number/0">inet:port_number</a>()} |
-          {timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} |
-          {capability, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>() | [<a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()]} |
-          {receiver, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} |
-          <a href="../../../../lib/ssh-5.4/doc/html/ssh.html#t:client_option/0">ssh:client_option</a>().</pre>
+          {timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>()} |
+          {capability, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>() | [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()]} |
+          {receiver, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} |
+          <a href="../../../../lib/ssh-5.4.1/doc/html/ssh.html#t:client_option/0">ssh:client_option</a>().</pre>
 
       </div>
 
 <p>Options <code class="inline">host</code> and <code class="inline">port</code> specify the server endpoint to which to connect, and
-are passed directly to <a href="../../../../lib/ssh-5.4/doc/html/ssh.html#connect/3"><code class="inline">ssh:connect/4</code></a>, as are arbitrary ssh
+are passed directly to <a href="../../../../lib/ssh-5.4.1/doc/html/ssh.html#connect/3"><code class="inline">ssh:connect/4</code></a>, as are arbitrary ssh
 options. Common options are <code class="inline">user</code>, <code class="inline">password</code> and <code class="inline">user_dir</code>.</p><p>Option <code class="inline">timeout</code> specifies the number of milliseconds to allow for connection
 establishment and, if the function in question results in an outgoing hello
 message, reception of the server hello. The timeout applies to connection and
@@ -1096,7 +1096,7 @@ result in an outgoing hello message.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L444" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L444" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1107,7 +1107,7 @@ result in an outgoing hello message.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> server_id() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> server_id() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -1128,7 +1128,7 @@ result in an outgoing hello message.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L415" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L415" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1140,7 +1140,7 @@ result in an outgoing hello message.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> session_option() ::
-          {timeout, <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} | {receiver, <a href="../../../../erts-16.2/doc/html/erlang.html#t:term/0">term</a>()} | {capability, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>() | [<a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()]}.</pre>
+          {timeout, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>()} | {receiver, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:term/0">term</a>()} | {capability, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>() | [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()]}.</pre>
 
       </div>
 
@@ -1161,7 +1161,7 @@ result in an outgoing hello message.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L450" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L450" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1178,7 +1178,7 @@ result in an outgoing hello message.</p>
       </div>
 
 <p>Representation of XML, as described in application
-<a href="../../../../lib/xmerl-2.1.7/doc/html/index.html"><code class="inline">xmerl</code></a>.</p>
+<a href="../../../../lib/xmerl-2.1.8/doc/html/index.html"><code class="inline">xmerl</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="t:stream_data/0">
@@ -1195,7 +1195,7 @@ result in an outgoing hello message.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L434" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L434" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1207,10 +1207,10 @@ result in an outgoing hello message.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> stream_data() ::
-          {description, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-          {replaySupport, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-          {replayLogCreationTime, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()} |
-          {replayLogAgedTime, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
+          {description, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+          {replaySupport, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+          {replayLogCreationTime, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()} |
+          {replayLogAgedTime, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
 
       </div>
 
@@ -1231,7 +1231,7 @@ result in an outgoing hello message.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L427" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L427" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1242,7 +1242,7 @@ result in an outgoing hello message.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> stream_name() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> stream_name() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -1263,7 +1263,7 @@ result in an outgoing hello message.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L433" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L433" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1297,7 +1297,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L455" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L455" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1308,7 +1308,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> xml_attribute_tag() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> xml_attribute_tag() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -1329,7 +1329,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L456" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L456" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1340,7 +1340,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> xml_attribute_value() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> xml_attribute_value() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -1361,7 +1361,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L454" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L454" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1393,7 +1393,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L457" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L457" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1404,7 +1404,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> xml_content() :: [<a href="#t:simple_xml/0">simple_xml</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:iolist/0">iolist</a>()].</pre>
+          <pre translate="no"><span class="attribute">-type</span> xml_content() :: [<a href="#t:simple_xml/0">simple_xml</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:iolist/0">iolist</a>()].</pre>
 
       </div>
 
@@ -1425,7 +1425,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L453" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L453" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1436,7 +1436,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> xml_tag() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> xml_tag() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -1457,7 +1457,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L458" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L458" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1468,7 +1468,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> xpath() :: {xpath, <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> xpath() :: {xpath, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()}.</pre>
 
       </div>
 
@@ -1489,7 +1489,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L471" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L471" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1500,7 +1500,7 @@ Event Notifications&quot;, for detail on the format of the string values.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> xs_datetime() :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> xs_datetime() :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -1532,7 +1532,7 @@ request. Of XML primitive type <code class="inline">dateTime</code>, which has t
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1164" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1164" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1566,7 +1566,7 @@ request. Of XML primitive type <code class="inline">dateTime</code>, which has t
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1177" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1177" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1581,7 +1581,7 @@ request. Of XML primitive type <code class="inline">dateTime</code>, which has t
                 when
                     Client :: <a href="#t:client/0">client</a>(),
                     Action :: <a href="#t:simple_xml/0">simple_xml</a>(),
-                    Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                    Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                     Result :: ok | {ok, [<a href="#t:simple_xml/0">simple_xml</a>()]} | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -1602,7 +1602,7 @@ request. Of XML primitive type <code class="inline">dateTime</code>, which has t
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1435" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1435" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1632,7 +1632,7 @@ request. Of XML primitive type <code class="inline">dateTime</code>, which has t
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1451" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1451" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1646,7 +1646,7 @@ request. Of XML primitive type <code class="inline">dateTime</code>, which has t
           <pre translate="no"><span class="attribute">-spec</span> close_session(Client, Timeout) -> Result
                        when
                            Client :: <a href="#t:client/0">client</a>(),
-                           Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                           Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                            Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -1669,7 +1669,7 @@ received after a <code class="inline">close-session</code> request are ignored.<
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L501" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L501" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1703,7 +1703,7 @@ connection identifier when opening sessions over this connection, see
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L530" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L530" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1744,7 +1744,7 @@ statement in the test suite, then this name can be used instead of <a href="#t:h
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1137" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1137" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1779,7 +1779,7 @@ statement in the test suite, then this name can be used instead of <a href="#t:h
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1153" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1153" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1795,7 +1795,7 @@ statement in the test suite, then this name can be used instead of <a href="#t:h
                          Client :: <a href="#t:client/0">client</a>(),
                          Target :: <a href="#t:netconf_db/0">netconf_db</a>(),
                          Source :: <a href="#t:netconf_db/0">netconf_db</a>(),
-                         Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                         Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                          Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -1816,7 +1816,7 @@ supported by the server. That is, <code class="inline">:candidate</code> and/or 
         <span class="note">(since OTP 22.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1204" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1204" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1840,7 +1840,7 @@ supported by the server. That is, <code class="inline">:candidate</code> and/or 
                                  StartTime :: <a href="#t:xs_datetime/0">xs_datetime</a>(),
                                  StopTime :: <a href="#t:xs_datetime/0">xs_datetime</a>(),
                                  Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()};
-                         (Client, <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>()) -> Result
+                         (Client, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>()) -> Result
                              when Client :: <a href="#t:client/0">client</a>(), Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -1860,7 +1860,7 @@ supported by the server. That is, <code class="inline">:candidate</code> and/or 
         <span class="note">(since OTP 22.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1285" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1285" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1883,9 +1883,9 @@ supported by the server. That is, <code class="inline">:candidate</code> and/or 
                                  Filter :: <a href="#t:simple_xml/0">simple_xml</a>() | [<a href="#t:simple_xml/0">simple_xml</a>()],
                                  StartTime :: <a href="#t:xs_datetime/0">xs_datetime</a>(),
                                  StopTime :: <a href="#t:xs_datetime/0">xs_datetime</a>(),
-                                 Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                                 Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                                  Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()};
-                         (Client, <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>(), <a href="../../../../erts-16.2/doc/html/erlang.html#t:list/0">list</a>() | <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>()) -> Result
+                         (Client, <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>(), <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:list/0">list</a>() | <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>()) -> Result
                              when Client :: <a href="#t:client/0">client</a>(), Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -1933,7 +1933,7 @@ arbitrary RPCs.</p></section>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1109" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1109" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1967,7 +1967,7 @@ arbitrary RPCs.</p></section>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1124" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1124" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1982,7 +1982,7 @@ arbitrary RPCs.</p></section>
                        when
                            Client :: <a href="#t:client/0">client</a>(),
                            Target :: startup | candidate,
-                           Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                           Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                            Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2003,7 +2003,7 @@ be advertised by the server.</p>
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L564" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L564" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2035,7 +2035,7 @@ aborted. To avoid this, close each session with
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1048" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1048" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2070,7 +2070,7 @@ aborted. To avoid this, close each session with
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1065" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1065" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2093,7 +2093,7 @@ aborted. To avoid this, close each session with
                          Client :: <a href="#t:client/0">client</a>(),
                          Target :: <a href="#t:netconf_db/0">netconf_db</a>(),
                          Config :: <a href="#t:simple_xml/0">simple_xml</a>(),
-                         Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                         Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                          Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2113,7 +2113,7 @@ aborted. To avoid this, close each session with
         <span class="note">(since OTP 18.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1095" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1095" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2130,7 +2130,7 @@ aborted. To avoid this, close each session with
                          Target :: <a href="#t:netconf_db/0">netconf_db</a>(),
                          Config :: <a href="#t:simple_xml/0">simple_xml</a>() | [<a href="#t:simple_xml/0">simple_xml</a>()],
                          OptParams :: [<a href="#t:simple_xml/0">simple_xml</a>()],
-                         Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                         Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                          Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2138,8 +2138,8 @@ aborted. To avoid this, close each session with
 <p>Edits configuration data.</p><p>By default only the running target is available, unless the server includes
 <code class="inline">:candidate</code> or <code class="inline">:startup</code> in its list of capabilities.</p><p><code class="inline">OptParams</code> can be used for specifying optional parameters (<code class="inline">default-operation</code>,
 <code class="inline">test-option</code>, or <code class="inline">error-option</code>) to be added to the <code class="inline">edit-config</code> request. The
-value must be a list containing valid simple XML, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="0824314524-1">[</span><span class="p" data-group-id="0824314524-2">{</span><span class="ss">&#39;default-operation&#39;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0824314524-3">[</span><span class="s">&quot;none&quot;</span><span class="p" data-group-id="0824314524-3">]</span><span class="p" data-group-id="0824314524-2">}</span><span class="p">,</span><span class="w">
- </span><span class="p" data-group-id="0824314524-4">{</span><span class="ss">&#39;error-option&#39;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0824314524-5">[</span><span class="s">&quot;rollback-on-error&quot;</span><span class="p" data-group-id="0824314524-5">]</span><span class="p" data-group-id="0824314524-4">}</span><span class="p" data-group-id="0824314524-1">]</span></code></pre><p>If <code class="inline">OptParams</code> is not given, the default value <code class="inline">[]</code> is used.</p>
+value must be a list containing valid simple XML, for example:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="1693750553-1">[</span><span class="p" data-group-id="1693750553-2">{</span><span class="ss">&#39;default-operation&#39;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1693750553-3">[</span><span class="s">&quot;none&quot;</span><span class="p" data-group-id="1693750553-3">]</span><span class="p" data-group-id="1693750553-2">}</span><span class="p">,</span><span class="w">
+ </span><span class="p" data-group-id="1693750553-4">{</span><span class="ss">&#39;error-option&#39;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1693750553-5">[</span><span class="s">&quot;rollback-on-error&quot;</span><span class="p" data-group-id="1693750553-5">]</span><span class="p" data-group-id="1693750553-4">}</span><span class="p" data-group-id="1693750553-1">]</span></code></pre><p>If <code class="inline">OptParams</code> is not given, the default value <code class="inline">[]</code> is used.</p>
   </section>
 </section>
 <section class="detail" id="get/2">
@@ -2154,7 +2154,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L990" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L990" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2188,7 +2188,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1006" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1006" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2203,7 +2203,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
              when
                  Client :: <a href="#t:client/0">client</a>(),
                  Filter :: <a href="#t:simple_xml/0">simple_xml</a>() | <a href="#t:xpath/0">xpath</a>(),
-                 Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                 Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                  Result :: {ok, [<a href="#t:simple_xml/0">simple_xml</a>()]} | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2223,7 +2223,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L853" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L853" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2235,7 +2235,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> get_capabilities(Client) -> Result
-                          when Client :: <a href="#t:client/0">client</a>(), Result :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()] | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
+                          when Client :: <a href="#t:client/0">client</a>(), Result :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()] | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
 
@@ -2254,7 +2254,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L862" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L862" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2268,8 +2268,8 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
           <pre translate="no"><span class="attribute">-spec</span> get_capabilities(Client, Timeout) -> Result
                           when
                               Client :: <a href="#t:client/0">client</a>(),
-                              Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
-                              Result :: [<a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()] | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
+                              Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                              Result :: [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()] | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
 
@@ -2288,7 +2288,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1018" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1018" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2323,7 +2323,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1036" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1036" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2339,7 +2339,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
                         Client :: <a href="#t:client/0">client</a>(),
                         Source :: <a href="#t:netconf_db/0">netconf_db</a>(),
                         Filter :: <a href="#t:simple_xml/0">simple_xml</a>() | <a href="#t:xpath/0">xpath</a>(),
-                        Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                        Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                         Result :: {ok, [<a href="#t:simple_xml/0">simple_xml</a>()]} | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2360,7 +2360,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1365" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1365" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2391,7 +2391,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1379" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1379" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2405,7 +2405,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
           <pre translate="no"><span class="attribute">-spec</span> get_event_streams(Client, Timeout) -> Result
                            when
                                Client :: <a href="#t:client/0">client</a>(),
-                               Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                               Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                                Result :: {ok, <a href="#t:streams/0">streams</a>()} | {error, <a href="#t:error_reason/0">error_reason</a>()};
                        (Client, Streams) -> Result
                            when
@@ -2430,7 +2430,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1424" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1424" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2445,7 +2445,7 @@ value must be a list containing valid simple XML, for example:</p><pre><code cla
                            when
                                Client :: <a href="#t:client/0">client</a>(),
                                Streams :: [<a href="#t:stream_name/0">stream_name</a>()],
-                               Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                               Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                                Result :: {ok, <a href="#t:streams/0">streams</a>()} | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2481,7 +2481,7 @@ RFC 5277.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L834" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L834" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2493,7 +2493,7 @@ RFC 5277.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> get_session_id(Client) -> Result
-                        when Client :: <a href="#t:client/0">client</a>(), Result :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
+                        when Client :: <a href="#t:client/0">client</a>(), Result :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
 
@@ -2512,7 +2512,7 @@ RFC 5277.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L843" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L843" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2526,8 +2526,8 @@ RFC 5277.</p>
           <pre translate="no"><span class="attribute">-spec</span> get_session_id(Client, Timeout) -> Result
                         when
                             Client :: <a href="#t:client/0">client</a>(),
-                            Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
-                            Result :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
+                            Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                            Result :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
 
@@ -2546,7 +2546,7 @@ RFC 5277.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L793" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L793" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2576,7 +2576,7 @@ RFC 5277.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L805" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L805" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2588,7 +2588,7 @@ RFC 5277.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> hello(Client, Timeout) -> Result
-               when Client :: <a href="#t:handle/0">handle</a>(), Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(), Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
+               when Client :: <a href="#t:handle/0">handle</a>(), Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(), Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
 
@@ -2607,7 +2607,7 @@ RFC 5277.</p>
         <span class="note">(since OTP 17.5.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L823" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L823" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2621,8 +2621,8 @@ RFC 5277.</p>
           <pre translate="no"><span class="attribute">-spec</span> hello(Client, Options, Timeout) -> Result
                when
                    Client :: <a href="#t:handle/0">handle</a>(),
-                   Options :: [{capability, [<a href="../../../../erts-16.2/doc/html/erlang.html#t:string/0">string</a>()]}],
-                   Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                   Options :: [{capability, [<a href="../../../../erts-16.2.1/doc/html/erlang.html#t:string/0">string</a>()]}],
+                   Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                    Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2643,7 +2643,7 @@ been received or after the specified timeout.</p><p>Note that capabilities for a
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1463" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1463" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2657,7 +2657,7 @@ been received or after the specified timeout.</p><p>Note that capabilities for a
           <pre translate="no"><span class="attribute">-spec</span> kill_session(Client, SessionId) -> Result
                       when
                           Client :: <a href="#t:client/0">client</a>(),
-                          SessionId :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>(),
+                          SessionId :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>(),
                           Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2677,7 +2677,7 @@ been received or after the specified timeout.</p><p>Note that capabilities for a
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L1485" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L1485" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2691,8 +2691,8 @@ been received or after the specified timeout.</p><p>Note that capabilities for a
           <pre translate="no"><span class="attribute">-spec</span> kill_session(Client, SessionId, Timeout) -> Result
                       when
                           Client :: <a href="#t:client/0">client</a>(),
-                          SessionId :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>(),
-                          Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                          SessionId :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>(),
+                          Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                           Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2716,7 +2716,7 @@ returned.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L931" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L931" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2747,7 +2747,7 @@ returned.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L952" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L952" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2762,7 +2762,7 @@ returned.</p>
               when
                   Client :: <a href="#t:client/0">client</a>(),
                   Target :: <a href="#t:netconf_db/0">netconf_db</a>(),
-                  Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                  Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                   Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2787,7 +2787,7 @@ server side is implementation-specific.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L765" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L765" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2818,7 +2818,7 @@ server side is implementation-specific.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L779" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L779" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2852,7 +2852,7 @@ server side is implementation-specific.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L676" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L676" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2886,7 +2886,7 @@ client identifier when calling any other function in this module.</p>
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L708" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L708" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2927,7 +2927,7 @@ be used instead of <a href="#t:handle/0"><code class="inline">handle/0</code></a
         <span class="note">(since OTP R16B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L873" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L873" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2961,7 +2961,7 @@ be used instead of <a href="#t:handle/0"><code class="inline">handle/0</code></a
         <span class="note">(since OTP R16B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L889" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L889" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -2976,7 +2976,7 @@ be used instead of <a href="#t:handle/0"><code class="inline">handle/0</code></a
               when
                   Client :: <a href="#t:client/0">client</a>(),
                   SimpleXml :: <a href="#t:simple_xml/0">simple_xml</a>(),
-                  Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                  Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                   Result :: <a href="#t:simple_xml/0">simple_xml</a>() | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -2998,7 +2998,7 @@ functions in this module.</p>
         <span class="note">(since OTP R16B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L901" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L901" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3032,7 +3032,7 @@ functions in this module.</p>
         <span class="note">(since OTP R16B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L920" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L920" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3047,7 +3047,7 @@ functions in this module.</p>
                   when
                       Client :: <a href="#t:client/0">client</a>(),
                       SimpleXml :: <a href="#t:simple_xml/0">simple_xml</a>(),
-                      Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                      Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                       Result :: [<a href="#t:simple_xml/0">simple_xml</a>()] | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -3070,7 +3070,7 @@ other interface functions in this module.</p>
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L584" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L584" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3100,7 +3100,7 @@ other interface functions in this module.</p>
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L600" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L600" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3139,7 +3139,7 @@ other interface functions in this module.</p>
         <span class="note">(since OTP 20.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L628" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L628" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3179,7 +3179,7 @@ then this name can be used instead of <a href="#t:handle/0"><code class="inline"
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L963" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L963" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3210,7 +3210,7 @@ then this name can be used instead of <a href="#t:handle/0"><code class="inline"
         <span class="note">(since OTP R15B02)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.3/lib/common_test/src/ct_netconfc.erl#L979" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.3.2/lib/common_test/src/ct_netconfc.erl#L979" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -3225,7 +3225,7 @@ then this name can be used instead of <a href="#t:handle/0"><code class="inline"
                 when
                     Client :: <a href="#t:client/0">client</a>(),
                     Target :: <a href="#t:netconf_db/0">netconf_db</a>(),
-                    Timeout :: <a href="../../../../erts-16.2/doc/html/erlang.html#t:timeout/0">timeout</a>(),
+                    Timeout :: <a href="../../../../erts-16.2.1/doc/html/erlang.html#t:timeout/0">timeout</a>(),
                     Result :: ok | {error, <a href="#t:error_reason/0">error_reason</a>()}.</pre>
 
       </div>
@@ -3261,7 +3261,7 @@ the server must support <code class="inline">:candidate</code> and/or <code clas
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2026 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>
