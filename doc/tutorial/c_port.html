@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Interoperability Tutorial</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.2.1</p>
+<p class="section-version">Version 12.3</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.2.1.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.3.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -219,7 +219,56 @@ decode([Int]) -&gt; Int.</pre></div>
     <p>The resulting Erlang program, including functionality for
       stopping the port and detecting port failures, is as follows:
       </p>
-      
+<div class="example example-erl"><pre>-module(complex1).
+-export([start/1, stop/0, init/1]).
+-export([foo/1, bar/1]).
+
+start(ExtPrg) -&gt;
+    spawn(?MODULE, init, [ExtPrg]).
+stop() -&gt;
+    complex ! stop.
+
+foo(X) -&gt;
+    call_port({foo, X}).
+bar(Y) -&gt;
+    call_port({bar, Y}).
+
+call_port(Msg) -&gt;
+    complex ! {call, self(), Msg},
+    receive
+	{complex, Result} -&gt;
+	    Result
+    end.
+
+init(ExtPrg) -&gt;
+    register(complex, self()),
+    process_flag(trap_exit, true),
+    Port = open_port({spawn, ExtPrg}, [{packet, 2}]),
+    loop(Port).
+
+loop(Port) -&gt;
+    receive
+	{call, Caller, Msg} -&gt;
+	    Port ! {self(), {command, encode(Msg)}},
+	    receive
+		{Port, {data, Data}} -&gt;
+		    Caller ! {complex, decode(Data)}
+	    end,
+	    loop(Port);
+	stop -&gt;
+	    Port ! {self(), close},
+	    receive
+		{Port, closed} -&gt;
+		    exit(normal)
+	    end;
+	{'EXIT', Port, Reason} -&gt;
+	    exit(port_terminated)
+    end.
+
+encode({foo, X}) -&gt; [1, X];
+encode({bar, Y}) -&gt; [2, Y].
+
+decode([Int]) -&gt; Int.</pre></div>
   
 
   <h3 id="c-program" class="title-link" onMouseOver="document.getElementById('ghlink-c-program-idm272').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-program-idm272').style.visibility = 'hidden';">
@@ -234,7 +283,62 @@ decode([Int]) -&gt; Int.</pre></div>
       descriptor 0) and write to standard output (file descriptor 1).
       Examples of such functions, <span class="code">read_cmd/1</span> and
       <span class="code">write_cmd/2</span>, follows:</p>
-      
+<div class="example example-erl"><pre>/* erl_comm.c */
+
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+
+typedef unsigned char byte;
+
+int read_exact(byte *buf, int len)
+{
+  int i, got=0;
+
+  do {
+      if ((i = read(0, buf+got, len-got)) &lt;= 0){
+          return(i);
+      }
+    got += i;
+  } while (got&lt;len);
+
+  return(len);
+}
+
+int write_exact(byte *buf, int len)
+{
+  int i, wrote = 0;
+
+  do {
+    if ((i = write(1, buf+wrote, len-wrote)) &lt;= 0)
+      return (i);
+    wrote += i;
+  } while (wrote&lt;len);
+
+  return (len);
+}
+
+int read_cmd(byte *buf)
+{
+  int len;
+
+  if (read_exact(buf, 2) != 2)
+    return(-1);
+  len = (buf[0] &lt;&lt; 8) | buf[1];
+  return read_exact(buf, len);
+}
+
+int write_cmd(byte *buf, int len)
+{
+  byte li;
+
+  li = (len &gt;&gt; 8) &amp; 0xff;
+  write_exact(&amp;li, 1);
+  
+  li = len &amp; 0xff;
+  write_exact(&amp;li, 1);
+
+  return write_exact(buf, len);
+}</pre></div>
     <p>Notice that <span class="code">stdin</span> and <span class="code">stdout</span> are for buffered
       input/output and must <strong>not</strong> be used for the communication
       with Erlang.</p>

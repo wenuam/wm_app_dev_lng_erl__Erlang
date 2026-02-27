@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.2.1</p>
+<p class="section-version">Version 12.3</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.2.1.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.3.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -236,7 +236,10 @@
     copy more data to the process than intended. For example:</p>
 
     <p><strong>DO NOT</strong></p>
-    
+<div class="example example-erl"><pre>accidental1(State) -&gt;
+    spawn(fun() -&gt;
+                  io:format("~p\n", [State#state.info])
+          end).</pre></div>
 
     <p>The code in the fun will extract one element from the record
     and print it. The rest of the <span class="code">state</span> record is not used.
@@ -245,21 +248,27 @@
 
     <p>The same kind of problem can happen with a map:</p>
     <p><strong>DO NOT</strong></p>
-    
+<div class="example example-erl"><pre>accidental2(State) -&gt;
+    spawn(fun() -&gt;
+                  io:format("~p\n", [map_get(info, State)])
+          end).</pre></div>
 
     <p>In the following example (part of a module implementing the
     <span class="bold_code bc-18"><a href="javascript:erlhref('../../','stdlib','gen_server.html');">gen_server</a></span> behavior)
     the created fun is sent to another process:</p>
 
     <p><strong>DO NOT</strong></p>
-    
+<div class="example example-erl"><pre>handle_call(give_me_a_fun, _From, State) -&gt;
+    Fun = fun() -&gt; State#state.size =:= 42 end,
+    {reply, Fun, State}.</pre></div>
 
     <p>How bad that unnecessary copy is depends on the contents of
     the record or the map.</p>
 
     <p>For example, if the <span class="code">state</span> record is initialized like
     this:</p>
-    
+<div class="example example-erl"><pre>init1() -&gt;
+    #state{data=lists:seq(1, 10000)}.</pre></div>
 
     <p>a list with 10000 elements (or about 20000 heap words) will be
     copied to the newly created process.</p>
@@ -274,7 +283,9 @@
     will be lost and the copied term can be many times larger than the
     original term. For example:</p>
 
-    
+<div class="example example-erl"><pre>init2() -&gt;
+    SharedSubTerms = lists:foldl(fun(_, A) -&gt; [A|A] end, [0], lists:seq(1, 15)),
+    #state{data=Shared}.</pre></div>
 
     <p>In the process that calls <span class="code">init2/0</span>, the size of the
     <span class="code">data</span> field in the <span class="code">state</span> record will be 32 heap
@@ -287,13 +298,21 @@
     fields of the record that are actually used:</p>
 
     <p><strong>DO</strong></p>
-    
+<div class="example example-erl"><pre>fixed_accidental1(State) -&gt;
+    Info = State#state.info,
+    spawn(fun() -&gt;
+                  io:format("~p\n", [Info])
+          end).</pre></div>
 
     <p>Similarly, outside of the fun extract only the map elements
     that are actually used:</p>
 
     <p><strong>DO</strong></p>
-    
+<div class="example example-erl"><pre>fixed_accidental2(State) -&gt;
+    Info = map_get(info, State),
+    spawn(fun() -&gt;
+                  io:format("~p\n", [Info])
+          end).</pre></div>
   
 
   <h3 id="list_to_atom-1" class="title-link" onMouseOver="document.getElementById('ghlink-list_to_atom-1-idm196').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list_to_atom-1-idm196').style.visibility = 'hidden';">

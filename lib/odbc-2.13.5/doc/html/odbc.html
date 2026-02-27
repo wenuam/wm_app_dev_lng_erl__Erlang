@@ -279,7 +279,7 @@
 	  <p>The default timeout is infinity </p>
 	  
 	  <p> &gt;If the option binary_strings is turned on all strings
-	  will be returned as binaries and strings inputed to
+	  will be returned as binaries and strings inputted to
 	  param_query will be expected to be binaries. The user needs
 	  to ensure that the binary is in an encoding that the
 	  database expects. By default this option is turned off.</p>
@@ -298,7 +298,7 @@
 	  <div class="note">
 <div class="label">Note</div>
 <div class="content"><p><p>Turning the scrollable_cursors option off is noted
-	  to make old odbc-drivers able to connect that will otherwhise fail.</p></p></div>
+	  to make old odbc-drivers able to connect that will otherwise fail.</p></p></div>
 </div>
 	  
         <p>If trace mode is turned on this tells the ODBC driver to
@@ -319,7 +319,7 @@
 
 		  <p>The <span class="code">extended_errors</span> option enables extended ODBC error
 			  information when an operation fails. Rather than returning <span class="code">{error, Reason}</span>,
-			  the failing function will reutrn <span class="code">{error, {ODBCErrorCode, NativeErrorCode, Reason}}</span>.
+			  the failing function will return <span class="code">{error, {ODBCErrorCode, NativeErrorCode, Reason}}</span>.
 			  Note that this information is probably of little use when writing database-independent code,
 			  but can be of assistance in providing more sophisticated error handling when dealing with
 			  a known underlying database.
@@ -328,7 +328,7 @@
 				  <li>
 <span class="code">ODBCErrorCode</span> is the ODBC error string returned by the ODBC driver.</li>
 				  <li>
-<span class="code">NativeErrorCode</span> is the numberic error code returned by the underlying database. The possible values
+<span class="code">NativeErrorCode</span> is the numeric error code returned by the underlying database. The possible values
 					  and their meanings are dependent on the database being used.</li>
 				  <li>
 <span class="code">Reason</span> is as per the <span class="code">Reason</span> field when extended errors are not enabled.</li>
@@ -339,7 +339,7 @@
 <div class="content"><p>
             <p>The current implementation spawns a port program
             written in C that utilizes the actual ODBC driver. There
-            is a default timeout of 5000 msec for this port programm
+            is a default timeout of 5000 msec for this port program
             to connect to the Erlang ODBC application. This timeout
             can be changed by setting an application specific
             environment variable 'port_timeout' with the number of
@@ -389,7 +389,7 @@
 <span class="bold_code fun-param-type">Ref = connection_reference()</span><br>
 </div>
         <div class="REFTYPES rt-4">
-<span class="bold_code fun-param-type">Table = string() - Name of databas table.</span><br>
+<span class="bold_code fun-param-type">Table = string() - Name of database table.</span><br>
 </div>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">TimeOut = time_out()</span><br>
