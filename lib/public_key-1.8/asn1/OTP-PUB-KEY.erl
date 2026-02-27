@@ -9,11 +9,11 @@
 -asn1_info([{vsn,'5.0.13'},
             {module,'OTP-PUB-KEY'},
             {options,[warnings,ber,errors,
- {cwd,"/net/isildur/ldisk/daily_build/23_prebuild_master-opu_o.2020-05-12_22/otp_src_23/lib/public_key/asn1"},
- {outdir,"/net/isildur/ldisk/daily_build/23_prebuild_master-opu_o.2020-05-12_22/otp_src_23/lib/public_key/asn1"},
+ {cwd,"c:/ldisk/jenkins/workspace/WindowsWSL_maint-23-opu/lib/public_key/asn1"},
+ {outdir,"c:/ldisk/jenkins/workspace/WindowsWSL_maint-23-opu/lib/public_key/asn1"},
  asn1config,noobj,der,
  {i,"."},
- {i,"/net/isildur/ldisk/daily_build/23_prebuild_master-opu_o.2020-05-12_22/otp_src_23/lib/public_key/asn1"}]}]).
+ {i,"c:/ldisk/jenkins/workspace/WindowsWSL_maint-23-opu/lib/public_key/asn1"}]}]).
 
 -export([encoding_rule/0,maps/0,bit_string_format/0,
          legacy_erlang_types/0]).
