@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="ExDoc v0.37.0-rc.2">
+    <meta name="generator" content="ExDoc v0.37.3">
     <meta name="project" content="common_test v1.27.7">
 
 
@@ -14,7 +14,7 @@
 
     <script defer src="dist/sidebar_items-020EA270.js"></script>
     <script defer src="docs_config.js"></script>
-    <script defer src="dist/html-NL4GMUWY.js"></script>
+    <script defer src="dist/html-ALU6OERS.js"></script>
 
   </head>
   <body>
@@ -81,7 +81,7 @@ common_test
     <h1>Common Test Basics</h1>
 
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/doc/guides/basics_chapter.md#L1" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/doc/guides/basics_chapter.md#L1" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -178,15 +178,15 @@ the next test case.</li></ul><p>A test case failure is specified as a runtime er
 the reason for termination is. If you use Erlang pattern matching effectively,
 you can take advantage of this property. The result is concise and readable test
 case functions that look much more like scripts than actual programs. A simple
-example:</p><pre><code class="makeup erlang" translate="no"><span class="nf">session</span><span class="p" data-group-id="0654284344-1">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="0654284344-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="0654284344-2">{</span><span class="ss">started</span><span class="p">,</span><span class="n">ServerId</span><span class="p" data-group-id="0654284344-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="0654284344-3">(</span><span class="p" data-group-id="0654284344-3">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="0654284344-4">{</span><span class="ss">clients</span><span class="p">,</span><span class="p" data-group-id="0654284344-5">[</span><span class="p" data-group-id="0654284344-5">]</span><span class="p" data-group-id="0654284344-4">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">get_clients</span><span class="p" data-group-id="0654284344-6">(</span><span class="n">ServerId</span><span class="p" data-group-id="0654284344-6">)</span><span class="p">,</span><span class="w">
-    </span><span class="n">MyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">self</span><span class="p" data-group-id="0654284344-7">(</span><span class="p" data-group-id="0654284344-7">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">connected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="0654284344-8">(</span><span class="n">ServerId</span><span class="p">,</span><span class="w"> </span><span class="n">MyId</span><span class="p" data-group-id="0654284344-8">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="0654284344-9">{</span><span class="ss">clients</span><span class="p">,</span><span class="p" data-group-id="0654284344-10">[</span><span class="n">MyId</span><span class="p" data-group-id="0654284344-10">]</span><span class="p" data-group-id="0654284344-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">get_clients</span><span class="p" data-group-id="0654284344-11">(</span><span class="n">ServerId</span><span class="p" data-group-id="0654284344-11">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">disconnected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">disconnect</span><span class="p" data-group-id="0654284344-12">(</span><span class="n">ServerId</span><span class="p">,</span><span class="w"> </span><span class="n">MyId</span><span class="p" data-group-id="0654284344-12">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="0654284344-13">{</span><span class="ss">clients</span><span class="p">,</span><span class="p" data-group-id="0654284344-14">[</span><span class="p" data-group-id="0654284344-14">]</span><span class="p" data-group-id="0654284344-13">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">get_clients</span><span class="p" data-group-id="0654284344-15">(</span><span class="n">ServerId</span><span class="p" data-group-id="0654284344-15">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">stopped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">stop</span><span class="p" data-group-id="0654284344-16">(</span><span class="n">ServerId</span><span class="p" data-group-id="0654284344-16">)</span><span class="p">.</span></code></pre><p>As a test suite runs, all information (including output to <code class="inline">stdout</code>) is recorded
+example:</p><pre><code class="makeup erlang" translate="no"><span class="nf">session</span><span class="p" data-group-id="8037660639-1">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="8037660639-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="8037660639-2">{</span><span class="ss">started</span><span class="p">,</span><span class="n">ServerId</span><span class="p" data-group-id="8037660639-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="8037660639-3">(</span><span class="p" data-group-id="8037660639-3">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="8037660639-4">{</span><span class="ss">clients</span><span class="p">,</span><span class="p" data-group-id="8037660639-5">[</span><span class="p" data-group-id="8037660639-5">]</span><span class="p" data-group-id="8037660639-4">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">get_clients</span><span class="p" data-group-id="8037660639-6">(</span><span class="n">ServerId</span><span class="p" data-group-id="8037660639-6">)</span><span class="p">,</span><span class="w">
+    </span><span class="n">MyId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">self</span><span class="p" data-group-id="8037660639-7">(</span><span class="p" data-group-id="8037660639-7">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">connected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="8037660639-8">(</span><span class="n">ServerId</span><span class="p">,</span><span class="w"> </span><span class="n">MyId</span><span class="p" data-group-id="8037660639-8">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="8037660639-9">{</span><span class="ss">clients</span><span class="p">,</span><span class="p" data-group-id="8037660639-10">[</span><span class="n">MyId</span><span class="p" data-group-id="8037660639-10">]</span><span class="p" data-group-id="8037660639-9">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">get_clients</span><span class="p" data-group-id="8037660639-11">(</span><span class="n">ServerId</span><span class="p" data-group-id="8037660639-11">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">disconnected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">disconnect</span><span class="p" data-group-id="8037660639-12">(</span><span class="n">ServerId</span><span class="p">,</span><span class="w"> </span><span class="n">MyId</span><span class="p" data-group-id="8037660639-12">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="8037660639-13">{</span><span class="ss">clients</span><span class="p">,</span><span class="p" data-group-id="8037660639-14">[</span><span class="p" data-group-id="8037660639-14">]</span><span class="p" data-group-id="8037660639-13">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">get_clients</span><span class="p" data-group-id="8037660639-15">(</span><span class="n">ServerId</span><span class="p" data-group-id="8037660639-15">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">stopped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">my_server</span><span class="p">:</span><span class="nf">stop</span><span class="p" data-group-id="8037660639-16">(</span><span class="n">ServerId</span><span class="p" data-group-id="8037660639-16">)</span><span class="p">.</span></code></pre><p>As a test suite runs, all information (including output to <code class="inline">stdout</code>) is recorded
 in many different log files. A minimum of information is displayed in the user
 console (only start and stop information, plus a note for each failed test
 case).</p><p>The result from each test case is recorded in a dedicated HTML log file, created
@@ -261,7 +261,7 @@ Getting Started
 
       <p class="built-using">
         Built using
-        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.0-rc.2) for the
+        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.3) for the
 
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 

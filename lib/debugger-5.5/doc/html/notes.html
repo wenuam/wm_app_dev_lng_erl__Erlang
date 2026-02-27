@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="ExDoc v0.37.0-rc.2">
+    <meta name="generator" content="ExDoc v0.37.3">
     <meta name="project" content="debugger v5.5">
 
 
@@ -14,7 +14,7 @@
 
     <script defer src="dist/sidebar_items-2E1AB7CA.js"></script>
     <script defer src="docs_config.js"></script>
-    <script defer src="dist/html-NL4GMUWY.js"></script>
+    <script defer src="dist/html-ALU6OERS.js"></script>
 
   </head>
   <body>
@@ -81,7 +81,7 @@ debugger
     <h1>Debugger Release Notes</h1>
 
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/debugger/doc/notes.md#L1" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/debugger/doc/notes.md#L1" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -102,15 +102,15 @@ debugger
 </h3>
 <ul><li><p>Defining a fun in the shell using the syntax <code class="inline">fun Name/Arity</code> would fail. This has been corrected so that the following now works:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="n">F</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="nb">is_atom</span><span class="p">/</span><span class="mi">1</span><span class="p">.</span><span class="w">
 </span><span class="p">#</span><span class="n">Fun</span><span class="p">.</span><span class="ss">erl</span><span class="p">.</span><span class="mf">42.18682967</span><span class="o">&gt;</span><span class="gp unselectable">
-&gt; </span><span class="n">F</span><span class="p" data-group-id="1906838417-1">(</span><span class="ss">a</span><span class="p" data-group-id="1906838417-1">)</span><span class="p">.</span><span class="w">
+&gt; </span><span class="n">F</span><span class="p" data-group-id="3806772816-1">(</span><span class="ss">a</span><span class="p" data-group-id="3806772816-1">)</span><span class="p">.</span><span class="w">
 </span><span class="ss">true</span><span class="gp unselectable">
 3&gt; </span><span class="n">Id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">id</span><span class="p">/</span><span class="mi">1</span><span class="p">.</span><span class="w">
 </span><span class="p">#</span><span class="n">Fun</span><span class="p">.</span><span class="ss">erl</span><span class="p">.</span><span class="mf">42.18682967</span><span class="o">&gt;</span><span class="gp unselectable">
-4&gt; </span><span class="n">Id</span><span class="p" data-group-id="1906838417-2">(</span><span class="mi">42</span><span class="p" data-group-id="1906838417-2">)</span><span class="p">.</span><span class="w">
+4&gt; </span><span class="n">Id</span><span class="p" data-group-id="3806772816-2">(</span><span class="mi">42</span><span class="p" data-group-id="3806772816-2">)</span><span class="p">.</span><span class="w">
 </span><span class="gt">** exception error: undefined shell command id/1</span><span class="gp unselectable">
-5&gt; </span><span class="nf">id</span><span class="p" data-group-id="1906838417-3">(</span><span class="n">I</span><span class="p" data-group-id="1906838417-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">.</span><span class="w">
+5&gt; </span><span class="nf">id</span><span class="p" data-group-id="3806772816-3">(</span><span class="n">I</span><span class="p" data-group-id="3806772816-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">I</span><span class="p">.</span><span class="w">
 </span><span class="ss">ok</span><span class="gp unselectable">
-6&gt; </span><span class="n">Id</span><span class="p" data-group-id="1906838417-4">(</span><span class="mi">42</span><span class="p" data-group-id="1906838417-4">)</span><span class="p">.</span><span class="w">
+6&gt; </span><span class="n">Id</span><span class="p" data-group-id="3806772816-4">(</span><span class="mi">42</span><span class="p" data-group-id="3806772816-4">)</span><span class="p">.</span><span class="w">
 </span><span class="mi">42</span></code></pre><p>The Debugger has also been corrected to correctly handle this syntax for a BIF.</p><p>Own Id: OTP-19322 Aux Id: <a href="https://github.com/erlang/otp/issues/8963" title="">GH-8963</a>, <a href="https://github.com/erlang/otp/pull/8987" title="">PR-8987</a></p></li></ul><h3 id="improvements-and-new-features" class="section-heading">
   <a href="#improvements-and-new-features" class="hover-link">
     <i class="ri-link-m" aria-hidden="true"></i>
@@ -231,10 +231,10 @@ debugger
   </a>
   <span class="text">Improvements and New Features</span>
 </h3>
-<ul><li><p>The configuration files <a href="../../../../erts-15.2.3/doc/html/erl_cmd.html"><code class="inline">.erlang</code></a>,
+<ul><li><p>The configuration files <a href="../../../../erts-15.2.6/doc/html/erl_cmd.html"><code class="inline">.erlang</code></a>,
 <a href="../../../../doc/system/distributed.html"><code class="inline">.erlang.cookie</code></a> and
-<a href="../../../../lib/stdlib-6.2.1/doc/html/beam_lib.html#module-erlang-crypt"><code class="inline">.erlang.crypt</code></a> can now be located in the XDG
-Config Home directory.</p><p>See the documentation for each file and <a href="../../../../lib/stdlib-6.2.1/doc/html/filename.html#basedir/2"><code class="inline">filename:basedir/2</code></a> for more details.</p><p>Own Id: OTP-17554 Aux Id: GH-5016 PR-5408 OTP-17821</p></li></ul><h2 id="debugger-5-2-1-1" class="section-heading">
+<a href="../../../../lib/stdlib-6.2.2/doc/html/beam_lib.html#module-erlang-crypt"><code class="inline">.erlang.crypt</code></a> can now be located in the XDG
+Config Home directory.</p><p>See the documentation for each file and <a href="../../../../lib/stdlib-6.2.2/doc/html/filename.html#basedir/2"><code class="inline">filename:basedir/2</code></a> for more details.</p><p>Own Id: OTP-17554 Aux Id: GH-5016 PR-5408 OTP-17821</p></li></ul><h2 id="debugger-5-2-1-1" class="section-heading">
   <a href="#debugger-5-2-1-1" class="hover-link">
     <i class="ri-link-m" aria-hidden="true"></i>
   </a>
@@ -288,8 +288,8 @@ implemented.</p><p>When a BIF call from the Erlang shell fails, more information
 argument or arguments that were in error will be printed. The same extended
 error information will by <code class="inline">proc_lib</code>, <code class="inline">common_test</code>, and <code class="inline">qlc</code> when BIF calls
 fail.</p><p>For applications that wish to provide the same extended error information,
-there are new functions <a href="../../../../lib/stdlib-6.2.1/doc/html/erl_error.html#format_exception/3"><code class="inline">erl_error:format_exception/3</code></a> and
-<a href="../../../../lib/stdlib-6.2.1/doc/html/erl_error.html#format_exception/4"><code class="inline">erl_error:format_exception/4</code></a>.</p><p>There is a new <a href="../../../../erts-15.2.3/doc/html/erlang.html#error/3"><code class="inline">error/3</code></a> BIF that allows applications or
+there are new functions <a href="../../../../lib/stdlib-6.2.2/doc/html/erl_error.html#format_exception/3"><code class="inline">erl_error:format_exception/3</code></a> and
+<a href="../../../../lib/stdlib-6.2.2/doc/html/erl_error.html#format_exception/4"><code class="inline">erl_error:format_exception/4</code></a>.</p><p>There is a new <a href="../../../../erts-15.2.6/doc/html/erlang.html#error/3"><code class="inline">error/3</code></a> BIF that allows applications or
 libraries to provide extended error information in the same way for their own
 exceptions.</p><p>Own Id: OTP-16686</p></li></ul><h2 id="debugger-5-0" class="section-heading">
   <a href="#debugger-5-0" class="hover-link">
@@ -870,7 +870,7 @@ had to be rewritten. Also, some small changes to the GUI have been made.</p><p>O
 keep the source code secret. See the documentation for compile on how to
 provide the key for encrypting, and the documentation for beam_lib on how to
 provide the key for decryption so that tools such as the Debugger, Xref, or
-Cover can be used.</p><p>The <a href="../../../../lib/stdlib-6.2.1/doc/html/beam_lib.html#chunks/2"><code class="inline">beam_lib:chunks/2</code></a> functions now accepts an additional chunk type
+Cover can be used.</p><p>The <a href="../../../../lib/stdlib-6.2.2/doc/html/beam_lib.html#chunks/2"><code class="inline">beam_lib:chunks/2</code></a> functions now accepts an additional chunk type
 '<code class="inline">compile_info</code>' to retrieve the compilation information directly as a term.
 (Thanks to Tobias Lindahl.)</p><p>Own Id: OTP-5460 Aux Id: seq9787</p></li></ul><h2 id="debugger-2-3-2" class="section-heading">
   <a href="#debugger-2-3-2" class="hover-link">
@@ -950,7 +950,7 @@ Introduction
 
       <p class="built-using">
         Built using
-        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.0-rc.2) for the
+        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.3) for the
 
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="ExDoc v0.37.0-rc.2">
+    <meta name="generator" content="ExDoc v0.37.3">
     <meta name="project" content="common_test v1.27.7">
 
 
@@ -14,7 +14,7 @@
 
     <script defer src="dist/sidebar_items-020EA270.js"></script>
     <script defer src="docs_config.js"></script>
-    <script defer src="dist/html-NL4GMUWY.js"></script>
+    <script defer src="dist/html-ALU6OERS.js"></script>
 
   </head>
   <body>
@@ -84,7 +84,7 @@ common_test
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L21" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L21" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -100,30 +100,30 @@ The tests are collected in the <code class="inline">test</code> directory of the
 directory has a subdirectory <code class="inline">property_test</code>, where everything needed for the
 property tests are collected. The usual Erlang application directory structure
 is assumed.</p><p>A typical <code class="inline">Common Test</code> test suite using <code class="inline">ct_property_test</code> is organized as
-follows:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="5675124950-1">(</span><span class="ss">my_prop_test_SUITE</span><span class="p" data-group-id="5675124950-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p">-</span><span class="na">compile</span><span class="p" data-group-id="5675124950-2">(</span><span class="ss">export_all</span><span class="p" data-group-id="5675124950-2">)</span><span class="p">.</span><span class="w">
+follows:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="1167839145-1">(</span><span class="ss">my_prop_test_SUITE</span><span class="p" data-group-id="1167839145-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">compile</span><span class="p" data-group-id="1167839145-2">(</span><span class="ss">export_all</span><span class="p" data-group-id="1167839145-2">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="5675124950-3">(</span><span class="s">&quot;common_test/include/ct.hrl&quot;</span><span class="p" data-group-id="5675124950-3">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="1167839145-3">(</span><span class="s">&quot;common_test/include/ct.hrl&quot;</span><span class="p" data-group-id="1167839145-3">)</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">all</span><span class="p" data-group-id="5675124950-4">(</span><span class="p" data-group-id="5675124950-4">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="5675124950-5">[</span><span class="ss">prop_ftp_case</span><span class="p" data-group-id="5675124950-5">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">all</span><span class="p" data-group-id="1167839145-4">(</span><span class="p" data-group-id="1167839145-4">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p" data-group-id="1167839145-5">[</span><span class="ss">prop_ftp_case</span><span class="p" data-group-id="1167839145-5">]</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">init_per_suite</span><span class="p" data-group-id="5675124950-6">(</span><span class="n">Config</span><span class="p" data-group-id="5675124950-6">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nc">ct_property_test</span><span class="p">:</span><span class="nf">init_per_suite</span><span class="p" data-group-id="5675124950-7">(</span><span class="n">Config</span><span class="p" data-group-id="5675124950-7">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">init_per_suite</span><span class="p" data-group-id="1167839145-6">(</span><span class="n">Config</span><span class="p" data-group-id="1167839145-6">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nc">ct_property_test</span><span class="p">:</span><span class="nf">init_per_suite</span><span class="p" data-group-id="1167839145-7">(</span><span class="n">Config</span><span class="p" data-group-id="1167839145-7">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%%---- test case</span><span class="w">
-</span><span class="nf">prop_ftp_case</span><span class="p" data-group-id="5675124950-8">(</span><span class="n">Config</span><span class="p" data-group-id="5675124950-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nc">ct_property_test</span><span class="p">:</span><span class="nf">quickcheck</span><span class="p" data-group-id="5675124950-9">(</span><span class="w">
-      </span><span class="nc">ftp_simple_client_server</span><span class="p">:</span><span class="nf">prop_ftp</span><span class="p" data-group-id="5675124950-10">(</span><span class="p" data-group-id="5675124950-10">)</span><span class="p">,</span><span class="w">
+</span><span class="nf">prop_ftp_case</span><span class="p" data-group-id="1167839145-8">(</span><span class="n">Config</span><span class="p" data-group-id="1167839145-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nc">ct_property_test</span><span class="p">:</span><span class="nf">quickcheck</span><span class="p" data-group-id="1167839145-9">(</span><span class="w">
+      </span><span class="nc">ftp_simple_client_server</span><span class="p">:</span><span class="nf">prop_ftp</span><span class="p" data-group-id="1167839145-10">(</span><span class="p" data-group-id="1167839145-10">)</span><span class="p">,</span><span class="w">
       </span><span class="n">Config</span><span class="w">
-     </span><span class="p" data-group-id="5675124950-9">)</span><span class="p">.</span></code></pre><p>and the the property test module (in this example
+     </span><span class="p" data-group-id="1167839145-9">)</span><span class="p">.</span></code></pre><p>and the the property test module (in this example
 <code class="inline">ftp_simple_client_server.erl</code>) as almost a usual property testing module (More
-examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="9970289055-1">(</span><span class="ss">ftp_simple_client_server</span><span class="p" data-group-id="9970289055-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="9970289055-2">(</span><span class="p" data-group-id="9970289055-3">[</span><span class="ss">prop_ftp</span><span class="p">/</span><span class="mi">0</span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p" data-group-id="9970289055-3">]</span><span class="p" data-group-id="9970289055-2">)</span><span class="p">.</span><span class="w">
+examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="8305860787-1">(</span><span class="ss">ftp_simple_client_server</span><span class="p" data-group-id="8305860787-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="8305860787-2">(</span><span class="p" data-group-id="8305860787-3">[</span><span class="ss">prop_ftp</span><span class="p">/</span><span class="mi">0</span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p" data-group-id="8305860787-3">]</span><span class="p" data-group-id="8305860787-2">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="9970289055-4">(</span><span class="s">&quot;common_test/include/ct_property_test.hrl&quot;</span><span class="p" data-group-id="9970289055-4">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="8305860787-4">(</span><span class="s">&quot;common_test/include/ct_property_test.hrl&quot;</span><span class="p" data-group-id="8305860787-4">)</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">prop_ftp</span><span class="p" data-group-id="9970289055-5">(</span><span class="p" data-group-id="9970289055-5">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="o">?</span><span class="n">FORALL</span><span class="p" data-group-id="9970289055-6">(</span><span class="w"> </span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p">.</span></code></pre>
+</span><span class="nf">prop_ftp</span><span class="p" data-group-id="8305860787-5">(</span><span class="p" data-group-id="8305860787-5">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="o">?</span><span class="n">FORALL</span><span class="p" data-group-id="8305860787-6">(</span><span class="w"> </span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="p">.</span></code></pre>
     </section>
 
 </div>
@@ -142,7 +142,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:arguments/0" data-no-tooltip translate="no">arguments()</a>
+        <a href="#t:arguments/0" data-no-tooltip="" translate="no">arguments()</a>
 
       </div>
 
@@ -150,7 +150,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:command/0" data-no-tooltip translate="no">command()</a>
+        <a href="#t:command/0" data-no-tooltip="" translate="no">command()</a>
 
       </div>
 
@@ -158,7 +158,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:command_list/0" data-no-tooltip translate="no">command_list()</a>
+        <a href="#t:command_list/0" data-no-tooltip="" translate="no">command_list()</a>
 
       </div>
 
@@ -166,7 +166,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:dynamic_state/0" data-no-tooltip translate="no">dynamic_state()</a>
+        <a href="#t:dynamic_state/0" data-no-tooltip="" translate="no">dynamic_state()</a>
 
       </div>
 
@@ -174,7 +174,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:function_name/0" data-no-tooltip translate="no">function_name()</a>
+        <a href="#t:function_name/0" data-no-tooltip="" translate="no">function_name()</a>
 
       </div>
 
@@ -182,7 +182,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:history/0" data-no-tooltip translate="no">history()</a>
+        <a href="#t:history/0" data-no-tooltip="" translate="no">history()</a>
 
       </div>
 
@@ -190,7 +190,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:init_command/0" data-no-tooltip translate="no">init_command()</a>
+        <a href="#t:init_command/0" data-no-tooltip="" translate="no">init_command()</a>
 
       </div>
 
@@ -198,7 +198,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:parallel_testcase/0" data-no-tooltip translate="no">parallel_testcase()</a>
+        <a href="#t:parallel_testcase/0" data-no-tooltip="" translate="no">parallel_testcase()</a>
 
       </div>
 
@@ -206,7 +206,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:set_command/0" data-no-tooltip translate="no">set_command()</a>
+        <a href="#t:set_command/0" data-no-tooltip="" translate="no">set_command()</a>
 
       </div>
 
@@ -214,7 +214,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:statem_result/0" data-no-tooltip translate="no">statem_result()</a>
+        <a href="#t:statem_result/0" data-no-tooltip="" translate="no">statem_result()</a>
 
       </div>
 
@@ -222,7 +222,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:symbolic_call/0" data-no-tooltip translate="no">symbolic_call()</a>
+        <a href="#t:symbolic_call/0" data-no-tooltip="" translate="no">symbolic_call()</a>
 
       </div>
 
@@ -230,7 +230,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:symbolic_state/0" data-no-tooltip translate="no">symbolic_state()</a>
+        <a href="#t:symbolic_state/0" data-no-tooltip="" translate="no">symbolic_state()</a>
 
       </div>
 
@@ -238,7 +238,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#t:symbolic_var/0" data-no-tooltip translate="no">symbolic_var()</a>
+        <a href="#t:symbolic_var/0" data-no-tooltip="" translate="no">symbolic_var()</a>
 
       </div>
 
@@ -252,7 +252,7 @@ examples are in <a href="ct_property_test_chapter.html">the User's Guide</a>):</
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#cmnd_names/1" data-no-tooltip translate="no">cmnd_names(Cs)</a>
+        <a href="#cmnd_names/1" data-no-tooltip="" translate="no">cmnd_names(Cs)</a>
 
       </div>
 
@@ -263,7 +263,7 @@ without Module, Arguments and other details.</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#init_per_suite/1" data-no-tooltip translate="no">init_per_suite(Config)</a>
+        <a href="#init_per_suite/1" data-no-tooltip="" translate="no">init_per_suite(Config)</a>
 
       </div>
 
@@ -273,7 +273,7 @@ without Module, Arguments and other details.</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#num_calls/1" data-no-tooltip translate="no">num_calls(Cs)</a>
+        <a href="#num_calls/1" data-no-tooltip="" translate="no">num_calls(Cs)</a>
 
       </div>
 
@@ -283,7 +283,7 @@ without Module, Arguments and other details.</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#present_result/4" data-no-tooltip translate="no">present_result(Module, Cmds, Triple, Config)</a>
+        <a href="#present_result/4" data-no-tooltip="" translate="no">present_result(Module, Cmds, Triple, Config)</a>
 
       </div>
 
@@ -293,7 +293,7 @@ without Module, Arguments and other details.</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#present_result/5" data-no-tooltip translate="no">present_result(Module, Cmds, Triple, Config, Options0)</a>
+        <a href="#present_result/5" data-no-tooltip="" translate="no">present_result(Module, Cmds, Triple, Config, Options0)</a>
 
       </div>
 
@@ -304,7 +304,7 @@ function in PropEr, QuickCheck or other similar property testing tool.</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#quickcheck/2" data-no-tooltip translate="no">quickcheck(Property, Config)</a>
+        <a href="#quickcheck/2" data-no-tooltip="" translate="no">quickcheck(Property, Config)</a>
 
       </div>
 
@@ -316,7 +316,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
     <div class="summary-row">
       <div class="summary-signature">
-        <a href="#sequential_parallel/1" data-no-tooltip translate="no">sequential_parallel(Cs)</a>
+        <a href="#sequential_parallel/1" data-no-tooltip="" translate="no">sequential_parallel(Cs)</a>
 
       </div>
 
@@ -340,7 +340,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:arguments/0">
 
   <div class="detail-header">
-    <a href="#t:arguments/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:arguments/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -351,7 +351,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L96" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L96" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -362,7 +362,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> arguments() :: [<a href="../../../../erts-15.2.3/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-type</span> arguments() :: [<a href="../../../../erts-15.2.6/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -372,7 +372,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:command/0">
 
   <div class="detail-header">
-    <a href="#t:command/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:command/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -383,7 +383,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L104" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L104" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -404,7 +404,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:command_list/0">
 
   <div class="detail-header">
-    <a href="#t:command_list/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:command_list/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -415,7 +415,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L105" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L105" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -436,7 +436,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:dynamic_state/0">
 
   <div class="detail-header">
-    <a href="#t:dynamic_state/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:dynamic_state/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -447,7 +447,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L101" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L101" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -458,7 +458,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> dynamic_state() :: <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> dynamic_state() :: <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -468,7 +468,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:function_name/0">
 
   <div class="detail-header">
-    <a href="#t:function_name/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:function_name/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -479,7 +479,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L97" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L97" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -490,7 +490,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> function_name() :: <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> function_name() :: <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -500,7 +500,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:history/0">
 
   <div class="detail-header">
-    <a href="#t:history/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:history/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -511,7 +511,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L107" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L107" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -522,7 +522,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> history() :: [<a href="../../../../erts-15.2.3/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-type</span> history() :: [<a href="../../../../erts-15.2.6/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -532,7 +532,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:init_command/0">
 
   <div class="detail-header">
-    <a href="#t:init_command/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:init_command/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -543,7 +543,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L103" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L103" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -564,7 +564,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:parallel_testcase/0">
 
   <div class="detail-header">
-    <a href="#t:parallel_testcase/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:parallel_testcase/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -575,7 +575,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L106" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L106" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -596,7 +596,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:set_command/0">
 
   <div class="detail-header">
-    <a href="#t:set_command/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:set_command/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -607,7 +607,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L102" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L102" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -628,7 +628,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:statem_result/0">
 
   <div class="detail-header">
-    <a href="#t:statem_result/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:statem_result/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -639,7 +639,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L108" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L108" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -650,7 +650,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> statem_result() :: ok | <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> statem_result() :: ok | <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -660,7 +660,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:symbolic_call/0">
 
   <div class="detail-header">
-    <a href="#t:symbolic_call/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:symbolic_call/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -671,7 +671,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L99" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L99" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -682,7 +682,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> symbolic_call() :: {call, <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:function_name/0">function_name</a>(), <a href="#t:arguments/0">arguments</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> symbolic_call() :: {call, <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:module/0">module</a>(), <a href="#t:function_name/0">function_name</a>(), <a href="#t:arguments/0">arguments</a>()}.</pre>
 
       </div>
 
@@ -692,7 +692,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:symbolic_state/0">
 
   <div class="detail-header">
-    <a href="#t:symbolic_state/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:symbolic_state/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -703,7 +703,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L100" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L100" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -714,7 +714,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> symbolic_state() :: <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> symbolic_state() :: <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -724,7 +724,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="t:symbolic_var/0">
 
   <div class="detail-header">
-    <a href="#t:symbolic_var/0" class="detail-link" data-no-tooltip aria-label="Link to this type">
+    <a href="#t:symbolic_var/0" class="detail-link" data-no-tooltip="" aria-label="Link to this type">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -735,7 +735,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L98" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L98" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -746,7 +746,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> symbolic_var() :: {var, <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> symbolic_var() :: {var, <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()}.</pre>
 
       </div>
 
@@ -768,7 +768,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
 <section class="detail" id="cmnd_names/1">
 
   <div class="detail-header">
-    <a href="#cmnd_names/1" class="detail-link" data-no-tooltip aria-label="Link to this function">
+    <a href="#cmnd_names/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -777,7 +777,7 @@ this module (<code class="inline">ct_property_test</code>).</p></div>
         <span class="note">(since OTP 27.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L396" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L396" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -800,7 +800,7 @@ without Module, Arguments and other details.</p><p>For more information see: <a 
 <section class="detail" id="init_per_suite/1">
 
   <div class="detail-header">
-    <a href="#init_per_suite/1" class="detail-link" data-no-tooltip aria-label="Link to this function">
+    <a href="#init_per_suite/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -809,7 +809,7 @@ without Module, Arguments and other details.</p><p>For more information see: <a 
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L167" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L167" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -821,7 +821,7 @@ without Module, Arguments and other details.</p><p>For more information see: <a 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> init_per_suite(Config) -> Config | {skip, Reason} | {fail, Reason}
-                        when Config :: <a href="../../../../lib/stdlib-6.2.1/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>(), Reason :: <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:string/0">string</a>().</pre>
+                        when Config :: <a href="../../../../lib/stdlib-6.2.2/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>(), Reason :: <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -841,14 +841,14 @@ All found Erlang files in that directory are compiled with one of the macros
 <code class="inline">'EQC'</code>, <code class="inline">'PROPER'</code> or <code class="inline">'TRIQ'</code> set, depending on which tool that is first
 found. This could make parts of the Erlang property tests code to be included or
 excluded with the macro directives <code class="inline">-ifdef(Macro).</code> or <code class="inline">-ifndef(Macro).</code>.</p><p>The file(s) in the <code class="inline">property_test</code> subdirectory could, or should, include the
-ct_property_test include file:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="7789741424-1">(</span><span class="s">&quot;common_test/include/ct_property_test.hrl&quot;</span><span class="p" data-group-id="7789741424-1">)</span><span class="p">.</span></code></pre><p>This included file will:</p><ul><li>Include the correct tool's include file</li><li>Set the macro <code class="inline">'MOD_eqc'</code> to the correct module name for the selected tool.
+ct_property_test include file:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="2178744521-1">(</span><span class="s">&quot;common_test/include/ct_property_test.hrl&quot;</span><span class="p" data-group-id="2178744521-1">)</span><span class="p">.</span></code></pre><p>This included file will:</p><ul><li>Include the correct tool's include file</li><li>Set the macro <code class="inline">'MOD_eqc'</code> to the correct module name for the selected tool.
 That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code class="inline">eqc</code>, <code class="inline">proper</code> or <code class="inline">triq</code>.</li></ul>
   </section>
 </section>
 <section class="detail" id="num_calls/1">
 
   <div class="detail-header">
-    <a href="#num_calls/1" class="detail-link" data-no-tooltip aria-label="Link to this function">
+    <a href="#num_calls/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -857,7 +857,7 @@ That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code 
         <span class="note">(since OTP 27.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L408" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L408" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -869,7 +869,7 @@ That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> num_calls(Cs) -> Result
-                   when Cs :: <a href="#t:command_list/0">command_list</a>() | <a href="#t:parallel_testcase/0">parallel_testcase</a>(), Result :: [<a href="../../../../erts-15.2.3/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()].</pre>
+                   when Cs :: <a href="#t:command_list/0">command_list</a>() | <a href="#t:parallel_testcase/0">parallel_testcase</a>(), Result :: [<a href="../../../../erts-15.2.6/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()].</pre>
 
       </div>
 
@@ -879,7 +879,7 @@ That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code 
 <section class="detail" id="present_result/4">
 
   <div class="detail-header">
-    <a href="#present_result/4" class="detail-link" data-no-tooltip aria-label="Link to this function">
+    <a href="#present_result/4" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -888,7 +888,7 @@ That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code 
         <span class="note">(since OTP 22.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L250" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L250" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -899,15 +899,15 @@ That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code 
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> present_result(Module, Cmds, Triple, Config) -> <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:boolean/0">boolean</a>()
+          <pre translate="no"><span class="attribute">-spec</span> present_result(Module, Cmds, Triple, Config) -> <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:boolean/0">boolean</a>()
                         when
-                            Module :: <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:module/0">module</a>(),
+                            Module :: <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:module/0">module</a>(),
                             Cmds :: <a href="#t:command_list/0">command_list</a>() | <a href="#t:parallel_testcase/0">parallel_testcase</a>(),
                             Triple :: {H, Sf, Result},
                             H :: <a href="#t:history/0">history</a>(),
                             Sf :: <a href="#t:dynamic_state/0">dynamic_state</a>(),
                             Result :: <a href="#t:statem_result/0">statem_result</a>(),
-                            Config :: <a href="../../../../lib/stdlib-6.2.1/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>().</pre>
+                            Config :: <a href="../../../../lib/stdlib-6.2.2/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>().</pre>
 
       </div>
 
@@ -917,7 +917,7 @@ That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code 
 <section class="detail" id="present_result/5">
 
   <div class="detail-header">
-    <a href="#present_result/5" class="detail-link" data-no-tooltip aria-label="Link to this function">
+    <a href="#present_result/5" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -926,7 +926,7 @@ That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code 
         <span class="note">(since OTP 22.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L333" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L333" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -937,23 +937,23 @@ That is, the macro <code class="inline">'MOD_eqc'</code> is set to either <code 
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> present_result(Module, Cmds, Triple, Config, Options0) -> <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:boolean/0">boolean</a>()
+          <pre translate="no"><span class="attribute">-spec</span> present_result(Module, Cmds, Triple, Config, Options0) -> <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:boolean/0">boolean</a>()
                         when
-                            Module :: <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:module/0">module</a>(),
+                            Module :: <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:module/0">module</a>(),
                             Cmds :: <a href="#t:command_list/0">command_list</a>() | <a href="#t:parallel_testcase/0">parallel_testcase</a>(),
                             Triple :: {H, Sf, Result},
                             H :: <a href="#t:history/0">history</a>(),
                             Sf :: <a href="#t:dynamic_state/0">dynamic_state</a>(),
                             Result :: <a href="#t:statem_result/0">statem_result</a>(),
-                            Config :: <a href="../../../../lib/stdlib-6.2.1/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>(),
-                            Options0 :: <a href="../../../../lib/stdlib-6.2.1/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>().</pre>
+                            Config :: <a href="../../../../lib/stdlib-6.2.2/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>(),
+                            Options0 :: <a href="../../../../lib/stdlib-6.2.2/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>().</pre>
 
       </div>
 
 <p>Presents the result of <em>stateful (statem) property testing</em> using the aggregate
 function in PropEr, QuickCheck or other similar property testing tool.</p><p>It is assumed to be called inside the property called by <a href="#quickcheck/2"><code class="inline">quickcheck/2</code></a>:</p><pre><code class="makeup erlang" translate="no"><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="w">
-</span><span class="n">RunResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">run_parallel_commands</span><span class="p" data-group-id="4361017648-1">(</span><span class="o">?</span><span class="n">MODULE</span><span class="p">,</span><span class="w"> </span><span class="n">Cmds</span><span class="p" data-group-id="4361017648-1">)</span><span class="p">,</span><span class="w">
-</span><span class="nc">ct_property_test</span><span class="p">:</span><span class="nf">present_result</span><span class="p" data-group-id="4361017648-2">(</span><span class="o">?</span><span class="n">MODULE</span><span class="p">,</span><span class="w"> </span><span class="n">Cmds</span><span class="p">,</span><span class="w"> </span><span class="n">RunResult</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="4361017648-2">)</span><span class="w">
+</span><span class="n">RunResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">run_parallel_commands</span><span class="p" data-group-id="1271878458-1">(</span><span class="o">?</span><span class="n">MODULE</span><span class="p">,</span><span class="w"> </span><span class="n">Cmds</span><span class="p" data-group-id="1271878458-1">)</span><span class="p">,</span><span class="w">
+</span><span class="nc">ct_property_test</span><span class="p">:</span><span class="nf">present_result</span><span class="p" data-group-id="1271878458-2">(</span><span class="o">?</span><span class="n">MODULE</span><span class="p">,</span><span class="w"> </span><span class="n">Cmds</span><span class="p">,</span><span class="w"> </span><span class="n">RunResult</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="1271878458-2">)</span><span class="w">
 </span><span class="p">.</span><span class="p">.</span><span class="p">.</span></code></pre><p>See the <a href="ct_property_test_chapter.html#stateful1">User's Guide</a> for an example of
 the usage and of the default printout.</p><p>The <code class="inline">StatisticsSpec</code> is a list of the tuples:</p><ul><li><code class="inline">{Title::string(), CollectFun::fun/1}</code></li><li><code class="inline">{Title::string(), FrequencyFun::/0, CollectFun::fun/1}</code></li></ul><p>Each tuple will produce one table in the order of their places in the list.</p><ul><li><p><code class="inline">Title</code> will be the title of one result table</p></li><li><p><code class="inline">CollectFun</code> is called with one argument: the <code class="inline">Cmds</code>. It should return a list
 of the values to be counted. The following pre-defined functions exist:</p><ul><li><a href="#cmnd_names/1"><code class="inline">ct_property_test:cmnd_names/1</code></a> returns a list of commands (function calls)
@@ -963,21 +963,21 @@ lists</li><li><a href="#sequential_parallel/1"><code class="inline">ct_property_
 about sequential and parallel parts from <code class="inline">Tool:parallel_commands/1,2</code></li></ul></li><li><p><code class="inline">FrequencyFun/0</code> returns a fun/1 which is supposed to take a list of items as
 input, and return an iolist which will be printed as the table. Per default,
 the number of each item is counted and the percentage is printed for each. The
-list [a,b,a,a,c] could for example return</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="0345947788-1">[</span><span class="s">&quot;a 60%\n&quot;</span><span class="p">,</span><span class="s">&quot;b 20%\n&quot;</span><span class="p">,</span><span class="s">&quot;c 20%\n&quot;</span><span class="p" data-group-id="0345947788-1">]</span></code></pre><p>which will be printed by the <code class="inline">print_fun</code>. The default <code class="inline">print_fun</code> will print
+list [a,b,a,a,c] could for example return</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="1693677485-1">[</span><span class="s">&quot;a 60%\n&quot;</span><span class="p">,</span><span class="s">&quot;b 20%\n&quot;</span><span class="p">,</span><span class="s">&quot;c 20%\n&quot;</span><span class="p" data-group-id="1693677485-1">]</span></code></pre><p>which will be printed by the <code class="inline">print_fun</code>. The default <code class="inline">print_fun</code> will print
 it as:</p><pre><code class="text">a 60%
 b 20%
-c 20%</code></pre></li></ul><p>The default <code class="inline">StatisticsSpec</code> is:</p><ul><li><p>For sequential commands:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="7247426293-1">[</span><span class="p" data-group-id="7247426293-2">{</span><span class="s">&quot;Function calls&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">cmnd_names</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="7247426293-2">}</span><span class="p">,</span><span class="w">
- </span><span class="p" data-group-id="7247426293-3">{</span><span class="s">&quot;Length of command sequences&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">print_frequency_ranges</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="w">
-                                                  </span><span class="k">fun</span><span class="w"> </span><span class="ss">num_calls</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="7247426293-3">}</span><span class="p" data-group-id="7247426293-1">]</span></code></pre></li><li><p>For parallel commands:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="5389038824-1">[</span><span class="p" data-group-id="5389038824-2">{</span><span class="s">&quot;Distribution sequential/parallel&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">sequential_parallel</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="5389038824-2">}</span><span class="p">,</span><span class="w">
- </span><span class="p" data-group-id="5389038824-3">{</span><span class="s">&quot;Function calls&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">cmnd_names</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="5389038824-3">}</span><span class="p">,</span><span class="w">
- </span><span class="p" data-group-id="5389038824-4">{</span><span class="s">&quot;Length of command sequences&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">print_frequency_ranges</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="w">
-                                                  </span><span class="k">fun</span><span class="w"> </span><span class="ss">num_calls</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="5389038824-4">}</span><span class="p" data-group-id="5389038824-1">]</span></code></pre></li></ul>
+c 20%</code></pre></li></ul><p>The default <code class="inline">StatisticsSpec</code> is:</p><ul><li><p>For sequential commands:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="3790866326-1">[</span><span class="p" data-group-id="3790866326-2">{</span><span class="s">&quot;Function calls&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">cmnd_names</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="3790866326-2">}</span><span class="p">,</span><span class="w">
+ </span><span class="p" data-group-id="3790866326-3">{</span><span class="s">&quot;Length of command sequences&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">print_frequency_ranges</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="w">
+                                                  </span><span class="k">fun</span><span class="w"> </span><span class="ss">num_calls</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="3790866326-3">}</span><span class="p" data-group-id="3790866326-1">]</span></code></pre></li><li><p>For parallel commands:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="2232896043-1">[</span><span class="p" data-group-id="2232896043-2">{</span><span class="s">&quot;Distribution sequential/parallel&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">sequential_parallel</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="2232896043-2">}</span><span class="p">,</span><span class="w">
+ </span><span class="p" data-group-id="2232896043-3">{</span><span class="s">&quot;Function calls&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">cmnd_names</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="2232896043-3">}</span><span class="p">,</span><span class="w">
+ </span><span class="p" data-group-id="2232896043-4">{</span><span class="s">&quot;Length of command sequences&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="ss">print_frequency_ranges</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="w">
+                                                  </span><span class="k">fun</span><span class="w"> </span><span class="ss">num_calls</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="2232896043-4">}</span><span class="p" data-group-id="2232896043-1">]</span></code></pre></li></ul>
   </section>
 </section>
 <section class="detail" id="quickcheck/2">
 
   <div class="detail-header">
-    <a href="#quickcheck/2" class="detail-link" data-no-tooltip aria-label="Link to this function">
+    <a href="#quickcheck/2" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -986,7 +986,7 @@ c 20%</code></pre></li></ul><p>The default <code class="inline">StatisticsSpec</
         <span class="note">(since OTP 17.3)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L231" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L231" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -998,7 +998,7 @@ c 20%</code></pre></li></ul><p>The default <code class="inline">StatisticsSpec</
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> quickcheck(Property, Config) -> true | {fail, Reason}
-                    when Property :: <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:term/0">term</a>(), Config :: <a href="../../../../lib/stdlib-6.2.1/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>(), Reason :: <a href="../../../../erts-15.2.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                    when Property :: <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:term/0">term</a>(), Config :: <a href="../../../../lib/stdlib-6.2.2/doc/html/proplists.html#t:proplist/0">proplists:proplist</a>(), Reason :: <a href="../../../../erts-15.2.6/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1010,7 +1010,7 @@ this module (<code class="inline">ct_property_test</code>).</p><p>The result is 
 <section class="detail" id="sequential_parallel/1">
 
   <div class="detail-header">
-    <a href="#sequential_parallel/1" class="detail-link" data-no-tooltip aria-label="Link to this function">
+    <a href="#sequential_parallel/1" class="detail-link" data-no-tooltip="" aria-label="Link to this function">
       <i class="ri-link-m" aria-hidden="true"></i>
     </a>
     <div class="heading-with-actions">
@@ -1019,7 +1019,7 @@ this module (<code class="inline">ct_property_test</code>).</p><p>The result is 
         <span class="note">(since OTP 27.1)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/common_test/src/ct_property_test.erl#L420" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/common_test/src/ct_property_test.erl#L420" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1031,7 +1031,7 @@ this module (<code class="inline">ct_property_test</code>).</p><p>The result is 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> sequential_parallel(Cs) -> Result
-                             when Cs :: <a href="#t:command_list/0">command_list</a>() | <a href="#t:parallel_testcase/0">parallel_testcase</a>(), Result :: [<a href="../../../../erts-15.2.3/doc/html/erlang.html#t:atom/0">atom</a>()].</pre>
+                             when Cs :: <a href="#t:command_list/0">command_list</a>() | <a href="#t:parallel_testcase/0">parallel_testcase</a>(), Result :: [<a href="../../../../erts-15.2.6/doc/html/erlang.html#t:atom/0">atom</a>()].</pre>
 
       </div>
 
@@ -1059,7 +1059,7 @@ this module (<code class="inline">ct_property_test</code>).</p><p>The result is 
 
       <p class="built-using">
         Built using
-        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.0-rc.2) for the
+        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.3) for the
 
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 

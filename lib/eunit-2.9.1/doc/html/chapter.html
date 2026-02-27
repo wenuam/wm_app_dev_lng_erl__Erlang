@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="ExDoc v0.37.0-rc.2">
+    <meta name="generator" content="ExDoc v0.37.3">
     <meta name="project" content="eunit v2.9.1">
 
 
@@ -14,7 +14,7 @@
 
     <script defer src="dist/sidebar_items-3A2D003A.js"></script>
     <script defer src="docs_config.js"></script>
-    <script defer src="dist/html-NL4GMUWY.js"></script>
+    <script defer src="dist/html-ALU6OERS.js"></script>
 
   </head>
   <body>
@@ -81,7 +81,7 @@ eunit
     <h1>EUnit - a Lightweight Unit Testing Framework for Erlang</h1>
 
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.3/lib/eunit/doc/guides/chapter.md#L1" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/lib/eunit/doc/guides/chapter.md#L1" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -227,7 +227,7 @@ write more interesting tests, we need to make them crash (throw an exception)
 when they don't get the result they expect. A simple way of doing this is to use
 pattern matching with <code class="inline">=</code>, as in the following examples:</p><pre><code class="text">   reverse_nil_test() -&gt; [] = lists:reverse([]).
    reverse_one_test() -&gt; [1] = lists:reverse([1]).
-   reverse_two_test() -&gt; [2,1] = lists:reverse([1,2]).</code></pre><p>If there was some bug in <a href="../../../../lib/stdlib-6.2.1/doc/html/lists.html#reverse/1"><code class="inline">lists:reverse/1</code></a> that made it return something other
+   reverse_two_test() -&gt; [2,1] = lists:reverse([1,2]).</code></pre><p>If there was some bug in <a href="../../../../lib/stdlib-6.2.2/doc/html/lists.html#reverse/1"><code class="inline">lists:reverse/1</code></a> that made it return something other
 than <code class="inline">[2,1]</code> when it got <code class="inline">[1,2]</code> as input, then the last test above would throw
 a <code class="inline">badmatch</code> error. The first two (we assume they do not get a <code class="inline">badmatch</code>) would
 simply return <code class="inline">[]</code> and <code class="inline">[1]</code>, respectively, so both succeed. (Note that EUnit is
@@ -600,7 +600,7 @@ respectively, depending on what <code class="inline">Path</code> refers to in th
 an object file (<code class="inline">.beam</code>), EUnit will try to reload the module from the
 specified file and test it. Otherwise, the file is assumed to be a text file
 containing test specifications, which will be read using the standard library
-function <a href="../../../../lib/kernel-10.2.3/doc/html/file.html#path_consult/2"><code class="inline">file:path_consult/2</code></a>.</p><p>Unless the file name is absolute, the file is first searched for relative to
+function <a href="../../../../lib/kernel-10.2.6/doc/html/file.html#path_consult/2"><code class="inline">file:path_consult/2</code></a>.</p><p>Unless the file name is absolute, the file is first searched for relative to
 the current directory, and then using the normal search path
 (<code class="inline">code:get_path()</code>). This means that the names of typical &quot;app&quot; files can be
 used directly, without a path, e.g., <code class="inline">&quot;mnesia.app&quot;</code>.</p></li><li><p><strong><code class="inline">{dir, Path::string()}</code></strong> - This tests all object files in the specified
@@ -660,7 +660,7 @@ afterwards. The arguments are described in detail below.</p></li><li><p><strong>
 like <code class="inline">setup</code>, but with a built-in behaviour: it starts a slave node for the
 duration of the tests. The atom <code class="inline">Node</code> should have the format
 <code class="inline">nodename@full.machine.name</code>, and <code class="inline">Args</code> are the optional arguments to the new
-node; see <a href="../../../../lib/stdlib-6.2.1/doc/html/slave.html#start_link/3"><code class="inline">slave:start_link/3</code></a> for details.</p></li><li><p><strong><code class="inline">{foreach, Where, Setup, Cleanup, [Tests | Instantiator]}</code></strong></p></li><li><p><strong><code class="inline">{foreach, Setup, Cleanup, [Tests | Instantiator]}</code></strong></p></li><li><p><strong><code class="inline">{foreach, Where, Setup, [Tests | Instantiator]}</code></strong></p></li><li><p><strong><code class="inline">{foreach, Setup, [Tests | Instantiator]}</code></strong> - <code class="inline">foreach</code> is used to set up a
+node; see <a href="../../../../lib/stdlib-6.2.2/doc/html/slave.html#start_link/3"><code class="inline">slave:start_link/3</code></a> for details.</p></li><li><p><strong><code class="inline">{foreach, Where, Setup, Cleanup, [Tests | Instantiator]}</code></strong></p></li><li><p><strong><code class="inline">{foreach, Setup, Cleanup, [Tests | Instantiator]}</code></strong></p></li><li><p><strong><code class="inline">{foreach, Where, Setup, [Tests | Instantiator]}</code></strong></p></li><li><p><strong><code class="inline">{foreach, Setup, [Tests | Instantiator]}</code></strong> - <code class="inline">foreach</code> is used to set up a
 fixture and optionally tear it down afterwards, repeated for each single one
 of the specified test sets.</p></li><li><p><strong><code class="inline">{foreachx, Where, SetupX, CleanupX, Pairs::[{X::any(), ((X::any(), R::any()) -&gt; Tests)}]}</code></strong></p></li><li><p><strong><code class="inline">{foreachx, SetupX, CleanupX, Pairs}</code></strong></p></li><li><p><strong><code class="inline">{foreachx, Where, SetupX, Pairs}</code></strong></p></li><li><p><strong><code class="inline">{foreachx, SetupX, Pairs}</code></strong> - <code class="inline">foreachx</code> is like <code class="inline">foreach</code>, but uses a
 list of pairs, each containing an extra argument <code class="inline">X</code> and an extended
@@ -752,7 +752,7 @@ EUnit Release Notes
 
       <p class="built-using">
         Built using
-        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.0-rc.2) for the
+        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.3) for the
 
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
