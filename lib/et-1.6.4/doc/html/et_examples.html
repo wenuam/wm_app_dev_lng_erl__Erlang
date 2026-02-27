@@ -116,7 +116,7 @@
 <h1>4 Advanced examples</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-a-simulated-mnesia-transaction-id69391').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-a-simulated-mnesia-transaction-id69391').style.visibility = 'hidden';"><span id="ghlink-a-simulated-mnesia-transaction-id69391" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_examples.xmlsrc#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="a-simulated-mnesia-transaction" href="#a-simulated-mnesia-transaction">4.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-a-simulated-mnesia-transaction-id69458').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-a-simulated-mnesia-transaction-id69458').style.visibility = 'hidden';"><span id="ghlink-a-simulated-mnesia-transaction-id69458" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_examples.xmlsrc#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="a-simulated-mnesia-transaction" href="#a-simulated-mnesia-transaction">4.1 
           A simulated Mnesia transaction</a></span></h3>
     
     <p>The Erlang code for running the simulated <span class="code">Mnesia</span> transaction
@@ -125,7 +125,7 @@
 
     <p></p>
 
-<div class="example"><pre>sim_trans() -&gt;
+<div class="example example-none"><pre>sim_trans() -&gt;
     sim_trans([]).
 
 sim_trans(ExtraOptions) -&gt;
@@ -151,7 +151,7 @@ sim_trans(ExtraOptions) -&gt;
     {collector, Collector}.</pre></div>
     <p></p>
 
-<div class="example"><pre>mgr_actors(E) when is_record(E, event) -&gt;
+<div class="example example-none"><pre>mgr_actors(E) when is_record(E, event) -&gt;
     Actor = fun(A) -&gt;
                case A of
                    mnesia_tm     -&gt; trans_mgr;
@@ -171,13 +171,13 @@ sim_trans(ExtraOptions) -&gt;
 
     <p></p>
 
-    <div class="example"><pre>mnesia:transaction(fun() -&gt; mnesia:write({my_tab, key, val}) end).</pre></div>
+    <div class="example example-none"><pre>mnesia:transaction(fun() -&gt; mnesia:write({my_tab, key, val}) end).</pre></div>
 
     <p>And the viewer window will look like:</p>
 
     <p></p>
 
-    <div class="example"><pre>Erlang R13B03 (erts-5.7.4) [64-bit] [smp:4:4] [rq:4] [async-threads:0] [kernel-poll:false]
+    <div class="example example-none"><pre>Erlang R13B03 (erts-5.7.4) [64-bit] [smp:4:4] [rq:4] [async-threads:0] [kernel-poll:false]
 
 Eshell V5.7.4  (abort with ^G)
 1&gt; {ok, Viewer} = et_viewer:start([]).
@@ -198,7 +198,7 @@ Eshell V5.7.4  (abort with ^G)
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-some-convenient-functions-used-in-the-mnesia-transaction-----example-id69497').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-some-convenient-functions-used-in-the-mnesia-transaction-----example-id69497').style.visibility = 'hidden';"><span id="ghlink-some-convenient-functions-used-in-the-mnesia-transaction-----example-id69497" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_examples.xmlsrc#L82" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="some-convenient-functions-used-in-the-mnesia-transaction-----example" href="#some-convenient-functions-used-in-the-mnesia-transaction-----example">4.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-some-convenient-functions-used-in-the-mnesia-transaction-----example-id69564').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-some-convenient-functions-used-in-the-mnesia-transaction-----example-id69564').style.visibility = 'hidden';"><span id="ghlink-some-convenient-functions-used-in-the-mnesia-transaction-----example-id69564" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_examples.xmlsrc#L82" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="some-convenient-functions-used-in-the-mnesia-transaction-----example" href="#some-convenient-functions-used-in-the-mnesia-transaction-----example">4.2 
           Some convenient functions used in the Mnesia transaction
     example</a></span></h3>
     
@@ -215,7 +215,7 @@ Eshell V5.7.4  (abort with ^G)
 
     <p></p>
 
-<div class="example"><pre>module_as_actor(E) when is_record(E, event) -&gt;
+<div class="example example-none"><pre>module_as_actor(E) when is_record(E, event) -&gt;
     case lists:keysearch(mfa, 1, E#event.contents) of
         {value, {mfa, {M, F, _A}}} -&gt;
             case lists:keysearch(pam_result, 1, E#event.contents) of
@@ -233,7 +233,7 @@ Eshell V5.7.4  (abort with ^G)
 
     <p></p>
 
-<div class="example"><pre>plain_process_info(E) when is_record(E, event) -&gt;
+<div class="example example-none"><pre>plain_process_info(E) when is_record(E, event) -&gt;
     case E#event.label of
         send                          -&gt; true;
         send_to_non_existing_process  -&gt; true;
@@ -256,7 +256,7 @@ Eshell V5.7.4  (abort with ^G)
 
     <p></p>
 
-<div class="example"><pre>plain_process_info_nolink(E) when is_record(E, event) -&gt;
+<div class="example example-none"><pre>plain_process_info_nolink(E) when is_record(E, event) -&gt;
     (E#event.label /= link) and
     (E#event.label /= unlink) and
     (E#event.label /= getting_linked) and
@@ -268,7 +268,7 @@ Eshell V5.7.4  (abort with ^G)
 
     <p></p>
 
-<div class="example"><pre>start() -&gt;
+<div class="example example-none"><pre>start() -&gt;
     start([]).
 
 start(ExtraOptions) -&gt;
@@ -280,13 +280,13 @@ start(ExtraOptions) -&gt;
     et_viewer:start_link(filters() ++ Options ++ ExtraOptions).</pre></div>
     <p>A simple one-liner starts the tool:</p>
 
-    <div class="example"><pre>          erl -pa ../examples -s et_demo</pre></div>
+    <div class="example example-none"><pre>          erl -pa ../examples -s et_demo</pre></div>
 
     <p>The filters are included by the following parameters:</p>
 
     <p></p>
 
-<div class="example"><pre>filters() -&gt;
+<div class="example example-none"><pre>filters() -&gt;
     [{dict_insert, {filter, module_as_actor},
                    fun module_as_actor/1},
      {dict_insert, {filter, plain_process_info},
@@ -306,7 +306,7 @@ start(ExtraOptions) -&gt;
     ].</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-erlang-trace-of-a-real-mnesia-transaction-id69653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-trace-of-a-real-mnesia-transaction-id69653').style.visibility = 'hidden';"><span id="ghlink-erlang-trace-of-a-real-mnesia-transaction-id69653" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_examples.xmlsrc#L139" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-trace-of-a-real-mnesia-transaction" href="#erlang-trace-of-a-real-mnesia-transaction">4.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-erlang-trace-of-a-real-mnesia-transaction-id69720').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-trace-of-a-real-mnesia-transaction-id69720').style.visibility = 'hidden';"><span id="ghlink-erlang-trace-of-a-real-mnesia-transaction-id69720" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_examples.xmlsrc#L139" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-trace-of-a-real-mnesia-transaction" href="#erlang-trace-of-a-real-mnesia-transaction">4.3 
           Erlang trace of a real Mnesia transaction</a></span></h3>
     
 
@@ -324,7 +324,7 @@ start(ExtraOptions) -&gt;
 
     <p></p>
 
-<div class="example"><pre>trace_mnesia() -&gt;
+<div class="example example-none"><pre>trace_mnesia() -&gt;
     Modules = mnesia:ms(),
     Spec = [{message, {caller}}, {return_trace}],
     Flags = [send, 'receive', procs, timestamp],
@@ -343,7 +343,7 @@ start(ExtraOptions) -&gt;
 
     <p></p>
 
-<div class="example"><pre>live_trans() -&gt;
+<div class="example example-none"><pre>live_trans() -&gt;
     live_trans([]).
 
 live_trans(ExtraOptions) -&gt;
@@ -361,7 +361,7 @@ live_trans(ExtraOptions) -&gt;
 
     <p></p>
 
-    <div class="example"><pre>erl -pa ../examples
+    <div class="example example-none"><pre>erl -pa ../examples
 Erlang R13B03 (erts-5.7.4) [64-bit] [smp:4:4] [rq:4]
                            [async-threads:0] [kernel-poll:false]
 
@@ -382,7 +382,7 @@ Eshell V5.7.4  (abort with ^G)
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-erlang-trace-of-megaco-startup-id69773').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-trace-of-megaco-startup-id69773').style.visibility = 'hidden';"><span id="ghlink-erlang-trace-of-megaco-startup-id69773" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_examples.xmlsrc#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-trace-of-megaco-startup" href="#erlang-trace-of-megaco-startup">4.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-erlang-trace-of-megaco-startup-id69840').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-trace-of-megaco-startup-id69840').style.visibility = 'hidden';"><span id="ghlink-erlang-trace-of-megaco-startup-id69840" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_examples.xmlsrc#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-trace-of-megaco-startup" href="#erlang-trace-of-megaco-startup">4.4 
           Erlang trace of Megaco startup</a></span></h3>
     
 
@@ -405,7 +405,7 @@ Eshell V5.7.4  (abort with ^G)
 
     <p></p>
 
-    <div class="example"><pre>-module(megaco_filter).
+    <div class="example example-none"><pre>-module(megaco_filter).
 -export([start/0]).
 
 start() -&gt;
@@ -425,7 +425,7 @@ start() -&gt;
 
     <p></p>
 
-    <div class="example"><pre>erl -sname observer
+    <div class="example example-none"><pre>erl -sname observer
 Erlang R13B03 (erts-5.7.4) [64-bit] [smp:4:4] [rq:4] [async-threads:0] [kernel-poll:false]
 
 Eshell V5.7.4  (abort with ^G)
@@ -440,7 +440,7 @@ Eshell V5.7.4  (abort with ^G)
 
     <p></p>
 
-    <div class="example"><pre>erl -sname mgc -pa ../../megaco/examples/simple
+    <div class="example example-none"><pre>erl -sname mgc -pa ../../megaco/examples/simple
 Erlang R13B03 (erts-5.7.4) [64-bit] [smp:4:4] [rq:4] [async-threads:0] [kernel-poll:false]
 
 Eshell V5.7.4  (abort with ^G)
@@ -473,7 +473,7 @@ ok
 
     <p></p>
 
-    <div class="example"><pre>Erlang R13B03 (erts-5.7.4) [64-bit] [smp:4:4] [rq:4] [async-threads:0] [kernel-poll:false]
+    <div class="example example-none"><pre>Erlang R13B03 (erts-5.7.4) [64-bit] [smp:4:4] [rq:4] [async-threads:0] [kernel-poll:false]
 
 Eshell V5.7.4  (abort with ^G)
 (mg@falco)1&gt; net:ping(observer@falco).

@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Getting Started with Erlang</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -126,7 +126,7 @@
   
 
   <a name="Distributed%20Programming"></a>
-  <h3><span onMouseOver="document.getElementById('ghlink-processes-id71360').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-processes-id71360').style.visibility = 'hidden';"><span id="ghlink-processes-id71360" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="processes" href="#processes">3.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-processes-id71425').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-processes-id71425').style.visibility = 'hidden';"><span id="ghlink-processes-id71425" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="processes" href="#processes">3.1 
           Processes</a></span></h3>
     
     <p>One of the main reasons for using Erlang instead of other
@@ -149,7 +149,7 @@
     <p>The Erlang BIF <span class="code">spawn</span> is used to create a new process:
       <span class="code">spawn(Module, Exported_Function, List of Arguments)</span>.
       Consider the following module:</p>
-    <div class="example"><pre>-module(tut14).
+    <div class="example example-none"><pre>-module(tut14).
 
 -export([start/0, say_something/2]).
 
@@ -193,7 +193,7 @@ goodbye</pre></div>
       But where did the &lt;0.63.0&gt; come from? The return value of a
       function is the return value of the last "thing" in
       the function. The last thing in the function <span class="code">start</span> is</p>
-    <div class="example"><pre>spawn(tut14, say_something, [goodbye, 3]).</pre></div>
+    <div class="example example-none"><pre>spawn(tut14, say_something, [goodbye, 3]).</pre></div>
     <p><span class="code">spawn</span> returns a <strong>process identifier</strong>, or
       <strong>pid</strong>, which uniquely identifies the process. So &lt;0.63.0&gt;
       is the pid of the <span class="code">spawn</span> function call above.
@@ -206,12 +206,12 @@ goodbye</pre></div>
       printable characters and to output these as strings".</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-message-passing-id71500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-message-passing-id71500').style.visibility = 'hidden';"><span id="ghlink-message-passing-id71500" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L115" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="message-passing" href="#message-passing">3.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-message-passing-id71565').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-message-passing-id71565').style.visibility = 'hidden';"><span id="ghlink-message-passing-id71565" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L115" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="message-passing" href="#message-passing">3.2 
           Message Passing</a></span></h3>
     
     <p>In the following example two processes are created and
     they send messages to each other a number of times.</p>
-    <div class="example"><pre>-module(tut15).
+    <div class="example example-none"><pre>-module(tut15).
 
 -export([start/0, ping/2, pong/0]).
 
@@ -255,16 +255,16 @@ ping finished
 Pong finished</pre></div>
     <p>The function <span class="code">start</span> first creates a process,
       let us call it "pong":</p>
-    <div class="example"><pre>Pong_PID = spawn(tut15, pong, [])</pre></div>
+    <div class="example example-none"><pre>Pong_PID = spawn(tut15, pong, [])</pre></div>
     <p>This process executes <span class="code">tut15:pong()</span>. <span class="code">Pong_PID</span> is
       the process identity of the "pong" process. The function
       <span class="code">start</span> now creates another process "ping":</p>
-    <div class="example"><pre>spawn(tut15, ping, [3, Pong_PID]),</pre></div>
+    <div class="example example-none"><pre>spawn(tut15, ping, [3, Pong_PID]),</pre></div>
     <p>This process executes:</p>
-    <div class="example"><pre>tut15:ping(3, Pong_PID)</pre></div>
+    <div class="example example-none"><pre>tut15:ping(3, Pong_PID)</pre></div>
     <p>&lt;0.36.0&gt; is the return value from the <span class="code">start</span> function.</p>
     <p>The process "pong" now does:</p>
-    <div class="example"><pre>receive
+    <div class="example example-none"><pre>receive
     finished -&gt;
         io:format("Pong finished~n", []);
     {ping, Ping_PID} -&gt;
@@ -274,7 +274,7 @@ Pong finished</pre></div>
 end.</pre></div>
     <p>The <span class="code">receive</span> construct is used to allow processes to wait
       for messages from other processes. It has the following format:</p>
-    <div class="example"><pre>receive
+    <div class="example example-none"><pre>receive
    pattern1 -&gt;
        actions1;
    pattern2 -&gt;
@@ -316,13 +316,13 @@ end.</pre></div>
       received, "pong" writes "Pong finished" to the output and, as it
       has nothing more to do, terminates. If it receives a message with
       the format:</p>
-    <div class="example"><pre>{ping, Ping_PID}</pre></div>
+    <div class="example example-none"><pre>{ping, Ping_PID}</pre></div>
     <p>it writes "Pong received ping" to the output and sends the atom
       <span class="code">pong</span> to the process "ping":</p>
-    <div class="example"><pre>Ping_PID ! pong</pre></div>
+    <div class="example example-none"><pre>Ping_PID ! pong</pre></div>
     <p>Notice how the operator "!" is used to send messages. The syntax
       of "!" is:</p>
-    <div class="example"><pre>Pid ! Message</pre></div>
+    <div class="example example-none"><pre>Pid ! Message</pre></div>
     <p>That is, <span class="code">Message</span> (any Erlang term) is sent to the process
       with identity <span class="code">Pid</span>.</p>
     <p>After sending the message <span class="code">pong</span> to the process "ping",
@@ -330,30 +330,30 @@ end.</pre></div>
       get back to the <span class="code">receive</span> again and wait for another message.</p>
      <p>Now let us look at the process "ping". Recall that it was started
       by executing:</p>
-    <div class="example"><pre>tut15:ping(3, Pong_PID)</pre></div>
+    <div class="example example-none"><pre>tut15:ping(3, Pong_PID)</pre></div>
     <p>Looking at the function <span class="code">ping/2</span>, the second
       clause of <span class="code">ping/2</span> is executed since the value of the first
       argument is 3 (not 0) (first clause head is
       <span class="code">ping(0,Pong_PID)</span>, second clause head is
       <span class="code">ping(N,Pong_PID)</span>, so <span class="code">N</span> becomes 3).</p>
     <p>The second clause sends a message to "pong":</p>
-    <div class="example"><pre>Pong_PID ! {ping, self()},</pre></div>
+    <div class="example example-none"><pre>Pong_PID ! {ping, self()},</pre></div>
     <p><span class="code">self()</span> returns the pid of the process that executes
       <span class="code">self()</span>, in this case the pid of "ping". (Recall the code
       for "pong", this lands up in the variable <span class="code">Ping_PID</span> in
       the <span class="code">receive</span> previously explained.)</p>
     <p>"Ping" now waits for a reply from "pong":</p>
-    <div class="example"><pre>receive
+    <div class="example example-none"><pre>receive
     pong -&gt;
         io:format("Ping received pong~n", [])
 end,</pre></div>
     <p>It writes "Ping received pong" when this reply arrives, after
       which "ping" calls the <span class="code">ping</span> function again.</p>
-    <div class="example"><pre>ping(N - 1, Pong_PID)</pre></div>
+    <div class="example example-none"><pre>ping(N - 1, Pong_PID)</pre></div>
     <p><span class="code">N-1</span> causes the first argument to be decremented until it
       becomes 0. When this occurs, the first clause of <span class="code">ping/2</span>
       is executed:</p>
-    <div class="example"><pre>ping(0, Pong_PID) -&gt;
+    <div class="example example-none"><pre>ping(0, Pong_PID) -&gt;
     Pong_PID !  finished,
     io:format("ping finished~n", []);</pre></div>
     <p>The atom <span class="code">finished</span> is sent to "pong" (causing it to
@@ -362,7 +362,7 @@ end,</pre></div>
       to do.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-registered-process-names-id71847').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-registered-process-names-id71847').style.visibility = 'hidden';"><span id="ghlink-registered-process-names-id71847" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L284" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="registered-process-names" href="#registered-process-names">3.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-registered-process-names-id71912').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-registered-process-names-id71912').style.visibility = 'hidden';"><span id="ghlink-registered-process-names-id71912" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L284" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="registered-process-names" href="#registered-process-names">3.3 
           Registered Process Names</a></span></h3>
     
     <p>In the above example, "pong" was first created to be able
@@ -374,10 +374,10 @@ end,</pre></div>
       processes to be given names so that these names can be used as
       identities instead of pids. This is done by using
       the <span class="code">register</span> BIF:</p>
-    <div class="example"><pre>register(some_atom, Pid)</pre></div>
+    <div class="example example-none"><pre>register(some_atom, Pid)</pre></div>
     <p>Let us now rewrite the ping pong example using this and give
       the name <span class="code">pong</span> to the "pong" process:</p>
-    <div class="example"><pre>-module(tut16).
+    <div class="example example-none"><pre>-module(tut16).
 
 -export([start/0, ping/1, pong/0]).
 
@@ -420,15 +420,15 @@ Ping received pong
 ping finished
 Pong finished</pre></div>
     <p>Here the <span class="code">start/0</span> function,</p>
-    <div class="example"><pre>register(pong, spawn(tut16, pong, [])),</pre></div>
+    <div class="example example-none"><pre>register(pong, spawn(tut16, pong, [])),</pre></div>
     <p>both spawns the "pong" process and gives it the name <span class="code">pong</span>.
       In the "ping" process, messages can be sent to <span class="code">pong</span> by:</p>
-    <div class="example"><pre>pong ! {ping, self()},</pre></div>
+    <div class="example example-none"><pre>pong ! {ping, self()},</pre></div>
     <p><span class="code">ping/2</span> now becomes <span class="code">ping/1</span> as
       the argument <span class="code">Pong_PID</span> is not needed.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-distributed-programming-id71951').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distributed-programming-id71951').style.visibility = 'hidden';"><span id="ghlink-distributed-programming-id71951" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L353" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="distributed-programming" href="#distributed-programming">3.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-distributed-programming-id72016').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distributed-programming-id72016').style.visibility = 'hidden';"><span id="ghlink-distributed-programming-id72016" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L353" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="distributed-programming" href="#distributed-programming">3.4 
           Distributed Programming</a></span></h3>
     
     <p>Let us rewrite the ping pong program with "ping" and "pong"
@@ -476,7 +476,7 @@ $ <span class="bold_code bc-12">erl -sname my_name</span></pre></div>
       full.)</p>
     <p>Here is the ping pong example modified to run on two separate
       nodes:</p>
-    <div class="example"><pre>-module(tut17).
+    <div class="example example-none"><pre>-module(tut17).
 
 -export([start_ping/1, start_pong/0,  ping/2, pong/0]).
 
@@ -549,7 +549,7 @@ Pong finished
     <p>Looking at the <span class="code">tut17</span> code, you see that the <span class="code">pong</span>
       function itself is unchanged, the following lines work in the same way
       irrespective of on which node the "ping" process is executes:</p>
-    <div class="example"><pre>{ping, Ping_PID} -&gt;
+    <div class="example example-none"><pre>{ping, Ping_PID} -&gt;
     io:format("Pong received ping~n", []),
     Ping_PID ! pong,</pre></div>
     <p>Thus, Erlang pids contain information about
@@ -558,7 +558,7 @@ Pong finished
       if the process is on the same node or on a different node.</p>
     <p>A difference is how messages are sent to a registered process on
       another node:</p>
-    <div class="example"><pre>{pong, Pong_Node} ! {ping, self()},</pre></div>
+    <div class="example example-none"><pre>{pong, Pong_Node} ! {ping, self()},</pre></div>
     <p>A tuple <span class="code">{registered_name,node_name}</span> is used instead of
       just the <span class="code">registered_name</span>.</p>
     <p>In the previous example, "ping" and "pong" were started from
@@ -566,7 +566,7 @@ Pong finished
       used to start processes in other nodes.</p>
       <p>The next example is the ping pong program, yet again,
       but this time "ping" is started in another node:</p>
-    <div class="example"><pre>-module(tut18).
+    <div class="example example-none"><pre>-module(tut18).
 
 -export([start/1,  ping/2, pong/0]).
 
@@ -614,7 +614,7 @@ ping finished</pre></div>
       output there.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-a-larger-example-id72239').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-a-larger-example-id72239').style.visibility = 'hidden';"><span id="ghlink-a-larger-example-id72239" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L542" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="a-larger-example" href="#a-larger-example">3.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-a-larger-example-id72304').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-a-larger-example-id72304').style.visibility = 'hidden';"><span id="ghlink-a-larger-example-id72304" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/conc_prog.xml#L542" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="a-larger-example" href="#a-larger-example">3.5 
           A Larger Example</a></span></h3>
     
     <p>Now for a larger example with a simple
@@ -645,7 +645,7 @@ ping finished</pre></div>
       is located to send a message.</p>
     <p>File <span class="code">messenger.erl</span>:</p>
     <a name="ex"></a>
-    <div class="example"><pre>%%% Message passing utility.  
+    <div class="example example-none"><pre>%%% Message passing utility.  
 %%% User interface:
 %%% logon(Name)
 %%%     One user at a time can log in from each Erlang node in the
@@ -918,45 +918,45 @@ false</pre></div>
       messenger-module. Let us study one case in detail: a message is
       sent from one user to another.</p>
     <p>The first user "sends" the message in the example above by:</p>
-    <div class="example"><pre>messenger:message(fred, "hello")</pre></div>
+    <div class="example example-none"><pre>messenger:message(fred, "hello")</pre></div>
     <p>After testing that the client process exists:</p>
-    <div class="example"><pre>whereis(mess_client) </pre></div>
+    <div class="example example-none"><pre>whereis(mess_client) </pre></div>
     <p>And a message is sent to <span class="code">mess_client</span>:</p>
-    <div class="example"><pre>mess_client ! {message_to, fred, "hello"}</pre></div>
+    <div class="example example-none"><pre>mess_client ! {message_to, fred, "hello"}</pre></div>
     <p>The client sends the message to the server by:</p>
-    <div class="example"><pre>{messenger, messenger@super} ! {self(), message_to, fred, "hello"},</pre></div>
+    <div class="example example-none"><pre>{messenger, messenger@super} ! {self(), message_to, fred, "hello"},</pre></div>
     <p>And waits for a reply from the server.</p>
     <p>The server receives this message and calls:</p>
-    <div class="example"><pre>server_transfer(From, fred, "hello", User_List),</pre></div>
+    <div class="example example-none"><pre>server_transfer(From, fred, "hello", User_List),</pre></div>
     <p>This checks that the pid <span class="code">From</span> is in the <span class="code">User_List</span>:</p>
-    <div class="example"><pre>lists:keysearch(From, 1, User_List) </pre></div>
+    <div class="example example-none"><pre>lists:keysearch(From, 1, User_List) </pre></div>
     <p>If <span class="code">keysearch</span> returns the atom <span class="code">false</span>, some
       error has occurred and the server sends back the message:</p>
-    <div class="example"><pre>From ! {messenger, stop, you_are_not_logged_on}</pre></div>
+    <div class="example example-none"><pre>From ! {messenger, stop, you_are_not_logged_on}</pre></div>
     <p>This is received by the client, which in turn does
       <span class="code">exit(normal)</span> and terminates. If <span class="code">keysearch</span> returns
       <span class="code">{value,{From,Name}}</span> it is certain that the user is logged on and
       that his name (peter) is in variable <span class="code">Name</span>.</p>
       <p>Let us now call:</p>
-    <div class="example"><pre>server_transfer(From, peter, fred, "hello", User_List)</pre></div>
+    <div class="example example-none"><pre>server_transfer(From, peter, fred, "hello", User_List)</pre></div>
     <p>Notice that as this is <span class="code">server_transfer/5</span>, it is not the same
       as the previous function <span class="code">server_transfer/4</span>. Another
       <span class="code">keysearch</span> is done on <span class="code">User_List</span> to find the pid of
       the client corresponding to fred:</p>
-    <div class="example"><pre>lists:keysearch(fred, 2, User_List)</pre></div>
+    <div class="example example-none"><pre>lists:keysearch(fred, 2, User_List)</pre></div>
     <p>This time argument 2 is used, which is the second element in
       the tuple. If this returns the atom <span class="code">false</span>,
       fred is not logged on and the following message is sent:</p>
-    <div class="example"><pre>From ! {messenger, receiver_not_found};</pre></div>
+    <div class="example example-none"><pre>From ! {messenger, receiver_not_found};</pre></div>
     <p>This is received by the client.</p>
     <p> If <span class="code">keysearch</span> returns:</p>
-    <div class="example"><pre>{value, {ToPid, fred}}</pre></div>
+    <div class="example example-none"><pre>{value, {ToPid, fred}}</pre></div>
     <p>The following message is sent to fred's client:</p>
-    <div class="example"><pre>ToPid ! {message_from, peter, "hello"}, </pre></div>
+    <div class="example example-none"><pre>ToPid ! {message_from, peter, "hello"}, </pre></div>
     <p>The following message is sent to peter's client:</p>
-    <div class="example"><pre>From ! {messenger, sent} </pre></div>
+    <div class="example example-none"><pre>From ! {messenger, sent} </pre></div>
     <p>Fred's client receives the message and prints it:</p>
-    <div class="example"><pre>{message_from, peter, "hello"} -&gt;
+    <div class="example example-none"><pre>{message_from, peter, "hello"} -&gt;
     io:format("Message from ~p: ~p~n", [peter, "hello"])</pre></div>
     <p>Peter's client receives the message in
       the <span class="code">await_result</span> function.</p>

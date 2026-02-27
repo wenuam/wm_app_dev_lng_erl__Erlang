@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -247,7 +247,7 @@
   
   <a name="included%20appl"></a>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-introduction-id89171').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id89171').style.visibility = 'hidden';"><span id="ghlink-introduction-id89171" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/included_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="introduction" href="#introduction">8.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-introduction-id89243').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id89243').style.visibility = 'hidden';"><span id="ghlink-introduction-id89243" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/included_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="introduction" href="#introduction">8.1 
           Introduction</a></span></h3>
     
     <p>An application can <strong>include</strong> other applications.
@@ -276,7 +276,7 @@
       application.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-specifying-included-applications-id89239').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-included-applications-id89239').style.visibility = 'hidden';"><span id="ghlink-specifying-included-applications-id89239" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/included_applications.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifying-included-applications" href="#specifying-included-applications">8.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-specifying-included-applications-id89311').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-included-applications-id89311').style.visibility = 'hidden';"><span id="ghlink-specifying-included-applications-id89311" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/included_applications.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifying-included-applications" href="#specifying-included-applications">8.2 
           Specifying Included Applications</a></span></h3>
     
     <p>Which applications to include is defined by
@@ -294,7 +294,7 @@
  ]}.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-synchronizing-processes-during-startup-id89267').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-synchronizing-processes-during-startup-id89267').style.visibility = 'hidden';"><span id="ghlink-synchronizing-processes-during-startup-id89267" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/included_applications.xml#L75" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="synchronizing-processes-during-startup" href="#synchronizing-processes-during-startup">8.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-synchronizing-processes-during-startup-id89339').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-synchronizing-processes-during-startup-id89339').style.visibility = 'hidden';"><span id="ghlink-synchronizing-processes-during-startup-id89339" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/included_applications.xml#L75" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="synchronizing-processes-during-startup" href="#synchronizing-processes-during-startup">8.3 
           Synchronizing Processes during Startup</a></span></h3>
     
     <p>The supervisor tree of an included application is started as
@@ -310,7 +310,7 @@
       where <span class="code">Module</span> as usual is the application callback module.
       <span class="code">StartArgs</span> is a term provided as argument to the callback
       function <span class="code">Module:start/2</span>:</p>
-    <div class="example"><pre>{application, prim_app,
+    <div class="example example-none"><pre>{application, prim_app,
  [{description, "Tree application"},
   {vsn, "1"},
   {modules, [prim_app_cb, prim_app_sup, prim_app_server]},
@@ -364,7 +364,7 @@
     <p>When starting <span class="code">prim_app</span> as defined above, the application
     controller calls the following callback functions before
     <span class="code">application:start(prim_app)</span> returns a value:</p>
-    <div class="example"><pre>application:start(prim_app)
+    <div class="example example-none"><pre>application:start(prim_app)
  =&gt; prim_app_cb:start(normal, [])
  =&gt; prim_app_cb:start_phase(init, normal, [])
  =&gt; prim_app_cb:start_phase(go, normal, [])

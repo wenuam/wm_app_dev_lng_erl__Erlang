@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Installation Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -121,7 +121,7 @@
 
 
 <h3>
-<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-id78293').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id78293').style.visibility = 'hidden';"><span id="ghlink-introduction-id78293"></span><a class="title_link" name="introduction" href="#introduction">5.1 
+<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-id78359').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id78359').style.visibility = 'hidden';"><span id="ghlink-introduction-id78359"></span><a class="title_link" name="introduction" href="#introduction">5.1 
           Introduction</a></span>
 </h3>
 
@@ -158,7 +158,7 @@ same OTP version at once.
 
 
 <h3>
-<a name="Prerequisites"></a><span onMouseOver="document.getElementById('ghlink-prerequisites-id78352').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-prerequisites-id78352').style.visibility = 'hidden';"><span id="ghlink-prerequisites-id78352"></span><a class="title_link" name="prerequisites" href="#prerequisites">5.2 
+<a name="Prerequisites"></a><span onMouseOver="document.getElementById('ghlink-prerequisites-id78418').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-prerequisites-id78418').style.visibility = 'hidden';"><span id="ghlink-prerequisites-id78418"></span><a class="title_link" name="prerequisites" href="#prerequisites">5.2 
           Prerequisites</a></span>
 </h3>
 
@@ -185,7 +185,7 @@ you want to patch into the existing Erlang/OTP installation.
 
 
 <h3>
-<a name="Using-otppatchapply"></a><span onMouseOver="document.getElementById('ghlink-using-otp_patch_apply-id78394').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-otp_patch_apply-id78394').style.visibility = 'hidden';"><span id="ghlink-using-otp_patch_apply-id78394"></span><a class="title_link" name="using-otp_patch_apply" href="#using-otp_patch_apply">5.3 
+<a name="Using-otppatchapply"></a><span onMouseOver="document.getElementById('ghlink-using-otp_patch_apply-id78460').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-otp_patch_apply-id78460').style.visibility = 'hidden';"><span id="ghlink-using-otp_patch_apply-id78460"></span><a class="title_link" name="using-otp_patch_apply" href="#using-otp_patch_apply">5.3 
           Using otp_patch_apply</a></span>
 </h3>
 
@@ -222,25 +222,25 @@ If you are building in <span class="code">git</span> you first need to generate 
 <span class="code">configure</span> scripts:
 </p>
 
-<div class="example"><pre>$ ./otp_build autoconf</pre></div>
+<div class="example example-none"><pre>$ ./otp_build autoconf</pre></div>
 <p>
 Configure and build all applications in OTP:
 </p>
 
-<div class="example"><pre>$ configure
+<div class="example example-none"><pre>$ configure
 $ make</pre></div>
 <p>
 or
 </p>
 
-<div class="example"><pre>$ ./otp_build configure
+<div class="example example-none"><pre>$ ./otp_build configure
 $ ./otp_build boot -a</pre></div>
 <p>
 If you have installed documentation in the OTP installation, also
 build the documentation:
 </p>
 
-<div class="example"><pre>$ make docs</pre></div>
+<div class="example example-none"><pre>$ make docs</pre></div>
 <p>
 After the successful build it's time to patch. The source tree directory,
 the directory of the installation and the applications to patch are given
@@ -254,7 +254,7 @@ script will be aborted.
 The <span class="code">otp_patch_apply</span> syntax:
 </p>
 
-<div class="example"><pre>$ otp_patch_apply -s &lt;Dir&gt; -i &lt;Dir&gt; [-l &lt;Dir&gt;] [-c] [-f] [-h] \
+<div class="example example-none"><pre>$ otp_patch_apply -s &lt;Dir&gt; -i &lt;Dir&gt; [-l &lt;Dir&gt;] [-c] [-f] [-h] \
       [-n] [-v] &lt;App1&gt; [... &lt;AppN&gt;]
 
 -s &lt;Dir&gt;  -- OTP source directory that contains build results.
@@ -302,7 +302,7 @@ and <span class="code">ssl</span> built in <span class="code">/home/me/git/otp</
 located in <span class="code">/opt/erlang/my_otp</span> type
 </p>
 
-<div class="example"><pre>$ otp_patch_apply -s /home/me/git/otp -i /opt/erlang/my_otp \
+<div class="example example-none"><pre>$ otp_patch_apply -s /home/me/git/otp -i /opt/erlang/my_otp \
   mnesia ssl</pre></div>
 <div class="note">
 <div class="label">Note</div>
@@ -324,7 +324,7 @@ applications. Take a look at
 
 
 <h3>
-<a name="Sanity-check"></a><span onMouseOver="document.getElementById('ghlink-sanity-check-id78602').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sanity-check-id78602').style.visibility = 'hidden';"><span id="ghlink-sanity-check-id78602"></span><a class="title_link" name="sanity-check" href="#sanity-check">5.4 
+<a name="Sanity-check"></a><span onMouseOver="document.getElementById('ghlink-sanity-check-id78668').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sanity-check-id78668').style.visibility = 'hidden';"><span id="ghlink-sanity-check-id78668"></span><a class="title_link" name="sanity-check" href="#sanity-check">5.4 
           Sanity check</a></span>
 </h3>
 
@@ -338,7 +338,7 @@ By calling <span class="code">system_information:sanity_check()</span> one can v
 dependencies among applications actually loaded.
 </p>
 
-<div class="example"><pre>1&gt; system_information:sanity_check().
+<div class="example example-none"><pre>1&gt; system_information:sanity_check().
     ok</pre></div>
 <p>
 Please take a look at the reference of <span class="bold_code bc-13"><a href="javascript:erlhref('../../','runtime_tools','system_information.html#sanity_check-0');">sanity_check()</a></span> for more

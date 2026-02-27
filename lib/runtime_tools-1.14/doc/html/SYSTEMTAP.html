@@ -103,7 +103,7 @@
 
 
 <h3>
-<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-id65425').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id65425').style.visibility = 'hidden';"><span id="ghlink-introduction-id65425"></span><a class="title_link" name="introduction" href="#introduction">3.1 
+<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-id65492').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id65492').style.visibility = 'hidden';"><span id="ghlink-introduction-id65492"></span><a class="title_link" name="introduction" href="#introduction">3.1 
           Introduction</a></span>
 </h3>
 
@@ -118,7 +118,7 @@ introduction to Erlang DTrace support read <span class="bold_code bc-19"><a href
 
 
 <h3>
-<a name="Requisites"></a><span onMouseOver="document.getElementById('ghlink-requisites-id65448').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-requisites-id65448').style.visibility = 'hidden';"><span id="ghlink-requisites-id65448"></span><a class="title_link" name="requisites" href="#requisites">3.2 
+<a name="Requisites"></a><span onMouseOver="document.getElementById('ghlink-requisites-id65515').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-requisites-id65515').style.visibility = 'hidden';"><span id="ghlink-requisites-id65515"></span><a class="title_link" name="requisites" href="#requisites">3.2 
           Requisites</a></span>
 </h3>
 
@@ -132,7 +132,7 @@ introduction to Erlang DTrace support read <span class="bold_code bc-19"><a href
 <p>check for UTRACE support in your current kernel:
 </p>
 
-<div class="example"><pre># grep CONFIG_UTRACE /boot/config-`uname -r`
+<div class="example example-none"><pre># grep CONFIG_UTRACE /boot/config-`uname -r`
 CONFIG_UTRACE=y</pre></div>
 <p>Fedora 16 is known to contain UTRACE, for most other Linux distributions
 a custom build kernel will be required.
@@ -155,7 +155,7 @@ git yourself (see: http://sourceware.org/systemtap/getinvolved.html)
 
 
 <h3>
-<a name="Building-Erlang"></a><span onMouseOver="document.getElementById('ghlink-building-erlang-id65500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-erlang-id65500').style.visibility = 'hidden';"><span id="ghlink-building-erlang-id65500"></span><a class="title_link" name="building-erlang" href="#building-erlang">3.3 
+<a name="Building-Erlang"></a><span onMouseOver="document.getElementById('ghlink-building-erlang-id65568').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-erlang-id65568').style.visibility = 'hidden';"><span id="ghlink-building-erlang-id65568"></span><a class="title_link" name="building-erlang" href="#building-erlang">3.3 
           Building Erlang</a></span>
 </h3>
 
@@ -165,12 +165,12 @@ git yourself (see: http://sourceware.org/systemtap/getinvolved.html)
 Configure and build Erlang with SystemTap support:
 </p>
 
-<div class="example"><pre># ./configure --with-dynamic-trace=systemtap + whatever args you need
+<div class="example example-none"><pre># ./configure --with-dynamic-trace=systemtap + whatever args you need
 # make</pre></div>
 
 
 <h3>
-<a name="Testing"></a><span onMouseOver="document.getElementById('ghlink-testing-id65522').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-testing-id65522').style.visibility = 'hidden';"><span id="ghlink-testing-id65522"></span><a class="title_link" name="testing" href="#testing">3.4 
+<a name="Testing"></a><span onMouseOver="document.getElementById('ghlink-testing-id65590').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-testing-id65590').style.visibility = 'hidden';"><span id="ghlink-testing-id65590"></span><a class="title_link" name="testing" href="#testing">3.4 
           Testing</a></span>
 </h3>
 
@@ -191,21 +191,21 @@ binary is in the search path.
 All available probes can be listed like this:
 </p>
 
-<div class="example"><pre># stap -L 'process("beam").mark("*")'</pre></div>
+<div class="example example-none"><pre># stap -L 'process("beam").mark("*")'</pre></div>
 <p>
 or:
 </p>
 
-<div class="example"><pre># PATH=/path/to/beam:$PATH stap -L 'process("beam").mark("*")'</pre></div>
+<div class="example example-none"><pre># PATH=/path/to/beam:$PATH stap -L 'process("beam").mark("*")'</pre></div>
 <p>
 Probes in the dtrace.so NIF library like this:
 </p>
 
-<div class="example"><pre># PATH=/path/to/dtrace/priv/lib:$PATH stap -L 'process("dtrace.so").mark("*")'</pre></div>
+<div class="example example-none"><pre># PATH=/path/to/dtrace/priv/lib:$PATH stap -L 'process("dtrace.so").mark("*")'</pre></div>
 
 
 <h3>
-<a name="Running-SystemTap-scripts"></a><span onMouseOver="document.getElementById('ghlink-running-systemtap-scripts-id65573').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-systemtap-scripts-id65573').style.visibility = 'hidden';"><span id="ghlink-running-systemtap-scripts-id65573"></span><a class="title_link" name="running-systemtap-scripts" href="#running-systemtap-scripts">3.5 
+<a name="Running-SystemTap-scripts"></a><span onMouseOver="document.getElementById('ghlink-running-systemtap-scripts-id65640').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-systemtap-scripts-id65640').style.visibility = 'hidden';"><span id="ghlink-running-systemtap-scripts-id65640"></span><a class="title_link" name="running-systemtap-scripts" href="#running-systemtap-scripts">3.5 
           Running SystemTap scripts</a></span>
 </h3>
 
@@ -216,7 +216,7 @@ Adjust the process("beam") reference to your beam version and attach the script
 to a running "beam" instance:
 </p>
 
-<div class="example"><pre># stap /path/to/probe/script/port1.systemtap -x &lt;pid of beam&gt;</pre></div>
+<div class="example example-none"><pre># stap /path/to/probe/script/port1.systemtap -x &lt;pid of beam&gt;</pre></div>
 
 
 </div>

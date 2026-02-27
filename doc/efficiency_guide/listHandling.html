@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -192,7 +192,7 @@
 <h1>5 List Handling</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-creating-a-list-id68660').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-a-list-id68660').style.visibility = 'hidden';"><span id="ghlink-creating-a-list-id68660" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-a-list" href="#creating-a-list">5.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-creating-a-list-id68728').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-a-list-id68728').style.visibility = 'hidden';"><span id="ghlink-creating-a-list-id68728" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-a-list" href="#creating-a-list">5.1 
           Creating a List</a></span></h3>
     
     
@@ -201,12 +201,12 @@
     follows, a new list is created that is a copy of the elements in
     <span class="code">List1</span>, followed by <span class="code">List2</span>:</p>
 
-    <div class="example"><pre>List1 ++ List2</pre></div>
+    <div class="example example-erl"><pre>List1 ++ List2</pre></div>
 
     <p>Looking at how <span class="code">lists:append/1</span> or <span class="code">++</span> would be
     implemented in plain Erlang, clearly the first list is copied:</p>
 
-    <div class="example"><pre>append([H|T], Tail) -&gt;
+    <div class="example example-erl"><pre>append([H|T], Tail) -&gt;
     [H|append(T, Tail)];
 append([], Tail) -&gt;
     Tail.</pre></div>
@@ -219,7 +219,7 @@ append([], Tail) -&gt;
     <p>Let us first see how it is not to be done:</p>
 
     <p><strong>DO NOT</strong></p>
-    <div class="example"><pre>bad_fib(N) -&gt;
+    <div class="example example-erl"><pre>bad_fib(N) -&gt;
     bad_fib(N, 0, 1, []).
 
 bad_fib(0, _Current, _Next, Fibs) -&gt;
@@ -234,7 +234,7 @@ bad_fib(N, Current, Next, Fibs) -&gt;
     reverse order and reverse the list when you are done:</p>
 
     <p><strong>DO</strong></p>
-    <div class="example"><pre>tail_recursive_fib(N) -&gt;
+    <div class="example example-erl"><pre>tail_recursive_fib(N) -&gt;
     tail_recursive_fib(N, 0, 1, []).
 
 tail_recursive_fib(0, _Current, _Next, Fibs) -&gt;
@@ -244,7 +244,7 @@ tail_recursive_fib(N, Current, Next, Fibs) -&gt;
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-list-comprehensions-id68758').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-comprehensions-id68758').style.visibility = 'hidden';"><span id="ghlink-list-comprehensions-id68758" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L87" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="list-comprehensions" href="#list-comprehensions">5.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-list-comprehensions-id68824').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-comprehensions-id68824').style.visibility = 'hidden';"><span id="ghlink-list-comprehensions-id68824" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L87" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="list-comprehensions" href="#list-comprehensions">5.2 
           List Comprehensions</a></span></h3>
     
 
@@ -253,23 +253,23 @@ tail_recursive_fib(N, Current, Next, Fibs) -&gt;
 
     <p>A list comprehension:</p>
 
-    <div class="example"><pre>[Expr(E) || E &lt;- List]</pre></div>
+    <div class="example example-erl"><pre>[Expr(E) || E &lt;- List]</pre></div>
 
     <p>is basically translated to a local function:</p>
 
-    <div class="example"><pre>'lc^0'([E|Tail], Expr) -&gt;
+    <div class="example example-erl"><pre>'lc^0'([E|Tail], Expr) -&gt;
     [Expr(E)|'lc^0'(Tail, Expr)];
 'lc^0'([], _Expr) -&gt; [].</pre></div>
 
     <p>If the result of the list comprehension will <strong>obviously</strong>
     not be used, a list will not be constructed. For example, in this code:</p>
     
-    <div class="example"><pre>[io:put_chars(E) || E &lt;- List],
+    <div class="example example-erl"><pre>[io:put_chars(E) || E &lt;- List],
 ok.</pre></div>
  
     <p>or in this code:</p>
    
-    <div class="example"><pre>...
+    <div class="example example-erl"><pre>...
 case Var of
     ... -&gt;
         [io:put_chars(E) || E &lt;- List];
@@ -282,7 +282,7 @@ some_function(...),
     and not returned. This means that there is no need to construct a list and
     the compiler will simplify the code for the list comprehension to:</p>
 
-    <div class="example"><pre>'lc^0'([E|Tail], Expr) -&gt;
+    <div class="example example-erl"><pre>'lc^0'([E|Tail], Expr) -&gt;
     Expr(E),
     'lc^0'(Tail, Expr);
 'lc^0'([], _Expr) -&gt; [].</pre></div>
@@ -291,12 +291,12 @@ some_function(...),
     the value will not used. Therefore, the code in the following example
     will also be optimized:</p>
 
-    <div class="example"><pre>_ = [io:put_chars(E) || E &lt;- List],
+    <div class="example example-erl"><pre>_ = [io:put_chars(E) || E &lt;- List],
 ok.</pre></div>
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-deep-and-flat-lists-id68841').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-deep-and-flat-lists-id68841').style.visibility = 'hidden';"><span id="ghlink-deep-and-flat-lists-id68841" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L144" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="deep-and-flat-lists" href="#deep-and-flat-lists">5.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-deep-and-flat-lists-id68907').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-deep-and-flat-lists-id68907').style.visibility = 'hidden';"><span id="ghlink-deep-and-flat-lists-id68907" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L144" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="deep-and-flat-lists" href="#deep-and-flat-lists">5.3 
           Deep and Flat Lists</a></span></h3>
     
 
@@ -319,7 +319,7 @@ ok.</pre></div>
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','lists.html#append-1');">lists:append/1</a></span>.</li>
     </ul>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-port-example-id68911').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-port-example-id68911').style.visibility = 'hidden';"><span id="ghlink-port-example-id68911" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L166" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="port-example" href="#port-example">Port Example</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-port-example-id68978').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-port-example-id68978').style.visibility = 'hidden';"><span id="ghlink-port-example-id68978" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L166" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="port-example" href="#port-example">Port Example</a></span></h4>
       
 
     <p><strong>DO</strong></p>
@@ -353,7 +353,7 @@ ok.</pre></div>
       ...</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-append-example-id71025').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-append-example-id71025').style.visibility = 'hidden';"><span id="ghlink-append-example-id71025" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L200" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="append-example" href="#append-example">Append Example</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-append-example-id71093').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-append-example-id71093').style.visibility = 'hidden';"><span id="ghlink-append-example-id71093" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L200" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="append-example" href="#append-example">Append Example</a></span></h4>
       
 
     <p><strong>DO</strong></p>
@@ -370,7 +370,7 @@ ok.</pre></div>
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-recursive-list-functions-id71054').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-recursive-list-functions-id71054').style.visibility = 'hidden';"><span id="ghlink-recursive-list-functions-id71054" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L217" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="recursive-list-functions" href="#recursive-list-functions">5.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-recursive-list-functions-id71122').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-recursive-list-functions-id71122').style.visibility = 'hidden';"><span id="ghlink-recursive-list-functions-id71122" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/listhandling.xml#L217" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="recursive-list-functions" href="#recursive-list-functions">5.4 
           Recursive List Functions</a></span></h3>
     
 
@@ -396,13 +396,13 @@ ok.</pre></div>
     <strong>not</strong> to be written as follows:</p>
     
     <p><strong>DO NOT</strong></p>
-    <div class="example"><pre>recursive_sum([H|T]) -&gt; H+recursive_sum(T);
+    <div class="example example-erl"><pre>recursive_sum([H|T]) -&gt; H+recursive_sum(T);
 recursive_sum([])    -&gt; 0.</pre></div>
 
     <p>Instead:</p>
 
     <p><strong>DO</strong></p>
-    <div class="example"><pre>sum(L) -&gt; sum(L, 0).
+    <div class="example example-erl"><pre>sum(L) -&gt; sum(L, 0).
 
 sum([H|T], Sum) -&gt; sum(T, Sum + H);
 sum([], Sum)    -&gt; Sum.</pre></div>

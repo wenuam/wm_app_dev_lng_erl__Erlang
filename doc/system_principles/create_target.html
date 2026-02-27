@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">System Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -169,7 +169,7 @@
       in <span class="bold_code bc-17"><a href="#listing%20of%20target%20system">Listing of target_system.erl</a></span></p>
 
   <h3>
-<a name="create"></a><span onMouseOver="document.getElementById('ghlink-creating-a-target-system-id67885').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-a-target-system-id67885').style.visibility = 'hidden';"><span id="ghlink-creating-a-target-system-id67885" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L73" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-a-target-system" href="#creating-a-target-system">3.1 
+<a name="create"></a><span onMouseOver="document.getElementById('ghlink-creating-a-target-system-id65990').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-a-target-system-id65990').style.visibility = 'hidden';"><span id="ghlink-creating-a-target-system-id65990" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L73" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-a-target-system" href="#creating-a-target-system">3.1 
           Creating a Target System</a></span>
 </h3>
     
@@ -181,7 +181,7 @@
       SASL), which specifies the ERTS version and lists
       all applications that are to be included in the new basic target
       system. An example is the following <span class="code">mysystem.rel</span> file:</p>
-    <div class="example"><pre>%% mysystem.rel
+    <div class="example example-none"><pre>%% mysystem.rel
 {release,
  {"MYSYSTEM", "FIRST"},
  {erts, "5.10.4"},
@@ -216,7 +216,7 @@ os&gt; <span class="bold_code bc-12">erl -pa /home/user/target_system/myapps/pea
         <p>Creates the file <span class="code">mysystem.tar.gz</span> by a call to
           <span class="code">systools:make_tar/2</span>. That file has the following
           contents:</p>
-        <div class="example"><pre>erts-5.10.4/bin/
+        <div class="example example-none"><pre>erts-5.10.4/bin/
 releases/FIRST/start.boot
 releases/FIRST/mysystem.rel
 releases/mysystem.rel
@@ -261,7 +261,7 @@ lib/pea-1.0/</pre></div>
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-installing-a-target-system-id65960').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-installing-a-target-system-id65960').style.visibility = 'hidden';"><span id="ghlink-installing-a-target-system-id65960" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="installing-a-target-system" href="#installing-a-target-system">3.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-installing-a-target-system-id66307').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-installing-a-target-system-id66307').style.visibility = 'hidden';"><span id="ghlink-installing-a-target-system-id66307" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="installing-a-target-system" href="#installing-a-target-system">3.2 
           Installing a Target System</a></span></h3>
     
     <p><strong>Step 4.</strong> Install the created target system in a
@@ -289,7 +289,7 @@ lib/pea-1.0/</pre></div>
   
 
   <h3>
-<a name="start"></a><span onMouseOver="document.getElementById('ghlink-starting-a-target-system-id66077').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-a-target-system-id66077').style.visibility = 'hidden';"><span id="ghlink-starting-a-target-system-id66077" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-a-target-system" href="#starting-a-target-system">3.3 
+<a name="start"></a><span onMouseOver="document.getElementById('ghlink-starting-a-target-system-id66423').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-a-target-system-id66423').style.visibility = 'hidden';"><span id="ghlink-starting-a-target-system-id66423" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-a-target-system" href="#starting-a-target-system">3.3 
           Starting a Target System</a></span>
 </h3>
     
@@ -355,7 +355,7 @@ os&gt; <span class="bold_code bc-12">/usr/local/erl-target/bin/erl -boot /usr/lo
       altered by the user.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-system-configuration-parameters-id68658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-configuration-parameters-id68658').style.visibility = 'hidden';"><span id="ghlink-system-configuration-parameters-id68658" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L251" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="system-configuration-parameters" href="#system-configuration-parameters">3.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-system-configuration-parameters-id68723').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-configuration-parameters-id68723').style.visibility = 'hidden';"><span id="ghlink-system-configuration-parameters-id68723" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L251" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="system-configuration-parameters" href="#system-configuration-parameters">3.4 
           System Configuration Parameters</a></span></h3>
     
     <p>As was mentioned in the previous section, <span class="code">start_erl</span>
@@ -381,7 +381,7 @@ os&gt; <span class="bold_code bc-12">/usr/local/erl-target/bin/erl -boot /usr/lo
        needed and write <span class="code">sys.config</span> to disk before booting the release.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-differences-from-the-install-script-id68735').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-differences-from-the-install-script-id68735').style.visibility = 'hidden';"><span id="ghlink-differences-from-the-install-script-id68735" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L276" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="differences-from-the-install-script" href="#differences-from-the-install-script">3.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-differences-from-the-install-script-id68800').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-differences-from-the-install-script-id68800').style.visibility = 'hidden';"><span id="ghlink-differences-from-the-install-script-id68800" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L276" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="differences-from-the-install-script" href="#differences-from-the-install-script">3.5 
           Differences From the Install Script</a></span></h3>
     
     <p>The previous <span class="code">install/2</span> procedure differs somewhat from that
@@ -391,14 +391,14 @@ os&gt; <span class="bold_code bc-12">/usr/local/erl-target/bin/erl -boot /usr/lo
       location-dependent files.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-creating-the-next-version-id68766').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-the-next-version-id68766').style.visibility = 'hidden';"><span id="ghlink-creating-the-next-version-id68766" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L285" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-the-next-version" href="#creating-the-next-version">3.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-creating-the-next-version-id68831').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-the-next-version-id68831').style.visibility = 'hidden';"><span id="ghlink-creating-the-next-version-id68831" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L285" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-the-next-version" href="#creating-the-next-version">3.6 
           Creating the Next Version</a></span></h3>
     
     <p>In this example the Pea application has been changed, and
       so are the applications ERTS, Kernel, STDLIB
       and SASL.</p>
     <p><strong>Step 1.</strong> Create the file <span class="code">.rel</span>:</p>
-    <div class="example"><pre>%% mysystem2.rel
+    <div class="example example-none"><pre>%% mysystem2.rel
 {release,
  {"MYSYSTEM", "SECOND"},
  {erts, "6.0"},
@@ -409,7 +409,7 @@ os&gt; <span class="bold_code bc-12">/usr/local/erl-target/bin/erl -boot /usr/lo
     <p><strong>Step 2.</strong> Create the application upgrade file (see the
       <span class="bold_code bc-18"><a href="javascript:erlhref('../../','sasl','appup.html');">appup(4)</a></span> manual page in
       SASL) for Pea, for example:</p>
-    <div class="example"><pre>%% pea.appup
+    <div class="example example-none"><pre>%% pea.appup
 {"2.0",
  [{"1.0",[{load_module,pea_lib}]}],
  [{"1.0",[{load_module,pea_lib}]}]}.</pre></div>
@@ -440,7 +440,7 @@ os&gt; <span class="bold_code bc-12">erl -pa /home/user/target_system/myapps/pea
       included in the release package.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-upgrading-the-target-system-id68896').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-upgrading-the-target-system-id68896').style.visibility = 'hidden';"><span id="ghlink-upgrading-the-target-system-id68896" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L335" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="upgrading-the-target-system" href="#upgrading-the-target-system">3.7 
+  <h3><span onMouseOver="document.getElementById('ghlink-upgrading-the-target-system-id68961').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-upgrading-the-target-system-id68961').style.visibility = 'hidden';"><span id="ghlink-upgrading-the-target-system-id68961" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L335" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="upgrading-the-target-system" href="#upgrading-the-target-system">3.7 
           Upgrading the Target System</a></span></h3>
     
     <p>This part is done on the target node, and for this example we
@@ -448,7 +448,7 @@ os&gt; <span class="bold_code bc-12">erl -pa /home/user/target_system/myapps/pea
       <span class="code">-heart</span> option, allowing automatic restart of the node.
       For more information, see  <span class="bold_code bc-17"><a href="#start">Starting a Target System</a></span>.</p>
     <p>We add <span class="code">-heart</span> to <span class="code">bin/start</span>:</p>
-    <div class="example"><pre>#!/bin/sh
+    <div class="example example-none"><pre>#!/bin/sh
 ROOTDIR=/usr/local/erl-target/
 
 if [ -z "$RELDIR" ]
@@ -462,7 +462,7 @@ $ROOTDIR/bin/run_erl -daemon /tmp/ $ROOTDIR/log "exec $ROOTDIR/bin/start_erl $RO
 $RELDIR $START_ERL_DATA -heart"</pre></div>
     <p>We use the simplest possible <span class="code">sys.config</span>, which we
       store in <span class="code">releases/FIRST</span>:</p>
-    <div class="example"><pre>%% sys.config
+    <div class="example example-none"><pre>%% sys.config
 [].</pre></div>
     <p>Finally, to prepare the upgrade, we must put the new
       release package in the <span class="code">releases</span> directory of the first
@@ -545,14 +545,14 @@ os&gt; <span class="bold_code bc-12">/usr/local/erl-target/bin/to_erl /tmp/erlan
   
 
   <h3>
-<a name="listing%20of%20target%20system"></a><span onMouseOver="document.getElementById('ghlink-listing-of-target_system.erl-id69123').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-listing-of-target_system.erl-id69123').style.visibility = 'hidden';"><span id="ghlink-listing-of-target_system.erl-id69123" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L442" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="listing-of-target_system.erl" href="#listing-of-target_system.erl">3.8 
+<a name="listing%20of%20target%20system"></a><span onMouseOver="document.getElementById('ghlink-listing-of-target_system.erl-id69188').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-listing-of-target_system.erl-id69188').style.visibility = 'hidden';"><span id="ghlink-listing-of-target_system.erl-id69188" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/create_target.xmlsrc#L442" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="listing-of-target_system.erl" href="#listing-of-target_system.erl">3.8 
           Listing of target_system.erl</a></span>
 </h3>
     
     
     <p>This module can also be found in the <span class="code">examples</span> directory
       of the SASL application.</p>
-<div class="example"><pre>-module(target_system).
+<div class="example example-none"><pre>-module(target_system).
 -export([create/1, create/2, install/2]).
 
 %% Note: RelFileName below is the *stem* without trailing .rel,

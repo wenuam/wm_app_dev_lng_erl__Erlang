@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -249,7 +249,7 @@
   <p>This section is to be read with the <span class="code">app(4)</span> and
   <span class="code">application(3)</span> manual pages in Kernel.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-application-concept-id87732').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-concept-id87732').style.visibility = 'hidden';"><span id="ghlink-application-concept-id87732" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-concept" href="#application-concept">7.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-application-concept-id87803').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-concept-id87803').style.visibility = 'hidden';"><span id="ghlink-application-concept-id87803" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-concept" href="#application-concept">7.1 
           Application Concept</a></span></h3>
     
     <p>When you have written code implementing some specific functionality
@@ -272,14 +272,14 @@
   
 
   <h3>
-<a name="callback_module"></a><span onMouseOver="document.getElementById('ghlink-application-callback-module-id87797').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-callback-module-id87797').style.visibility = 'hidden';"><span id="ghlink-application-callback-module-id87797" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L57" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-callback-module" href="#application-callback-module">7.2 
+<a name="callback_module"></a><span onMouseOver="document.getElementById('ghlink-application-callback-module-id87868').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-callback-module-id87868').style.visibility = 'hidden';"><span id="ghlink-application-callback-module-id87868" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L57" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-callback-module" href="#application-callback-module">7.2 
           Application Callback Module</a></span>
 </h3>
     
     
     <p>How to start and stop the code for the application, that is,
       the supervision tree, is described by two callback functions:</p>
-    <div class="example"><pre>start(StartType, StartArgs) -&gt; {ok, Pid} | {ok, Pid, State}
+    <div class="example example-none"><pre>start(StartType, StartArgs) -&gt; {ok, Pid} | {ok, Pid, State}
 stop(State)</pre></div>
     <ul>
       <li>
@@ -308,7 +308,7 @@ stop(State)</pre></div>
     <p>Example of an application callback module for packaging
       the supervision tree from
       <span class="bold_code bc-15"><a href="sup_princ.html#ex">Supervisor Behaviour</a></span>:</p>
-    <div class="example"><pre>-module(ch_app).
+    <div class="example example-none"><pre>-module(ch_app).
 -behaviour(application).
 
 -export([start/2, stop/1]).
@@ -323,7 +323,7 @@ stop(_State) -&gt;
   
 
   <h3>
-<a name="appl_res_file"></a><span onMouseOver="document.getElementById('ghlink-application-resource-file-id87925').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-resource-file-id87925').style.visibility = 'hidden';"><span id="ghlink-application-resource-file-id87925" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L105" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-resource-file" href="#application-resource-file">7.3 
+<a name="appl_res_file"></a><span onMouseOver="document.getElementById('ghlink-application-resource-file-id87997').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-resource-file-id87997').style.visibility = 'hidden';"><span id="ghlink-application-resource-file-id87997" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L105" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-resource-file" href="#application-resource-file">7.3 
           Application Resource File</a></span>
 </h3>
     
@@ -331,7 +331,7 @@ stop(_State) -&gt;
     <p>To define an application, an <strong>application specification</strong> is
       created, which is put in an <strong>application resource file</strong>, or in
       short an <span class="code">.app</span> file:</p>
-    <div class="example"><pre>{application, Application, [Opt1,...,OptN]}.</pre></div>
+    <div class="example example-none"><pre>{application, Application, [Opt1,...,OptN]}.</pre></div>
 <ul>
     <li>
 <span class="code">Application</span>, an atom, is the name of the application.
@@ -342,24 +342,24 @@ stop(_State) -&gt;
 </ul>
     <p>The contents of a minimal <span class="code">.app</span> file for a library
       application <span class="code">libapp</span> looks as follows:</p>
-    <div class="example"><pre>{application, libapp, []}.</pre></div>
+    <div class="example example-none"><pre>{application, libapp, []}.</pre></div>
     <p>The contents of a minimal <span class="code">.app</span> file <span class="code">ch_app.app</span> for
       a supervision tree application like <span class="code">ch_app</span> looks as follows:</p>
-    <div class="example"><pre>{application, ch_app,
+    <div class="example example-none"><pre>{application, ch_app,
  [{mod, {ch_app,[]}}]}.</pre></div>
     <p>The key <span class="code">mod</span> defines the callback module and start argument of
       the application, in this case <span class="code">ch_app</span> and <span class="code">[]</span>, respectively.
       This means that the following is called when the application is to be
       started:</p>
-    <div class="example"><pre>ch_app:start(normal, [])</pre></div>
+    <div class="example example-none"><pre>ch_app:start(normal, [])</pre></div>
     <p>The following is called when the application is stopped.</p>
-    <div class="example"><pre>ch_app:stop([])</pre></div>
+    <div class="example example-none"><pre>ch_app:stop([])</pre></div>
     <p>When using <span class="code">systools</span>, the Erlang/OTP tools for packaging
       code (see Section
       <span class="bold_code bc-19"><a href="release_structure.html">Releases</a></span>), the keys
       <span class="code">description</span>, <span class="code">vsn</span>, <span class="code">modules</span>, <span class="code">registered</span>,
       and <span class="code">applications</span> are also to be specified:</p>
-    <div class="example"><pre>{application, ch_app,
+    <div class="example example-none"><pre>{application, ch_app,
  [{description, "Channel allocator"},
   {vsn, "1"},
   {modules, [ch_app, ch_sup, ch3]},
@@ -398,7 +398,7 @@ stop(_State) -&gt;
   
 
   <h3>
-<a name="app_dir"></a><span onMouseOver="document.getElementById('ghlink-directory-structure-id88180').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-id88180').style.visibility = 'hidden';"><span id="ghlink-directory-structure-id88180" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L174" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="directory-structure" href="#directory-structure">7.4 
+<a name="app_dir"></a><span onMouseOver="document.getElementById('ghlink-directory-structure-id88252').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-id88252').style.visibility = 'hidden';"><span id="ghlink-directory-structure-id88252" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L174" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="directory-structure" href="#directory-structure">7.4 
           Directory Structure</a></span>
 </h3>
       
@@ -413,7 +413,7 @@ stop(_State) -&gt;
           page in Kernel) automatically uses code from
           the directory with the highest version number, if more than one
           version of an application is present.</p>
-      <h4><span onMouseOver="document.getElementById('ghlink-directory-structure-guidelines-for-a-development-environment-id88227').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-guidelines-for-a-development-environment-id88227').style.visibility = 'hidden';"><span id="ghlink-directory-structure-guidelines-for-a-development-environment-id88227" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L187" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="directory-structure-guidelines-for-a-development-environment" href="#directory-structure-guidelines-for-a-development-environment">Directory Structure Guidelines for a Development Environment</a></span></h4>
+      <h4><span onMouseOver="document.getElementById('ghlink-directory-structure-guidelines-for-a-development-environment-id88299').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-guidelines-for-a-development-environment-id88299').style.visibility = 'hidden';"><span id="ghlink-directory-structure-guidelines-for-a-development-environment-id88299" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L187" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="directory-structure-guidelines-for-a-development-environment" href="#directory-structure-guidelines-for-a-development-environment">Directory Structure Guidelines for a Development Environment</a></span></h4>
           
           <p>Any directory structure for development will suffice as long as the released directory structure
               adhere to the <span class="bold_code bc-17"><a href="#app_dir_released">description below</a></span>,
@@ -425,7 +425,7 @@ stop(_State) -&gt;
               only be used if the application itself requires it. Finally, some sub-directories are <strong>recommended</strong>,
               meaning it is encouraged that it is used and used as described here. For example, both documentation
               and tests are encouraged to exist in an application for it to be deemed a proper OTP application.</p>
-<div class="example"><pre>    ─ ${application}
+<div class="example example-none"><pre>    ─ ${application}
       ├── doc
       │   ├── internal
       │   ├── examples
@@ -486,13 +486,13 @@ stop(_State) -&gt;
       
 
       <h4>
-<a name="app_dir_released"></a><span onMouseOver="document.getElementById('ghlink-directory-structure-for-a-released-system-id88456').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-for-a-released-system-id88456').style.visibility = 'hidden';"><span id="ghlink-directory-structure-for-a-released-system-id88456" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L253" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="directory-structure-for-a-released-system" href="#directory-structure-for-a-released-system">Directory Structure for a Released System</a></span>
+<a name="app_dir_released"></a><span onMouseOver="document.getElementById('ghlink-directory-structure-for-a-released-system-id88527').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-for-a-released-system-id88527').style.visibility = 'hidden';"><span id="ghlink-directory-structure-for-a-released-system-id88527" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L253" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="directory-structure-for-a-released-system" href="#directory-structure-for-a-released-system">Directory Structure for a Released System</a></span>
 </h4>
           
           
           <p>A released application must follow a certain structure.
               </p>
-<div class="example"><pre>    ─ ${application}-${version}
+<div class="example example-none"><pre>    ─ ${application}-${version}
       ├── bin
       ├── doc
       │   ├── html
@@ -553,7 +553,7 @@ stop(_State) -&gt;
   
 
   <h3>
-<a name="application_controller"></a><span onMouseOver="document.getElementById('ghlink-application-controller-id88612').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-controller-id88612').style.visibility = 'hidden';"><span id="ghlink-application-controller-id88612" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L307" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-controller" href="#application-controller">7.5 
+<a name="application_controller"></a><span onMouseOver="document.getElementById('ghlink-application-controller-id88684').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-controller-id88684').style.visibility = 'hidden';"><span id="ghlink-application-controller-id88684" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L307" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-controller" href="#application-controller">7.5 
           Application Controller</a></span>
 </h3>
     
@@ -569,7 +569,7 @@ stop(_State) -&gt;
       loaded, unloaded, started, and stopped.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-loading-and-unloading-applications-id88653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-loading-and-unloading-applications-id88653').style.visibility = 'hidden';"><span id="ghlink-loading-and-unloading-applications-id88653" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="loading-and-unloading-applications" href="#loading-and-unloading-applications">7.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-loading-and-unloading-applications-id88725').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-loading-and-unloading-applications-id88725').style.visibility = 'hidden';"><span id="ghlink-loading-and-unloading-applications-id88725" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="loading-and-unloading-applications" href="#loading-and-unloading-applications">7.6 
           Loading and Unloading Applications</a></span></h3>
     
     <p>Before an application can be started, it must be <strong>loaded</strong>.
@@ -601,7 +601,7 @@ ok
   
 
   <h3>
-<a name="stopping"></a><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-applications-id88713').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-applications-id88713').style.visibility = 'hidden';"><span id="ghlink-starting-and-stopping-applications-id88713" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L348" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-and-stopping-applications" href="#starting-and-stopping-applications">7.7 
+<a name="stopping"></a><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-applications-id88785').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-applications-id88785').style.visibility = 'hidden';"><span id="ghlink-starting-and-stopping-applications-id88785" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L348" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-and-stopping-applications" href="#starting-and-stopping-applications">7.7 
           Starting and Stopping Applications</a></span>
 </h3>
     
@@ -643,14 +643,14 @@ ok</pre></div>
       defined by the <span class="code">mod</span> key.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-configuring-an-application-id88814').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-configuring-an-application-id88814').style.visibility = 'hidden';"><span id="ghlink-configuring-an-application-id88814" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L388" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="configuring-an-application" href="#configuring-an-application">7.8 
+  <h3><span onMouseOver="document.getElementById('ghlink-configuring-an-application-id88885').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-configuring-an-application-id88885').style.visibility = 'hidden';"><span id="ghlink-configuring-an-application-id88885" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L388" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="configuring-an-application" href="#configuring-an-application">7.8 
           Configuring an Application</a></span></h3>
     
     <p>An application can be configured using
     <strong>configuration parameters</strong>. These are a list of
     <span class="code">{Par,Val}</span> tuples
     specified by a key <span class="code">env</span> in the <span class="code">.app</span> file:</p>
-    <div class="example"><pre>{application, ch_app,
+    <div class="example example-none"><pre>{application, ch_app,
  [{description, "Channel allocator"},
   {vsn, "1"},
   {modules, [ch_app, ch_sup, ch3]},
@@ -677,7 +677,7 @@ ok
     <p>The values in the <span class="code">.app</span> file can be overridden by values
       in a <strong>system configuration file</strong>. This is a file that
       contains configuration parameters for relevant applications:</p>
-    <div class="example"><pre>[{Application1, [{Par11,Val11},...]},
+    <div class="example example-none"><pre>[{Application1, [{Par11,Val11},...]},
  ...,
  {ApplicationN, [{ParN1,ValN1},...]}].</pre></div>
     <p>The system configuration is to be called <span class="code">Name.config</span> and
@@ -686,7 +686,7 @@ ok
       manual page in Kernel.</p>
     <p><strong>Example:</strong></p>
     <p>A file <span class="code">test.config</span> is created with the following contents:</p>
-    <div class="example"><pre>[{ch_app, [{file, "testlog"}]}].</pre></div>
+    <div class="example example-none"><pre>[{ch_app, [{file, "testlog"}]}].</pre></div>
     <p>The value of <span class="code">file</span> overrides the value of <span class="code">file</span>
       as defined in the <span class="code">.app</span> file:</p>
     <div class="example"><pre>
@@ -719,11 +719,11 @@ ok
 {ok,"testlog"}</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-application-start-types-id89024').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-start-types-id89024').style.visibility = 'hidden';"><span id="ghlink-application-start-types-id89024" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L466" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-start-types" href="#application-start-types">7.9 
+  <h3><span onMouseOver="document.getElementById('ghlink-application-start-types-id89096').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-start-types-id89096').style.visibility = 'hidden';"><span id="ghlink-application-start-types-id89096" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L466" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-start-types" href="#application-start-types">7.9 
           Application Start Types</a></span></h3>
     
     <p>A <strong>start type</strong> is defined when starting the application:</p>
-    <div class="example"><pre>application:start(Application, Type)</pre></div>
+    <div class="example example-none"><pre>application:start(Application, Type)</pre></div>
     <p><span class="code">application:start(Application)</span> is the same as calling
       <span class="code">application:start(Application, temporary)</span>. The type can
       also be <span class="code">permanent</span> or <span class="code">transient</span>:</p>

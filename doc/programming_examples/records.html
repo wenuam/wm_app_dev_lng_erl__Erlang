@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Programming Examples</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -119,7 +119,7 @@
 <h1>1 Records</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-records-and-tuples-id66060').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-records-and-tuples-id66060').style.visibility = 'hidden';"><span id="ghlink-records-and-tuples-id66060" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="records-and-tuples" href="#records-and-tuples">1.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-records-and-tuples-id67621').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-records-and-tuples-id67621').style.visibility = 'hidden';"><span id="ghlink-records-and-tuples-id67621" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="records-and-tuples" href="#records-and-tuples">1.1 
           Records and Tuples</a></span></h3>
     
     <p>The main advantage of using records rather than tuples is that
@@ -136,7 +136,7 @@
     <p>For example, to extract data from a variable <span class="code">P</span>
       that contains such a tuple, you can write the following code
       and then use pattern matching to extract the relevant fields:</p>
-    <div class="example"><pre>Name = element(1, P),
+    <div class="example example-none"><pre>Name = element(1, P),
 Address = element(2, P),
 ...</pre></div>
     <p>Such code is difficult to read and understand, and errors
@@ -147,19 +147,19 @@ Address = element(2, P),
     <p>Records allow references to the fields by name, instead of by
       position. In the following example, a record instead of a tuple
       is used to store the data:</p>
-    <div class="example"><pre>-record(person, {name, phone, address}).</pre></div>
+    <div class="example example-none"><pre>-record(person, {name, phone, address}).</pre></div>
     <p>This enables references to the fields of the record by name.
     For example, if <span class="code">P</span> is a variable whose value is a
       <span class="code">person</span> record, the following code access
       the name and address fields of the records:</p>
-    <div class="example"><pre>Name = P#person.name,
+    <div class="example example-none"><pre>Name = P#person.name,
 Address = P#person.address,
 ...</pre></div>
     <p>Internally, records are represented using tagged tuples:</p>
-    <div class="example"><pre>{person, Name, Phone, Address}</pre></div>
+    <div class="example example-none"><pre>{person, Name, Phone, Address}</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-defining-a-record-id66090').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defining-a-record-id66090').style.visibility = 'hidden';"><span id="ghlink-defining-a-record-id66090" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L76" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="defining-a-record" href="#defining-a-record">1.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-defining-a-record-id64135').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defining-a-record-id64135').style.visibility = 'hidden';"><span id="ghlink-defining-a-record-id64135" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L76" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="defining-a-record" href="#defining-a-record">1.2 
           Defining a Record</a></span></h3>
     
     <p>This following definition of a <span class="code">person</span> is used in several
@@ -183,7 +183,7 @@ person</pre></div>
       manual page in STDLIB.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-creating-a-record-id59932').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-a-record-id59932').style.visibility = 'hidden';"><span id="ghlink-creating-a-record-id59932" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-a-record" href="#creating-a-record">1.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-creating-a-record-id67672').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-a-record-id67672').style.visibility = 'hidden';"><span id="ghlink-creating-a-record-id67672" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-a-record" href="#creating-a-record">1.3 
           Creating a Record</a></span></h3>
     
     <p>A new <span class="code">person</span> record is created as follows:</p>
@@ -204,7 +204,7 @@ person</pre></div>
       <span class="code">'_'</span>. (This is a wildcard in <span class="code">ets:match/2</span>.)</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-accessing-a-record-field-id64754').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-accessing-a-record-field-id64754').style.visibility = 'hidden';"><span id="ghlink-accessing-a-record-field-id64754" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="accessing-a-record-field" href="#accessing-a-record-field">1.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-accessing-a-record-field-id67639').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-accessing-a-record-field-id67639').style.visibility = 'hidden';"><span id="ghlink-accessing-a-record-field-id67639" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="accessing-a-record-field" href="#accessing-a-record-field">1.4 
           Accessing a Record Field</a></span></h3>
     
     <p>The following example shows how to access a record field:</p>
@@ -215,7 +215,7 @@ person</pre></div>
 "Joe"</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-updating-a-record-id67600').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-a-record-id67600').style.visibility = 'hidden';"><span id="ghlink-updating-a-record-id67600" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="updating-a-record" href="#updating-a-record">1.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-updating-a-record-id62403').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-a-record-id62403').style.visibility = 'hidden';"><span id="ghlink-updating-a-record-id62403" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="updating-a-record" href="#updating-a-record">1.5 
           Updating a Record</a></span></h3>
     
     <p>The following example shows how to update a record:</p>
@@ -226,7 +226,7 @@ person</pre></div>
 #person{name = "Robert",phone = [1,2,3],address = "A street"}</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-type-testing-id64075').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-testing-id64075').style.visibility = 'hidden';"><span id="ghlink-type-testing-id64075" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L139" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-testing" href="#type-testing">1.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-type-testing-id64100').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-testing-id64100').style.visibility = 'hidden';"><span id="ghlink-type-testing-id64100" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L139" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="type-testing" href="#type-testing">1.6 
           Type Testing</a></span></h3>
     
     <p>The following example shows that the guard succeeds if
@@ -236,7 +236,7 @@ foo(P) when is_record(P, person) -&gt; a_person;
 foo(_) -&gt; not_a_person.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-pattern-matching-id67570').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pattern-matching-id67570').style.visibility = 'hidden';"><span id="ghlink-pattern-matching-id67570" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L148" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="pattern-matching" href="#pattern-matching">1.7 
+  <h3><span onMouseOver="document.getElementById('ghlink-pattern-matching-id63732').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pattern-matching-id63732').style.visibility = 'hidden';"><span id="ghlink-pattern-matching-id63732" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L148" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="pattern-matching" href="#pattern-matching">1.7 
           Pattern Matching</a></span></h3>
     
     <p>Matching can be used in combination with records, as shown in
@@ -249,7 +249,7 @@ foo(_) -&gt; not_a_person.</pre></div>
     <p>The following function takes a list of <span class="code">person</span> records
       and searches for the phone number of a person with a particular
       name:</p>
-    <div class="example"><pre>find_phone([#person{name=Name, phone=Phone} | _], Name) -&gt;
+    <div class="example example-none"><pre>find_phone([#person{name=Name, phone=Phone} | _], Name) -&gt;
     {found,  Phone};
 find_phone([_| T], Name) -&gt;
     find_phone(T, Name);
@@ -258,7 +258,7 @@ find_phone([], Name) -&gt;
     <p>The fields referred to in the pattern can be given in any order.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-nested-records-id64099').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nested-records-id64099').style.visibility = 'hidden';"><span id="ghlink-nested-records-id64099" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L170" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="nested-records" href="#nested-records">1.8 
+  <h3><span onMouseOver="document.getElementById('ghlink-nested-records-id65227').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nested-records-id65227').style.visibility = 'hidden';"><span id="ghlink-nested-records-id65227" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L170" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="nested-records" href="#nested-records">1.8 
           Nested Records</a></span></h3>
     
     <p>The value of a field in a record can be an instance of a
@@ -274,7 +274,7 @@ demo() -&gt;
     <p>Here, <span class="code">demo()</span> evaluates to <span class="code">"Robert"</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-a-longer-example-id64308').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-a-longer-example-id64308').style.visibility = 'hidden';"><span id="ghlink-a-longer-example-id64308" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="a-longer-example" href="#a-longer-example">1.9 
+  <h3><span onMouseOver="document.getElementById('ghlink-a-longer-example-id64587').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-a-longer-example-id64587').style.visibility = 'hidden';"><span id="ghlink-a-longer-example-id64587" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/records.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="a-longer-example" href="#a-longer-example">1.9 
           A Longer Example</a></span></h3>
     
     <p>Comments are embedded in the following example:</p>

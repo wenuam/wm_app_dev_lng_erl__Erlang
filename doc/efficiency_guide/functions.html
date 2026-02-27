@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -192,7 +192,7 @@
 <h1>6 Functions</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-pattern-matching-id71184').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pattern-matching-id71184').style.visibility = 'hidden';"><span id="ghlink-pattern-matching-id71184" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="pattern-matching" href="#pattern-matching">6.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-pattern-matching-id71252').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pattern-matching-id71252').style.visibility = 'hidden';"><span id="ghlink-pattern-matching-id71252" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="pattern-matching" href="#pattern-matching">6.1 
           Pattern Matching</a></span></h3>
     
     <p>Pattern matching in function head as well as in <span class="code">case</span> and
@@ -208,7 +208,7 @@
     exception:</p>
 
     <p><strong>DO NOT</strong></p>
-    <div class="example"><pre>atom_map1(one) -&gt; 1;
+    <div class="example example-erl"><pre>atom_map1(one) -&gt; 1;
 atom_map1(two) -&gt; 2;
 atom_map1(three) -&gt; 3;
 atom_map1(Int) when is_integer(Int) -&gt; Int;
@@ -243,7 +243,7 @@ atom_map1(six) -&gt; 6.</pre></div>
      <p>Rewriting to either:</p>
 
      <p><strong>DO</strong></p>
-     <div class="example"><pre>atom_map2(one) -&gt; 1;
+     <div class="example example-erl"><pre>atom_map2(one) -&gt; 1;
 atom_map2(two) -&gt; 2;
 atom_map2(three) -&gt; 3;
 atom_map2(four) -&gt; 4;
@@ -254,7 +254,7 @@ atom_map2(Int) when is_integer(Int) -&gt; Int.</pre></div>
      <p>or:</p>
 
      <p><strong>DO</strong></p>
-     <div class="example"><pre>atom_map3(Int) when is_integer(Int) -&gt; Int;
+     <div class="example example-erl"><pre>atom_map3(Int) when is_integer(Int) -&gt; Int;
 atom_map3(one) -&gt; 1;
 atom_map3(two) -&gt; 2;
 atom_map3(three) -&gt; 3;
@@ -267,7 +267,7 @@ atom_map3(six) -&gt; 6.</pre></div>
      <p>Another example:</p>
 
      <p><strong>DO NOT</strong></p>
-     <div class="example"><pre>map_pairs1(_Map, [], Ys) -&gt;
+     <div class="example example-erl"><pre>map_pairs1(_Map, [], Ys) -&gt;
     Ys;
 map_pairs1(_Map, Xs, [] ) -&gt;
     Xs;
@@ -284,7 +284,7 @@ map_pairs1(Map, [X|Xs], [Y|Ys]) -&gt;
      rearrange the clauses:</p>
 
      <p><strong>DO</strong></p>
-     <div class="example"><pre>map_pairs2(_Map, [], Ys) -&gt;
+     <div class="example example-erl"><pre>map_pairs2(_Map, [], Ys) -&gt;
     Ys;
 map_pairs2(_Map, [_|_]=Xs, [] ) -&gt;
     Xs;
@@ -294,7 +294,7 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
     <p>The compiler will generate code similar to this:</p>
 
     <p><strong>DO NOT (already done by the compiler)</strong></p>
-    <div class="example"><pre>explicit_map_pairs(Map, Xs0, Ys0) -&gt;
+    <div class="example example-erl"><pre>explicit_map_pairs(Map, Xs0, Ys0) -&gt;
     case Xs0 of
 	[X|Xs] -&gt;
 	    case Ys0 of
@@ -313,7 +313,7 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
     for the <span class="code">Xs</span> variable.)</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-function-calls-id71416').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-calls-id71416').style.visibility = 'hidden';"><span id="ghlink-function-calls-id71416" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="function-calls" href="#function-calls">6.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-function-calls-id71484').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-calls-id71484').style.visibility = 'hidden';"><span id="ghlink-function-calls-id71484" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="function-calls" href="#function-calls">6.2 
           Function Calls</a></span></h3>
     
 
@@ -335,7 +335,7 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
     function.</li>
     </ul>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-notes-and-implementation-details-id71478').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-notes-and-implementation-details-id71478').style.visibility = 'hidden';"><span id="ghlink-notes-and-implementation-details-id71478" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L179" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="notes-and-implementation-details" href="#notes-and-implementation-details">Notes and Implementation Details</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-notes-and-implementation-details-id71546').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-notes-and-implementation-details-id71546').style.visibility = 'hidden';"><span id="ghlink-notes-and-implementation-details-id71546" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L179" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="notes-and-implementation-details" href="#notes-and-implementation-details">Notes and Implementation Details</a></span></h4>
        
 
        <p>Calling and applying a fun does not involve any hash-table lookup.
@@ -349,11 +349,11 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
        <p>It no longer matters (from a performance point of view)
        whether you write:</p>
 
-       <div class="example"><pre>Module:Function(Arg1, Arg2)</pre></div>
+       <div class="example example-erl"><pre>Module:Function(Arg1, Arg2)</pre></div>
 
        <p>or:</p>
 
-       <div class="example"><pre>apply(Module, Function, [Arg1,Arg2])</pre></div>
+       <div class="example example-erl"><pre>apply(Module, Function, [Arg1,Arg2])</pre></div>
 
        <p>The compiler internally rewrites the latter code into the
        former.</p>
@@ -361,19 +361,19 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
        <p>The following code is slightly slower because the shape of the
        list of arguments is unknown at compile time.</p>
 
-       <div class="example"><pre>apply(Module, Function, Arguments)</pre></div>
+       <div class="example example-erl"><pre>apply(Module, Function, Arguments)</pre></div>
 
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-memory-usage-in-recursion-id71537').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-usage-in-recursion-id71537').style.visibility = 'hidden';"><span id="ghlink-memory-usage-in-recursion-id71537" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="memory-usage-in-recursion" href="#memory-usage-in-recursion">6.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-memory-usage-in-recursion-id71605').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-usage-in-recursion-id71605').style.visibility = 'hidden';"><span id="ghlink-memory-usage-in-recursion-id71605" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="memory-usage-in-recursion" href="#memory-usage-in-recursion">6.3 
           Memory Usage in Recursion</a></span></h3>
     
     <p>When writing recursive functions, it is preferable to make them
       tail-recursive so that they can execute in constant memory space:</p>
 
     <p><strong>DO</strong></p>
-    <div class="example"><pre>list_length(List) -&gt;
+    <div class="example example-none"><pre>list_length(List) -&gt;
     list_length(List, 0).
 
 list_length([], AccLen) -&gt; 
@@ -384,7 +384,7 @@ list_length([_|Tail], AccLen) -&gt;
 
     <p><strong>DO NOT</strong></p>
 
-    <div class="example"><pre>list_length([]) -&gt;
+    <div class="example example-none"><pre>list_length([]) -&gt;
     0. % Base case
 list_length([_ | Tail]) -&gt;
     list_length(Tail) + 1. % Not tail-recursive</pre></div>

@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Getting Started with Erlang</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -125,7 +125,7 @@
 <h1>2 Sequential Programming</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-erlang-shell-id64765').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-shell-id64765').style.visibility = 'hidden';"><span id="ghlink-the-erlang-shell-id64765" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-erlang-shell" href="#the-erlang-shell">2.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-the-erlang-shell-id64752').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-shell-id64752').style.visibility = 'hidden';"><span id="ghlink-the-erlang-shell-id64752" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-erlang-shell" href="#the-erlang-shell">2.1 
           The Erlang Shell</a></span></h3>
     
     <p>
@@ -185,7 +185,7 @@ BREAK: (a)bort (c)ontinue (p)roc info (i)nfo (l)oaded
 % </pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-modules-and-functions-id64191').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-modules-and-functions-id64191').style.visibility = 'hidden';"><span id="ghlink-modules-and-functions-id64191" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L92" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="modules-and-functions" href="#modules-and-functions">2.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-modules-and-functions-id66146').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-modules-and-functions-id66146').style.visibility = 'hidden';"><span id="ghlink-modules-and-functions-id66146" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L92" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="modules-and-functions" href="#modules-and-functions">2.2 
           Modules and Functions</a></span></h3>
     
     <p>A programming language is not much use if you only can run code
@@ -197,7 +197,7 @@ BREAK: (a)bort (c)ontinue (p)roc info (i)nfo (l)oaded
       that makes it easier for you to enter and format your code
       nicely (see <span class="bold_code bc-18"><a href="javascript:erlhref('../../','tools','erlang_mode_chapter.html');">The Erlang mode for Emacs</a></span> in Tools User's Guide), but you can manage
       perfectly well without. Here is the code to enter:</p>
-    <div class="example"><pre>-module(tut).
+    <div class="example example-none"><pre>-module(tut).
 -export([double/1]).
 
 double(X) -&gt;
@@ -225,7 +225,7 @@ double(X) -&gt;
       <strong>module</strong>. The first line of code in the module is
       the module name (see
       <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/reference_manual','modules.html');">Modules</a></span>):</p>
-    <div class="example"><pre>-module(tut).</pre></div>
+    <div class="example example-none"><pre>-module(tut).</pre></div>
     <p>Thus, the module is called <strong>tut</strong>. Notice
       the full stop "." at the end of the line. The files which are
       used to store
@@ -240,14 +240,14 @@ double(X) -&gt;
     <p>The second line says that the module <span class="code">tut</span> contains a
       function called <span class="code">double</span>, which takes one argument
       (<span class="code">X</span> in our example):</p>
-    <div class="example"><pre>-export([double/1]).</pre></div>
+    <div class="example example-none"><pre>-export([double/1]).</pre></div>
     <p>The second line also says that this function can be called from
       outside the module <span class="code">tut</span>. More about this later. Again,
       notice the "." at the end of the line.</p>
     <p>Now for a more complicated example, the factorial of a number.
       For example, the factorial of 4 is 4 * 3 * 2 * 1, which equals 24.</p>
     <p>Enter the following code in a file named <span class="code">tut1.erl</span>:</p>
-    <div class="example"><pre>-module(tut1).
+    <div class="example example-none"><pre>-module(tut1).
 -export([fac/1]).
 
 fac(1) -&gt;
@@ -258,13 +258,13 @@ fac(N) -&gt;
       function called <span class="code">fac&gt;</span>, which takes one argument,
       <span class="code">N</span>.</p>
     <p>The first part says that the factorial of 1 is 1.:</p>
-    <div class="example"><pre>fac(1) -&gt;
+    <div class="example example-none"><pre>fac(1) -&gt;
     1;</pre></div>
     <p>Notice that this part ends with a semicolon ";" that indicates
       that there is more of the function <span class="code">fac&gt;</span> to come.</p>
     <p>The second part says that the factorial of N is N multiplied
       by the factorial of N - 1:</p>
-    <div class="example"><pre>fac(N) -&gt;
+    <div class="example example-none"><pre>fac(N) -&gt;
     N * fac(N - 1).</pre></div>
     <p>Notice that this part ends with a "." saying that there are
       no more parts of this function.</p>
@@ -280,7 +280,7 @@ fac(N) -&gt;
       with argument <span class="code">4</span>.</p>
     <p>A function can have many arguments. Let us expand the module
       <span class="code">tut1</span> with the function to multiply two numbers:</p>
-    <div class="example"><pre>-module(tut1).
+    <div class="example example-none"><pre>-module(tut1).
 -export([fac/1, mult/2]).
 
 fac(1) -&gt;
@@ -310,7 +310,7 @@ mult(X, Y) -&gt;
       <span class="code">Number</span>, <span class="code">ShoeSize</span>, and <span class="code">Age</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-atoms-id61128').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-atoms-id61128').style.visibility = 'hidden';"><span id="ghlink-atoms-id61128" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L225" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="atoms" href="#atoms">2.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-atoms-id64120').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-atoms-id64120').style.visibility = 'hidden';"><span id="ghlink-atoms-id64120" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L225" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="atoms" href="#atoms">2.3 
           Atoms</a></span></h3>
     
     <p>Atom is another data type in Erlang. Atoms start with a small
@@ -321,7 +321,7 @@ mult(X, Y) -&gt;
       else. They are not like variables, which can have a value.</p>
     <p>Enter the next program in a file named <span class="code">tut2.erl</span>). It can be
       useful for converting from inches to centimeters and conversely:</p>
-    <div class="example"><pre>-module(tut2).
+    <div class="example example-none"><pre>-module(tut2).
 -export([convert/2]).
 
 convert(M, inch) -&gt;
@@ -367,12 +367,12 @@ convert(N, centimeter) -&gt;
                                  [{file,"shell.erl"},{line,627}]}]}}</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-tuples-id63864').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tuples-id63864').style.visibility = 'hidden';"><span id="ghlink-tuples-id63864" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L282" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tuples" href="#tuples">2.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-tuples-id67185').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tuples-id67185').style.visibility = 'hidden';"><span id="ghlink-tuples-id67185" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L282" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tuples" href="#tuples">2.4 
           Tuples</a></span></h3>
     
     <p>Now the <span class="code">tut2</span> program is hardly good programming style.
       Consider:</p>
-    <div class="example"><pre>tut2:convert(3, inch).</pre></div>
+    <div class="example example-none"><pre>tut2:convert(3, inch).</pre></div>
     <p>Does this mean that 3 is in inches? Or does it mean that 3 is
       in centimeters
       and is to be converted to inches? Erlang has a way to group
@@ -382,7 +382,7 @@ convert(N, centimeter) -&gt;
       <span class="code">{centimeter,5}</span> denotes 5 centimeters. Now let us write a
       new program that converts centimeters to inches and conversely.
       Enter the following code in a file called <span class="code">tut3.erl</span>):</p>
-    <div class="example"><pre>-module(tut3).
+    <div class="example example-none"><pre>-module(tut3).
 -export([convert_length/1]).
 
 convert_length({centimeter, X}) -&gt;
@@ -413,7 +413,7 @@ convert_length({inch, Y}) -&gt;
       as many parts as you want, and contain any valid Erlang
       <strong>term</strong>. For example, to represent the temperature of
       various cities of the world:</p>
-    <div class="example"><pre>{moscow, {c, -10}}
+    <div class="example example-none"><pre>{moscow, {c, -10}}
 {cape_town, {f, 70}}
 {paris, {f, 28}}</pre></div>
     <p>Tuples have a fixed number of items in them. Each item in a
@@ -423,14 +423,14 @@ convert_length({inch, Y}) -&gt;
       <span class="code">f</span> Fahrenheit.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-lists-id64608').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lists-id64608').style.visibility = 'hidden';"><span id="ghlink-lists-id64608" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L340" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="lists" href="#lists">2.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-lists-id66460').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lists-id66460').style.visibility = 'hidden';"><span id="ghlink-lists-id66460" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L340" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="lists" href="#lists">2.5 
           Lists</a></span></h3>
     
     <p>Whereas tuples group things together, it is also needed to
       represent lists of things. Lists in Erlang are surrounded by
       square brackets, "[" and "]". For example, a list of the
       temperatures of various cities in the world can be:</p>
-    <div class="example"><pre>[{moscow, {c, -10}}, {cape_town, {f, 70}}, {stockholm, {c, -4}},
+    <div class="example example-none"><pre>[{moscow, {c, -10}}, {cape_town, {f, 70}}, {stockholm, {c, -4}},
  {paris, {f, 28}}, {london, {f, 36}}]</pre></div>
     <p>Notice that this list was so long that it did not fit on one line.
       This does not matter, Erlang allows line breaks at all "sensible
@@ -478,7 +478,7 @@ convert_length({inch, Y}) -&gt;
       context (scope). More about this later.</p>
     <p>The following example shows how to find the length of a list.
      Enter the following code in a file named <span class="code">tut4.erl</span>):</p>
-    <div class="example"><pre>-module(tut4).
+    <div class="example example-none"><pre>-module(tut4).
 
 -export([list_length/1]).
 
@@ -493,10 +493,10 @@ list_length([First | Rest]) -&gt;
 29&gt; <span class="bold_code bc-12">tut4:list_length([1,2,3,4,5,6,7]).</span>
 7</pre></div>
     <p>Explanation:</p>
-    <div class="example"><pre>list_length([]) -&gt;
+    <div class="example example-none"><pre>list_length([]) -&gt;
     0;</pre></div>
     <p>The length of an empty list is obviously 0.</p>
-    <div class="example"><pre>list_length([First | Rest]) -&gt;
+    <div class="example example-none"><pre>list_length([First | Rest]) -&gt;
     1 + list_length(Rest).</pre></div>
     <p>The length of a list with the first element <span class="code">First</span> and
       the remaining elements <span class="code">Rest</span> is 1 + the length of
@@ -517,20 +517,20 @@ list_length([First | Rest]) -&gt;
 "abc"</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-maps-id66232').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-id66232').style.visibility = 'hidden';"><span id="ghlink-maps-id66232" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L437" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="maps" href="#maps">2.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-maps-id63862').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-id63862').style.visibility = 'hidden';"><span id="ghlink-maps-id63862" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L437" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="maps" href="#maps">2.6 
           Maps</a></span></h3>
     
     <p>Maps are a set of key to value associations. These associations
       are encapsulated with "#{" and "}". To create an association
       from "key" to value 42:</p>
-<div class="example"><pre>&gt; #{ "key" =&gt; 42 }.
+<div class="example example-none"><pre>&gt; #{ "key" =&gt; 42 }.
 #{"key" =&gt; 42}</pre></div>
     <p>Let us jump straight into the deep end with an example using some
       interesting features.</p>
     <p>The following example shows how to calculate alpha blending
       using maps to reference color and alpha channels. Enter the code
       in a file named <span class="code">color.erl</span>):</p>
-    <div class="example"><pre>-module(color).
+    <div class="example example-none"><pre>-module(color).
 
 -export([new/4, blend/2]).
 
@@ -581,13 +581,13 @@ blue(#{blue := SV, alpha := SA}, #{blue := DV, alpha := DA}) -&gt;
 #{alpha =&gt; 1.0,blue =&gt; 0.38,green =&gt; 0.52,red =&gt; 0.51}
 </pre></div>
     <p>This example warrants some explanation:</p>
-    <div class="example"><pre>-define(is_channel(V), (is_float(V) andalso V &gt;= 0.0 andalso V =&lt; 1.0)).</pre></div>
+    <div class="example example-none"><pre>-define(is_channel(V), (is_float(V) andalso V &gt;= 0.0 andalso V =&lt; 1.0)).</pre></div>
     <p>First a macro <span class="code">is_channel</span> is defined to help with the
       guard tests. This is only here for convenience and to reduce
       syntax cluttering. For more information about macros, see
       <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/reference_manual','macros.html');">The Preprocessor</a></span>.
     </p>
-    <div class="example"><pre>new(R,G,B,A) when ?is_channel(R), ?is_channel(G),
+    <div class="example example-none"><pre>new(R,G,B,A) when ?is_channel(R), ?is_channel(G),
                   ?is_channel(B), ?is_channel(A) -&gt;
     #{red =&gt; R, green =&gt; G, blue =&gt; B, alpha =&gt; A}.</pre></div>
     <p>The function <span class="code">new/4</span> creates a new map term and lets the keys
@@ -604,7 +604,7 @@ blue(#{blue := SV, alpha := SA}, #{blue := DV, alpha := DA}) -&gt;
     <p>The first thing <span class="code">blend/2</span> does is to calculate the
       resulting alpha channel:
     </p>
-    <div class="example"><pre>alpha(#{alpha := SA}, #{alpha := DA}) -&gt;
+    <div class="example example-none"><pre>alpha(#{alpha := SA}, #{alpha := DA}) -&gt;
     SA + DA*(1.0 - SA).</pre></div>
     <p>The value associated with key <span class="code">alpha</span> is fetched for both
       arguments using the <span class="code">:=</span> operator. The other keys in the
@@ -613,14 +613,14 @@ blue(#{blue := SV, alpha := SA}, #{blue := DV, alpha := DA}) -&gt;
     </p>
     <p>This is also the case for functions <span class="code">red/2</span>,
       <span class="code">blue/2</span>, and <span class="code">green/2</span>.</p>
-    <div class="example"><pre>red(#{red := SV, alpha := SA}, #{red := DV, alpha := DA}) -&gt;
+    <div class="example example-none"><pre>red(#{red := SV, alpha := SA}, #{red := DV, alpha := DA}) -&gt;
     SV*SA + DV*DA*(1.0 - SA).</pre></div>
     <p>The difference here is that a check is made for two keys in
       each map argument. The other keys are ignored.
     </p>
     <p>Finally, let us return the resulting color in <span class="code">blend/3</span>:
     </p>
-    <div class="example"><pre>blend(Src,Dst,Alpha) when Alpha &gt; 0.0 -&gt;
+    <div class="example example-none"><pre>blend(Src,Dst,Alpha) when Alpha &gt; 0.0 -&gt;
     Dst#{
         red   := red(Src,Dst) / Alpha,
         green := green(Src,Dst) / Alpha,
@@ -633,7 +633,7 @@ blue(#{blue := SV, alpha := SA}, #{blue := DV, alpha := DA}) -&gt;
     </p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-standard-modules-and-manual-pages-id67010').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standard-modules-and-manual-pages-id67010').style.visibility = 'hidden';"><span id="ghlink-standard-modules-and-manual-pages-id67010" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L560" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="standard-modules-and-manual-pages" href="#standard-modules-and-manual-pages">2.7 
+  <h3><span onMouseOver="document.getElementById('ghlink-standard-modules-and-manual-pages-id66806').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standard-modules-and-manual-pages-id66806').style.visibility = 'hidden';"><span id="ghlink-standard-modules-and-manual-pages-id66806" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L560" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="standard-modules-and-manual-pages" href="#standard-modules-and-manual-pages">2.7 
           Standard Modules and Manual Pages</a></span></h3>
     
     <p>Erlang has many standard modules to help you do things. For
@@ -658,10 +658,10 @@ DESCRIPTION
       the documentation as HTML or download it as PDF from either of
       the sites www.erlang.se (commercial Erlang) or www.erlang.org
       (open source). For example, for Erlang/OTP release R9B:</p>
-    <div class="example"><pre>http://www.erlang.org/doc/r9b/doc/index.html</pre></div>
+    <div class="example example-none"><pre>http://www.erlang.org/doc/r9b/doc/index.html</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-writing-output-to-a-terminal-id67059').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-output-to-a-terminal-id67059').style.visibility = 'hidden';"><span id="ghlink-writing-output-to-a-terminal-id67059" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L588" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="writing-output-to-a-terminal" href="#writing-output-to-a-terminal">2.8 
+  <h3><span onMouseOver="document.getElementById('ghlink-writing-output-to-a-terminal-id66856').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-output-to-a-terminal-id66856').style.visibility = 'hidden';"><span id="ghlink-writing-output-to-a-terminal-id66856" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L588" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="writing-output-to-a-terminal" href="#writing-output-to-a-terminal">2.8 
           Writing Output to a Terminal</a></span></h3>
     
     <p>It is nice to be able to do formatted output in examples, so
@@ -696,7 +696,7 @@ ok</pre></div>
       itself does not crash.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-a-larger-example-id64861').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-a-larger-example-id64861').style.visibility = 'hidden';"><span id="ghlink-a-larger-example-id64861" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L622" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="a-larger-example" href="#a-larger-example">2.9 
+  <h3><span onMouseOver="document.getElementById('ghlink-a-larger-example-id64923').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-a-larger-example-id64923').style.visibility = 'hidden';"><span id="ghlink-a-larger-example-id64923" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L622" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="a-larger-example" href="#a-larger-example">2.9 
           A Larger Example</a></span></h3>
     
     <p>Now for a larger example to consolidate what you have learnt so
@@ -704,7 +704,7 @@ ok</pre></div>
       of cities in the world. Some of them are in Celsius
       and some in Fahrenheit (as in the previous list). First let us
       convert them all to Celsius, then let us print the data neatly.</p>
-    <div class="example"><pre>%% This module is in file tut5.erl
+    <div class="example example-none"><pre>%% This module is in file tut5.erl
 
 -module(tut5).
 -export([format_temps/1]).
@@ -773,14 +773,14 @@ ok</pre></div>
       the program ends.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-matching,-guards,-and-scope-of-variables-id70053').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-matching,-guards,-and-scope-of-variables-id70053').style.visibility = 'hidden';"><span id="ghlink-matching,-guards,-and-scope-of-variables-id70053" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L699" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="matching,-guards,-and-scope-of-variables" href="#matching,-guards,-and-scope-of-variables">2.10 
+  <h3><span onMouseOver="document.getElementById('ghlink-matching,-guards,-and-scope-of-variables-id70118').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-matching,-guards,-and-scope-of-variables-id70118').style.visibility = 'hidden';"><span id="ghlink-matching,-guards,-and-scope-of-variables-id70118" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L699" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="matching,-guards,-and-scope-of-variables" href="#matching,-guards,-and-scope-of-variables">2.10 
           Matching, Guards, and Scope of Variables</a></span></h3>
     
     <p>It can be useful to find the maximum and minimum temperature
       in lists like this. Before extending the program to do this,
       let us look at functions for finding the maximum value of
       the elements in a list:</p>
-    <div class="example"><pre>-module(tut6).
+    <div class="example example-none"><pre>-module(tut6).
 -export([list_max/1]).
 
 list_max([Head|Rest]) -&gt;
@@ -880,13 +880,13 @@ paris
     <p>Variables can also be used to improve the readability of
       programs. For example, in function <span class="code">list_max/2</span> above,
       you can write:</p>
-    <div class="example"><pre>list_max([Head|Rest], Result_so_far) when Head &gt; Result_so_far -&gt;
+    <div class="example example-none"><pre>list_max([Head|Rest], Result_so_far) when Head &gt; Result_so_far -&gt;
     New_result_far = Head,
     list_max(Rest, New_result_far);</pre></div>
     <p>This is possibly a little clearer.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-more-about-lists-id70342').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-more-about-lists-id70342').style.visibility = 'hidden';"><span id="ghlink-more-about-lists-id70342" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L810" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="more-about-lists" href="#more-about-lists">2.11 
+  <h3><span onMouseOver="document.getElementById('ghlink-more-about-lists-id70407').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-more-about-lists-id70407').style.visibility = 'hidden';"><span id="ghlink-more-about-lists-id70407" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L810" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="more-about-lists" href="#more-about-lists">2.11 
           More About Lists</a></span></h3>
     
     <p>Remember that the | operator can be used to get the head of a
@@ -906,7 +906,7 @@ paris
 [madrid,london,rome]</pre></div>
     <p>Now an example of this when working with lists - reversing
       the order of a list:</p>
-    <div class="example"><pre>-module(tut8).
+    <div class="example example-none"><pre>-module(tut8).
 
 -export([reverse/1]).
 
@@ -926,7 +926,7 @@ reverse([], Reversed_List) -&gt;
       then successively the heads are taken off of the list to be reversed
       and added to the the <span class="code">Reversed_List</span>, as shown in
       the following:</p>
-    <div class="example"><pre>reverse([1|2,3], []) =&gt;
+    <div class="example example-none"><pre>reverse([1|2,3], []) =&gt;
     reverse([2,3], [1|[]])
 
 reverse([2|3], [1]) =&gt;
@@ -946,7 +946,7 @@ reverse([], [3,2,1]) =&gt;
     <p>Now let us get back to the cities and temperatures, but take a more
       structured approach this time. First let us convert the whole list
       to Celsius as follows:</p>
-    <div class="example"><pre>-module(tut7).
+    <div class="example example-none"><pre>-module(tut7).
 -export([format_temps/1]).
 
 format_temps(List_of_cities) -&gt;
@@ -973,22 +973,22 @@ convert_list_to_c([]) -&gt;
  {paris,{c,-2.2222222222222223}},
  {london,{c,2.2222222222222223}}]</pre></div>
     <p>Explanation:</p>
-    <div class="example"><pre>format_temps(List_of_cities) -&gt;
+    <div class="example example-none"><pre>format_temps(List_of_cities) -&gt;
     convert_list_to_c(List_of_cities).</pre></div>
     <p>Here <span class="code">format_temps/1</span> calls
       <span class="code">convert_list_to_c/1</span>. <span class="code">convert_list_to_c/1</span> takes off
       the head of the <span class="code">List_of_cities</span>, converts it to Celsius if
       needed. The | operator is used to add the (maybe) converted
       to the converted rest of the list:</p>
-    <div class="example"><pre>[Converted_City | convert_list_to_c(Rest)];</pre></div>
+    <div class="example example-none"><pre>[Converted_City | convert_list_to_c(Rest)];</pre></div>
     <p>or:</p>
-    <div class="example"><pre>[City | convert_list_to_c(Rest)];</pre></div>
+    <div class="example example-none"><pre>[City | convert_list_to_c(Rest)];</pre></div>
     <p>This is done until the end of the list is reached, that is,
       the list is empty:</p>
-    <div class="example"><pre>convert_list_to_c([]) -&gt;
+    <div class="example example-none"><pre>convert_list_to_c([]) -&gt;
     [].</pre></div>
     <p>Now when the list is converted, a function to print it is added:</p>
-    <div class="example"><pre>-module(tut7).
+    <div class="example example-none"><pre>-module(tut7).
 -export([format_temps/1]).
 
 format_temps(List_of_cities) -&gt;
@@ -1027,7 +1027,7 @@ ok</pre></div>
       of cities four times. But it is better to first strive for
       clarity and correctness and to make programs efficient only if
       needed.</p>
-    <div class="example"><pre>-module(tut7).
+    <div class="example example-none"><pre>-module(tut7).
 -export([format_temps/1]).
 
 format_temps(List_of_cities) -&gt;
@@ -1093,13 +1093,13 @@ Min temperature was -10 c in moscow
 ok</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-if-and-case-id70610').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-if-and-case-id70610').style.visibility = 'hidden';"><span id="ghlink-if-and-case-id70610" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L1024" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="if-and-case" href="#if-and-case">2.12 
+  <h3><span onMouseOver="document.getElementById('ghlink-if-and-case-id70675').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-if-and-case-id70675').style.visibility = 'hidden';"><span id="ghlink-if-and-case-id70675" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L1024" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="if-and-case" href="#if-and-case">2.12 
           If and Case</a></span></h3>
     
     <p>The function <span class="code">find_max_and_min</span> works out the maximum and
       minimum temperature. A new construct, <span class="code">if</span>, is introduced here.
       If works as follows:</p>
-    <div class="example"><pre>if
+    <div class="example example-none"><pre>if
     Condition 1 -&gt;
         Action 1;
     Condition 2 -&gt;
@@ -1121,7 +1121,7 @@ end</pre></div>
       the <span class="code">true</span> if all other conditions have failed.</p>
     <p>The following is a short program to show the workings of
       <span class="code">if</span>.</p>
-    <div class="example"><pre>-module(tut9).
+    <div class="example example-none"><pre>-module(tut9).
 -export([test_if/2]).
 
 test_if(A, B) -&gt;
@@ -1168,12 +1168,12 @@ a_equals_1_or_b_equals_7
       for details of the many guard tests available.</p>
     <p><span class="code">case</span> is another construct in Erlang. Recall that the
       <span class="code">convert_length</span> function was written as:</p>
-    <div class="example"><pre>convert_length({centimeter, X}) -&gt;
+    <div class="example example-none"><pre>convert_length({centimeter, X}) -&gt;
     {inch, X / 2.54};
 convert_length({inch, Y}) -&gt;
     {centimeter, Y * 2.54}.</pre></div>
     <p>The same program can also be written as:</p>
-    <div class="example"><pre>-module(tut10).
+    <div class="example example-none"><pre>-module(tut10).
 -export([convert_length/1]).
 
 convert_length(Length) -&gt;
@@ -1197,7 +1197,7 @@ convert_length(Length) -&gt;
       The following example clarifies this. It
       tells us the length of a month, given the year.
       The year must be known, since February has 29 days in a leap year.</p>
-    <div class="example"><pre>-module(tut11).
+    <div class="example example-none"><pre>-module(tut11).
 -export([month_length/2]).
 
 month_length(Year, Month) -&gt;
@@ -1240,7 +1240,7 @@ month_length(Year, Month) -&gt;
 31</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-built-in-functions--bifs--id70845').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-built-in-functions--bifs--id70845').style.visibility = 'hidden';"><span id="ghlink-built-in-functions--bifs--id70845" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L1175" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="built-in-functions--bifs-" href="#built-in-functions--bifs-">2.13 
+  <h3><span onMouseOver="document.getElementById('ghlink-built-in-functions--bifs--id70910').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-built-in-functions--bifs--id70910').style.visibility = 'hidden';"><span id="ghlink-built-in-functions--bifs--id70910" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L1175" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="built-in-functions--bifs-" href="#built-in-functions--bifs-">2.13 
           Built-In Functions (BIFs)</a></span></h3>
     
     <p>BIFs are functions that for some reason are
@@ -1257,12 +1257,12 @@ month_length(Year, Month) -&gt;
       <span class="code">trunc</span> (more about this later) to cut off any decimals. Then
       multiply by 400 again and see if the same value is returned again.
       For example, year 2004:</p>
-    <div class="example"><pre>2004 / 400 = 5.01
+    <div class="example example-none"><pre>2004 / 400 = 5.01
 trunc(5.01) = 5
 5 * 400 = 2000</pre></div>
     <p>2000 is not the same as 2004, so 2004 is not divisible by 400.
     Year 2000:</p>
-    <div class="example"><pre>2000 / 400 = 5.0
+    <div class="example example-none"><pre>2000 / 400 = 5.0
 trunc(5.0) = 5
 5 * 400 = 2000</pre></div>
     <p>That is, a leap year. The next two <span class="code">trunc</span>-tests evaluate
@@ -1278,10 +1278,10 @@ trunc(5.0) = 5
 74&gt; <span class="bold_code bc-12">2004 rem 400.</span>
 4</pre></div>
     <p>So instead of writing:</p>
-    <div class="example"><pre>trunc(Year / 400) * 400 == Year -&gt;
+    <div class="example example-none"><pre>trunc(Year / 400) * 400 == Year -&gt;
     leap;</pre></div>
     <p>it can be written:</p>
-    <div class="example"><pre>Year rem 400 == 0 -&gt;
+    <div class="example example-none"><pre>Year rem 400 == 0 -&gt;
     leap;</pre></div>
     <p>There are many other BIFs such as
       <span class="code">trunc</span>. Only a few BIFs can be used in guards,
@@ -1320,7 +1320,7 @@ goodbye
       impossible) to do in Erlang.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-higher-order-functions--funs--id71044').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-higher-order-functions--funs--id71044').style.visibility = 'hidden';"><span id="ghlink-higher-order-functions--funs--id71044" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L1258" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="higher-order-functions--funs-" href="#higher-order-functions--funs-">2.14 
+  <h3><span onMouseOver="document.getElementById('ghlink-higher-order-functions--funs--id71109').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-higher-order-functions--funs--id71109').style.visibility = 'hidden';"><span id="ghlink-higher-order-functions--funs--id71109" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/seq_prog.xml#L1258" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="higher-order-functions--funs-" href="#higher-order-functions--funs-">2.14 
           Higher-Order Functions (Funs)</a></span></h3>
     
     <p>Erlang, like most modern functional programming languages, has
@@ -1335,7 +1335,7 @@ goodbye
       <span class="code">Xf(5)</span> returns value 10. Two useful functions when
       working with lists are <span class="code">foreach</span> and <span class="code">map</span>, which are
       defined as follows:</p>
-    <div class="example"><pre>foreach(Fun, [First|Rest]) -&gt;
+    <div class="example example-none"><pre>foreach(Fun, [First|Rest]) -&gt;
     Fun(First),
     foreach(Fun, Rest);
 foreach(Fun, []) -&gt;
@@ -1371,7 +1371,7 @@ london          f 36
 ok</pre></div>
     <p>Let us now define a fun that can be used to go through a list
       of cities and temperatures and transform them all to Celsius.</p>
-    <div class="example"><pre>-module(tut13).
+    <div class="example example-none"><pre>-module(tut13).
 
 -export([convert_list_to_c/1]).
 
@@ -1392,7 +1392,7 @@ convert_list_to_c(List) -&gt;
  {london,{c,2}}]</pre></div>
     <p>The <span class="code">convert_to_c</span> function is the same as before, but here
       it is used as a fun:</p>
-    <div class="example"><pre>lists:map(fun convert_to_c/1, List)</pre></div>
+    <div class="example example-none"><pre>lists:map(fun convert_to_c/1, List)</pre></div>
     <p>When a function defined elsewhere is used as a fun, it can be referred
       to as <span class="code">Function/Arity</span> (remember that <span class="code">Arity</span> =
       number of arguments). So in the <span class="code">map</span>-call
@@ -1404,7 +1404,7 @@ convert_list_to_c(List) -&gt;
       arguments. This fun returns <span class="code">true</span> if the first
       argument is less than the second argument, or else <span class="code">false</span>.
       Sorting is added to the <span class="code">convert_list_to_c</span>:</p>
-    <div class="example"><pre>-module(tut13).
+    <div class="example example-none"><pre>-module(tut13).
 
 -export([convert_list_to_c/1]).
 
@@ -1428,7 +1428,7 @@ convert_list_to_c(List) -&gt;
  {london,{c,2}},
  {cape_town,{c,21}}]</pre></div>
     <p>In <span class="code">sort</span> the fun is used:</p>
-    <div class="example"><pre>fun({_, {c, Temp1}}, {_, {c, Temp2}}) -&gt; Temp1 &lt; Temp2 end,</pre></div>
+    <div class="example example-none"><pre>fun({_, {c, Temp1}}, {_, {c, Temp2}}) -&gt; Temp1 &lt; Temp2 end,</pre></div>
     <p>Here the concept of an <strong>anonymous variable</strong>
       "_" is introduced. This is simply shorthand for a variable that
       gets a value, but the value is ignored. This can be used

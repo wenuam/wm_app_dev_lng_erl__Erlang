@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Interoperability Tutorial</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -158,7 +158,7 @@
     is also the least safe, because a crash in a NIF brings the
     emulator down too.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-erlang-program-id69220').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-id69220').style.visibility = 'hidden';"><span id="ghlink-erlang-program-id69220" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-program" href="#erlang-program">8.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-erlang-program-id69289').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-id69289').style.visibility = 'hidden';"><span id="ghlink-erlang-program-id69289" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-program" href="#erlang-program">8.1 
           Erlang Program</a></span></h3>
     
     <p>Even if all functions of a module are NIFs, an Erlang
@@ -178,7 +178,7 @@
      argument can be any term that will be passed on to the library
      and used for initialization:</p>
 
-<div class="example"><pre>-module(complex6).
+<div class="example example-none"><pre>-module(complex6).
 -export([foo/1, bar/1]).
 -on_load(init/0).
 
@@ -199,7 +199,7 @@ bar(_Y) -&gt;
       and cause calls to <span class="code">foo</span> and <span class="code">bar</span> to be dispatched to
       the NIF implementations instead.</p>
   
-  <h3><span onMouseOver="document.getElementById('ghlink-nif-library-code-id69304').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nif-library-code-id69304').style.visibility = 'hidden';"><span id="ghlink-nif-library-code-id69304" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L84" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="nif-library-code" href="#nif-library-code">8.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-nif-library-code-id69372').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nif-library-code-id69372').style.visibility = 'hidden';"><span id="ghlink-nif-library-code-id69372" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L84" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="nif-library-code" href="#nif-library-code">8.2 
           NIF Library Code</a></span></h3>
     
     <p>The NIFs of the module are compiled and linked into a
@@ -216,7 +216,7 @@ bar(_Y) -&gt;
       most API functions. The environment contains information about
       the calling Erlang process:</p>
 
-<div class="example"><pre>#include &lt;erl_nif.h&gt;
+<div class="example example-none"><pre>#include &lt;erl_nif.h&gt;
 
 extern int foo(int x);
 extern int bar(int y);
@@ -270,7 +270,7 @@ ERL_NIF_INIT(complex6, nif_funcs, NULL, NULL, NULL, NULL)</pre></div>
       by throwing a <span class="code">badarg</span>-exception with <span class="code">enif_make_badarg</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-running-the-example-id69427').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-id69427').style.visibility = 'hidden';"><span id="ghlink-running-the-example-id69427" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L124" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="running-the-example" href="#running-the-example">8.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-running-the-example-id69495').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-id69495').style.visibility = 'hidden';"><span id="ghlink-running-the-example-id69495" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L124" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="running-the-example" href="#running-the-example">8.3 
           Running the Example</a></span></h3>
     
     <p><strong>Step 1.</strong> Compile the C code:</p>

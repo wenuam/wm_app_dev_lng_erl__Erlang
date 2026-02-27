@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -249,19 +249,19 @@
   <p>This section includes examples of <span class="code">.appup</span> files for
     typical cases of upgrades/downgrades done in runtime.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-changing-a-functional-module-id92981').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-a-functional-module-id92981').style.visibility = 'hidden';"><span id="ghlink-changing-a-functional-module-id92981" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-a-functional-module" href="#changing-a-functional-module">12.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-changing-a-functional-module-id93058').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-a-functional-module-id93058').style.visibility = 'hidden';"><span id="ghlink-changing-a-functional-module-id93058" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-a-functional-module" href="#changing-a-functional-module">12.1 
           Changing a Functional Module</a></span></h3>
     
     <p>When a functional module has been changed, for example,
       if a new function has been added or a bug has been corrected,
       simple code replacement is sufficient, for example:</p>
-    <div class="example"><pre>{"2",
+    <div class="example example-none"><pre>{"2",
  [{"1", [{load_module, m}]}],
  [{"1", [{load_module, m}]}]
 }.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-changing-a-residence-module-id93002').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-a-residence-module-id93002').style.visibility = 'hidden';"><span id="ghlink-changing-a-residence-module-id93002" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-a-residence-module" href="#changing-a-residence-module">12.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-changing-a-residence-module-id93080').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-a-residence-module-id93080').style.visibility = 'hidden';"><span id="ghlink-changing-a-residence-module-id93080" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-a-residence-module" href="#changing-a-residence-module">12.2 
           Changing a Residence Module</a></span></h3>
     
     <p>In a system implemented according to the OTP design principles,
@@ -275,7 +275,7 @@
       in the case of <span class="bold_code bc-17"><a href="#spec">special processes</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-changing-a-callback-module-id93048').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-a-callback-module-id93048').style.visibility = 'hidden';"><span id="ghlink-changing-a-callback-module-id93048" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L61" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-a-callback-module" href="#changing-a-callback-module">12.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-changing-a-callback-module-id93125').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-a-callback-module-id93125').style.visibility = 'hidden';"><span id="ghlink-changing-a-callback-module-id93125" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L61" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-a-callback-module" href="#changing-a-callback-module">12.3 
           Changing a Callback Module</a></span></h3>
     
      <p>A callback module is a functional module, and for code
@@ -284,7 +284,7 @@
       as described in the example in
       <span class="bold_code bc-15"><a href="release_handling.html#appup">Release Handling</a></span>,
     <span class="code">ch_app.appup</span> looks as follows:</p>
-    <div class="example"><pre>{"2",
+    <div class="example example-none"><pre>{"2",
  [{"1", [{load_module, ch3}]}],
  [{"1", [{load_module, ch3}]}]
 }.</pre></div>
@@ -293,7 +293,7 @@
   
 
   <h3>
-<a name="int_state"></a><span onMouseOver="document.getElementById('ghlink-changing-internal-state-id93099').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-internal-state-id93099').style.visibility = 'hidden';"><span id="ghlink-changing-internal-state-id93099" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L78" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-internal-state" href="#changing-internal-state">12.4 
+<a name="int_state"></a><span onMouseOver="document.getElementById('ghlink-changing-internal-state-id93177').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-internal-state-id93177').style.visibility = 'hidden';"><span id="ghlink-changing-internal-state-id93177" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L78" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-internal-state" href="#changing-internal-state">12.4 
           Changing Internal State</a></span>
 </h3>
     
@@ -311,7 +311,7 @@
       so far. This means that the format must be changed to
       <span class="code">{Chs,N}</span>.</p>
     <p>The <span class="code">.appup</span> file can look as follows:</p>
-    <div class="example"><pre>{"2",
+    <div class="example example-none"><pre>{"2",
  [{"1", [{update, ch3, {advanced, []}}]}],
  [{"1", [{update, ch3, {advanced, []}}]}]
 }.</pre></div>
@@ -323,7 +323,7 @@
       page in STDLIB). The term <span class="code">Extra</span>, in this case
       <span class="code">[]</span>, is passed as is to the function:</p>
     <a name="code_change"></a>
-    <div class="example"><pre>-module(ch3).
+    <div class="example example-none"><pre>-module(ch3).
 ...
 -export([code_change/3]).
 ...
@@ -344,7 +344,7 @@ code_change(_Vsn, Chs, _Extra) -&gt;
       shown here.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-module-dependencies-id93251').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-dependencies-id93251').style.visibility = 'hidden';"><span id="ghlink-module-dependencies-id93251" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="module-dependencies" href="#module-dependencies">12.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-module-dependencies-id93329').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-dependencies-id93329').style.visibility = 'hidden';"><span id="ghlink-module-dependencies-id93329" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="module-dependencies" href="#module-dependencies">12.5 
           Module Dependencies</a></span></h3>
     
     <p>Assume that a module is extended by adding an interface function,
@@ -361,14 +361,14 @@ code_change(_Vsn, Chs, _Extra) -&gt;
       <span class="code">m1</span> is said to be <strong>dependent on</strong> <span class="code">ch3</span>. In a release
       handling instruction, this is expressed by the
       <span class="code">DepMods</span> element:</p>
-    <div class="example"><pre>{load_module, Module, DepMods}
+    <div class="example example-none"><pre>{load_module, Module, DepMods}
 {update, Module, {advanced, Extra}, DepMods}</pre></div>
     <p><span class="code">DepMods</span> is a list of modules, on which <span class="code">Module</span> is
       dependent.</p>
     <p><strong>Example:</strong> The module <span class="code">m1</span> in application <span class="code">myapp</span> is
       dependent on <span class="code">ch3</span> when upgrading from "1" to "2", or
       downgrading from "2" to "1":</p>
-    <div class="example"><pre>myapp.appup:
+    <div class="example example-none"><pre>myapp.appup:
 
 {"2",
  [{"1", [{load_module, m1, [ch3]}]}],
@@ -383,7 +383,7 @@ ch_app.appup:
 }.</pre></div>
     <p>If instead <span class="code">m1</span> and <span class="code">ch3</span> belong to the same application,
       the <span class="code">.appup</span> file can look as follows:</p>
-    <div class="example"><pre>{"2",
+    <div class="example example-none"><pre>{"2",
  [{"1",
    [{load_module, ch3},
     {load_module, m1, [ch3]}]}],
@@ -399,7 +399,7 @@ ch_app.appup:
   
 
   <h3>
-<a name="spec"></a><span onMouseOver="document.getElementById('ghlink-changing-code-for-a-special-process-id93423').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-code-for-a-special-process-id93423').style.visibility = 'hidden';"><span id="ghlink-changing-code-for-a-special-process-id93423" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-code-for-a-special-process" href="#changing-code-for-a-special-process">12.6 
+<a name="spec"></a><span onMouseOver="document.getElementById('ghlink-changing-code-for-a-special-process-id93501').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-code-for-a-special-process-id93501').style.visibility = 'hidden';"><span id="ghlink-changing-code-for-a-special-process-id93501" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-code-for-a-special-process" href="#changing-code-for-a-special-process">12.6 
           Changing Code for a Special Process</a></span>
 </h3>
     
@@ -422,13 +422,13 @@ ch_app.appup:
       <span class="bold_code bc-15"><a href="spec_proc.html#ex">sys and proc_lib</a></span>.
       When started by a supervisor, the child specification can look
       as follows:</p>
-    <div class="example"><pre>{ch4, {ch4, start_link, []},
+    <div class="example example-none"><pre>{ch4, {ch4, start_link, []},
  permanent, brutal_kill, worker, [ch4]}</pre></div>
     <p>If <span class="code">ch4</span> is part of the application <span class="code">sp_app</span> and a new
       version of the module is to be loaded when upgrading from
       version "1" to "2" of this application, <span class="code">sp_app.appup</span> can
       look as follows:</p>
-    <div class="example"><pre>{"2",
+    <div class="example example-none"><pre>{"2",
  [{"1", [{update, ch4, {advanced, []}}]}],
  [{"1", [{update, ch4, {advanced, []}}]}]
 }.</pre></div>
@@ -437,7 +437,7 @@ ch_app.appup:
       process call the callback function <span class="code">system_code_change/4</span>, a
       function the user must implement. The term <span class="code">Extra</span>, in this
       case <span class="code">[]</span>, is passed as is to <span class="code">system_code_change/4</span>:</p>
-    <div class="example"><pre>-module(ch4).
+    <div class="example example-none"><pre>-module(ch4).
 ...
 -export([system_code_change/4]).
 ...
@@ -466,7 +466,7 @@ system_code_change(Chs, _Module, _OldVsn, _Extra) -&gt;
   
 
   <h3>
-<a name="sup"></a><span onMouseOver="document.getElementById('ghlink-changing-a-supervisor-id93608').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-a-supervisor-id93608').style.visibility = 'hidden';"><span id="ghlink-changing-a-supervisor-id93608" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L249" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-a-supervisor" href="#changing-a-supervisor">12.7 
+<a name="sup"></a><span onMouseOver="document.getElementById('ghlink-changing-a-supervisor-id93686').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-a-supervisor-id93686').style.visibility = 'hidden';"><span id="ghlink-changing-a-supervisor-id93686" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L249" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-a-supervisor" href="#changing-a-supervisor">12.7 
           Changing a Supervisor</a></span>
 </h3>
     
@@ -478,7 +478,7 @@ system_code_change(Chs, _Module, _OldVsn, _Extra) -&gt;
       handled automatically. Instructions must be given by in
       the <span class="code">.appup</span> file.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-changing-properties-id93635').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-properties-id93635').style.visibility = 'hidden';"><span id="ghlink-changing-properties-id93635" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L259" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-properties" href="#changing-properties">Changing Properties</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-changing-properties-id93713').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-properties-id93713').style.visibility = 'hidden';"><span id="ghlink-changing-properties-id93713" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L259" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-properties" href="#changing-properties">Changing Properties</a></span></h4>
       
       <p>Since the supervisor is to change its internal state,
         synchronized code replacement is required. However,
@@ -489,30 +489,30 @@ system_code_change(Chs, _Module, _OldVsn, _Extra) -&gt;
         changed accordingly.</p>
       <p>The following <span class="code">upgrade</span> instruction is used for
         supervisors:</p>
-      <div class="example"><pre>{update, Module, supervisor}</pre></div>
+      <div class="example example-none"><pre>{update, Module, supervisor}</pre></div>
       <p><strong>Example:</strong> To change the restart strategy of
         <span class="code">ch_sup</span> (from
 	<span class="bold_code bc-15"><a href="sup_princ.html#ex">Supervisor Behaviour</a></span>)
 	from <span class="code">one_for_one</span> to <span class="code">one_for_all</span>, change the callback
 	function <span class="code">init/1</span> in <span class="code">ch_sup.erl</span>:</p>
-      <div class="example"><pre>-module(ch_sup).
+      <div class="example example-none"><pre>-module(ch_sup).
 ...
 
 init(_Args) -&gt;
     {ok, {#{strategy =&gt; one_for_all, ...}, ...}}.</pre></div>
       <p>The file <span class="code">ch_app.appup</span>:</p>
-      <div class="example"><pre>{"2",
+      <div class="example example-none"><pre>{"2",
  [{"1", [{update, ch_sup, supervisor}]}],
  [{"1", [{update, ch_sup, supervisor}]}]
 }.</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-changing-child-specifications-id93728').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-child-specifications-id93728').style.visibility = 'hidden';"><span id="ghlink-changing-child-specifications-id93728" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L291" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-child-specifications" href="#changing-child-specifications">Changing Child Specifications</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-changing-child-specifications-id93806').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-child-specifications-id93806').style.visibility = 'hidden';"><span id="ghlink-changing-child-specifications-id93806" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L291" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-child-specifications" href="#changing-child-specifications">Changing Child Specifications</a></span></h4>
       
       <p>The instruction, and thus the <span class="code">.appup</span> file, when
         changing an existing child specification, is the same as when
         changing properties as described earlier:</p>
-      <div class="example"><pre>{"2",
+      <div class="example example-none"><pre>{"2",
  [{"1", [{update, ch_sup, supervisor}]}],
  [{"1", [{update, ch_sup, supervisor}]}]
 }.</pre></div>
@@ -527,7 +527,7 @@ init(_Args) -&gt;
     
     <a name="sup_add"></a>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-adding-and-deleting-child-processes-id93777').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-and-deleting-child-processes-id93777').style.visibility = 'hidden';"><span id="ghlink-adding-and-deleting-child-processes-id93777" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L312" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-and-deleting-child-processes" href="#adding-and-deleting-child-processes">Adding and Deleting Child Processes</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-adding-and-deleting-child-processes-id93855').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-and-deleting-child-processes-id93855').style.visibility = 'hidden';"><span id="ghlink-adding-and-deleting-child-processes-id93855" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L312" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-and-deleting-child-processes" href="#adding-and-deleting-child-processes">Adding and Deleting Child Processes</a></span></h4>
       
       <p>As stated earlier, changing child specifications does not affect
         existing child processes. New child specifications are
@@ -538,7 +538,7 @@ init(_Args) -&gt;
         added to <span class="code">ch_sup</span> when upgrading <span class="code">ch_app</span> from "1" to "2".
         This means <span class="code">m1</span> is to be deleted when downgrading from
         "2" to "1":</p>
-      <div class="example"><pre>{"2",
+      <div class="example example-none"><pre>{"2",
  [{"1",
    [{update, ch_sup, supervisor},
     {apply, {supervisor, restart_child, [ch_sup, m1]}}
@@ -560,7 +560,7 @@ init(_Args) -&gt;
       <p>If the module <span class="code">m1</span> is introduced in version "2" of
         <span class="code">ch_app</span>, it must also be loaded when upgrading and
         deleted when downgrading:</p>
-      <div class="example"><pre>{"2",
+      <div class="example example-none"><pre>{"2",
  [{"1",
    [{add_module, m1},
     {update, ch_sup, supervisor},
@@ -582,17 +582,17 @@ init(_Args) -&gt;
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-adding-or-deleting-a-module-id93880').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-or-deleting-a-module-id93880').style.visibility = 'hidden';"><span id="ghlink-adding-or-deleting-a-module-id93880" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L369" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-or-deleting-a-module" href="#adding-or-deleting-a-module">12.8 
+  <h3><span onMouseOver="document.getElementById('ghlink-adding-or-deleting-a-module-id93958').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-or-deleting-a-module-id93958').style.visibility = 'hidden';"><span id="ghlink-adding-or-deleting-a-module-id93958" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L369" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-or-deleting-a-module" href="#adding-or-deleting-a-module">12.8 
           Adding or Deleting a Module</a></span></h3>
     
     <p><strong>Example:</strong> A new functional module <span class="code">m</span> is added to
       <span class="code">ch_app</span>:</p>
-    <div class="example"><pre>{"2",
+    <div class="example example-none"><pre>{"2",
  [{"1", [{add_module, m}]}],
  [{"1", [{delete_module, m}]}]</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-starting-or-terminating-a-process-id93911').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-or-terminating-a-process-id93911').style.visibility = 'hidden';"><span id="ghlink-starting-or-terminating-a-process-id93911" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L379" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-or-terminating-a-process" href="#starting-or-terminating-a-process">12.9 
+  <h3><span onMouseOver="document.getElementById('ghlink-starting-or-terminating-a-process-id93988').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-or-terminating-a-process-id93988').style.visibility = 'hidden';"><span id="ghlink-starting-or-terminating-a-process-id93988" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L379" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-or-terminating-a-process" href="#starting-or-terminating-a-process">12.9 
           Starting or Terminating a Process</a></span></h3>
     
     <p>In a system structured according to the OTP design principles,
@@ -601,7 +601,7 @@ init(_Args) -&gt;
       in Changing a Supervisor.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-adding-or-removing-an-application-id93932').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-or-removing-an-application-id93932').style.visibility = 'hidden';"><span id="ghlink-adding-or-removing-an-application-id93932" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L387" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-or-removing-an-application" href="#adding-or-removing-an-application">12.10 
+  <h3><span onMouseOver="document.getElementById('ghlink-adding-or-removing-an-application-id94010').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-or-removing-an-application-id94010').style.visibility = 'hidden';"><span id="ghlink-adding-or-removing-an-application-id94010" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L387" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-or-removing-an-application" href="#adding-or-removing-an-application">12.10 
           Adding or Removing an Application</a></span></h3>
     
     <p>When adding or removing an application, no <span class="code">.appup</span> file
@@ -610,7 +610,7 @@ init(_Args) -&gt;
       <span class="code">remove_application</span> instructions are added automatically.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-restarting-an-application-id93965').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restarting-an-application-id93965').style.visibility = 'hidden';"><span id="ghlink-restarting-an-application-id93965" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L395" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="restarting-an-application" href="#restarting-an-application">12.11 
+  <h3><span onMouseOver="document.getElementById('ghlink-restarting-an-application-id94043').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restarting-an-application-id94043').style.visibility = 'hidden';"><span id="ghlink-restarting-an-application-id94043" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L395" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="restarting-an-application" href="#restarting-an-application">12.11 
           Restarting an Application</a></span></h3>
     
     <p>Restarting an application is useful when a change is too
@@ -620,14 +620,14 @@ init(_Args) -&gt;
       <span class="bold_code bc-17"><a href="#sup_add">Adding and Deleting Child Processes</a></span>
       in Changing a Supervisor, an alternative to updating
       the supervisor is to restart the entire application:</p>
-    <div class="example"><pre>{"2",
+    <div class="example example-none"><pre>{"2",
  [{"1", [{restart_application, ch_app}]}],
  [{"1", [{restart_application, ch_app}]}]
 }.</pre></div>
   
 
   <h3>
-<a name="app_spec"></a><span onMouseOver="document.getElementById('ghlink-changing-an-application-specification-id94008').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-an-application-specification-id94008').style.visibility = 'hidden';"><span id="ghlink-changing-an-application-specification-id94008" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L411" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-an-application-specification" href="#changing-an-application-specification">12.12 
+<a name="app_spec"></a><span onMouseOver="document.getElementById('ghlink-changing-an-application-specification-id94086').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-an-application-specification-id94086').style.visibility = 'hidden';"><span id="ghlink-changing-an-application-specification-id94086" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L411" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-an-application-specification" href="#changing-an-application-specification">12.12 
           Changing an Application Specification</a></span>
 </h3>
     
@@ -642,7 +642,7 @@ init(_Args) -&gt;
 }.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-changing-application-configuration-id94039').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-application-configuration-id94039').style.visibility = 'hidden';"><span id="ghlink-changing-application-configuration-id94039" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L424" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-application-configuration" href="#changing-application-configuration">12.13 
+  <h3><span onMouseOver="document.getElementById('ghlink-changing-application-configuration-id94117').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-application-configuration-id94117').style.visibility = 'hidden';"><span id="ghlink-changing-application-configuration-id94117" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L424" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-application-configuration" href="#changing-application-configuration">12.13 
           Changing Application Configuration</a></span></h3>
     
     <p>Changing an application configuration by updating the <span class="code">env</span>
@@ -652,7 +652,7 @@ init(_Args) -&gt;
       added or updated in <span class="code">sys.config</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-changing-included-applications-id94070').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-included-applications-id94070').style.visibility = 'hidden';"><span id="ghlink-changing-included-applications-id94070" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L433" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-included-applications" href="#changing-included-applications">12.14 
+  <h3><span onMouseOver="document.getElementById('ghlink-changing-included-applications-id94147').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-included-applications-id94147').style.visibility = 'hidden';"><span id="ghlink-changing-included-applications-id94147" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L433" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-included-applications" href="#changing-included-applications">12.14 
           Changing Included Applications</a></span></h3>
     
     <p>The release handling instructions for adding, removing, and
@@ -671,14 +671,14 @@ init(_Args) -&gt;
       process to <span class="code">prim_sup</span>.</p>
     <p>The workflow is as follows:</p>
     <p><strong>Step 1)</strong> Edit the code for <span class="code">prim_sup</span>:</p>
-    <div class="example"><pre>init(...) -&gt;
+    <div class="example example-none"><pre>init(...) -&gt;
     {ok, {...supervisor flags...,
           [...,
            {ch_sup, {ch_sup,start_link,[]},
             permanent,infinity,supervisor,[ch_sup]},
            ...]}}.</pre></div>
     <p><strong>Step 2)</strong> Edit the <span class="code">.app</span> file for <span class="code">prim_app</span>:</p>
-    <div class="example"><pre>{application, prim_app,
+    <div class="example example-none"><pre>{application, prim_app,
  [...,
   {vsn, "2"},
   ...,
@@ -687,7 +687,7 @@ init(_Args) -&gt;
  ]}.</pre></div>
     <p><strong>Step 3)</strong> Create a new <span class="code">.rel</span> file, including
       <span class="code">ch_app</span>:</p>
-    <div class="example"><pre>{release,
+    <div class="example example-none"><pre>{release,
  ...,
  [...,
   {prim_app, "2"},
@@ -695,7 +695,7 @@ init(_Args) -&gt;
   <p>The included application can be started in two ways.
   This is described in the next two sections.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-application-restart-id94189').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-restart-id94189').style.visibility = 'hidden';"><span id="ghlink-application-restart-id94189" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L478" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-restart" href="#application-restart">Application Restart</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-application-restart-id94267').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-restart-id94267').style.visibility = 'hidden';"><span id="ghlink-application-restart-id94267" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L478" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="application-restart" href="#application-restart">Application Restart</a></span></h4>
       
       <p><strong>Step 4a)</strong> One way to start the included application is to
         restart the entire <span class="code">prim_app</span> application. Normally, the
@@ -711,7 +711,7 @@ init(_Args) -&gt;
         either from scratch or by editing the generated version.
         The instructions for starting/stopping <span class="code">ch_app</span> are
         replaced by instructions for loading/unloading the application:</p>
-      <div class="example"><pre>{"B",
+      <div class="example example-none"><pre>{"B",
  [{"A",
    [],
    [{load_object_code,{ch_app,"1",[ch_sup,ch3]}},
@@ -745,7 +745,7 @@ init(_Args) -&gt;
 }.</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-supervisor-change-id94274').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-supervisor-change-id94274').style.visibility = 'hidden';"><span id="ghlink-supervisor-change-id94274" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L529" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="supervisor-change" href="#supervisor-change">Supervisor Change</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-supervisor-change-id94352').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-supervisor-change-id94352').style.visibility = 'hidden';"><span id="ghlink-supervisor-change-id94352" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L529" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="supervisor-change" href="#supervisor-change">Supervisor Change</a></span></h4>
       
       <p><strong>Step 4b)</strong> Another way to start the included
         application (or stop it
@@ -760,7 +760,7 @@ init(_Args) -&gt;
         downgrading, <span class="code">prim_sup</span> is to updated first, before
         the code for <span class="code">ch_app</span> and its application specification
         are unloaded.</p>
-      <div class="example"><pre>{"B",
+      <div class="example example-none"><pre>{"B",
  [{"A",
    [],
    [{load_object_code,{ch_app,"1",[ch_sup,ch3]}},
@@ -792,7 +792,7 @@ init(_Args) -&gt;
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-changing-non-erlang-code-id94340').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-non-erlang-code-id94340').style.visibility = 'hidden';"><span id="ghlink-changing-non-erlang-code-id94340" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L577" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-non-erlang-code" href="#changing-non-erlang-code">12.15 
+  <h3><span onMouseOver="document.getElementById('ghlink-changing-non-erlang-code-id94417').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-changing-non-erlang-code-id94417').style.visibility = 'hidden';"><span id="ghlink-changing-non-erlang-code-id94417" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L577" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="changing-non-erlang-code" href="#changing-non-erlang-code">12.15 
           Changing Non-Erlang Code</a></span></h3>
     
     <p>Changing code for a program written in another programming
@@ -802,7 +802,7 @@ init(_Args) -&gt;
       the Erlang process controlling the port is a <span class="code">gen_server</span>
       <span class="code">portc</span> and that the port is opened in the callback function
       <span class="code">init/1</span>:</p>
-    <div class="example"><pre>init(...) -&gt;
+    <div class="example example-none"><pre>init(...) -&gt;
     ...,
     PortPrg = filename:join(code:priv_dir(App), "portc"),
     Port = open_port({spawn,PortPrg}, [...]),
@@ -814,7 +814,7 @@ init(_Args) -&gt;
       (If necessary, the <span class="code">gen_server</span> can
       first request data that must be saved from the port
       program and pass this data to the new port):</p>
-    <div class="example"><pre>code_change(_OldVsn, State, port) -&gt;
+    <div class="example example-none"><pre>code_change(_OldVsn, State, port) -&gt;
     State#state.port ! close,
     receive
         {Port,close} -&gt;
@@ -825,7 +825,7 @@ init(_Args) -&gt;
     {ok, #state{port=Port, ...}}.</pre></div>
     <p>Update the application version number in the <span class="code">.app</span> file
       and write an <span class="code">.appup</span> file:</p>
-    <div class="example"><pre>["2",
+    <div class="example example-none"><pre>["2",
  [{"1", [{update, portc, {advanced,port}}]}],
  [{"1", [{update, portc, {advanced,port}}]}]
 ].</pre></div>
@@ -836,7 +836,7 @@ init(_Args) -&gt;
 ...</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-emulator-restart-and-upgrade-id94440').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-emulator-restart-and-upgrade-id94440').style.visibility = 'hidden';"><span id="ghlink-emulator-restart-and-upgrade-id94440" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L623" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="emulator-restart-and-upgrade" href="#emulator-restart-and-upgrade">12.16 
+  <h3><span onMouseOver="document.getElementById('ghlink-emulator-restart-and-upgrade-id94518').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-emulator-restart-and-upgrade-id94518').style.visibility = 'hidden';"><span id="ghlink-emulator-restart-and-upgrade-id94518" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L623" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="emulator-restart-and-upgrade" href="#emulator-restart-and-upgrade">12.16 
           Emulator Restart and Upgrade</a></span></h3>
     
     <p>Two upgrade instructions restart the emulator:</p>
@@ -866,7 +866,7 @@ init(_Args) -&gt;
       are needed, that is, if the restart itself is enough for the
       upgraded applications to start running the new versions, a
       simple <span class="code">relup</span> file can be created manually:</p>
-    <div class="example"><pre>{"B",
+    <div class="example example-none"><pre>{"B",
  [{"A",
    [],
    [restart_emulator]}],
@@ -880,7 +880,7 @@ init(_Args) -&gt;
       <span class="code">.appup</span> files.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-emulator-upgrade-from-pre-otp-r15-id94528').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-emulator-upgrade-from-pre-otp-r15-id94528').style.visibility = 'hidden';"><span id="ghlink-emulator-upgrade-from-pre-otp-r15-id94528" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L663" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="emulator-upgrade-from-pre-otp-r15" href="#emulator-upgrade-from-pre-otp-r15">12.17 
+  <h3><span onMouseOver="document.getElementById('ghlink-emulator-upgrade-from-pre-otp-r15-id94606').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-emulator-upgrade-from-pre-otp-r15-id94606').style.visibility = 'hidden';"><span id="ghlink-emulator-upgrade-from-pre-otp-r15-id94606" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/appup_cookbook.xml#L663" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="emulator-upgrade-from-pre-otp-r15" href="#emulator-upgrade-from-pre-otp-r15">12.17 
           Emulator Upgrade From Pre OTP R15</a></span></h3>
     
     <p>From OTP R15, an emulator upgrade is performed by restarting

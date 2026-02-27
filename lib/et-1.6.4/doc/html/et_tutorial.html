@@ -116,7 +116,7 @@
 <h1>2 Tutorial</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-visualizing-message-sequence-charts-id64899').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-visualizing-message-sequence-charts-id64899').style.visibility = 'hidden';"><span id="ghlink-visualizing-message-sequence-charts-id64899" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="visualizing-message-sequence-charts" href="#visualizing-message-sequence-charts">2.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-visualizing-message-sequence-charts-id62581').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-visualizing-message-sequence-charts-id62581').style.visibility = 'hidden';"><span id="ghlink-visualizing-message-sequence-charts-id62581" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="visualizing-message-sequence-charts" href="#visualizing-message-sequence-charts">2.1 
           Visualizing Message Sequence Charts</a></span></h3>
    
     
@@ -125,14 +125,14 @@
     do that you need to first start a <span class="code">Viewer</span> (which by default
     starts a <span class="code">Collector</span>):</p>
 
-    <div class="example"><pre>      {ok, ViewerPid} = et_viewer:start([{title,"Coffee Order"}]),
+    <div class="example example-none"><pre>      {ok, ViewerPid} = et_viewer:start([{title,"Coffee Order"}]),
       CollectorPid = et_viewer:get_collector_pid(ViewerPid).</pre></div>
 
     <a name="report_event"></a>
     <p>Then you send events to the <span class="code">Collector</span>
     with the function <span class="code">et_collector:report_event/6</span> like this:</p>
     
-    <div class="example"><pre>      et_collector:report_event(CollectorPid,85,from,to,message,extra_stuff).</pre></div>
+    <div class="example example-none"><pre>      et_collector:report_event(CollectorPid,85,from,to,message,extra_stuff).</pre></div>
 
     <p>The <span class="code">Viewer</span> will automatically pull events from the
     <span class="code">Collector</span> and display them on the screen.</p>
@@ -154,7 +154,7 @@
     <p>The module <span class="code">et/examples/et_display_demo.erl</span> illustrates
     how it can be used:</p>
     
-<div class="example"><pre>-module(et_display_demo).
+<div class="example example-none"><pre>-module(et_display_demo).
 
 -export([test/0]).
 
@@ -192,7 +192,7 @@ test() -&gt;
 
  
 
-  <h3><span onMouseOver="document.getElementById('ghlink-four-modules-id64344').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-four-modules-id64344').style.visibility = 'hidden';"><span id="ghlink-four-modules-id64344" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L86" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="four-modules" href="#four-modules">2.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-four-modules-id60380').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-four-modules-id60380').style.visibility = 'hidden';"><span id="ghlink-four-modules-id60380" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L86" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="four-modules" href="#four-modules">2.2 
           Four Modules</a></span></h3>
     
 
@@ -210,7 +210,7 @@ test() -&gt;
     well.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-event-tracer-interface-id59940').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-event-tracer-interface-id59940').style.visibility = 'hidden';"><span id="ghlink-the-event-tracer-interface-id59940" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L103" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-event-tracer-interface" href="#the-event-tracer-interface">2.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-the-event-tracer-interface-id64465').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-event-tracer-interface-id64465').style.visibility = 'hidden';"><span id="ghlink-the-event-tracer-interface-id64465" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L103" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-event-tracer-interface" href="#the-event-tracer-interface">2.3 
           The Event Tracer Interface</a></span></h3>
     
 
@@ -220,7 +220,7 @@ test() -&gt;
     function that is easy to trace. A call to it may be something
     like:</p>
 
-    <div class="example"><pre>      et:trace_me(85,from,to,message,extra_stuff).</pre></div>
+    <div class="example example-none"><pre>      et:trace_me(85,from,to,message,extra_stuff).</pre></div>
 
     <p>The parameters to <span class="code">et:trace_me/5</span> are the same as to
     <span class="bold_code bc-17"><a href="#report_event"><span class="code">et_collector:report_event/6</span></a></span>
@@ -246,7 +246,7 @@ test() -&gt;
     in your program. Then you just start the <span class="code">Collector</span> with
     global tracing enabled:</p>
 
-    <div class="example"><pre>      et_viewer:start([{trace_global, true}, {trace_pattern, {et,max}}]).</pre></div>
+    <div class="example example-none"><pre>      et_viewer:start([{trace_global, true}, {trace_pattern, {et,max}}]).</pre></div>
 
     <p>This will start a <span class="code">Collector</span>, a <span class="code">Viewer</span> and also
     start the tracing of <span class="code">et:trace_me/5</span> function calls. The
@@ -257,7 +257,7 @@ test() -&gt;
     <span class="code">Viewer</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-collector-and-viewer-id64827').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-collector-and-viewer-id64827').style.visibility = 'hidden';"><span id="ghlink-the-collector-and-viewer-id64827" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L152" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-collector-and-viewer" href="#the-collector-and-viewer">2.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-the-collector-and-viewer-id64653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-collector-and-viewer-id64653').style.visibility = 'hidden';"><span id="ghlink-the-collector-and-viewer-id64653" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L152" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-collector-and-viewer" href="#the-collector-and-viewer">2.4 
           The Collector and Viewer</a></span></h3>
     
 
@@ -297,7 +297,7 @@ test() -&gt;
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-selector-id63000').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-selector-id63000').style.visibility = 'hidden';"><span id="ghlink-the-selector-id63000" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-selector" href="#the-selector">2.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-the-selector-id63797').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-selector-id63797').style.visibility = 'hidden';"><span id="ghlink-the-selector-id63797" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-selector" href="#the-selector">2.5 
           The Selector</a></span></h3>
     
 
@@ -339,7 +339,7 @@ test() -&gt;
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-how-to-put-it-together-id64694').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-to-put-it-together-id64694').style.visibility = 'hidden';"><span id="ghlink-how-to-put-it-together-id64694" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L232" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="how-to-put-it-together" href="#how-to-put-it-together">2.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-how-to-put-it-together-id65303').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-to-put-it-together-id65303').style.visibility = 'hidden';"><span id="ghlink-how-to-put-it-together-id65303" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/lib/et/doc/src/et_tutorial.xmlsrc#L232" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="how-to-put-it-together" href="#how-to-put-it-together">2.6 
           How To Put It Together</a></span></h3>
     
 
@@ -359,7 +359,7 @@ test() -&gt;
 
     <p>The module <span class="code">et/examples/et_trace_demo.erl</span> achieves this.</p>
 
-<div class="example"><pre>-module(et_trace_demo).
+<div class="example example-none"><pre>-module(et_trace_demo).
 
 -export([test/0]).
 

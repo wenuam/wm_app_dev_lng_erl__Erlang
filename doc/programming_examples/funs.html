@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Programming Examples</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -119,11 +119,11 @@
 <h1>2 Funs</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-map-id64919').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-id64919').style.visibility = 'hidden';"><span id="ghlink-map-id64919" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="map" href="#map">2.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-map-id62584').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-id62584').style.visibility = 'hidden';"><span id="ghlink-map-id62584" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="map" href="#map">2.1 
           map</a></span></h3>
     
     <p>The following function, <span class="code">double</span>, doubles every element in a list:</p>
-    <div class="example"><pre>double([H|T]) -&gt; [2*H|double(T)];
+    <div class="example example-none"><pre>double([H|T]) -&gt; [2*H|double(T)];
 double([])    -&gt; [].</pre></div>
     <p>Hence, the argument entered as input is doubled as follows:</p>
     <div class="example"><pre>
@@ -131,15 +131,15 @@ double([])    -&gt; [].</pre></div>
 [2,4,6,8]</pre></div>
     <p>The following function, <span class="code">add_one</span>, adds one to every
       element in a list:</p>
-    <div class="example"><pre>add_one([H|T]) -&gt; [H+1|add_one(T)];
+    <div class="example example-none"><pre>add_one([H|T]) -&gt; [H+1|add_one(T)];
 add_one([])    -&gt; [].</pre></div>
     <p>The functions <span class="code">double</span> and <span class="code">add_one</span> have a
       similar structure. This can be used by writing a function
       <span class="code">map</span> that expresses this similarity:</p>
-<div class="example"><pre>map(F, [H|T]) -&gt; [F(H)|map(F, T)];
+<div class="example example-none"><pre>map(F, [H|T]) -&gt; [F(H)|map(F, T)];
 map(F, [])    -&gt; [].</pre></div>    <p>The functions <span class="code">double</span> and <span class="code">add_one</span> can now be expressed
     in terms of <span class="code">map</span> as follows:</p>
-    <div class="example"><pre>double(L)  -&gt; map(fun(X) -&gt; 2*X end, L).
+    <div class="example example-none"><pre>double(L)  -&gt; map(fun(X) -&gt; 2*X end, L).
 add_one(L) -&gt; map(fun(X) -&gt; 1 + X end, L).</pre></div>
     <p><span class="code">map(F, List)</span> is a function that takes a function
       <span class="code">F</span> and a list <span class="code">L</span> as arguments and returns a new
@@ -160,20 +160,20 @@ add_one(L) -&gt; map(fun(X) -&gt; 1 + X end, L).</pre></div>
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-foreach-id64431').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-foreach-id64431').style.visibility = 'hidden';"><span id="ghlink-foreach-id64431" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L74" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="foreach" href="#foreach">2.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-foreach-id63092').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-foreach-id63092').style.visibility = 'hidden';"><span id="ghlink-foreach-id63092" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L74" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="foreach" href="#foreach">2.2 
           foreach</a></span></h3>
     
     <p>This section illustrates procedural abstraction. Initially,
     the following two examples are written as conventional
       functions.</p>
       <p>This function prints all elements of a list onto a stream:</p>
-    <div class="example"><pre>print_list(Stream, [H|T]) -&gt;
+    <div class="example example-none"><pre>print_list(Stream, [H|T]) -&gt;
     io:format(Stream, "~p~n", [H]),
     print_list(Stream, T);
 print_list(Stream, []) -&gt;
     true.</pre></div>
      <p>This function broadcasts a message to a list of processes:</p>
-    <div class="example"><pre>broadcast(Msg, [Pid|Pids]) -&gt;
+    <div class="example example-none"><pre>broadcast(Msg, [Pid|Pids]) -&gt;
     Pid ! Msg,
     broadcast(Msg, Pids);
 broadcast(_, []) -&gt;
@@ -183,14 +183,14 @@ broadcast(_, []) -&gt;
       The "something" is passed on as an extra argument to
       the function that does this.</p>
     <p>The function <span class="code">foreach</span> expresses this similarity:</p>
-<div class="example"><pre>foreach(F, [H|T]) -&gt;
+<div class="example example-none"><pre>foreach(F, [H|T]) -&gt;
     F(H),
     foreach(F, T);
 foreach(F, []) -&gt;
     ok.</pre></div>    <p>Using the function <span class="code">foreach</span>, the function <span class="code">print_list</span> becomes:</p>
-    <div class="example"><pre>foreach(fun(H) -&gt; io:format(S, "~p~n",[H]) end, L)</pre></div>
+    <div class="example example-none"><pre>foreach(fun(H) -&gt; io:format(S, "~p~n",[H]) end, L)</pre></div>
      <p>Using the function <span class="code">foreach</span>, the function <span class="code">broadcast</span> becomes:</p>
-    <div class="example"><pre>foreach(fun(Pid) -&gt; Pid ! M end, L)</pre></div>
+    <div class="example example-none"><pre>foreach(fun(Pid) -&gt; Pid ! M end, L)</pre></div>
     <p><span class="code">foreach</span> is evaluated for its side-effect and not its
       value. <span class="code">foreach(Fun ,L)</span> calls <span class="code">Fun(X)</span> for each
       element <span class="code">X</span> in <span class="code">L</span> and the processing occurs in
@@ -199,28 +199,28 @@ foreach(F, []) -&gt;
       processed.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-syntax-of-funs-id65420').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-syntax-of-funs-id65420').style.visibility = 'hidden';"><span id="ghlink-syntax-of-funs-id65420" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L113" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="syntax-of-funs" href="#syntax-of-funs">2.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-syntax-of-funs-id60385').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-syntax-of-funs-id60385').style.visibility = 'hidden';"><span id="ghlink-syntax-of-funs-id60385" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L113" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="syntax-of-funs" href="#syntax-of-funs">2.3 
           Syntax of Funs</a></span></h3>
     
     <p>Funs are written with the following syntax (see <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/reference_manual','expressions.html#funs');">Fun Expressions</a></span> for full description):</p>
-    <div class="example"><pre>F = fun (Arg1, Arg2, ... ArgN) -&gt;
+    <div class="example example-none"><pre>F = fun (Arg1, Arg2, ... ArgN) -&gt;
         ...
     end</pre></div>
     <p>This creates an anonymous function of <span class="code">N</span> arguments and
       binds it to the variable <span class="code">F</span>.</p>
     <p>Another function, <span class="code">FunctionName</span>, written in the same module,
     can be passed as an argument, using the following syntax:</p>
-    <div class="example"><pre>F = fun FunctionName/Arity</pre></div>
+    <div class="example example-none"><pre>F = fun FunctionName/Arity</pre></div>
     <p>With this form of function reference, the function that is
       referred to does not need to be exported from the module.</p>
     <p>It is also possible to refer to a function defined in a different module,
       with the following syntax:</p>
-    <div class="example"><pre>F = fun Module:FunctionName/Arity</pre></div>
+    <div class="example example-none"><pre>F = fun Module:FunctionName/Arity</pre></div>
     <p>In this case, the function must be exported from the module in
       question.</p>
     <p>The following program illustrates the different ways of creating
       funs:</p>
-<div class="example"><pre>-module(fun_test).
+<div class="example example-none"><pre>-module(fun_test).
 -export([t1/0, t2/0]).
 -import(lists, [map/2]).
 
@@ -229,11 +229,11 @@ t1() -&gt; map(fun(X) -&gt; 2 * X end, [1,2,3,4,5]).
 t2() -&gt; map(fun double/1, [1,2,3,4,5]).
 
 double(X) -&gt; X * 2.</pre></div>    <p>The fun <span class="code">F</span> can be evaluated with the following syntax:</p>
-    <div class="example"><pre>F(Arg1, Arg2, ..., Argn)</pre></div>
+    <div class="example example-none"><pre>F(Arg1, Arg2, ..., Argn)</pre></div>
     <p>To check whether a term is a fun, use the test
       <span class="code">is_function/1</span> in a guard.</p>
       <p><strong>Example:</strong></p>
-    <div class="example"><pre>f(F, Args) when is_function(F) -&gt;
+    <div class="example example-none"><pre>f(F, Args) when is_function(F) -&gt;
    apply(F, Args);
 f(N, _) when is_integer(N) -&gt;
    N.</pre></div>
@@ -244,7 +244,7 @@ f(N, _) when is_integer(N) -&gt;
       contains funs that depend on the old version of a module.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-variable-bindings-within-a-fun-id63606').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-variable-bindings-within-a-fun-id63606').style.visibility = 'hidden';"><span id="ghlink-variable-bindings-within-a-fun-id63606" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L157" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="variable-bindings-within-a-fun" href="#variable-bindings-within-a-fun">2.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-variable-bindings-within-a-fun-id64484').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-variable-bindings-within-a-fun-id64484').style.visibility = 'hidden';"><span id="ghlink-variable-bindings-within-a-fun-id64484" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L157" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="variable-bindings-within-a-fun" href="#variable-bindings-within-a-fun">2.4 
           Variable Bindings Within a Fun</a></span></h3>
     
     <p>The scope rules for variables that occur in funs are as
@@ -258,7 +258,7 @@ f(N, _) when is_integer(N) -&gt;
       <li>Variables cannot be exported from a fun.</li>
     </ul>
     <p>The following examples illustrate these rules:</p>
-    <div class="example"><pre>print_list(File, List) -&gt;
+    <div class="example example-none"><pre>print_list(File, List) -&gt;
     {ok, Stream} = file:open(File, write),
     foreach(fun(X) -&gt; io:format(Stream,"~p~n",[X]) end, List),
     file:close(Stream).</pre></div>
@@ -269,7 +269,7 @@ f(N, _) when is_integer(N) -&gt;
     <p>As any variable that occurs in the head of a fun is
       considered a new variable, it is equally valid to write
       as follows:</p>
-    <div class="example"><pre>print_list(File, List) -&gt;
+    <div class="example example-none"><pre>print_list(File, List) -&gt;
     {ok, Stream} = file:open(File, write),
     foreach(fun(File) -&gt; 
                 io:format(Stream,"~p~n",[File]) 
@@ -280,7 +280,7 @@ f(N, _) when is_integer(N) -&gt;
       body cannot refer to the variable <span class="code">File</span>, which is
       defined outside of the fun. Compiling this example gives
       the following diagnostic:</p>
-    <div class="example"><pre>./FileName.erl:Line: Warning: variable 'File' 
+    <div class="example example-none"><pre>./FileName.erl:Line: Warning: variable 'File' 
       shadowed in 'fun'</pre></div>
     <p>This indicates that the variable <span class="code">File</span>, which is defined
       inside the fun, collides with the variable <span class="code">File</span>, which is
@@ -291,7 +291,7 @@ f(N, _) when is_integer(N) -&gt;
       For example, you might write the following code if you intend
       the first clause of <span class="code">F</span> to be evaluated when the value of
       its argument is <span class="code">Y</span>:</p>
-    <div class="example"><pre>f(...) -&gt;
+    <div class="example example-none"><pre>f(...) -&gt;
     Y = ...
     map(fun(X) when X == Y -&gt;
              ;
@@ -300,7 +300,7 @@ f(N, _) when is_integer(N) -&gt;
         end, ...)
     ...</pre></div>
     <p>instead of writing the following code:</p>
-    <div class="example"><pre>f(...) -&gt;
+    <div class="example example-none"><pre>f(...) -&gt;
     Y = ...
     map(fun(Y) -&gt;
              ;
@@ -310,17 +310,17 @@ f(N, _) when is_integer(N) -&gt;
     ...</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-funs-and-module-lists-id64994').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-funs-and-module-lists-id64994').style.visibility = 'hidden';"><span id="ghlink-funs-and-module-lists-id64994" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L227" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="funs-and-module-lists" href="#funs-and-module-lists">2.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-funs-and-module-lists-id63678').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-funs-and-module-lists-id63678').style.visibility = 'hidden';"><span id="ghlink-funs-and-module-lists-id63678" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L227" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="funs-and-module-lists" href="#funs-and-module-lists">2.5 
           Funs and Module Lists</a></span></h3>
     
     <p>The following examples show a dialogue with the Erlang shell.
       All the higher order functions discussed are exported from
       the module <span class="code">lists</span>.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-map-id60182').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-id60182').style.visibility = 'hidden';"><span id="ghlink-map-id60182" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L233" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="map" href="#map">map</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-map-id63695').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-id63695').style.visibility = 'hidden';"><span id="ghlink-map-id63695" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L233" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="map" href="#map">map</a></span></h4>
       
       <p><span class="code">map</span> takes a function of one argument and a list of terms:</p>
-<div class="example"><pre>map(F, [H|T]) -&gt; [F(H)|map(F, T)];
+<div class="example example-none"><pre>map(F, [H|T]) -&gt; [F(H)|map(F, T)];
 map(F, [])    -&gt; [].</pre></div>      <p>It returns the list obtained by applying the function
         to every argument in the list.</p>
 	<p>When a new fun is defined in the shell, the value of the fun
@@ -333,11 +333,11 @@ map(F, [])    -&gt; [].</pre></div>      <p>It returns the list obtained by appl
 
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-any-id60229').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-any-id60229').style.visibility = 'hidden';"><span id="ghlink-any-id60229" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L249" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="any" href="#any">any</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-any-id67829').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-any-id67829').style.visibility = 'hidden';"><span id="ghlink-any-id67829" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L249" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="any" href="#any">any</a></span></h4>
       
       <p><span class="code">any</span> takes a predicate <span class="code">P</span> of one argument and a
         list of terms:</p>
-<div class="example"><pre>any(Pred, [H|T]) -&gt;
+<div class="example example-none"><pre>any(Pred, [H|T]) -&gt;
     case Pred(H) of
         true  -&gt;  true;
         false -&gt;  any(Pred, T)
@@ -357,10 +357,10 @@ false
 true</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-all-id65074').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-all-id65074').style.visibility = 'hidden';"><span id="ghlink-all-id65074" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L268" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="all" href="#all">all</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-all-id65104').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-all-id65104').style.visibility = 'hidden';"><span id="ghlink-all-id65104" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L268" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="all" href="#all">all</a></span></h4>
       
       <p><span class="code">all</span> has the same arguments as <span class="code">any</span>:</p>
-<div class="example"><pre>all(Pred, [H|T]) -&gt;
+<div class="example example-none"><pre>all(Pred, [H|T]) -&gt;
     case Pred(H) of
         true  -&gt;  all(Pred, T);
         false -&gt;  false
@@ -375,11 +375,11 @@ false
 true</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-foreach-id67895').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-foreach-id67895').style.visibility = 'hidden';"><span id="ghlink-foreach-id67895" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L281" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="foreach" href="#foreach">foreach</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-foreach-id65154').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-foreach-id65154').style.visibility = 'hidden';"><span id="ghlink-foreach-id65154" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L281" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="foreach" href="#foreach">foreach</a></span></h4>
       
       <p><span class="code">foreach</span> takes a function of one argument and a list of
         terms:</p>
-<div class="example"><pre>foreach(F, [H|T]) -&gt;
+<div class="example example-none"><pre>foreach(F, [H|T]) -&gt;
     F(H),
     foreach(F, T);
 foreach(F, []) -&gt;
@@ -395,11 +395,11 @@ foreach(F, []) -&gt;
 ok</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-foldl-id67938').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-foldl-id67938').style.visibility = 'hidden';"><span id="ghlink-foldl-id67938" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L298" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="foldl" href="#foldl">foldl</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-foldl-id65197').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-foldl-id65197').style.visibility = 'hidden';"><span id="ghlink-foldl-id65197" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L298" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="foldl" href="#foldl">foldl</a></span></h4>
       
       <p><span class="code">foldl</span> takes a function of two arguments, an
         accumulator and a list:</p>
-<div class="example"><pre>foldl(F, Accu, [Hd|Tail]) -&gt;
+<div class="example example-none"><pre>foldl(F, Accu, [Hd|Tail]) -&gt;
     foldl(F, F(Hd, Accu), Tail);
 foldl(F, Accu, []) -&gt; Accu.</pre></div>      <p>The function is called with two
         arguments. The first argument is the successive elements in
@@ -416,7 +416,7 @@ foldl(F, Accu, []) -&gt; Accu.</pre></div>      <p>The function is called with t
 11</pre></div>
       <p><span class="code">foldl</span> works like a <span class="code">while</span> loop in an imperative
         language:</p>
-      <div class="example"><pre>L =  ["I","like","Erlang"],
+      <div class="example example-none"><pre>L =  ["I","like","Erlang"],
 Sum = 0,
 while( L != []){
     Sum += length(head(L)),
@@ -424,10 +424,10 @@ while( L != []){
 end</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-mapfoldl-id64493').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-mapfoldl-id64493').style.visibility = 'hidden';"><span id="ghlink-mapfoldl-id64493" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L327" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="mapfoldl" href="#mapfoldl">mapfoldl</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-mapfoldl-id67506').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-mapfoldl-id67506').style.visibility = 'hidden';"><span id="ghlink-mapfoldl-id67506" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L327" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="mapfoldl" href="#mapfoldl">mapfoldl</a></span></h4>
       
       <p><span class="code">mapfoldl</span> simultaneously maps and folds over a list:</p>
-<div class="example"><pre>mapfoldl(F, Accu0, [Hd|Tail]) -&gt;
+<div class="example example-none"><pre>mapfoldl(F, Accu0, [Hd|Tail]) -&gt;
     {R,Accu1} = F(Hd, Accu0),
     {Rs,Accu2} = mapfoldl(F, Accu1, Tail),
     {[R|Rs], Accu2};
@@ -456,12 +456,12 @@ mapfoldl(F, Accu, []) -&gt; {[], Accu}.</pre></div>      <p>The following exampl
 {["I","LIKE","ERLANG"],11}</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-filter-id64620').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-filter-id64620').style.visibility = 'hidden';"><span id="ghlink-filter-id64620" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L356" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="filter" href="#filter">filter</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-filter-id67599').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-filter-id67599').style.visibility = 'hidden';"><span id="ghlink-filter-id67599" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L356" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="filter" href="#filter">filter</a></span></h4>
       
       <p><span class="code">filter</span> takes a predicate of one argument and a list
         and returns all elements in the list that satisfy
         the predicate:</p>
-<div class="example"><pre>filter(F, [H|T]) -&gt;
+<div class="example example-none"><pre>filter(F, [H|T]) -&gt;
     case F(H) of
         true  -&gt; [H|filter(F, T)];
         false -&gt; filter(F, T)
@@ -474,20 +474,20 @@ filter(F, []) -&gt; [].</pre></div>      <div class="example"><pre>
         function <span class="code">diff(L1, L2)</span> to be
         the difference between the lists <span class="code">L1</span> and <span class="code">L2</span>,
         the code can be written as follows:</p>
-      <div class="example"><pre>diff(L1, L2) -&gt; 
+      <div class="example example-none"><pre>diff(L1, L2) -&gt; 
     filter(fun(X) -&gt; not member(X, L2) end, L1).</pre></div>
       <p>This gives the list of all elements in L1 that are not contained
         in L2.</p>
 	<p> The AND intersection of the list <span class="code">L1</span> and <span class="code">L2</span> is
         also easily defined:</p>
-      <div class="example"><pre>intersection(L1,L2) -&gt; filter(fun(X) -&gt; member(X,L1) end, L2).</pre></div>
+      <div class="example example-none"><pre>intersection(L1,L2) -&gt; filter(fun(X) -&gt; member(X,L1) end, L2).</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-takewhile-id64696').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takewhile-id64696').style.visibility = 'hidden';"><span id="ghlink-takewhile-id64696" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L381" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="takewhile" href="#takewhile">takewhile</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-takewhile-id64672').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takewhile-id64672').style.visibility = 'hidden';"><span id="ghlink-takewhile-id64672" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L381" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="takewhile" href="#takewhile">takewhile</a></span></h4>
       
       <p><span class="code">takewhile(P, L)</span> takes elements <span class="code">X</span> from a list
         <span class="code">L</span> as long as the predicate <span class="code">P(X)</span> is true:</p>
-<div class="example"><pre>takewhile(Pred, [H|T]) -&gt;
+<div class="example example-none"><pre>takewhile(Pred, [H|T]) -&gt;
     case Pred(H) of
         true  -&gt; [H|takewhile(Pred, T)];
         false -&gt; []
@@ -498,10 +498,10 @@ takewhile(Pred, []) -&gt;
 [200,500,45]</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-dropwhile-id67414').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dropwhile-id67414').style.visibility = 'hidden';"><span id="ghlink-dropwhile-id67414" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L391" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="dropwhile" href="#dropwhile">dropwhile</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-dropwhile-id64714').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dropwhile-id64714').style.visibility = 'hidden';"><span id="ghlink-dropwhile-id64714" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L391" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="dropwhile" href="#dropwhile">dropwhile</a></span></h4>
       
       <p><span class="code">dropwhile</span> is the complement of <span class="code">takewhile</span>:</p>
-<div class="example"><pre>dropwhile(Pred, [H|T]) -&gt;
+<div class="example example-none"><pre>dropwhile(Pred, [H|T]) -&gt;
     case Pred(H) of
         true  -&gt; dropwhile(Pred, T);
         false -&gt; [H|T]
@@ -512,12 +512,12 @@ dropwhile(Pred, []) -&gt;
 [5,3,45,6]</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-splitwith-id67449').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-splitwith-id67449').style.visibility = 'hidden';"><span id="ghlink-splitwith-id67449" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L400" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="splitwith" href="#splitwith">splitwith</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-splitwith-id64749').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-splitwith-id64749').style.visibility = 'hidden';"><span id="ghlink-splitwith-id64749" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L400" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="splitwith" href="#splitwith">splitwith</a></span></h4>
       
       <p><span class="code">splitwith(P, L)</span> splits the list <span class="code">L</span> into the two
         sublists <span class="code">{L1, L2}</span>, where <span class="code">L = takewhile(P, L)</span>
         and <span class="code">L2 = dropwhile(P, L)</span>:</p>
-<div class="example"><pre>splitwith(Pred, L) -&gt;
+<div class="example example-none"><pre>splitwith(Pred, L) -&gt;
     splitwith(Pred, L, []).
 
 splitwith(Pred, [H|T], L) -&gt;
@@ -532,7 +532,7 @@ splitwith(Pred, [], L) -&gt;
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-funs-returning-funs-id67497').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-funs-returning-funs-id67497').style.visibility = 'hidden';"><span id="ghlink-funs-returning-funs-id67497" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L412" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="funs-returning-funs" href="#funs-returning-funs">2.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-funs-returning-funs-id64797').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-funs-returning-funs-id64797').style.visibility = 'hidden';"><span id="ghlink-funs-returning-funs-id64797" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L412" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="funs-returning-funs" href="#funs-returning-funs">2.6 
           Funs Returning Funs</a></span></h3>
     
     <p>So far, only functions that take
@@ -540,7 +540,7 @@ splitwith(Pred, [], L) -&gt;
       functions, that themselves return funs, can also be written. The following
       examples illustrate these type of functions.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-simple-higher-order-functions-id67511').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-higher-order-functions-id67511').style.visibility = 'hidden';"><span id="ghlink-simple-higher-order-functions-id67511" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L419" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simple-higher-order-functions" href="#simple-higher-order-functions">Simple Higher Order Functions</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-simple-higher-order-functions-id65465').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-higher-order-functions-id65465').style.visibility = 'hidden';"><span id="ghlink-simple-higher-order-functions-id65465" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L419" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simple-higher-order-functions" href="#simple-higher-order-functions">Simple Higher Order Functions</a></span></h4>
       
       <p><span class="code">Adder(X)</span> is a function that given <span class="code">X</span>, returns
         a new function <span class="code">G</span> such that <span class="code">G(K)</span> returns
@@ -554,10 +554,10 @@ splitwith(Pred, [], L) -&gt;
 16</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-infinite-lists-id65453').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-infinite-lists-id65453').style.visibility = 'hidden';"><span id="ghlink-infinite-lists-id65453" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L433" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="infinite-lists" href="#infinite-lists">Infinite Lists</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-infinite-lists-id65512').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-infinite-lists-id65512').style.visibility = 'hidden';"><span id="ghlink-infinite-lists-id65512" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L433" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="infinite-lists" href="#infinite-lists">Infinite Lists</a></span></h4>
       
       <p>The idea is to write something like:</p>
-      <div class="example"><pre>-module(lazy).
+      <div class="example example-none"><pre>-module(lazy).
 -export([ints_from/1]).
 ints_from(N) -&gt;
     fun() -&gt;
@@ -578,7 +578,7 @@ ints_from(N) -&gt;
       <p>And so on. This is an example of "lazy embedding".</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-parsing-id65504').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parsing-id65504').style.visibility = 'hidden';"><span id="ghlink-parsing-id65504" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L458" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="parsing" href="#parsing">Parsing</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-parsing-id65564').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parsing-id65564').style.visibility = 'hidden';"><span id="ghlink-parsing-id65564" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/funs.xmlsrc#L458" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="parsing" href="#parsing">Parsing</a></span></h4>
       
       <p>The following examples show parsers of the following type:</p>
       <div class="example"><pre>
@@ -601,7 +601,7 @@ Parser(Toks) -&gt; {ok, Tree, Toks1} | fail</pre></div>
       <p>The following code defines a function <span class="code">pconst(X)</span> in
         the module <span class="code">funparse</span>, which returns a fun that parses a
         list of tokens:</p>
-<div class="example"><pre>pconst(X) -&gt;
+<div class="example example-none"><pre>pconst(X) -&gt;
     fun (T) -&gt;
        case T of
            [X|T1] -&gt; {ok, {const, X}, T1};
@@ -619,7 +619,7 @@ fail</pre></div>
         and <span class="code">por</span> are defined. They combine primitive parsers to produce more
         complex parsers.</p>
 	<p>First <span class="code">pand</span>:</p>
-<div class="example"><pre>pand(P1, P2) -&gt;
+<div class="example example-none"><pre>pand(P1, P2) -&gt;
     fun (T) -&gt;
         case P1(T) of
             {ok, R1, T1} -&gt;
@@ -639,7 +639,7 @@ fail</pre></div>
         satisfy <span class="code">G2</span>.</p>
       <p><span class="code">por(P1, P2)</span> returns a parser for the language
         described by the grammar <span class="code">G1</span> or <span class="code">G2</span>:</p>
-<div class="example"><pre>por(P1, P2) -&gt;
+<div class="example example-none"><pre>por(P1, P2) -&gt;
     fun (T) -&gt;
         case P1(T) of
             {ok, R, T1} -&gt; 
@@ -655,11 +655,11 @@ fail</pre></div>
     end.</pre></div>      <p>The original problem was to parse the grammar
         <span class="code">(a | b) &amp; (c | d)</span>. The following code addresses this
         problem:</p>
-<div class="example"><pre>grammar() -&gt;
+<div class="example example-none"><pre>grammar() -&gt;
     pand(
          por(pconst(a), pconst(b)),
          por(pconst(c), pconst(d))).</pre></div>      <p>The following code adds a parser interface to the grammar:</p>
-<div class="example"><pre>parse(List) -&gt;
+<div class="example example-none"><pre>parse(List) -&gt;
     (grammar())(List).</pre></div>      <p>The parser can be tested as follows:</p>
       <div class="example"><pre>
 &gt; <span class="bold_code bc-12">funparse:parse([a,c]).</span>

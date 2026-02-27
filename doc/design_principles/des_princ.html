@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -250,7 +250,7 @@
     structure Erlang code in terms of processes, modules,
     and directories.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-supervision-trees-id59918').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-supervision-trees-id59918').style.visibility = 'hidden';"><span id="ghlink-supervision-trees-id59918" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/des_princ.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="supervision-trees" href="#supervision-trees">1.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-supervision-trees-id69445').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-supervision-trees-id69445').style.visibility = 'hidden';"><span id="ghlink-supervision-trees-id69445" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/des_princ.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="supervision-trees" href="#supervision-trees">1.1 
           Supervision Trees</a></span></h3>
     
     <p>A basic concept in Erlang/OTP is the <strong>supervision tree</strong>.
@@ -278,7 +278,7 @@
     </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-behaviours-id62978').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-behaviours-id62978').style.visibility = 'hidden';"><span id="ghlink-behaviours-id62978" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/des_princ.xml#L60" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="behaviours" href="#behaviours">1.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-behaviours-id66829').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-behaviours-id66829').style.visibility = 'hidden';"><span id="ghlink-behaviours-id66829" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/des_princ.xml#L60" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="behaviours" href="#behaviours">1.2 
           Behaviours</a></span></h3>
     
     <p>In a supervision tree, many of the processes have similar
@@ -302,7 +302,7 @@
       by calling the functions <span class="code">alloc/0</span> and <span class="code">free/1</span>,
       respectively.</p>
     <a name="ch1"></a>
-    <div class="example"><pre>-module(ch1).
+    <div class="example example-none"><pre>-module(ch1).
 -export([start/0]).
 -export([alloc/0, free/1]).
 -export([init/0]).
@@ -338,7 +338,7 @@ loop(Chs) -&gt;
     end.</pre></div>
     <p>The code for the server can be rewritten into a generic part
       <span class="code">server.erl</span>:</p>
-    <div class="example"><pre>-module(server).
+    <div class="example example-none"><pre>-module(server).
 -export([start/1]).
 -export([call/2, cast/2]).
 -export([init/1]).
@@ -373,7 +373,7 @@ loop(Mod, State) -&gt;
             loop(Mod, State2)
     end.</pre></div>
     <p>And a callback module <span class="code">ch2.erl</span>:</p>
-    <div class="example"><pre>-module(ch2).
+    <div class="example example-none"><pre>-module(ch2).
 -export([start/0]).
 -export([alloc/0, free/1]).
 -export([init/0, handle_call/2, handle_cast/2]).
@@ -416,7 +416,7 @@ handle_cast({free, Ch}, Chs) -&gt;
       below. This is an example only, a realistic
       implementation must be able to handle situations like running out
       of channels to allocate, and so on.</p>
-    <div class="example"><pre>channels() -&gt;
+    <div class="example example-none"><pre>channels() -&gt;
    {_Allocated = [], _Free = lists:seq(1,100)}.
 
 alloc({Allocated, [H|T] = _Free}) -&gt;
@@ -461,7 +461,7 @@ free(Ch, {Alloc, Free} = Channels) -&gt;
     <p>The compiler understands the module attribute
       <span class="code">-behaviour(Behaviour)</span> and issues warnings about
       missing callback functions, for example:</p>
-    <div class="example"><pre>-module(chs3).
+    <div class="example example-none"><pre>-module(chs3).
 -behaviour(gen_server).
 ...
 
@@ -496,7 +496,7 @@ free(Ch, {Alloc, Free} = Channels) -&gt;
       <span class="bold_code bc-19"><a href="applications.html">Applications</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-releases-id64617').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-releases-id64617').style.visibility = 'hidden';"><span id="ghlink-releases-id64617" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/des_princ.xml#L273" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="releases" href="#releases">1.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-releases-id65107').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-releases-id65107').style.visibility = 'hidden';"><span id="ghlink-releases-id65107" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/des_princ.xml#L273" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="releases" href="#releases">1.4 
           Releases</a></span></h3>
     
     <p>A <strong>release</strong> is a complete system made out from a subset of
@@ -507,7 +507,7 @@ free(Ch, {Alloc, Free} = Channels) -&gt;
       in the section about target systems in Section 2 System Principles.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-release-handling-id74713').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-id74713').style.visibility = 'hidden';"><span id="ghlink-release-handling-id74713" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/des_princ.xml#L283" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="release-handling" href="#release-handling">1.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-release-handling-id62556').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-id62556').style.visibility = 'hidden';"><span id="ghlink-release-handling-id62556" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/des_princ.xml#L283" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="release-handling" href="#release-handling">1.5 
           Release Handling</a></span></h3>
     
     <p><strong>Release handling</strong> is upgrading and downgrading between

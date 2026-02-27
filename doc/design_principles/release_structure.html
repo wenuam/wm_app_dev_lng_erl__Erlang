@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -249,7 +249,7 @@
   <p>This section is to be read with the <span class="code">rel(4)</span>, <span class="code">systools(3)</span>,
   and <span class="code">script(4)</span> manual pages in SASL.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-release-concept-id90208').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-concept-id90208').style.visibility = 'hidden';"><span id="ghlink-release-concept-id90208" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="release-concept" href="#release-concept">10.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-release-concept-id90280').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-concept-id90280').style.visibility = 'hidden';"><span id="ghlink-release-concept-id90280" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="release-concept" href="#release-concept">10.1 
           Release Concept</a></span></h3>
     
     <p>When you have written one or more applications, you might want
@@ -268,7 +268,7 @@
   
 
   <h3>
-<a name="res_file"></a><span onMouseOver="document.getElementById('ghlink-release-resource-file-id90259').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-resource-file-id90259').style.visibility = 'hidden';"><span id="ghlink-release-resource-file-id90259" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="release-resource-file" href="#release-resource-file">10.2 
+<a name="res_file"></a><span onMouseOver="document.getElementById('ghlink-release-resource-file-id90330').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-resource-file-id90330').style.visibility = 'hidden';"><span id="ghlink-release-resource-file-id90330" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="release-resource-file" href="#release-resource-file">10.2 
           Release Resource File</a></span>
 </h3>
     
@@ -277,7 +277,7 @@
       or in short a <span class="code">.rel</span> file. In the file, specify the name and
       version of the release, which ERTS version it is based on,
       and which applications it consists of:</p>
-    <div class="example"><pre>{release, {Name,Vsn}, {erts, EVsn},
+    <div class="example example-none"><pre>{release, {Name,Vsn}, {erts, EVsn},
  [{Application1, AppVsn1},
    ...
   {ApplicationN, AppVsnN}]}.</pre></div>
@@ -296,7 +296,7 @@
     <p><strong>Example: </strong> A release of <span class="code">ch_app</span> from
       <span class="bold_code bc-15"><a href="applications.html#ch_app">Applications</a></span>
       has the following <span class="code">.app</span> file:</p>
-    <div class="example"><pre>{application, ch_app,
+    <div class="example example-none"><pre>{application, ch_app,
  [{description, "Channel allocator"},
   {vsn, "1"},
   {modules, [ch_app, ch_sup, ch3]},
@@ -307,7 +307,7 @@
     <p>The <span class="code">.rel</span> file must also contain <span class="code">kernel</span>,
       <span class="code">stdlib</span>, and <span class="code">sasl</span>, as these applications are required
       by <span class="code">ch_app</span>. The file is called <span class="code">ch_rel-1.rel</span>:</p>
-    <div class="example"><pre>{release,
+    <div class="example example-none"><pre>{release,
  {"ch_rel", "A"},
  {erts, "5.3"},
  [{kernel, "2.9"},
@@ -318,7 +318,7 @@
   
 
   <h3>
-<a name="boot"></a><span onMouseOver="document.getElementById('ghlink-generating-boot-scripts-id90404').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-generating-boot-scripts-id90404').style.visibility = 'hidden';"><span id="ghlink-generating-boot-scripts-id90404" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L103" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="generating-boot-scripts" href="#generating-boot-scripts">10.3 
+<a name="boot"></a><span onMouseOver="document.getElementById('ghlink-generating-boot-scripts-id90476').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-generating-boot-scripts-id90476').style.visibility = 'hidden';"><span id="ghlink-generating-boot-scripts-id90476" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L103" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="generating-boot-scripts" href="#generating-boot-scripts">10.3 
           Generating Boot Scripts</a></span>
 </h3>
     
@@ -375,7 +375,7 @@ Eshell V5.3  (abort with ^G)
   
 
   <h3>
-<a name="pack"></a><span onMouseOver="document.getElementById('ghlink-creating-a-release-package-id90514').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-a-release-package-id90514').style.visibility = 'hidden';"><span id="ghlink-creating-a-release-package-id90514" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L155" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-a-release-package" href="#creating-a-release-package">10.4 
+<a name="pack"></a><span onMouseOver="document.getElementById('ghlink-creating-a-release-package-id90585').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-a-release-package-id90585').style.visibility = 'hidden';"><span id="ghlink-creating-a-release-package-id90585" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L155" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="creating-a-release-package" href="#creating-a-release-package">10.4 
           Creating a Release Package</a></span>
 </h3>
     
@@ -446,14 +446,14 @@ releases/ch_rel-1.rel</pre></div>
   
 
   <h3>
-<a name="reldir"></a><span onMouseOver="document.getElementById('ghlink-directory-structure-id90687').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-id90687').style.visibility = 'hidden';"><span id="ghlink-directory-structure-id90687" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L222" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="directory-structure" href="#directory-structure">10.5 
+<a name="reldir"></a><span onMouseOver="document.getElementById('ghlink-directory-structure-id90758').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-id90758').style.visibility = 'hidden';"><span id="ghlink-directory-structure-id90758" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L222" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="directory-structure" href="#directory-structure">10.5 
           Directory Structure</a></span>
 </h3>
     
     
     <p>The directory structure for the code installed by the release handler
       from a release package is as follows:</p>
-    <div class="example"><pre>$ROOT/lib/App1-AVsn1/ebin
+    <div class="example example-none"><pre>$ROOT/lib/App1-AVsn1/ebin
                     /priv
          /App2-AVsn2/ebin
                     /priv
@@ -500,7 +500,7 @@ $THIRD_ROOT/TApp1-TAVsn1/ebin
       <span class="code">variables</span> in the call to the <span class="code">systools:make_script/2</span>
       function.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-disk-less-and-or-read-only-clients-id90795').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-disk-less-and-or-read-only-clients-id90795').style.visibility = 'hidden';"><span id="ghlink-disk-less-and-or-read-only-clients-id90795" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L270" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="disk-less-and-or-read-only-clients" href="#disk-less-and-or-read-only-clients">Disk-Less and/or Read-Only Clients</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-disk-less-and-or-read-only-clients-id90867').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-disk-less-and-or-read-only-clients-id90867').style.visibility = 'hidden';"><span id="ghlink-disk-less-and-or-read-only-clients-id90867" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_structure.xml#L270" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="disk-less-and-or-read-only-clients" href="#disk-less-and-or-read-only-clients">Disk-Less and/or Read-Only Clients</a></span></h4>
       
       <p>If a complete system consists of disk-less and/or
         read-only client nodes, a <span class="code">clients</span> directory is to be
@@ -514,7 +514,7 @@ $THIRD_ROOT/TApp1-TAVsn1/ebin
         store information about installed releases and to appoint the
         current release to the client. The <span class="code">$ROOT</span>
         directory thus contains the following:</p>
-      <div class="example"><pre>$ROOT/...
+      <div class="example example-none"><pre>$ROOT/...
     /clients/ClientName1/bin
                         /releases/Vsn
             /ClientName2/bin
@@ -530,7 +530,7 @@ $THIRD_ROOT/TApp1-TAVsn1/ebin
 	<span class="code">$ROOT</span> can be set up per type of machine. For each
         type, some of the directories specified for the <span class="code">$ROOT</span>
         directory are to be included:</p>
-      <div class="example"><pre>$ROOT/...
+      <div class="example example-none"><pre>$ROOT/...
     /clients/Type1/lib
                   /erts-EVsn
                   /bin

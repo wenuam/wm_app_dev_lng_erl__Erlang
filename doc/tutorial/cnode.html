@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Interoperability Tutorial</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -143,7 +143,7 @@
     used for solving simple problems like this, a port is
     sufficient.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-erlang-program-id68406').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-id68406').style.visibility = 'hidden';"><span id="ghlink-erlang-program-id68406" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L38" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-program" href="#erlang-program">7.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-erlang-program-id68474').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-id68474').style.visibility = 'hidden';"><span id="ghlink-erlang-program-id68474" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L38" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="erlang-program" href="#erlang-program">7.1 
           Erlang Program</a></span></h3>
     
     <p>From Erlang's point of view, the C node is treated like a
@@ -167,7 +167,7 @@
       distinguish between different types of messages. An example of
       Erlang code using short node names follows:
       </p>
-<div class="example"><pre>-module(complex3).
+<div class="example example-none"><pre>-module(complex3).
 -export([foo/1, bar/1]).
 
 foo(X) -&gt;
@@ -184,7 +184,7 @@ call_cnode(Msg) -&gt;
       When using long node names, the code is slightly different as
       shown in the following example:
     </p>
-<div class="example"><pre>-module(complex4).
+<div class="example example-none"><pre>-module(complex4).
 -export([foo/1, bar/1]).
 
 foo(X) -&gt;
@@ -200,11 +200,11 @@ call_cnode(Msg) -&gt;
     end.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-c-program-id68489').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-program-id68489').style.visibility = 'hidden';"><span id="ghlink-c-program-id68489" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="c-program" href="#c-program">7.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-c-program-id68557').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-program-id68557').style.visibility = 'hidden';"><span id="ghlink-c-program-id68557" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="c-program" href="#c-program">7.2 
           C Program</a></span></h3>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-setting-up-communication-id68498').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-setting-up-communication-id68498').style.visibility = 'hidden';"><span id="ghlink-setting-up-communication-id68498" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L73" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="setting-up-communication" href="#setting-up-communication">Setting Up Communication</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-setting-up-communication-id68566').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-setting-up-communication-id68566').style.visibility = 'hidden';"><span id="ghlink-setting-up-communication-id68566" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L73" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="setting-up-communication" href="#setting-up-communication">Setting Up Communication</a></span></h4>
       
       <p>Before calling any other function in Erl_Interface, the
         memory handling must be initiated:</p>
@@ -260,7 +260,7 @@ fd = erl_accept(listen, &amp;conn);</pre></div>
         Erlang node.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-sending-and-receiving-messages-id68670').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sending-and-receiving-messages-id68670').style.visibility = 'hidden';"><span id="ghlink-sending-and-receiving-messages-id68670" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="sending-and-receiving-messages" href="#sending-and-receiving-messages">Sending and Receiving Messages</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-sending-and-receiving-messages-id68738').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sending-and-receiving-messages-id68738').style.visibility = 'hidden';"><span id="ghlink-sending-and-receiving-messages-id68738" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="sending-and-receiving-messages" href="#sending-and-receiving-messages">Sending and Receiving Messages</a></span></h4>
       
       <p>The C node can receive a message from Erlang by calling
         <span class="code">erl_receive msg()</span>. This function reads data from the
@@ -320,7 +320,7 @@ fd = erl_accept(listen, &amp;conn);</pre></div>
         erl_free_term(resp);</pre></div>
       <p>The following examples show the resulting C programs.
         First a C node server using short node names:</p>
-<div class="example"><pre>/* cnode_s.c */
+<div class="example example-none"><pre>/* cnode_s.c */
 
 #include &lt;stdio.h&gt;
 #include &lt;sys/types.h&gt;
@@ -419,7 +419,7 @@ int my_listen(int port) {
   listen(listen_fd, 5);
   return listen_fd;
 }</pre></div>      <p>A C node server using long node names:</p>
-<div class="example"><pre>/* cnode_s2.c */
+<div class="example example-none"><pre>/* cnode_s2.c */
 
 #include &lt;stdio.h&gt;
 #include &lt;sys/types.h&gt;
@@ -521,7 +521,7 @@ int my_listen(int port) {
   listen(listen_fd, 5);
   return listen_fd;
 }</pre></div>      <p>Finally, the code for the C node client:</p>
-<div class="example"><pre>/* cnode_c.c */
+<div class="example example-none"><pre>/* cnode_c.c */
 
 #include &lt;stdio.h&gt;
 #include &lt;sys/types.h&gt;
@@ -587,7 +587,7 @@ int main(int argc, char **argv) {
 }</pre></div>    
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-running-the-example-id68874').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-id68874').style.visibility = 'hidden';"><span id="ghlink-running-the-example-id68874" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L197" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="running-the-example" href="#running-the-example">7.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-running-the-example-id68942').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-id68942').style.visibility = 'hidden';"><span id="ghlink-running-the-example-id68942" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/cnode.xmlsrc#L197" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="running-the-example" href="#running-the-example">7.3 
           Running the Example</a></span></h3>
     
     <p><strong>Step 1.</strong> Compile the C code. This provides the paths to

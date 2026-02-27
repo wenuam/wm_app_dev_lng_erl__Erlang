@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -247,7 +247,7 @@
   
   <a name="distributed%20appl"></a>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-introduction-id89504').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id89504').style.visibility = 'hidden';"><span id="ghlink-introduction-id89504" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="introduction" href="#introduction">9.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-introduction-id89576').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id89576').style.visibility = 'hidden';"><span id="ghlink-introduction-id89576" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="introduction" href="#introduction">9.1 
           Introduction</a></span></h3>
     
     <p>In a distributed system with several Erlang nodes, it can be
@@ -266,7 +266,7 @@
       can be used for this purpose.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-specifying-distributed-applications-id89543').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-distributed-applications-id89543').style.visibility = 'hidden';"><span id="ghlink-specifying-distributed-applications-id89543" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifying-distributed-applications" href="#specifying-distributed-applications">9.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-specifying-distributed-applications-id89615').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-distributed-applications-id89615').style.visibility = 'hidden';"><span id="ghlink-specifying-distributed-applications-id89615" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifying-distributed-applications" href="#specifying-distributed-applications">9.2 
           Specifying Distributed Applications</a></span></h3>
     
     <p>Distributed applications are controlled by both the application
@@ -318,7 +318,7 @@
       be restarted at <span class="code">cp2@cave</span> or <span class="code">cp3@cave</span>. A system
       configuration file <span class="code">cp1.config</span> for <span class="code">cp1@cave</span> can
       look as follows:</p>
-    <div class="example"><pre>[{kernel,
+    <div class="example example-none"><pre>[{kernel,
   [{distributed, [{myapp, 5000, [cp1@cave, {cp2@cave, cp3@cave}]}]},
    {sync_nodes_mandatory, [cp2@cave, cp3@cave]},
    {sync_nodes_timeout, 5000}
@@ -340,7 +340,7 @@
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id89743').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id89743').style.visibility = 'hidden';"><span id="ghlink-starting-and-stopping-distributed-applications-id89743" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-and-stopping-distributed-applications" href="#starting-and-stopping-distributed-applications">9.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id89815').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id89815').style.visibility = 'hidden';"><span id="ghlink-starting-and-stopping-distributed-applications-id89815" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-and-stopping-distributed-applications" href="#starting-and-stopping-distributed-applications">9.3 
           Starting and Stopping Distributed Applications</a></span></h3>
     
     <p>When all involved (mandatory) nodes have been started,
@@ -355,7 +355,7 @@
       configuration parameter. The application is started as usual.
       That is, an application master is created and calls the
       application callback function:</p>
-    <div class="example"><pre>Module:start(normal, StartArgs)</pre></div>
+    <div class="example example-none"><pre>Module:start(normal, StartArgs)</pre></div>
     <p>Example:</p>
     <p>Continuing the example from the previous section, the three nodes
     are started, specifying the system configuration file:</p>
@@ -379,7 +379,7 @@
       <span class="code">application:stop(Application)</span> at all involved nodes.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-failover-id89851').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-failover-id89851').style.visibility = 'hidden';"><span id="ghlink-failover-id89851" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="failover" href="#failover">9.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-failover-id89923').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-failover-id89923').style.visibility = 'hidden';"><span id="ghlink-failover-id89923" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="failover" href="#failover">9.4 
           Failover</a></span></h3>
     
     <p>If the node where the application is running goes down,
@@ -389,12 +389,12 @@
       <strong>failover</strong>.</p>
     <p>The application is started the normal way at the new node,
       that is, by the application master calling:</p>
-    <div class="example"><pre>Module:start(normal, StartArgs)</pre></div>
+    <div class="example example-none"><pre>Module:start(normal, StartArgs)</pre></div>
     <p>An exception is if the application has the <span class="code">start_phases</span>
       key defined
       (see <span class="bold_code bc-19"><a href="included_applications.html">Included Applications</a></span>).
       The application is then instead started by calling:</p>
-    <div class="example"><pre>Module:start({failover, Node}, StartArgs)</pre></div>
+    <div class="example example-none"><pre>Module:start({failover, Node}, StartArgs)</pre></div>
     <p>Here <span class="code">Node</span> is the terminated node.</p>
     <p><strong>Example:</strong></p>
     <p> If <span class="code">cp1</span> goes down, the system checks which one of
@@ -424,7 +424,7 @@
     </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-takeover-id90001').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takeover-id90001').style.visibility = 'hidden';"><span id="ghlink-takeover-id90001" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="takeover" href="#takeover">9.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-takeover-id90073').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takeover-id90073').style.visibility = 'hidden';"><span id="ghlink-takeover-id90073" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="takeover" href="#takeover">9.5 
           Takeover</a></span></h3>
     
     <p>If a node is started, which has higher priority according
@@ -433,7 +433,7 @@
       new node and stopped at the old node. This is
       called a <strong>takeover</strong>.</p>
     <p>The application is started by the application master calling:</p>
-    <div class="example"><pre>Module:start({takeover, Node}, StartArgs)</pre></div>
+    <div class="example example-none"><pre>Module:start({takeover, Node}, StartArgs)</pre></div>
     <p>Here <span class="code">Node</span> is the old node.</p>
     <p><strong>Example: </strong></p>
     <p>If <span class="code">myapp</span> is running at <span class="code">cp3</span>, and if

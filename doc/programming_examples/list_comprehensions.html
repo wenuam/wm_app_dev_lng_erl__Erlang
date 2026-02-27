@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Programming Examples</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -119,7 +119,7 @@
 <h1>3 List Comprehensions</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-simple-examples-id65795').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-examples-id65795').style.visibility = 'hidden';"><span id="ghlink-simple-examples-id65795" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simple-examples" href="#simple-examples">3.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-simple-examples-id65855').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-examples-id65855').style.visibility = 'hidden';"><span id="ghlink-simple-examples-id65855" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simple-examples" href="#simple-examples">3.1 
           Simple Examples</a></span></h3>
     
     <p>This section starts with a simple example, showing a generator and a filter:</p>
@@ -142,11 +142,11 @@
 [{1,a},{1,b},{2,a},{2,b},{3,a},{3,b}]</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-quick-sort-id68446').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick-sort-id68446').style.visibility = 'hidden';"><span id="ghlink-quick-sort-id68446" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L55" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="quick-sort" href="#quick-sort">3.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-quick-sort-id68518').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick-sort-id68518').style.visibility = 'hidden';"><span id="ghlink-quick-sort-id68518" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L55" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="quick-sort" href="#quick-sort">3.2 
           Quick Sort</a></span></h3>
     
     <p>The well-known quick sort routine can be written as follows:</p>
-    <div class="example"><pre>sort([Pivot|T]) -&gt;
+    <div class="example example-none"><pre>sort([Pivot|T]) -&gt;
     sort([ X || X &lt;- T, X &lt; Pivot]) ++
     [Pivot] ++
     sort([ X || X &lt;- T, X &gt;= Pivot]);
@@ -168,12 +168,12 @@ sort([]) -&gt; [].</pre></div>
      </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-permutations-id68524').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-permutations-id68524').style.visibility = 'hidden';"><span id="ghlink-permutations-id68524" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L81" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="permutations" href="#permutations">3.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-permutations-id68595').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-permutations-id68595').style.visibility = 'hidden';"><span id="ghlink-permutations-id68595" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L81" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="permutations" href="#permutations">3.3 
           Permutations</a></span></h3>
     
     <p>The following example generates all permutations of
       the elements in a list:</p>
-    <div class="example"><pre>perms([]) -&gt; [[]];
+    <div class="example example-none"><pre>perms([]) -&gt; [[]];
 perms(L)  -&gt; [[H|T] || H &lt;- L, T &lt;- perms(L--[H])].</pre></div>
     <p>This takes <span class="code">H</span> from <span class="code">L</span> in all possible ways.
       The result is the set of all lists <span class="code">[H|T]</span>, where <span class="code">T</span>
@@ -184,7 +184,7 @@ perms(L)  -&gt; [[H|T] || H &lt;- L, T &lt;- perms(L--[H])].</pre></div>
 [[b,u,g],[b,g,u],[u,b,g],[u,g,b],[g,b,u],[g,u,b]]</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-pythagorean-triplets-id68579').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pythagorean-triplets-id68579').style.visibility = 'hidden';"><span id="ghlink-pythagorean-triplets-id68579" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L97" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="pythagorean-triplets" href="#pythagorean-triplets">3.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-pythagorean-triplets-id68651').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pythagorean-triplets-id68651').style.visibility = 'hidden';"><span id="ghlink-pythagorean-triplets-id68651" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L97" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="pythagorean-triplets" href="#pythagorean-triplets">3.4 
           Pythagorean Triplets</a></span></h3>
     
     <p>Pythagorean triplets are sets of integers <span class="code">{A,B,C}</span> such
@@ -192,7 +192,7 @@ perms(L)  -&gt; [[H|T] || H &lt;- L, T &lt;- perms(L--[H])].</pre></div>
     <p>The function <span class="code">pyth(N)</span> generates a list of all integers
       <span class="code">{A,B,C}</span> such that <span class="code">A**2 + B**2 = C**2</span> and where
       the sum of the sides is equal to, or less than, <span class="code">N</span>:</p>
-    <div class="example"><pre>pyth(N) -&gt;
+    <div class="example example-none"><pre>pyth(N) -&gt;
     [ {A,B,C} ||
         A &lt;- lists:seq(1,N),
         B &lt;- lists:seq(1,N),
@@ -222,7 +222,7 @@ perms(L)  -&gt; [[H|T] || H &lt;- L, T &lt;- perms(L--[H])].</pre></div>
  {16,12,20}]</pre></div>
     <p>The following code reduces the search space and is more
       efficient:</p>
-    <div class="example"><pre>pyth1(N) -&gt;
+    <div class="example example-none"><pre>pyth1(N) -&gt;
    [{A,B,C} ||
        A &lt;- lists:seq(1,N-2),
        B &lt;- lists:seq(A+1,N-1),
@@ -231,17 +231,17 @@ perms(L)  -&gt; [[H|T] || H &lt;- L, T &lt;- perms(L--[H])].</pre></div>
        A*A+B*B == C*C ].</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-simplifications-with-list-comprehensions-id68658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simplifications-with-list-comprehensions-id68658').style.visibility = 'hidden';"><span id="ghlink-simplifications-with-list-comprehensions-id68658" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simplifications-with-list-comprehensions" href="#simplifications-with-list-comprehensions">3.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-simplifications-with-list-comprehensions-id68730').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simplifications-with-list-comprehensions-id68730').style.visibility = 'hidden';"><span id="ghlink-simplifications-with-list-comprehensions-id68730" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simplifications-with-list-comprehensions" href="#simplifications-with-list-comprehensions">3.5 
           Simplifications With List Comprehensions</a></span></h3>
     
     <p>As an example, list comprehensions can be used to simplify some
       of the functions in <span class="code">lists.erl</span>:</p>
-    <div class="example"><pre>append(L)   -&gt;  [X || L1 &lt;- L, X &lt;- L1].
+    <div class="example example-none"><pre>append(L)   -&gt;  [X || L1 &lt;- L, X &lt;- L1].
 map(Fun, L) -&gt; [Fun(X) || X &lt;- L].
 filter(Pred, L) -&gt; [X || X &lt;- L, Pred(X)].</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-variable-bindings-in-list-comprehensions-id68684').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-variable-bindings-in-list-comprehensions-id68684').style.visibility = 'hidden';"><span id="ghlink-variable-bindings-in-list-comprehensions-id68684" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L155" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="variable-bindings-in-list-comprehensions" href="#variable-bindings-in-list-comprehensions">3.6 
+  <h3><span onMouseOver="document.getElementById('ghlink-variable-bindings-in-list-comprehensions-id68755').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-variable-bindings-in-list-comprehensions-id68755').style.visibility = 'hidden';"><span id="ghlink-variable-bindings-in-list-comprehensions-id68755" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/list_comprehensions.xml#L155" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="variable-bindings-in-list-comprehensions" href="#variable-bindings-in-list-comprehensions">3.6 
           Variable Bindings in List Comprehensions</a></span></h3>
     
     <p>The scope rules for variables that occur in list
@@ -261,7 +261,7 @@ filter(Pred, L) -&gt; [X || X &lt;- L, Pred(X)].</pre></div>
       of extracting all tuples from <span class="code">L</span>, where the first item is
       <span class="code">X</span>.</p>
     <p>Compiling this gives the following diagnostic:</p>
-    <div class="example"><pre>./FileName.erl:Line: Warning: variable 'X' shadowed in generate</pre></div>
+    <div class="example example-none"><pre>./FileName.erl:Line: Warning: variable 'X' shadowed in generate</pre></div>
     <p>This diagnostic warns that the variable <span class="code">X</span> in
       the pattern is not the same as the variable <span class="code">X</span>
       that occurs in the function head.</p>
@@ -271,7 +271,7 @@ filter(Pred, L) -&gt; [X || X &lt;- L, Pred(X)].</pre></div>
 [1,2,3,7]</pre></div>
     <p>This is not the wanted result. To achieve the desired
       effect, <span class="code">select</span> must be written as follows:</p>
-    <div class="example"><pre>select(X, L) -&gt;  [Y || {X1, Y} &lt;- L, X == X1].</pre></div>
+    <div class="example example-none"><pre>select(X, L) -&gt;  [Y || {X1, Y} &lt;- L, X == X1].</pre></div>
     <p>The generator now contains unbound variables and the test has
       been moved into the filter.</p>
       <p>This now works as expected:</p>
@@ -283,12 +283,12 @@ filter(Pred, L) -&gt; [X || X &lt;- L, Pred(X)].</pre></div>
       must be moved into the filters and cannot be written directly
       in the generators.</p>
       <p>To illustrate this, do <strong>not</strong> write as follows:</p>
-    <div class="example"><pre>f(...) -&gt;
+    <div class="example example-none"><pre>f(...) -&gt;
     Y = ...
     [ Expression || PatternInvolving Y  &lt;- Expr, ...]
     ...</pre></div>
     <p>Instead, write as follows:</p>
-    <div class="example"><pre>f(...) -&gt;
+    <div class="example example-none"><pre>f(...) -&gt;
     Y = ...
     [ Expression || PatternInvolving Y1  &lt;- Expr, Y == Y1, ...]
     ...</pre></div>

@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Getting Started with Erlang</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -127,7 +127,7 @@
   <p>Larger programs are usually written as a collection of files with
     a well-defined interface between the various parts.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-larger-example-divided-into-several-files-id73495').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-larger-example-divided-into-several-files-id73495').style.visibility = 'hidden';"><span id="ghlink-the-larger-example-divided-into-several-files-id73495" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/records_macros.xml#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-larger-example-divided-into-several-files" href="#the-larger-example-divided-into-several-files">5.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-the-larger-example-divided-into-several-files-id73560').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-larger-example-divided-into-several-files-id73560').style.visibility = 'hidden';"><span id="ghlink-the-larger-example-divided-into-several-files-id73560" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/records_macros.xml#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="the-larger-example-divided-into-several-files" href="#the-larger-example-divided-into-several-files">5.1 
           The Larger Example Divided into Several Files</a></span></h3>
     
     <p>To illustrate this, the messenger example from
@@ -157,13 +157,13 @@
     <p>While doing this, the message passing interface between the shell,
       the client, and the server is cleaned up and is defined
       using <strong>records</strong>. Also, <strong>macros</strong> are introduced:</p>
-    <div class="example"><pre>%%%----FILE mess_config.hrl----
+    <div class="example example-none"><pre>%%%----FILE mess_config.hrl----
 
 %%% Configure the location of the server node,
 -define(server_node, messenger@super).
 
 %%%----END FILE----</pre></div>
-    <div class="example"><pre>%%%----FILE mess_interface.hrl----
+    <div class="example example-none"><pre>%%%----FILE mess_interface.hrl----
 
 %%% Message interface between client and server and client shell for
 %%% messenger program 
@@ -190,7 +190,7 @@
 %%% logoff
 
 %%%----END FILE----</pre></div>
-    <div class="example"><pre>%%%----FILE user_interface.erl----
+    <div class="example example-none"><pre>%%%----FILE user_interface.erl----
 
 %%% User interface to the messenger program
 %%% login(Name)
@@ -233,7 +233,7 @@ message(ToName, Message) -&gt;
 end.
 
 %%%----END FILE----</pre></div>
-    <div class="example"><pre>%%%----FILE mess_client.erl----
+    <div class="example example-none"><pre>%%%----FILE mess_client.erl----
 
 %%% The client process which runs on each user node
 
@@ -273,7 +273,7 @@ await_result() -&gt;
     end.
 
 %%%----END FILE---</pre></div>
-    <div class="example"><pre>%%%----FILE mess_server.erl----
+    <div class="example example-none"><pre>%%%----FILE mess_server.erl----
 
 %%% This is the server process of the messenger service
 
@@ -344,33 +344,33 @@ server_transfer(From, Name, To, Message, User_List) -&gt;
 %%%----END FILE---</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-header-files-id73663').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-header-files-id73663').style.visibility = 'hidden';"><span id="ghlink-header-files-id73663" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/records_macros.xml#L251" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="header-files" href="#header-files">5.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-header-files-id73728').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-header-files-id73728').style.visibility = 'hidden';"><span id="ghlink-header-files-id73728" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/records_macros.xml#L251" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="header-files" href="#header-files">5.2 
           Header Files</a></span></h3>
     
     <p>As shown above, some files have extension <span class="code">.hrl</span>. These
       are header files that are included in the <span class="code">.erl</span> files by:</p>
-    <div class="example"><pre>-include("File_Name").</pre></div>
+    <div class="example example-none"><pre>-include("File_Name").</pre></div>
     <p>for example:</p>
-    <div class="example"><pre>-include("mess_interface.hrl").</pre></div>
+    <div class="example example-none"><pre>-include("mess_interface.hrl").</pre></div>
     <p>In the case above the file is fetched from the same directory as
       all the other files in the messenger example. (*manual*).</p>
     <p>.hrl files can contain any valid Erlang code but are most often
       used for record and macro definitions.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-records-id73710').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-records-id73710').style.visibility = 'hidden';"><span id="ghlink-records-id73710" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/records_macros.xml#L266" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="records" href="#records">5.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-records-id73775').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-records-id73775').style.visibility = 'hidden';"><span id="ghlink-records-id73775" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/records_macros.xml#L266" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="records" href="#records">5.3 
           Records</a></span></h3>
     
     <p>A record is defined as:</p>
-    <div class="example"><pre>-record(name_of_record,{field_name1, field_name2, field_name3, ......}).</pre></div>
+    <div class="example example-none"><pre>-record(name_of_record,{field_name1, field_name2, field_name3, ......}).</pre></div>
     <p>For example:</p>
-    <div class="example"><pre>-record(message_to,{to_name, message}).</pre></div>
+    <div class="example example-none"><pre>-record(message_to,{to_name, message}).</pre></div>
     <p>This is equivalent to:</p>
-    <div class="example"><pre>{message_to, To_Name, Message}</pre></div>
+    <div class="example example-none"><pre>{message_to, To_Name, Message}</pre></div>
     <p>Creating a record is best illustrated by an example:</p>
-    <div class="example"><pre>#message_to{message="hello", to_name=fred)</pre></div>
+    <div class="example example-none"><pre>#message_to{message="hello", to_name=fred)</pre></div>
     <p>This creates:</p>
-    <div class="example"><pre>{message_to, fred, "hello"}</pre></div>
+    <div class="example example-none"><pre>{message_to, fred, "hello"}</pre></div>
     <p>Notice that you do not have to worry about the order you assign
       values to the various parts of the records when you create it.
       The advantage of using records is that by placing their
@@ -382,24 +382,24 @@ server_transfer(From, Name, To, Message, User_List) -&gt;
       a record, it gets the value of the atom <span class="code">undefined</span>. (*manual*)</p>
     <p>Pattern matching with records is very similar to creating
       records. For example, inside a <span class="code">case</span> or <span class="code">receive</span>:</p>
-    <div class="example"><pre>#message_to{to_name=ToName, message=Message} -&gt;</pre></div>
+    <div class="example example-none"><pre>#message_to{to_name=ToName, message=Message} -&gt;</pre></div>
     <p>This is the same as:</p>
-    <div class="example"><pre>{message_to, ToName, Message}</pre></div>
+    <div class="example example-none"><pre>{message_to, ToName, Message}</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-macros-id73810').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-id73810').style.visibility = 'hidden';"><span id="ghlink-macros-id73810" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/records_macros.xml#L301" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="macros" href="#macros">5.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-macros-id73875').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-id73875').style.visibility = 'hidden';"><span id="ghlink-macros-id73875" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/records_macros.xml#L301" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="macros" href="#macros">5.4 
           Macros</a></span></h3>
     
     <p>Another thing that has been added to the messenger is a macro.
       The file <span class="code">mess_config.hrl</span> contains the definition:</p>
-    <div class="example"><pre>%%% Configure the location of the server node,
+    <div class="example example-none"><pre>%%% Configure the location of the server node,
 -define(server_node, messenger@super).</pre></div>
     <p>This file is included in <span class="code">mess_server.erl</span>:</p>
-    <div class="example"><pre>-include("mess_config.hrl").</pre></div>
+    <div class="example example-none"><pre>-include("mess_config.hrl").</pre></div>
     <p>Every occurrence of <span class="code">?server_node</span> in <span class="code">mess_server.erl</span>
       is now replaced by <span class="code">messenger@super</span>.</p>
     <p>A macro is also used when spawning the server process:</p>
-    <div class="example"><pre>spawn(?MODULE, server, [])</pre></div>
+    <div class="example example-none"><pre>spawn(?MODULE, server, [])</pre></div>
     <p>This is a standard macro (that is, defined by the system, not by
       the user). <span class="code">?MODULE</span> is always replaced by the name of the
       current module (that is, the <span class="code">-module</span> definition near the start

@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.5</p>
+<p class="section-version">Version 10.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -250,7 +250,7 @@
     in STDLIB, where all details about the supervisor
     behaviour is given.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-supervision-principles-id85349').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-supervision-principles-id85349').style.visibility = 'hidden';"><span id="ghlink-supervision-principles-id85349" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="supervision-principles" href="#supervision-principles">5.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-supervision-principles-id85421').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-supervision-principles-id85421').style.visibility = 'hidden';"><span id="ghlink-supervision-principles-id85421" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="supervision-principles" href="#supervision-principles">5.1 
           Supervision Principles</a></span></h3>
     
     <p>A supervisor is responsible for starting, stopping, and
@@ -263,14 +263,14 @@
       list, and terminated in the reversed order.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-example-id85376').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-id85376').style.visibility = 'hidden';"><span id="ghlink-example-id85376" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L49" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example" href="#example">5.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-example-id85448').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-id85448').style.visibility = 'hidden';"><span id="ghlink-example-id85448" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L49" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="example" href="#example">5.2 
           Example</a></span></h3>
     
     <p>The callback module for a supervisor starting the server from
     <span class="bold_code bc-15"><a href="gen_server_concepts.html#ex">gen_server Behaviour</a></span>
     can look as follows:</p>
     <a name="ex"></a>
-    <div class="example"><pre>-module(ch_sup).
+    <div class="example example-none"><pre>-module(ch_sup).
 -behaviour(supervisor).
 
 -export([start_link/0]).
@@ -296,13 +296,13 @@ init(_Args) -&gt;
     
 
   <h3>
-<a name="flags"></a><span onMouseOver="document.getElementById('ghlink-supervisor-flags-id85446').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-supervisor-flags-id85446').style.visibility = 'hidden';"><span id="ghlink-supervisor-flags-id85446" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L82" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="supervisor-flags" href="#supervisor-flags">5.3 
+<a name="flags"></a><span onMouseOver="document.getElementById('ghlink-supervisor-flags-id85518').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-supervisor-flags-id85518').style.visibility = 'hidden';"><span id="ghlink-supervisor-flags-id85518" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L82" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="supervisor-flags" href="#supervisor-flags">5.3 
           Supervisor Flags</a></span>
 </h3>
     
     
     <p>This is the type definition for the supervisor flags:</p>
-    <div class="example"><pre>sup_flags() = #{strategy =&gt; strategy(),         % optional
+    <div class="example example-none"><pre>sup_flags() = #{strategy =&gt; strategy(),         % optional
                 intensity =&gt; non_neg_integer(), % optional
                 period =&gt; pos_integer()}        % optional
     strategy() = one_for_all
@@ -322,7 +322,7 @@ init(_Args) -&gt;
   
 
   <h3>
-<a name="strategy"></a><span onMouseOver="document.getElementById('ghlink-restart-strategy-id85515').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restart-strategy-id85515').style.visibility = 'hidden';"><span id="ghlink-restart-strategy-id85515" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L108" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="restart-strategy" href="#restart-strategy">5.4 
+<a name="strategy"></a><span onMouseOver="document.getElementById('ghlink-restart-strategy-id85586').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restart-strategy-id85586').style.visibility = 'hidden';"><span id="ghlink-restart-strategy-id85586" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L108" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="restart-strategy" href="#restart-strategy">5.4 
           Restart Strategy</a></span>
 </h3>
     
@@ -330,11 +330,11 @@ init(_Args) -&gt;
     <p> The restart strategy is specified by
       the <span class="code">strategy</span> key in the supervisor flags map returned by
       the callback function <span class="code">init</span>:</p>
-    <div class="example"><pre>SupFlags = #{strategy =&gt; Strategy, ...}</pre></div>
+    <div class="example example-none"><pre>SupFlags = #{strategy =&gt; Strategy, ...}</pre></div>
     <p>The <span class="code">strategy</span> key is optional in this map. If it is not
       given, it defaults to <span class="code">one_for_one</span>.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-one_for_one-id85558').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-one_for_one-id85558').style.visibility = 'hidden';"><span id="ghlink-one_for_one-id85558" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="one_for_one" href="#one_for_one">one_for_one</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-one_for_one-id85630').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-one_for_one-id85630').style.visibility = 'hidden';"><span id="ghlink-one_for_one-id85630" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="one_for_one" href="#one_for_one">one_for_one</a></span></h4>
       
       <p>If a child process terminates, only that process is restarted.</p>
       <a name="sup4"></a>
@@ -347,7 +347,7 @@ init(_Args) -&gt;
       </div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-one_for_all-id85587').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-one_for_all-id85587').style.visibility = 'hidden';"><span id="ghlink-one_for_all-id85587" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L128" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="one_for_all" href="#one_for_all">one_for_all</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-one_for_all-id85658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-one_for_all-id85658').style.visibility = 'hidden';"><span id="ghlink-one_for_all-id85658" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L128" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="one_for_all" href="#one_for_all">one_for_all</a></span></h4>
       
       <p>If a child process terminates, all other child processes are
         terminated, and then all child processes, including
@@ -362,7 +362,7 @@ init(_Args) -&gt;
       </div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-rest_for_one-id85616').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rest_for_one-id85616').style.visibility = 'hidden';"><span id="ghlink-rest_for_one-id85616" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L139" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="rest_for_one" href="#rest_for_one">rest_for_one</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-rest_for_one-id85688').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rest_for_one-id85688').style.visibility = 'hidden';"><span id="ghlink-rest_for_one-id85688" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L139" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="rest_for_one" href="#rest_for_one">rest_for_one</a></span></h4>
       
       <p>If a child process terminates, the rest of the child
         processes (that is, the child processes after the terminated
@@ -370,14 +370,14 @@ init(_Args) -&gt;
         child process and the rest of the child processes are restarted.</p>
     
 
-     <h4><span onMouseOver="document.getElementById('ghlink-simple_one_for_one-id85632').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple_one_for_one-id85632').style.visibility = 'hidden';"><span id="ghlink-simple_one_for_one-id85632" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L147" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simple_one_for_one" href="#simple_one_for_one">simple_one_for_one</a></span></h4>
+     <h4><span onMouseOver="document.getElementById('ghlink-simple_one_for_one-id85704').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple_one_for_one-id85704').style.visibility = 'hidden';"><span id="ghlink-simple_one_for_one-id85704" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L147" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simple_one_for_one" href="#simple_one_for_one">simple_one_for_one</a></span></h4>
       
       <p>See <span class="bold_code bc-17"><a href="#simple">simple-one-for-one supervisors</a></span>.</p>
     
   
 
   <h3>
-<a name="max_intensity"></a><span onMouseOver="document.getElementById('ghlink-maximum-restart-intensity-id85653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maximum-restart-intensity-id85653').style.visibility = 'hidden';"><span id="ghlink-maximum-restart-intensity-id85653" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="maximum-restart-intensity" href="#maximum-restart-intensity">5.5 
+<a name="max_intensity"></a><span onMouseOver="document.getElementById('ghlink-maximum-restart-intensity-id85725').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maximum-restart-intensity-id85725').style.visibility = 'hidden';"><span id="ghlink-maximum-restart-intensity-id85725" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="maximum-restart-intensity" href="#maximum-restart-intensity">5.5 
           Maximum Restart Intensity</a></span>
 </h3>
     
@@ -387,7 +387,7 @@ init(_Args) -&gt;
       specified by the two keys <span class="code">intensity</span> and
       <span class="code">period</span> in the supervisor flags map returned by the
       callback function <span class="code">init</span>:</p>
-    <div class="example"><pre>SupFlags = #{intensity =&gt; MaxR, period =&gt; MaxT, ...}</pre></div>
+    <div class="example example-none"><pre>SupFlags = #{intensity =&gt; MaxR, period =&gt; MaxT, ...}</pre></div>
     <p>If more than <span class="code">MaxR</span> number of restarts occur in the last
       <span class="code">MaxT</span> seconds, the supervisor terminates all the child
       processes and then itself.
@@ -402,7 +402,7 @@ init(_Args) -&gt;
     <p>The keys <span class="code">intensity</span> and <span class="code">period</span> are optional in the
       supervisor flags map. If they are not given, they default
       to <span class="code">1</span> and <span class="code">5</span>, respectively.</p>
-    <h4><span onMouseOver="document.getElementById('ghlink-tuning-the-intensity-and-period-id85735').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tuning-the-intensity-and-period-id85735').style.visibility = 'hidden';"><span id="ghlink-tuning-the-intensity-and-period-id85735" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L178" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tuning-the-intensity-and-period" href="#tuning-the-intensity-and-period">Tuning the intensity and period</a></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-tuning-the-intensity-and-period-id85807').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tuning-the-intensity-and-period-id85807').style.visibility = 'hidden';"><span id="ghlink-tuning-the-intensity-and-period-id85807" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L178" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="tuning-the-intensity-and-period" href="#tuning-the-intensity-and-period">Tuning the intensity and period</a></span></h4>
       
       <p>The default values are 1 restart per 5 seconds. This was chosen to
         be safe for most systems, even with deep supervision hierarchies,
@@ -468,13 +468,13 @@ init(_Args) -&gt;
   
 
   <h3>
-<a name="spec"></a><span onMouseOver="document.getElementById('ghlink-child-specification-id85828').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-child-specification-id85828').style.visibility = 'hidden';"><span id="ghlink-child-specification-id85828" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L243" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="child-specification" href="#child-specification">5.6 
+<a name="spec"></a><span onMouseOver="document.getElementById('ghlink-child-specification-id85900').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-child-specification-id85900').style.visibility = 'hidden';"><span id="ghlink-child-specification-id85900" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L243" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="child-specification" href="#child-specification">5.6 
           Child Specification</a></span>
 </h3>
     
     
     <p>The type definition for a child specification is as follows:</p>
-    <div class="example"><pre>child_spec() = #{id =&gt; child_id(),       % mandatory
+    <div class="example example-none"><pre>child_spec() = #{id =&gt; child_id(),       % mandatory
                  start =&gt; mfargs(),      % mandatory
                  restart =&gt; restart(),   % optional
                  shutdown =&gt; shutdown(), % optional
@@ -591,20 +591,20 @@ init(_Args) -&gt;
     </ul>
     <p><strong>Example:</strong> The child specification to start the server
     <span class="code">ch3</span> in the previous example look as follows:</p>
-    <div class="example"><pre>#{id =&gt; ch3,
+    <div class="example example-none"><pre>#{id =&gt; ch3,
   start =&gt; {ch3, start_link, []},
   restart =&gt; permanent,
   shutdown =&gt; brutal_kill,
   type =&gt; worker,
   modules =&gt; [ch3]}</pre></div>
     <p>or simplified, relying on the default values:</p>
-    <div class="example"><pre>#{id =&gt; ch3,
+    <div class="example example-none"><pre>#{id =&gt; ch3,
   start =&gt; {ch3, start_link, []}
   shutdown =&gt; brutal_kill}</pre></div>
     <p>Example: A child specification to start the event manager from
       the chapter about
       <span class="bold_code bc-15"><a href="events.html#mgr">gen_event</a></span>:</p>
-    <div class="example"><pre>#{id =&gt; error_man,
+    <div class="example example-none"><pre>#{id =&gt; error_man,
   start =&gt; {gen_event, start_link, [{local, error_man}]},
   modules =&gt; dynamic}</pre></div>
     <p>Both server and event manager are registered processes which
@@ -617,21 +617,21 @@ init(_Args) -&gt;
       the shutdown time is set to 5000 ms (which is the default
       value).</p>
     <p>Example: A child specification to start another supervisor:</p>
-    <div class="example"><pre>#{id =&gt; sup,
+    <div class="example example-none"><pre>#{id =&gt; sup,
   start =&gt; {sup, start_link, []},
   restart =&gt; transient,
   type =&gt; supervisor} % will cause default shutdown=&gt;infinity</pre></div>
   
 
   <h3>
-<a name="super_tree"></a><span onMouseOver="document.getElementById('ghlink-starting-a-supervisor-id86278').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-a-supervisor-id86278').style.visibility = 'hidden';"><span id="ghlink-starting-a-supervisor-id86278" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L397" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-a-supervisor" href="#starting-a-supervisor">5.7 
+<a name="super_tree"></a><span onMouseOver="document.getElementById('ghlink-starting-a-supervisor-id86350').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-a-supervisor-id86350').style.visibility = 'hidden';"><span id="ghlink-starting-a-supervisor-id86350" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L397" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-a-supervisor" href="#starting-a-supervisor">5.7 
           Starting a Supervisor</a></span>
 </h3>
     
     
     <p>In the previous example, the supervisor is started by calling
       <span class="code">ch_sup:start_link()</span>:</p>
-    <div class="example"><pre>start_link() -&gt;
+    <div class="example example-none"><pre>start_link() -&gt;
     supervisor:start_link(ch_sup, []).</pre></div>
     <p><span class="code">ch_sup:start_link</span> calls function
     <span class="code">supervisor:start_link/2</span>, which spawns and links to a new
@@ -652,7 +652,7 @@ init(_Args) -&gt;
     <p>The new supervisor process calls the callback function
       <span class="code">ch_sup:init([])</span>. <span class="code">init</span> shall return
       <span class="code">{ok, {SupFlags, ChildSpecs}}</span>:</p>
-    <div class="example"><pre>init(_Args) -&gt;
+    <div class="example example-none"><pre>init(_Args) -&gt;
     SupFlags = #{},
     ChildSpecs = [#{id =&gt; ch3,
                     start =&gt; {ch3, start_link, []},
@@ -665,13 +665,13 @@ init(_Args) -&gt;
       not return until all child processes have been started.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-adding-a-child-process-id86402').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-a-child-process-id86402').style.visibility = 'hidden';"><span id="ghlink-adding-a-child-process-id86402" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L438" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-a-child-process" href="#adding-a-child-process">5.8 
+  <h3><span onMouseOver="document.getElementById('ghlink-adding-a-child-process-id86474').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-adding-a-child-process-id86474').style.visibility = 'hidden';"><span id="ghlink-adding-a-child-process-id86474" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L438" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="adding-a-child-process" href="#adding-a-child-process">5.8 
           Adding a Child Process</a></span></h3>
     
     <p>In addition to the static supervision tree, dynamic child
     processes can be added to an existing supervisor with the following
     call:</p>
-    <div class="example"><pre>supervisor:start_child(Sup, ChildSpec)</pre></div>
+    <div class="example example-none"><pre>supervisor:start_child(Sup, ChildSpec)</pre></div>
     <p><span class="code">Sup</span> is the pid, or name, of the supervisor.
     <span class="code">ChildSpec</span> is a
     <span class="bold_code bc-17"><a href="#spec">child specification</a></span>.</p>
@@ -682,15 +682,15 @@ init(_Args) -&gt;
       are lost.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-stopping-a-child-process-id86449').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-a-child-process-id86449').style.visibility = 'hidden';"><span id="ghlink-stopping-a-child-process-id86449" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L455" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping-a-child-process" href="#stopping-a-child-process">5.9 
+  <h3><span onMouseOver="document.getElementById('ghlink-stopping-a-child-process-id86520').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-a-child-process-id86520').style.visibility = 'hidden';"><span id="ghlink-stopping-a-child-process-id86520" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L455" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping-a-child-process" href="#stopping-a-child-process">5.9 
           Stopping a Child Process</a></span></h3>
     
     <p>Any child process, static or dynamic, can be stopped in
       accordance with the shutdown specification:</p>
-    <div class="example"><pre>supervisor:terminate_child(Sup, Id)</pre></div>
+    <div class="example example-none"><pre>supervisor:terminate_child(Sup, Id)</pre></div>
     <p>The child specification for a stopped child process is deleted
       with the following call:</p>
-    <div class="example"><pre>supervisor:delete_child(Sup, Id)</pre></div>
+    <div class="example example-none"><pre>supervisor:delete_child(Sup, Id)</pre></div>
     <p><span class="code">Sup</span> is the pid, or name, of the supervisor.
       <span class="code">Id</span> is the value associated with the <span class="code">id</span> key in
       the <span class="bold_code bc-17"><a href="#spec">child specification</a></span>.</p>
@@ -700,7 +700,7 @@ init(_Args) -&gt;
   
 
   <h3>
-<a name="simple"></a><span onMouseOver="document.getElementById('ghlink-simplified-one_for_one-supervisors-id86505').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simplified-one_for_one-supervisors-id86505').style.visibility = 'hidden';"><span id="ghlink-simplified-one_for_one-supervisors-id86505" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L473" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simplified-one_for_one-supervisors" href="#simplified-one_for_one-supervisors">5.10 
+<a name="simple"></a><span onMouseOver="document.getElementById('ghlink-simplified-one_for_one-supervisors-id86576').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simplified-one_for_one-supervisors-id86576').style.visibility = 'hidden';"><span id="ghlink-simplified-one_for_one-supervisors-id86576" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L473" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="simplified-one_for_one-supervisors" href="#simplified-one_for_one-supervisors">5.10 
           Simplified one_for_one Supervisors</a></span>
 </h3>
     
@@ -710,7 +710,7 @@ init(_Args) -&gt;
       processes are dynamically added instances of the same process.</p>
     <p>The following is an example of a callback module for a
     <span class="code">simple_one_for_one</span> supervisor:</p>
-    <div class="example"><pre>-module(simple_sup).
+    <div class="example example-none"><pre>-module(simple_sup).
 -behaviour(supervisor).
 
 -export([start_link/0]).
@@ -729,7 +729,7 @@ init(_Args) -&gt;
     {ok, {SupFlags, ChildSpecs}}.</pre></div>
     <p>When started, the supervisor does not start any child processes.
       Instead, all child processes are added dynamically by calling:</p>
-    <div class="example"><pre>supervisor:start_child(Sup, List)</pre></div>
+    <div class="example example-none"><pre>supervisor:start_child(Sup, List)</pre></div>
     <p><span class="code">Sup</span> is the pid, or name, of the supervisor.
       <span class="code">List</span> is an arbitrary list of terms, which are added to
       the list of arguments specified in the child specification. If
@@ -737,13 +737,13 @@ init(_Args) -&gt;
       the child process is started by calling
       <span class="code">apply(M, F, A++List)</span>.</p>
     <p>For example, adding a child to <span class="code">simple_sup</span> above:</p>
-    <div class="example"><pre>supervisor:start_child(Pid, [id1])</pre></div>
+    <div class="example example-none"><pre>supervisor:start_child(Pid, [id1])</pre></div>
     <p>The result is that the child process is started by calling
       <span class="code">apply(call, start_link, []++[id1])</span>, or actually:</p>
-    <div class="example"><pre>call:start_link(id1)</pre></div>
+    <div class="example example-none"><pre>call:start_link(id1)</pre></div>
     <p>A child under a <span class="code">simple_one_for_one</span> supervisor can be
     terminated with the following:</p>
-    <div class="example"><pre>supervisor:terminate_child(Sup, Pid)</pre></div>
+    <div class="example example-none"><pre>supervisor:terminate_child(Sup, Pid)</pre></div>
     <p><span class="code">Sup</span> is the pid, or name, of the supervisor and
     <span class="code">Pid</span> is the pid of the child.</p>
     <p>Because a <span class="code">simple_one_for_one</span> supervisor can have many
@@ -752,7 +752,7 @@ init(_Args) -&gt;
       order in which they are stopped is not defined.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-stopping-id86640').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-id86640').style.visibility = 'hidden';"><span id="ghlink-stopping-id86640" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L528" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping" href="#stopping">5.11 
+  <h3><span onMouseOver="document.getElementById('ghlink-stopping-id86712').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stopping-id86712').style.visibility = 'hidden';"><span id="ghlink-stopping-id86712" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/sup_princ.xml#L528" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="stopping" href="#stopping">5.11 
           Stopping</a></span></h3>
     
     <p>Since the supervisor is part of a supervision tree, it is
