@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Interoperability Tutorial</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 14.0.2</p>
+<p class="section-version">Version 14.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-14.0.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -125,7 +125,7 @@
               Top of chapter
             </a></li>
 <li title="With great power comes great responsibilty"><a href="debugging.html#with-great-power-comes-great-responsibilty">With great power comes great responsibilty</a></li>
-<li title="The debug emulator"><a href="debugging.html#the-debug-emulator">The debug emulator</a></li>
+<li title="Debug emulator"><a href="debugging.html#debug-emulator">Debug emulator</a></li>
 <li title="Address Sanitizer"><a href="debugging.html#address-sanitizer">Address Sanitizer</a></li>
 <li title="Valgrind"><a href="debugging.html#valgrind">Valgrind</a></li>
 <li title="rr - Record and Replay"><a href="debugging.html#rr---record-and-replay">rr - Record and Replay</a></li>
@@ -427,13 +427,13 @@ unix&gt; <span class="bold_code bc-12">gcc -o extprg -I/usr/local/otp/lib/erl_in
 <span class="bold_code bc-12">      complex.c erl_comm.c ei.c -lei -lpthread</span></pre></div>
     <p>In Erlang/OTP R5B and later versions of OTP, the <span class="code">include</span>
       and <span class="code">lib</span> directories are situated under
-      <span class="code">OTPROOT/lib/erl_interface-VSN</span>, where <span class="code">OTPROOT</span> is
+      <span class="code">$OTPROOT/lib/erl_interface-VSN</span>, where <span class="code">$OTPROOT</span> is
       the root directory of the OTP installation
       (<span class="code">/usr/local/otp</span> in the recent example) and <span class="code">VSN</span> is
       the version of the Erl_interface application (3.2.1 in the
       recent example).</p>
     <p>In R4B and earlier versions of OTP, <span class="code">include</span> and <span class="code">lib</span>
-      are situated under <span class="code">OTPROOT/usr</span>.</p>
+      are situated under <span class="code">$OTPROOT/usr</span>.</p>
     <p><strong>Step 2.</strong> Start Erlang and compile the Erlang code:</p>
     <div class="example"><pre>
 unix&gt; <span class="bold_code bc-12">erl</span>

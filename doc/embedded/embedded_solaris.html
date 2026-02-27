@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Embedded Systems</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 14.0.2</p>
+<p class="section-version">Version 14.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-14.0.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -231,7 +231,7 @@ esac</pre></div>
       <p>File <span class="code">/export/home/otpuser/otp/bin/start</span> referred to
         in the above script is precisely the <span class="code">start</span> script
         described in <strong>Starting Erlang</strong>. The
-        script variable <span class="code">OTP_ROOT</span> in that <span class="code">start</span> script
+        script variable <span class="code">$OTPROOT</span> in that <span class="code">start</span> script
         corresponds to the following example path used in this
 	section:</p>
       <div class="example"><pre>
@@ -397,7 +397,7 @@ chmod 644 /etc/syslog.conf.OTP</pre></div>
 	      in the file system by adding
 	      <span class="code">/priv/bin/mod_syslog</span>. The generic full name
 	      of the binary executable file is thus:</p>
-	      <div class="example example-none"><pre>&lt;OTP_ROOT&gt;/lib/os_mon-&lt;REV&gt;/priv/bin/mod_syslog</pre></div>
+	      <div class="example example-none"><pre>&lt;$OTPROOT&gt;/lib/os_mon-&lt;REV&gt;/priv/bin/mod_syslog</pre></div>
 	      <p><strong>Example:</strong> If the path to <span class="code">otp-root</span> is
 	      <span class="code">/usr/otp</span>, then the path to the <span class="code">os_mon</span>
 	      application is <span class="code">/usr/otp/lib/os_mon-1.0</span>
@@ -411,7 +411,7 @@ chmod 644 /etc/syslog.conf.OTP</pre></div>
               <li>
 <p>A simple way to do this is to issue the following
 	      commands:</p>
-	      <div class="example example-none"><pre>cd &lt;OTP_ROOT&gt;/lib/os_mon-&lt;REV&gt;/priv/bin/mod_syslog
+	      <div class="example example-none"><pre>cd &lt;$OTPROOT&gt;/lib/os_mon-&lt;REV&gt;/priv/bin/mod_syslog
 chmod 4755 mod_syslog
 chown root mod_syslog</pre></div>
 	    </li>
@@ -434,7 +434,7 @@ chown root mod_syslog</pre></div>
 	<span class="code">os_mon</span> application in the file system by adding
 	<span class="code">/ebin/os_mon.app</span>.</p>
 	<p>The generic full name of the file is thus:</p>
-	<div class="example example-none"><pre>&lt;OTP_ROOT&gt;/lib/os_mon-&lt;REV&gt;/ebin/os_mon.app.</pre></div>
+	<div class="example example-none"><pre>&lt;$OTPROOT&gt;/lib/os_mon-&lt;REV&gt;/ebin/os_mon.app.</pre></div>
 	<p><strong>Example:</strong> If the path to <span class="code">otp-root</span> is
 	<span class="code">/usr/otp</span>, then the path to the <span class="code">os_mon</span> application
 	is <span class="code">/usr/otp/lib/os_mon-1.0 </span> (assuming revision 1.0) and

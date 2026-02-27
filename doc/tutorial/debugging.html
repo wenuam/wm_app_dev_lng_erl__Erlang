@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Interoperability Tutorial</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 14.0.2</p>
+<p class="section-version">Version 14.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-14.0.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -125,7 +125,7 @@
               Top of chapter
             </a></li>
 <li title="With great power comes great responsibilty"><a href="debugging.html#with-great-power-comes-great-responsibilty">With great power comes great responsibilty</a></li>
-<li title="The debug emulator"><a href="debugging.html#the-debug-emulator">The debug emulator</a></li>
+<li title="Debug emulator"><a href="debugging.html#debug-emulator">Debug emulator</a></li>
 <li title="Address Sanitizer"><a href="debugging.html#address-sanitizer">Address Sanitizer</a></li>
 <li title="Valgrind"><a href="debugging.html#valgrind">Valgrind</a></li>
 <li title="rr - Record and Replay"><a href="debugging.html#rr---record-and-replay">rr - Record and Replay</a></li>
@@ -136,10 +136,10 @@
 <h1 id="Debugging NIFs and Port Drivers">9 Debugging NIFs and Port Drivers</h1>
   
 
-  <h3 id="with-great-power-comes-great-responsibilty" class="title-link" onMouseOver="document.getElementById('ghlink-with-great-power-comes-great-responsibilty-idm589').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-with-great-power-comes-great-responsibilty-idm589').style.visibility = 'hidden';">
+  <h3 id="with-great-power-comes-great-responsibilty" class="title-link" onMouseOver="document.getElementById('ghlink-with-great-power-comes-great-responsibilty-idm590').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-with-great-power-comes-great-responsibilty-idm590').style.visibility = 'hidden';">
 <div class="title-name">9.1 
         With great power comes great responsibilty</div>
-<div class="title-anchors"><span id="ghlink-with-great-power-comes-great-responsibilty-idm589" class="ghlink-after"><a href="#with-great-power-comes-great-responsibilty" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-with-great-power-comes-great-responsibilty-idm590" class="ghlink-after"><a href="#with-great-power-comes-great-responsibilty" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -160,12 +160,30 @@
       have indicated which specific buggy NIF/driver that caused the corruption
       may be long gone.
     </p>
+    <p>
+      Another kind of bugs that are hard to find are <strong>memory leaks</strong>. They
+      may go unnoticed and not cause problem until a deployed system has been
+      running for a long time.
+    </p>
+    <p>
+      The following sections describe tools that make it easier to both detect
+      and find the root cause of bugs like this. These tools are actively
+      used during development, testing and troubleshooting of the Erlang runtime
+      system itself.
+    </p>
+    <ul>
+      <li><span class="bold_code bc-17"><a href="#debug">Debug emulator</a></span></li>
+      <li><span class="bold_code bc-17"><a href="#asan">Address Sanitizer</a></span></li>
+      <li><span class="bold_code bc-17"><a href="#valgrind">Valgrind</a></span></li>
+      <li><span class="bold_code bc-17"><a href="#rr">rr - Record and Replay</a></span></li>
+    </ul>
   
-  <h3 id="the-debug-emulator" class="title-link" onMouseOver="document.getElementById('ghlink-the-debug-emulator-idm593').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-debug-emulator-idm593').style.visibility = 'hidden';">
+  <a name="debug"></a><h3 id="debug-emulator" class="title-link" onMouseOver="document.getElementById('ghlink-debug-emulator-idm606').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debug-emulator-idm606').style.visibility = 'hidden';">
 <div class="title-name">9.2 
-        The debug emulator</div>
-<div class="title-anchors"><span id="ghlink-the-debug-emulator-idm593" class="ghlink-after"><a href="#the-debug-emulator" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+        Debug emulator</div>
+<div class="title-anchors"><span id="ghlink-debug-emulator-idm606" class="ghlink-after"><a href="#debug-emulator" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
+    
     
     <p>
       One way to make debugging easier is to run an emulator built with target
@@ -257,11 +275,12 @@ or
       an Erlang term (<span class="code">Eterm</span>) in plain Erlang syntax.
     </p>
   
-  <h3 id="address-sanitizer" class="title-link" onMouseOver="document.getElementById('ghlink-address-sanitizer-idm644').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-address-sanitizer-idm644').style.visibility = 'hidden';">
+  <a name="asan"></a><h3 id="address-sanitizer" class="title-link" onMouseOver="document.getElementById('ghlink-address-sanitizer-idm658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-address-sanitizer-idm658').style.visibility = 'hidden';">
 <div class="title-name">9.3 
         Address Sanitizer</div>
-<div class="title-anchors"><span id="ghlink-address-sanitizer-idm644" class="ghlink-after"><a href="#address-sanitizer" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-address-sanitizer-idm658" class="ghlink-after"><a href="#address-sanitizer" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L163" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
+    
     
     <p>
       <span class="bold_code bc-20"><a href="https://clang.llvm.org/docs/AddressSanitizer.html">
@@ -336,11 +355,12 @@ Eshell V13.0.2  (abort with ^G)
       emulator terminates.
     </p>
   
-  <h3 id="valgrind" class="title-link" onMouseOver="document.getElementById('ghlink-valgrind-idm686').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-valgrind-idm686').style.visibility = 'hidden';">
+  <a name="valgrind"></a><h3 id="valgrind" class="title-link" onMouseOver="document.getElementById('ghlink-valgrind-idm701').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-valgrind-idm701').style.visibility = 'hidden';">
 <div class="title-name">9.4 
         Valgrind</div>
-<div class="title-anchors"><span id="ghlink-valgrind-idm686" class="ghlink-after"><a href="#valgrind" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L220" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-valgrind-idm701" class="ghlink-after"><a href="#valgrind" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L239" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
+    
     
     <p>
       An even more heavy weight debugging tool is <span class="bold_code bc-20"><a href="https://valgrind.org">Valgrind</a></span>. It can also find memory
@@ -378,11 +398,12 @@ Eshell V13.0.2  (abort with ^G)
 1&gt;
 </pre></div>
   
-  <h3 id="rr---record-and-replay" class="title-link" onMouseOver="document.getElementById('ghlink-rr---record-and-replay-idm709').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rr---record-and-replay-idm709').style.visibility = 'hidden';">
+  <a name="rr"></a><h3 id="rr---record-and-replay" class="title-link" onMouseOver="document.getElementById('ghlink-rr---record-and-replay-idm725').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rr---record-and-replay-idm725').style.visibility = 'hidden';">
 <div class="title-name">9.5 
         rr - Record and Replay</div>
-<div class="title-anchors"><span id="ghlink-rr---record-and-replay-idm709" class="ghlink-after"><a href="#rr---record-and-replay" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L259" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-rr---record-and-replay-idm725" class="ghlink-after"><a href="#rr---record-and-replay" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/debugging.xml#L279" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
+    
     
     <p>
       Last but not least, the fantastic interactive debugging tool <span class="bold_code bc-20"><a href="https://rr-project.org/">rr</a></span>, developed by Mozilla as

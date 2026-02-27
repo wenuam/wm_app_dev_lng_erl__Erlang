@@ -395,34 +395,34 @@
     <p><strong><span class="code">C-c C-u</span></strong> will undo a comment-region command. </p>
   </div></section>
 
-  <section class="innertube"><h3 id="edit---moving-the-marker-" class="title-link" onMouseOver="document.getElementById('ghlink-edit---moving-the-marker--idm1765').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-edit---moving-the-marker--idm1765').style.visibility = 'hidden';">
-<div class="title-name">Edit - Moving the marker </div>
-<div class="title-anchors"><span id="ghlink-edit---moving-the-marker--idm1765" class="ghlink-after"><a href="#edit---moving-the-marker-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/tools/doc/src/erlang_mode.xml#L109" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+  <section class="innertube"><h3 id="edit---moving-the-point-" class="title-link" onMouseOver="document.getElementById('ghlink-edit---moving-the-point--idm1765').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-edit---moving-the-point--idm1765').style.visibility = 'hidden';">
+<div class="title-name">Edit - Moving the point </div>
+<div class="title-anchors"><span id="ghlink-edit---moving-the-point--idm1765" class="ghlink-after"><a href="#edit---moving-the-point-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/tools/doc/src/erlang_mode.xml#L109" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
 <div class="REFBODY rb-3">
     
     <ul>
       <li>
-<strong><span class="code">C-a M-a </span></strong>
+<strong><span class="code">M-C-a </span></strong>
        (<span class="code">erlang-beginning-of-function</span>) - Move the point to the
        beginning of the current or preceding Erlang function.  With an
-       numeric argument (ex <strong><span class="code">C-u 2 C-a M-a</span></strong>) the function
+       numeric argument (ex <strong><span class="code">C-u 2 M-C-a</span></strong>) the function
        skips backwards over this many Erlang functions. Should the
        argument be negative the point is moved to the beginning of a
        function below the current function. </li>
       <li>
-<strong><span class="code">M-C-a </span></strong> (<span class="code">erlang-beginning-of-clause</span>) - As
+<strong><span class="code">C-c M-a </span></strong> (<span class="code">erlang-beginning-of-clause</span>) - As
        above but move point to the beginning of the current or
        preceding Erlang clause.</li>
       <li>
-<strong><span class="code">C-a M-e </span></strong> (<span class="code">erlang-end-of-function</span>)
+<strong><span class="code">M-C-e </span></strong> (<span class="code">erlang-end-of-function</span>)
        - Move to the end of the current or following Erlang function.  With
-       an numeric argument (ex <strong><span class="code">C-u 2 C-a M-e</span></strong>) the function
+       an numeric argument (ex <strong><span class="code">C-u 2 M-C-e</span></strong>) the function
        skips backwards over this many Erlang functions. Should the argument
        be negative the point is moved to the end of a function below
        the current function.</li>
       <li>
-<strong><span class="code">M-C-e </span></strong> (<span class="code">erlang-end-of-clause</span>) - As above
+<strong><span class="code">C-c M-e </span></strong> (<span class="code">erlang-end-of-clause</span>) - As above
        but move point to the end of the current or following Erlang
        clause.</li>
     </ul>
@@ -436,12 +436,12 @@
     
     <ul>
       <li>
-<strong><span class="code">C-c M-h</span></strong> (<span class="code">erlang-mark-function</span>) - Put the
+<strong><span class="code">M-C-h</span></strong> (<span class="code">erlang-mark-function</span>) - Put the
        region around the current Erlang function.  The point is
        placed in the beginning and the mark at the end of the
        function.</li>
       <li>
-<strong><span class="code">M-C-h </span></strong> (<span class="code">erlang-mark-clause</span>) Put the region
+<strong><span class="code">C-c M-h </span></strong> (<span class="code">erlang-mark-clause</span>) Put the region
        around the current Erlang clause.  The point is placed in the
        beginning and the mark at the end of the function. </li>
     </ul>

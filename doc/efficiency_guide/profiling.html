@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 14.0.2</p>
+<p class="section-version">Version 14.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-14.0.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -265,13 +265,26 @@
       is a collection of Erlang profiling and debugging tools.
       This tool comes with an accompanying E-book called
       <span class="bold_code bc-20"><a href="https://www.erlang-in-anger.com/">Erlang in Anger</a></span>.</li>
+      <li>
+        <p><span class="bold_code bc-20"><a href="https://perf.wiki.kernel.org/index.php/Main_Page">perf</a></span>
+          is a sampling profiler for Linux that provides functionality similar
+          to <span class="code">fprof</span> but with much lower overhead. Profiling Erlang code
+          is possible when the emulator has been started with the
+          <span class="code">+JPperf true</span> emulator flag, and is only available when the JIT
+          is enabled.
+        </p>
+        <p>For more details about how to run <span class="code">perf</span> see the
+          <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','BeamAsm.html#linux-perf-support');">perf support</a></span>
+          section in the BeamAsm internal documentation.
+        </p>
+      </li>
     </ul>
   
 
-  <h3 id="memory-profiling" class="title-link" onMouseOver="document.getElementById('ghlink-memory-profiling-idm1743').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-profiling-idm1743').style.visibility = 'hidden';">
+  <h3 id="memory-profiling" class="title-link" onMouseOver="document.getElementById('ghlink-memory-profiling-idm1751').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-profiling-idm1751').style.visibility = 'hidden';">
 <div class="title-name">12.2 
         Memory profiling</div>
-<div class="title-anchors"><span id="ghlink-memory-profiling-idm1743" class="ghlink-after"><a href="#memory-profiling" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-memory-profiling-idm1751" class="ghlink-after"><a href="#memory-profiling" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L104" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <div class="example"><pre>eheap_alloc: Cannot allocate 1234567890 bytes of memory (of type "heap").</pre></div>
@@ -308,10 +321,10 @@
       statistics counters.</p>
   
 
-  <h3 id="large-systems" class="title-link" onMouseOver="document.getElementById('ghlink-large-systems-idm1766').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-large-systems-idm1766').style.visibility = 'hidden';">
+  <h3 id="large-systems" class="title-link" onMouseOver="document.getElementById('ghlink-large-systems-idm1774').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-large-systems-idm1774').style.visibility = 'hidden';">
 <div class="title-name">12.3 
         Large Systems</div>
-<div class="title-anchors"><span id="ghlink-large-systems-idm1766" class="ghlink-after"><a href="#large-systems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L127" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-large-systems-idm1774" class="ghlink-after"><a href="#large-systems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L140" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>For a large system, it can be interesting to run profiling
@@ -346,10 +359,10 @@
     </ul>
   
 
-  <h3 id="what-to-look-for" class="title-link" onMouseOver="document.getElementById('ghlink-what-to-look-for-idm1781').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-what-to-look-for-idm1781').style.visibility = 'hidden';">
+  <h3 id="what-to-look-for" class="title-link" onMouseOver="document.getElementById('ghlink-what-to-look-for-idm1789').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-what-to-look-for-idm1789').style.visibility = 'hidden';">
 <div class="title-name">12.4 
         What to Look For</div>
-<div class="title-anchors"><span id="ghlink-what-to-look-for-idm1781" class="ghlink-after"><a href="#what-to-look-for" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-what-to-look-for-idm1789" class="ghlink-after"><a href="#what-to-look-for" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L171" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>When analyzing the result file from the profiling activity,
@@ -381,16 +394,16 @@
     <span class="bold_code bc-17"><a href="#benchmark">Benchmarking</a></span>.</p>
   
 
-  <h3 id="tools" class="title-link" onMouseOver="document.getElementById('ghlink-tools-idm1793').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-idm1793').style.visibility = 'hidden';">
+  <h3 id="tools" class="title-link" onMouseOver="document.getElementById('ghlink-tools-idm1801').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-idm1801').style.visibility = 'hidden';">
 <div class="title-name">12.5 
         Tools</div>
-<div class="title-anchors"><span id="ghlink-tools-idm1793" class="ghlink-after"><a href="#tools" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L189" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-tools-idm1801" class="ghlink-after"><a href="#tools" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L202" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <a name="profiling_tools"></a>
-    <h4 id="fprof" class="title-link" onMouseOver="document.getElementById('ghlink-fprof-idm1796').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fprof-idm1796').style.visibility = 'hidden';">
+    <h4 id="fprof" class="title-link" onMouseOver="document.getElementById('ghlink-fprof-idm1804').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fprof-idm1804').style.visibility = 'hidden';">
 <div class="title-name">fprof</div>
-<div class="title-anchors"><span id="ghlink-fprof-idm1796" class="ghlink-after"><a href="#fprof" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-fprof-idm1804" class="ghlink-after"><a href="#fprof" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L205" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p><span class="code">fprof</span> measures the execution time for each function,
@@ -406,9 +419,9 @@
       Tools.</p>
     
 
-    <h4 id="eprof" class="title-link" onMouseOver="document.getElementById('ghlink-eprof-idm1804').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-eprof-idm1804').style.visibility = 'hidden';">
+    <h4 id="eprof" class="title-link" onMouseOver="document.getElementById('ghlink-eprof-idm1812').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-eprof-idm1812').style.visibility = 'hidden';">
 <div class="title-name">eprof</div>
-<div class="title-anchors"><span id="ghlink-eprof-idm1804" class="ghlink-after"><a href="#eprof" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L207" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-eprof-idm1812" class="ghlink-after"><a href="#eprof" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L220" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p><span class="code">eprof</span> is based on the Erlang <span class="code">trace_info</span> BIFs.
@@ -419,9 +432,9 @@
       manual page in Tools.</p>
     
 
-    <h4 id="cprof" class="title-link" onMouseOver="document.getElementById('ghlink-cprof-idm1811').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cprof-idm1811').style.visibility = 'hidden';">
+    <h4 id="cprof" class="title-link" onMouseOver="document.getElementById('ghlink-cprof-idm1819').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cprof-idm1819').style.visibility = 'hidden';">
 <div class="title-name">cprof</div>
-<div class="title-anchors"><span id="ghlink-cprof-idm1811" class="ghlink-after"><a href="#cprof" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L217" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-cprof-idm1819" class="ghlink-after"><a href="#cprof" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L230" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p><span class="code">cprof</span> is something in between <span class="code">fprof</span> and
@@ -435,9 +448,9 @@
       Tools.</p>
     
 
-    <h4 id="tool-summary" class="title-link" onMouseOver="document.getElementById('ghlink-tool-summary-idm1821').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tool-summary-idm1821').style.visibility = 'hidden';">
+    <h4 id="tool-summary" class="title-link" onMouseOver="document.getElementById('ghlink-tool-summary-idm1829').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tool-summary-idm1829').style.visibility = 'hidden';">
 <div class="title-name">Tool Summary</div>
-<div class="title-anchors"><span id="ghlink-tool-summary-idm1821" class="ghlink-after"><a href="#tool-summary" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L230" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-tool-summary-idm1829" class="ghlink-after"><a href="#tool-summary" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L243" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <div class="doc-table-wrapper">
@@ -490,9 +503,9 @@
 </div>
     
 
-    <h4 id="dbg" class="title-link" onMouseOver="document.getElementById('ghlink-dbg-idm1872').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dbg-idm1872').style.visibility = 'hidden';">
+    <h4 id="dbg" class="title-link" onMouseOver="document.getElementById('ghlink-dbg-idm1880').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dbg-idm1880').style.visibility = 'hidden';">
 <div class="title-name">dbg</div>
-<div class="title-anchors"><span id="ghlink-dbg-idm1872" class="ghlink-after"><a href="#dbg" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L277" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-dbg-idm1880" class="ghlink-after"><a href="#dbg" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L290" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p><span class="code">dbg</span> is a generic Erlang trace tool. By using the
@@ -507,9 +520,9 @@
       Runtime Tools.</p>
     
 
-    <h4 id="lcnt" class="title-link" onMouseOver="document.getElementById('ghlink-lcnt-idm1879').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lcnt-idm1879').style.visibility = 'hidden';">
+    <h4 id="lcnt" class="title-link" onMouseOver="document.getElementById('ghlink-lcnt-idm1887').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lcnt-idm1887').style.visibility = 'hidden';">
 <div class="title-name">lcnt</div>
-<div class="title-anchors"><span id="ghlink-lcnt-idm1879" class="ghlink-after"><a href="#lcnt" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L291" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-lcnt-idm1887" class="ghlink-after"><a href="#lcnt" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L304" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p><span class="code">lcnt</span> is used to profile interactions in between
@@ -528,10 +541,10 @@
 
   
 
-  <a name="benchmark"></a><h3 id="benchmarking" class="title-link" onMouseOver="document.getElementById('ghlink-benchmarking-idm1888').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-benchmarking-idm1888').style.visibility = 'hidden';">
+  <a name="benchmark"></a><h3 id="benchmarking" class="title-link" onMouseOver="document.getElementById('ghlink-benchmarking-idm1896').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-benchmarking-idm1896').style.visibility = 'hidden';">
 <div class="title-name">12.6 
         Benchmarking</div>
-<div class="title-anchors"><span id="ghlink-benchmarking-idm1888" class="ghlink-after"><a href="#benchmarking" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L309" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-benchmarking-idm1896" class="ghlink-after"><a href="#benchmarking" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/profiling.xml#L322" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     

@@ -302,11 +302,11 @@
 </div>
         <p>If the <span class="code">excl_lib</span> option is set to <span class="code">otp_root</span>
         then reltool will not copy anything from the Erlang/OTP
-        installation ($OTP_ROOT) into the target structure. The goal
+        installation ($OTPROOT) into the target structure. The goal
         is to create a "slim" release which can be used together with
         an existing Erlang/OTP installation. The target structure will
         therefore only contain a <span class="code">lib</span> directory with the
-        applications that were found outside of $OTP_ROOT (typically
+        applications that were found outside of $OTPROOT (typically
         your own applications), and a <span class="code">releases</span> directory with
         the generated <span class="code">.rel,</span> <span class="code">.script</span> and <span class="code">.boot</span>
         files.</p>
@@ -316,14 +316,14 @@
 	  <dt class="title-link"><strong><strong>Which <span class="code">releases</span> directory to use</strong></strong></dt>
 	  <dd>Tell the release handler to use the <span class="code">releases</span>
 	  directory in our target structure instead of
-	  <span class="code">$OTP_ROOT/releases</span>. This is done by setting the SASL
+	  <span class="code">$OTPROOT/releases</span>. This is done by setting the SASL
 	  environment variable <span class="code">releases_dir</span>, either from the
 	  command line (<span class="code">-sasl releases_dir
 	  &lt;target-dir&gt;/releases</span>) or in
 	  <span class="code">sys.config</span>.</dd>
 
 	  <dt class="title-link"><strong><strong>Which boot file to use</strong></strong></dt>
-	  <dd>The default boot file is <span class="code">$OTP_ROOT/bin/start</span>,
+	  <dd>The default boot file is <span class="code">$OTPROOT/bin/start</span>,
 	  but in this case we need to specify a boot file from our
 	  target structure, typically
 	  <span class="code">&lt;target-dir&gt;/releases/&lt;vsn&gt;/&lt;RelName&gt;</span>. This

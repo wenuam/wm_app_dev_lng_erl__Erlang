@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">General Information</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 14.0.2</p>
+<p class="section-version">Version 14.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-14.0.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -277,18 +277,140 @@ t.erl:6:18: Warning: type variable 'Unknown' is only used once (is unbound)
     <p>In OTP 27, that warning will become an error.</p>
     
 
+    <a name="escripts_will_be_compiled"></a><h4 id="escripts-will-be-compiled-by-default" class="title-link" onMouseOver="document.getElementById('ghlink-escripts-will-be-compiled-by-default-idm728').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-escripts-will-be-compiled-by-default-idm728').style.visibility = 'hidden';">
+<div class="title-name">Escripts will be compiled by default</div>
+<div class="title-anchors"><span id="ghlink-escripts-will-be-compiled-by-default-idm728" class="ghlink-after"><a href="#escripts-will-be-compiled-by-default" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L182" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
+      
+      
+
+      <p>Escripts will be compiled by default instead of interpreted.
+      That means that the <span class="code">compiler</span> application must be available.</p>
+
+      <p>The old behavior of interpreting escripts can be restored by adding
+      the following line to the script file:</p>
+      <div class="example"><pre>
+-mode(interpret).</pre></div>
+
+      <p>In OTP 28, support for interpreting an escript will be removed.</p>
+    
+
+    <h4 id="-code_path_choice-will-default-to-strict" class="title-link" onMouseOver="document.getElementById('ghlink--code_path_choice-will-default-to-strict-idm736').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--code_path_choice-will-default-to-strict-idm736').style.visibility = 'hidden';">
+<div class="title-name">-code_path_choice will default to strict</div>
+<div class="title-anchors"><span id="ghlink--code_path_choice-will-default-to-strict-idm736" class="ghlink-after"><a href="#-code_path_choice-will-default-to-strict" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L197" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
+      
+      <p>
+        This command line option controls if paths given in the command
+        line, boot scripts, and the code server should be interpreted as
+        is strict or relaxed.
+      </p>
+      <p>
+        OTP 26 and earlier defaults to <span class="code">relaxed</span>, which means
+        <span class="code">-pa myapp/ebin</span> would attempt to load <span class="code">-pa myapp/ebin</span>
+        and <span class="code">-pa myapp/myapp/ebin</span>. The option will default to
+        strict in OTP 27.
+      </p>
+    
+
+    <h4 id="archive-fallbacks-will-be-removed" class="title-link" onMouseOver="document.getElementById('ghlink-archive-fallbacks-will-be-removed-idm744').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-archive-fallbacks-will-be-removed-idm744').style.visibility = 'hidden';">
+<div class="title-name">Archive fallbacks will be removed</div>
+<div class="title-anchors"><span id="ghlink-archive-fallbacks-will-be-removed-idm744" class="ghlink-after"><a href="#archive-fallbacks-will-be-removed" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L212" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
+      
+      <p>
+        OTP 26 and earlier allows an application to have part of its
+        directories as regular folders and others as archives.
+        This functionality was previously used by reltool but it is
+        no longer the case from OTP 26. Support for archive fallbacks
+        will be removed from the code server in OTP 27.
+      </p>
+    
+
+    <a name="triple_quoted_strings"></a><h4 id="triple-quoted-strings" class="title-link" onMouseOver="document.getElementById('ghlink-triple-quoted-strings-idm747').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-triple-quoted-strings-idm747').style.visibility = 'hidden';">
+<div class="title-name">Triple-Quoted Strings</div>
+<div class="title-anchors"><span id="ghlink-triple-quoted-strings-idm747" class="ghlink-after"><a href="#triple-quoted-strings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L223" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
+      
+      
+      <p>
+        Before Erlang/OTP 27 a sequence of 3 or more double-quote characters
+        was grouped in pairs each meaning the empty string and if there was
+        an odd number the last character was the start of a string.
+        The empty strings were then concatenated and effectively disappeared.
+      </p>
+      <p>
+        In Erlang/OTP 27; 3 or more double-quote characters
+        are interpreted as the start of a "Triple-Quoted String".  See
+        <span class="bold_code bc-20"><a href="https://www.erlang.org/eeps/eep-0064">EEP 64</a></span>.
+      </p>
+      <p>
+        Here follows some examples of code that would change meaning.
+        Note that all these examples before Erlang/OTP 27.0 was strange
+        since there was no sensible reason to write like that.
+      </p>
+      <div class="example"><pre>
+"""String Content"""
+%% Was interpreted as
+"" "String Content" ""
+%% Which becomes
+"String Content"
+%%
+%% In OTP 27 it is instead a syntax error since no text is allowed
+%% on the line after an opening triple-quote
+      </pre></div>
+      <div class="example"><pre>
+"""
+String Content
+"""
+%% Was interpreted as
+"" "
+String Content
+" ""
+%% Which becomes
+"
+String Content
+"
+%%
+%% In OTP 27 it is instead interpreted as a
+%% Triple-Quoted String equivalent to
+"String Content"
+      </pre></div>
+      <div class="example"><pre>
+""""
+++ foo() ++
+""""
+%% Became
+"" ++ foo() ++ ""
+%%
+%% In OTP 27 it is instead interpreted as a
+%% Triple-Quoted String (triple-or-more) equivalent to
+"++ foo() ++"
+      </pre></div>
+      <p>
+        From Erlang/OTP 26.1 up to 27.0 the compiler issues a warning for
+        a sequence of 3 or more double-quote characters
+        since that is almost certainly a mistake or
+        something like a result of bad automatic code generation.
+        If a users gets that warning, the code should be corrected
+        for example by inserting appropriate spaces between
+        the empty strings, or removing the redundant ones alltogether,
+        which will have the same meaning before and after Erlang/OTP 27.
+      </p>
+    
+
   
 
-  <h3 id="otp-28" class="title-link" onMouseOver="document.getElementById('ghlink-otp-28-idm728').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-28-idm728').style.visibility = 'hidden';">
+  <h3 id="otp-28" class="title-link" onMouseOver="document.getElementById('ghlink-otp-28-idm758').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-28-idm758').style.visibility = 'hidden';">
 <div class="title-name">4.3 
         OTP 28</div>
-<div class="title-anchors"><span id="ghlink-otp-28-idm728" class="ghlink-after"><a href="#otp-28" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L184" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-28-idm758" class="ghlink-after"><a href="#otp-28" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L294" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
 
-    <a name="fun_creator_pid"></a><h4 id="fun-creator-pid-will-be-removed" class="title-link" onMouseOver="document.getElementById('ghlink-fun-creator-pid-will-be-removed-idm730').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun-creator-pid-will-be-removed-idm730').style.visibility = 'hidden';">
+    <a name="fun_creator_pid"></a><h4 id="fun-creator-pid-will-be-removed" class="title-link" onMouseOver="document.getElementById('ghlink-fun-creator-pid-will-be-removed-idm760').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun-creator-pid-will-be-removed-idm760').style.visibility = 'hidden';">
 <div class="title-name">Fun creator pid will be removed</div>
-<div class="title-anchors"><span id="ghlink-fun-creator-pid-will-be-removed-idm730" class="ghlink-after"><a href="#fun-creator-pid-will-be-removed" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L187" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-fun-creator-pid-will-be-removed-idm760" class="ghlink-after"><a href="#fun-creator-pid-will-be-removed" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L297" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -298,18 +420,30 @@ t.erl:6:18: Warning: type variable 'Unknown' is only used once (is unbound)
         <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#fun_info-2');"><span class="code">erlang:fun_info/2</span></a></span>
         will no longer accept <span class="code">pid</span> as the second argument.</p>
     
+
+    <a name="escript_interpret_mode_removed"></a><h4 id="support-for-interpreting-escripts-will-be-removed" class="title-link" onMouseOver="document.getElementById('ghlink-support-for-interpreting-escripts-will-be-removed-idm770').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-support-for-interpreting-escripts-will-be-removed-idm770').style.visibility = 'hidden';">
+<div class="title-name">Support for interpreting escripts will be removed</div>
+<div class="title-anchors"><span id="ghlink-support-for-interpreting-escripts-will-be-removed-idm770" class="ghlink-after"><a href="#support-for-interpreting-escripts-will-be-removed" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L308" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
+      
+      
+
+      <p>Escripts will be compiled, and it will no longer be possible
+      to force an escript to be interpreted by using the directive
+      <span class="code">-mode(interpret)</span>.</p>
+    
   
 
-  <h3 id="otp-29" class="title-link" onMouseOver="document.getElementById('ghlink-otp-29-idm740').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-29-idm740').style.visibility = 'hidden';">
+  <h3 id="otp-29" class="title-link" onMouseOver="document.getElementById('ghlink-otp-29-idm775').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-29-idm775').style.visibility = 'hidden';">
 <div class="title-name">4.4 
         OTP 29</div>
-<div class="title-anchors"><span id="ghlink-otp-29-idm740" class="ghlink-after"><a href="#otp-29" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L199" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-29-idm775" class="ghlink-after"><a href="#otp-29" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L318" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
 
-    <h4 id="it-will-no-longer-be-possible-to-disable-feature-maybe_expr" class="title-link" onMouseOver="document.getElementById('ghlink-it-will-no-longer-be-possible-to-disable-feature-maybe_expr-idm742').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-it-will-no-longer-be-possible-to-disable-feature-maybe_expr-idm742').style.visibility = 'hidden';">
+    <h4 id="it-will-no-longer-be-possible-to-disable-feature-maybe_expr" class="title-link" onMouseOver="document.getElementById('ghlink-it-will-no-longer-be-possible-to-disable-feature-maybe_expr-idm777').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-it-will-no-longer-be-possible-to-disable-feature-maybe_expr-idm777').style.visibility = 'hidden';">
 <div class="title-name">It will no longer be possible to disable feature maybe_expr</div>
-<div class="title-anchors"><span id="ghlink-it-will-no-longer-be-possible-to-disable-feature-maybe_expr-idm742" class="ghlink-after"><a href="#it-will-no-longer-be-possible-to-disable-feature-maybe_expr" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L202" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-it-will-no-longer-be-possible-to-disable-feature-maybe_expr-idm777" class="ghlink-after"><a href="#it-will-no-longer-be-possible-to-disable-feature-maybe_expr" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/general_info/upcoming_incompatibilities.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p>
