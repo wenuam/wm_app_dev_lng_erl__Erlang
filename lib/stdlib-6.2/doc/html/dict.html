@@ -116,7 +116,7 @@ Pages
 <div id="top-content">
   <h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L37" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L37" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -138,13 +138,13 @@ do not compare equal (<code class="inline">==</code>).</p><h2 id="module-notes" 
   <span class="text">Notes</span>
 </h2>
 <p><a href="" id="notes"></a></p><p>Functions <code class="inline">append</code> and <code class="inline">append_list</code> are included so that keyed values can be
-stored in a list <em>accumulator</em>, for example:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="n">D0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="3607410562-1">(</span><span class="p" data-group-id="3607410562-1">)</span><span class="p">,</span><span class="w">
-  </span><span class="n">D1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">store</span><span class="p" data-group-id="3607410562-2">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3607410562-3">[</span><span class="p" data-group-id="3607410562-3">]</span><span class="p">,</span><span class="w"> </span><span class="n">D0</span><span class="p" data-group-id="3607410562-2">)</span><span class="p">,</span><span class="w">
-  </span><span class="n">D2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">append</span><span class="p" data-group-id="3607410562-4">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="ss">f1</span><span class="p">,</span><span class="w"> </span><span class="n">D1</span><span class="p" data-group-id="3607410562-4">)</span><span class="p">,</span><span class="w">
-  </span><span class="n">D3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">append</span><span class="p" data-group-id="3607410562-5">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="ss">f2</span><span class="p">,</span><span class="w"> </span><span class="n">D2</span><span class="p" data-group-id="3607410562-5">)</span><span class="p">,</span><span class="w">
-  </span><span class="n">D4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">append</span><span class="p" data-group-id="3607410562-6">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="ss">f3</span><span class="p">,</span><span class="w"> </span><span class="n">D3</span><span class="p" data-group-id="3607410562-6">)</span><span class="p">,</span><span class="w">
-  </span><span class="nc">dict</span><span class="p">:</span><span class="nf">fetch</span><span class="p" data-group-id="3607410562-7">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="n">D4</span><span class="p" data-group-id="3607410562-7">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="3607410562-8">[</span><span class="ss">f1</span><span class="p">,</span><span class="ss">f2</span><span class="p">,</span><span class="ss">f3</span><span class="p" data-group-id="3607410562-8">]</span></code></pre><p>This saves the trouble of first fetching a keyed value, appending a new value to
+stored in a list <em>accumulator</em>, for example:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">&gt; </span><span class="n">D0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="3372110823-1">(</span><span class="p" data-group-id="3372110823-1">)</span><span class="p">,</span><span class="w">
+  </span><span class="n">D1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">store</span><span class="p" data-group-id="3372110823-2">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3372110823-3">[</span><span class="p" data-group-id="3372110823-3">]</span><span class="p">,</span><span class="w"> </span><span class="n">D0</span><span class="p" data-group-id="3372110823-2">)</span><span class="p">,</span><span class="w">
+  </span><span class="n">D2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">append</span><span class="p" data-group-id="3372110823-4">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="ss">f1</span><span class="p">,</span><span class="w"> </span><span class="n">D1</span><span class="p" data-group-id="3372110823-4">)</span><span class="p">,</span><span class="w">
+  </span><span class="n">D3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">append</span><span class="p" data-group-id="3372110823-5">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="ss">f2</span><span class="p">,</span><span class="w"> </span><span class="n">D2</span><span class="p" data-group-id="3372110823-5">)</span><span class="p">,</span><span class="w">
+  </span><span class="n">D4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">dict</span><span class="p">:</span><span class="nf">append</span><span class="p" data-group-id="3372110823-6">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="ss">f3</span><span class="p">,</span><span class="w"> </span><span class="n">D3</span><span class="p" data-group-id="3372110823-6">)</span><span class="p">,</span><span class="w">
+  </span><span class="nc">dict</span><span class="p">:</span><span class="nf">fetch</span><span class="p" data-group-id="3372110823-7">(</span><span class="ss">files</span><span class="p">,</span><span class="w"> </span><span class="n">D4</span><span class="p" data-group-id="3372110823-7">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="3372110823-8">[</span><span class="ss">f1</span><span class="p">,</span><span class="ss">f2</span><span class="p">,</span><span class="ss">f3</span><span class="p" data-group-id="3372110823-8">]</span></code></pre><p>This saves the trouble of first fetching a keyed value, appending a new value to
 the list of stored values, and storing the result.</p><p>Function <code class="inline">fetch</code> is to be used if the key is known to be in the dictionary,
 otherwise function <code class="inline">find</code>.</p><h2 id="module-see-also" class="section-heading">
   <a href="#module-see-also" class="hover-link">
@@ -447,7 +447,7 @@ value.</p></div>
     </a>
     <h1 class="signature" translate="no">dict()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L112" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L112" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -475,7 +475,7 @@ value.</p></div>
     </a>
     <h1 class="signature" translate="no">dict(Key, Value)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L115" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L115" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -515,7 +515,7 @@ value.</p></div>
     </a>
     <h1 class="signature" translate="no">append(Key, Value, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L294" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L294" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -543,7 +543,7 @@ value.</p></div>
     </a>
     <h1 class="signature" translate="no">append_list(Key, ValList, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L320" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L320" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -574,7 +574,7 @@ not a list of values.</p><p>See also section <a href="dict.html#module-notes">No
     </a>
     <h1 class="signature" translate="no">erase(Key, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L225" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L225" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -602,7 +602,7 @@ not a list of values.</p><p>See also section <a href="dict.html#module-notes">No
     </a>
     <h1 class="signature" translate="no">fetch(Key, Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L179" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L179" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -632,7 +632,7 @@ generated if <code class="inline">Key</code> is not in the dictionary.</p><p>See
     </a>
     <h1 class="signature" translate="no">fetch_keys(Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L215" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L215" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -644,7 +644,7 @@ generated if <code class="inline">Key</code> is not in the dictionary.</p><p>See
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> fetch_keys(Dict) -> Keys when Dict :: <a href="#t:dict/2">dict</a>(Key, Value :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()), Keys :: [Key].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> fetch_keys(Dict) -> Keys when Dict :: <a href="#t:dict/2">dict</a>(Key, Value :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()), Keys :: [Key].</pre>
 
       </div>
 
@@ -660,7 +660,7 @@ generated if <code class="inline">Key</code> is not in the dictionary.</p><p>See
     </a>
     <h1 class="signature" translate="no">filter(Pred, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L513" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L513" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -674,7 +674,7 @@ generated if <code class="inline">Key</code> is not in the dictionary.</p><p>See
 
           <pre translate="no"><span class="attribute">-spec</span> filter(Pred, Dict1) -> Dict2
                 when
-                    Pred :: fun((Key, Value) -> <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>()),
+                    Pred :: fun((Key, Value) -> <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>()),
                     Dict1 :: <a href="#t:dict/2">dict</a>(Key, Value),
                     Dict2 :: <a href="#t:dict/2">dict</a>(Key, Value).</pre>
 
@@ -693,7 +693,7 @@ generated if <code class="inline">Key</code> is not in the dictionary.</p><p>See
     </a>
     <h1 class="signature" translate="no">find(Key, Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L201" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L201" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -723,7 +723,7 @@ dictionary.</p><p>See also section <a href="dict.html#module-notes">Notes</a>.</
     </a>
     <h1 class="signature" translate="no">fold(Fun, Acc0, Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L491" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L491" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -761,7 +761,7 @@ dictionary is empty. The evaluation order is undefined.</p>
     </a>
     <h1 class="signature" translate="no">from_list(List)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L153" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L153" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -789,7 +789,7 @@ dictionary is empty. The evaluation order is undefined.</p>
     </a>
     <h1 class="signature" translate="no">is_empty(Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L167" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L167" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -803,7 +803,7 @@ dictionary is empty. The evaluation order is undefined.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_empty(Dict) -> <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Dict :: <a href="#t:dict/0">dict</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_empty(Dict) -> <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Dict :: <a href="#t:dict/0">dict</a>().</pre>
 
       </div>
 
@@ -819,7 +819,7 @@ dictionary is empty. The evaluation order is undefined.</p>
     </a>
     <h1 class="signature" translate="no">is_key(Key, Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L131" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L131" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -831,7 +831,7 @@ dictionary is empty. The evaluation order is undefined.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_key(Key, Dict) -> <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Dict :: <a href="#t:dict/2">dict</a>(Key, Value :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_key(Key, Dict) -> <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Dict :: <a href="#t:dict/2">dict</a>(Key, Value :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
 
       </div>
 
@@ -847,7 +847,7 @@ dictionary is empty. The evaluation order is undefined.</p>
     </a>
     <h1 class="signature" translate="no">map(Fun, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L502" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L502" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -880,7 +880,7 @@ value for each key. The evaluation order is undefined.</p>
     </a>
     <h1 class="signature" translate="no">merge(Fun, Dict1, Dict2)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L535" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L535" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -905,10 +905,10 @@ value for each key. The evaluation order is undefined.</p>
 the <code class="inline">Key</code>-<code class="inline">Value</code> pairs from both dictionaries are included in the new
 dictionary. If a key occurs in both dictionaries, <code class="inline">Fun</code> is called with the key
 and both values to return a new value. <code class="inline">merge</code> can be defined as follows, but is
-faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">merge</span><span class="p" data-group-id="0628835735-1">(</span><span class="n">Fun</span><span class="p">,</span><span class="w"> </span><span class="n">D1</span><span class="p">,</span><span class="w"> </span><span class="n">D2</span><span class="p" data-group-id="0628835735-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nf">fold</span><span class="p" data-group-id="0628835735-2">(</span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="0628835735-3">(</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="n">V1</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="0628835735-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-                 </span><span class="nf">update</span><span class="p" data-group-id="0628835735-4">(</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="0628835735-5">(</span><span class="n">V2</span><span class="p" data-group-id="0628835735-5">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Fun</span><span class="p" data-group-id="0628835735-6">(</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="n">V1</span><span class="p">,</span><span class="w"> </span><span class="n">V2</span><span class="p" data-group-id="0628835735-6">)</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">V1</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="0628835735-4">)</span><span class="w">
-         </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">D2</span><span class="p">,</span><span class="w"> </span><span class="n">D1</span><span class="p" data-group-id="0628835735-2">)</span><span class="p">.</span></code></pre>
+faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">merge</span><span class="p" data-group-id="1572664771-1">(</span><span class="n">Fun</span><span class="p">,</span><span class="w"> </span><span class="n">D1</span><span class="p">,</span><span class="w"> </span><span class="n">D2</span><span class="p" data-group-id="1572664771-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nf">fold</span><span class="p" data-group-id="1572664771-2">(</span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="1572664771-3">(</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="n">V1</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="1572664771-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+                 </span><span class="nf">update</span><span class="p" data-group-id="1572664771-4">(</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="1572664771-5">(</span><span class="n">V2</span><span class="p" data-group-id="1572664771-5">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Fun</span><span class="p" data-group-id="1572664771-6">(</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="n">V1</span><span class="p">,</span><span class="w"> </span><span class="n">V2</span><span class="p" data-group-id="1572664771-6">)</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">V1</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="1572664771-4">)</span><span class="w">
+         </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">D2</span><span class="p">,</span><span class="w"> </span><span class="n">D1</span><span class="p" data-group-id="1572664771-2">)</span><span class="p">.</span></code></pre>
   </section>
 </section>
 <section class="detail" id="new/0">
@@ -920,7 +920,7 @@ faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">merg
     </a>
     <h1 class="signature" translate="no">new()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L123" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L123" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -948,7 +948,7 @@ faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">merg
     </a>
     <h1 class="signature" translate="no">size(Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L160" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L160" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -960,7 +960,7 @@ faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">merg
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> size(Dict) -> <a href="../../../../erts-15.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>() when Dict :: <a href="#t:dict/0">dict</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> size(Dict) -> <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>() when Dict :: <a href="#t:dict/0">dict</a>().</pre>
 
       </div>
 
@@ -976,7 +976,7 @@ faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">merg
     </a>
     <h1 class="signature" translate="no">store(Key, Value, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L271" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L271" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1005,7 +1005,7 @@ faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">merg
     </a>
     <h1 class="signature" translate="no">take(Key, Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L248" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L248" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1020,7 +1020,7 @@ faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">merg
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> take(Key, Dict) -> {Value, Dict1} | error
-              when Dict :: <a href="#t:dict/2">dict</a>(Key, Value), Dict1 :: <a href="#t:dict/2">dict</a>(Key, Value), Key :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Value :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+              when Dict :: <a href="#t:dict/2">dict</a>(Key, Value), Dict1 :: <a href="#t:dict/2">dict</a>(Key, Value), Key :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Value :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1037,7 +1037,7 @@ value. Returns <code class="inline">error</code> if the key is not present in th
     </a>
     <h1 class="signature" translate="no">to_list(Dict)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L145" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L145" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1065,7 +1065,7 @@ value. Returns <code class="inline">error</code> if the key is not present in th
     </a>
     <h1 class="signature" translate="no">update(Key, Fun, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L397" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L397" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1098,7 +1098,7 @@ value. An exception is generated if <code class="inline">Key</code> is not prese
     </a>
     <h1 class="signature" translate="no">update(Key, Fun, Initial, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L430" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L430" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1121,8 +1121,8 @@ value. An exception is generated if <code class="inline">Key</code> is not prese
 
 <p>Updates a value in a dictionary by calling <code class="inline">Fun</code> on the value to get a new
 value. If <code class="inline">Key</code> is not present in the dictionary, <code class="inline">Initial</code> is stored as the
-first value. For example, <a href="#append/3"><code class="inline">append/3</code></a> can be defined as:</p><pre><code class="makeup erlang" translate="no"><span class="nf">append</span><span class="p" data-group-id="3525835851-1">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Val</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="3525835851-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nf">update</span><span class="p" data-group-id="3525835851-2">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="3525835851-3">(</span><span class="n">Old</span><span class="p" data-group-id="3525835851-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Old</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="p" data-group-id="3525835851-4">[</span><span class="n">Val</span><span class="p" data-group-id="3525835851-4">]</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3525835851-5">[</span><span class="n">Val</span><span class="p" data-group-id="3525835851-5">]</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="3525835851-2">)</span><span class="p">.</span></code></pre>
+first value. For example, <a href="#append/3"><code class="inline">append/3</code></a> can be defined as:</p><pre><code class="makeup erlang" translate="no"><span class="nf">append</span><span class="p" data-group-id="3340490906-1">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Val</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="3340490906-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nf">update</span><span class="p" data-group-id="3340490906-2">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="3340490906-3">(</span><span class="n">Old</span><span class="p" data-group-id="3340490906-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Old</span><span class="w"> </span><span class="o">++</span><span class="w"> </span><span class="p" data-group-id="3340490906-4">[</span><span class="n">Val</span><span class="p" data-group-id="3340490906-4">]</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3340490906-5">[</span><span class="n">Val</span><span class="p" data-group-id="3340490906-5">]</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="3340490906-2">)</span><span class="p">.</span></code></pre>
   </section>
 </section>
 <section class="detail" id="update_counter/3">
@@ -1134,7 +1134,7 @@ first value. For example, <a href="#append/3"><code class="inline">append/3</cod
     </a>
     <h1 class="signature" translate="no">update_counter(Key, Increment, Dict1)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/dict.erl#L460" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/dict.erl#L460" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1147,14 +1147,14 @@ first value. For example, <a href="#append/3"><code class="inline">append/3</cod
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> update_counter(Key, Increment, Dict1) -> Dict2
-                        when Dict1 :: <a href="#t:dict/2">dict</a>(Key, Value), Dict2 :: <a href="#t:dict/2">dict</a>(Key, Value), Increment :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:number/0">number</a>().</pre>
+                        when Dict1 :: <a href="#t:dict/2">dict</a>(Key, Value), Dict2 :: <a href="#t:dict/2">dict</a>(Key, Value), Increment :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:number/0">number</a>().</pre>
 
       </div>
 
 <p>Adds <code class="inline">Increment</code> to the value associated with <code class="inline">Key</code> and stores this value. If
 <code class="inline">Key</code> is not present in the dictionary, <code class="inline">Increment</code> is stored as the first
-value.</p><p>This can be defined as follows, but is faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">update_counter</span><span class="p" data-group-id="9201596991-1">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Incr</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="9201596991-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nf">update</span><span class="p" data-group-id="9201596991-2">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="9201596991-3">(</span><span class="n">Old</span><span class="p" data-group-id="9201596991-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Old</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Incr</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">Incr</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="9201596991-2">)</span><span class="p">.</span></code></pre>
+value.</p><p>This can be defined as follows, but is faster:</p><pre><code class="makeup erlang" translate="no"><span class="nf">update_counter</span><span class="p" data-group-id="4652442258-1">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Incr</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="4652442258-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nf">update</span><span class="p" data-group-id="4652442258-2">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="nf">fun</span><span class="w"> </span><span class="p" data-group-id="4652442258-3">(</span><span class="n">Old</span><span class="p" data-group-id="4652442258-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Old</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Incr</span><span class="w"> </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">Incr</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="p" data-group-id="4652442258-2">)</span><span class="p">.</span></code></pre>
   </section>
 </section>
 
@@ -1183,7 +1183,7 @@ value.</p><p>This can be defined as follows, but is faster:</p><pre><code class=
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2024 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>

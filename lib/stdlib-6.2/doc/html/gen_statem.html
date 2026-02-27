@@ -116,7 +116,7 @@ Pages
 <div id="top-content">
   <h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L20" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L20" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -176,7 +176,7 @@ and the callback functions is as follows:</p><pre><code class="makeup erlang" tr
                    </span><span class="ss">depending</span><span class="w"> </span><span class="ss">on</span><span class="w"> </span><span class="ss">callback</span><span class="w"> </span><span class="ss">mode</span><span class="w">
 
 </span><span class="n">Release</span><span class="w"> </span><span class="ss">upgrade</span><span class="o">/</span><span class="nf">downgrade</span><span class="w">
-</span><span class="p" data-group-id="0441557596-1">(</span><span class="ss">code</span><span class="w"> </span><span class="ss">change</span><span class="p" data-group-id="0441557596-1">)</span><span class="w">
+</span><span class="p" data-group-id="5779208899-1">(</span><span class="ss">code</span><span class="w"> </span><span class="ss">change</span><span class="p" data-group-id="5779208899-1">)</span><span class="w">
                       </span><span class="o">--</span><span class="o">--</span><span class="p">-&gt;</span><span class="w"> </span><span class="n">Module</span><span class="p">:</span><span class="ss">code_change</span><span class="p">/</span><span class="mi">4</span></code></pre><h4 id="state-callback">State callback</h4><p>The <em>state callback</em> for a specific <a href="#t:state/0">state</a> in a <code class="inline">gen_statem</code>
 is the callback function that is called for all events in this state.
 It is selected depending on which <a href="#t:callback_mode/0"><em>callback mode</em></a>
@@ -244,21 +244,21 @@ in the returned <a href="#t:enter_action/0"><code class="inline">Actions</code><
 can be useful to reclaim process heap memory while the server
 is expected to be idle for a long time. However, use it with care,
 as hibernation can be too costly to use after every event;
-see <a href="../../../../erts-15.2/doc/html/erlang.html#hibernate/3"><code class="inline">erlang:hibernate/3</code></a>.</p><p>There is also a server start option
+see <a href="../../../../erts-15.2.2/doc/html/erlang.html#hibernate/3"><code class="inline">erlang:hibernate/3</code></a>.</p><p>There is also a server start option
 <a href="#t:enter_loop_opt/0"><code class="inline">{hibernate_after, Timeout}</code></a>
 for <a href="#start/3"><code class="inline">start/3,4</code></a>, <a href="#start_link/3"><code class="inline">start_link/3,4</code></a>,
 <a href="#start_monitor/3"><code class="inline">start_monitor/3,4</code></a>,
 or <a href="#enter_loop/6"><code class="inline">enter_loop/4,5,6</code></a>, that may be used
 to automatically hibernate the server.</p><h4>Callback failure</h4><p>If a callback function fails or returns a bad value,
 the <code class="inline">gen_statem</code> terminates.  However, an exception of class
-<a href="../../../../erts-15.2/doc/html/erlang.html#throw/1"><code class="inline">throw</code></a> is not regarded as an error
+<a href="../../../../erts-15.2.2/doc/html/erlang.html#throw/1"><code class="inline">throw</code></a> is not regarded as an error
 but as a valid return, from all callback functions.</p><h4>System messages and the <a href="sys.html"><code class="inline">sys</code></a> module</h4><p>A <code class="inline">gen_statem</code> handles system messages as described in <a href="sys.html"><code class="inline">sys</code></a>.
 The <a href="sys.html"><code class="inline">sys</code></a> module can be used for debugging a <code class="inline">gen_statem</code>.
 Replies sent through <a href="#t:action/0"><em>transition actions</em></a>
 gets logged, but not replies sent through <a href="#reply/2"><code class="inline">reply/1,2</code></a>.</p><h4>Trapping exit</h4><p>A <code class="inline">gen_statem</code> process, like all <code class="inline">gen_</code>* behaviours,
 does not trap exit signals automatically;
 this must be explicitly initiated in the callback module
-(by calling <a href="../../../../erts-15.2/doc/html/erlang.html#process_flag/2"><code class="inline">process_flag(trap_exit, true)</code></a>
+(by calling <a href="../../../../erts-15.2.2/doc/html/erlang.html#process_flag/2"><code class="inline">process_flag(trap_exit, true)</code></a>
 preferably from <a href="#c:init/1"><code class="inline">init/1</code></a>.</p><h4>Server termination</h4><p>If the <code class="inline">gen_statem</code> process terminates, e.g. as a result
 of a callback function returning <code class="inline">{stop, Reason}</code>, an exit signal
 with this <code class="inline">Reason</code> is sent to linked processes and ports.
@@ -302,97 +302,97 @@ init, to set the callback mode to <code class="inline">state_functions</code>, e
   </a>
   <span class="text">Pushbutton Code</span>
 </h3>
-<p>The following is the complete callback module file <code class="inline">pushbutton.erl</code>:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="2993533625-1">(</span><span class="ss">pushbutton</span><span class="p" data-group-id="2993533625-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p">-</span><span class="na">behaviour</span><span class="p" data-group-id="2993533625-2">(</span><span class="ss">gen_statem</span><span class="p" data-group-id="2993533625-2">)</span><span class="p">.</span><span class="w">
+<p>The following is the complete callback module file <code class="inline">pushbutton.erl</code>:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="1698060232-1">(</span><span class="ss">pushbutton</span><span class="p" data-group-id="1698060232-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">behaviour</span><span class="p" data-group-id="1698060232-2">(</span><span class="ss">gen_statem</span><span class="p" data-group-id="1698060232-2">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="2993533625-3">(</span><span class="p" data-group-id="2993533625-4">[</span><span class="ss">start</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="ss">push</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="ss">get_count</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="ss">stop</span><span class="p">/</span><span class="mi">0</span><span class="p" data-group-id="2993533625-4">]</span><span class="p" data-group-id="2993533625-3">)</span><span class="p">.</span><span class="w">
-</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="2993533625-5">(</span><span class="p" data-group-id="2993533625-6">[</span><span class="ss">terminate</span><span class="p">/</span><span class="mi">3</span><span class="p">,</span><span class="ss">code_change</span><span class="p">/</span><span class="mi">4</span><span class="p">,</span><span class="ss">init</span><span class="p">/</span><span class="mi">1</span><span class="p">,</span><span class="ss">callback_mode</span><span class="p">/</span><span class="mi">0</span><span class="p" data-group-id="2993533625-6">]</span><span class="p" data-group-id="2993533625-5">)</span><span class="p">.</span><span class="w">
-</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="2993533625-7">(</span><span class="p" data-group-id="2993533625-8">[</span><span class="ss">on</span><span class="p">/</span><span class="mi">3</span><span class="p">,</span><span class="ss">off</span><span class="p">/</span><span class="mi">3</span><span class="p" data-group-id="2993533625-8">]</span><span class="p" data-group-id="2993533625-7">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="1698060232-3">(</span><span class="p" data-group-id="1698060232-4">[</span><span class="ss">start</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="ss">push</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="ss">get_count</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="ss">stop</span><span class="p">/</span><span class="mi">0</span><span class="p" data-group-id="1698060232-4">]</span><span class="p" data-group-id="1698060232-3">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="1698060232-5">(</span><span class="p" data-group-id="1698060232-6">[</span><span class="ss">terminate</span><span class="p">/</span><span class="mi">3</span><span class="p">,</span><span class="ss">code_change</span><span class="p">/</span><span class="mi">4</span><span class="p">,</span><span class="ss">init</span><span class="p">/</span><span class="mi">1</span><span class="p">,</span><span class="ss">callback_mode</span><span class="p">/</span><span class="mi">0</span><span class="p" data-group-id="1698060232-6">]</span><span class="p" data-group-id="1698060232-5">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="1698060232-7">(</span><span class="p" data-group-id="1698060232-8">[</span><span class="ss">on</span><span class="p">/</span><span class="mi">3</span><span class="p">,</span><span class="ss">off</span><span class="p">/</span><span class="mi">3</span><span class="p" data-group-id="1698060232-8">]</span><span class="p" data-group-id="1698060232-7">)</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">name</span><span class="p" data-group-id="2993533625-9">(</span><span class="p" data-group-id="2993533625-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">pushbutton_statem</span><span class="p">.</span><span class="w"> </span><span class="c1">% The registered server name</span><span class="w">
+</span><span class="nf">name</span><span class="p" data-group-id="1698060232-9">(</span><span class="p" data-group-id="1698060232-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">pushbutton_statem</span><span class="p">.</span><span class="w"> </span><span class="c1">% The registered server name</span><span class="w">
 
 </span><span class="c1">%% API.  This example uses a registered name name()</span><span class="w">
 </span><span class="c1">%% and does not link to the caller.</span><span class="w">
-</span><span class="nf">start</span><span class="p" data-group-id="2993533625-10">(</span><span class="p" data-group-id="2993533625-10">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nc">gen_statem</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="2993533625-11">(</span><span class="p" data-group-id="2993533625-12">{</span><span class="ss">local</span><span class="p">,</span><span class="nf">name</span><span class="p" data-group-id="2993533625-13">(</span><span class="p" data-group-id="2993533625-13">)</span><span class="p" data-group-id="2993533625-12">}</span><span class="p">,</span><span class="w"> </span><span class="o">?</span><span class="n">MODULE</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2993533625-14">[</span><span class="p" data-group-id="2993533625-14">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2993533625-15">[</span><span class="p" data-group-id="2993533625-15">]</span><span class="p" data-group-id="2993533625-11">)</span><span class="p">.</span><span class="w">
-</span><span class="nf">push</span><span class="p" data-group-id="2993533625-16">(</span><span class="p" data-group-id="2993533625-16">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nc">gen_statem</span><span class="p">:</span><span class="nf">call</span><span class="p" data-group-id="2993533625-17">(</span><span class="nf">name</span><span class="p" data-group-id="2993533625-18">(</span><span class="p" data-group-id="2993533625-18">)</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p" data-group-id="2993533625-17">)</span><span class="p">.</span><span class="w">
-</span><span class="nf">get_count</span><span class="p" data-group-id="2993533625-19">(</span><span class="p" data-group-id="2993533625-19">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nc">gen_statem</span><span class="p">:</span><span class="nf">call</span><span class="p" data-group-id="2993533625-20">(</span><span class="nf">name</span><span class="p" data-group-id="2993533625-21">(</span><span class="p" data-group-id="2993533625-21">)</span><span class="p">,</span><span class="w"> </span><span class="ss">get_count</span><span class="p" data-group-id="2993533625-20">)</span><span class="p">.</span><span class="w">
-</span><span class="nf">stop</span><span class="p" data-group-id="2993533625-22">(</span><span class="p" data-group-id="2993533625-22">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nc">gen_statem</span><span class="p">:</span><span class="nf">stop</span><span class="p" data-group-id="2993533625-23">(</span><span class="nf">name</span><span class="p" data-group-id="2993533625-24">(</span><span class="p" data-group-id="2993533625-24">)</span><span class="p" data-group-id="2993533625-23">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">start</span><span class="p" data-group-id="1698060232-10">(</span><span class="p" data-group-id="1698060232-10">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nc">gen_statem</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="1698060232-11">(</span><span class="p" data-group-id="1698060232-12">{</span><span class="ss">local</span><span class="p">,</span><span class="nf">name</span><span class="p" data-group-id="1698060232-13">(</span><span class="p" data-group-id="1698060232-13">)</span><span class="p" data-group-id="1698060232-12">}</span><span class="p">,</span><span class="w"> </span><span class="o">?</span><span class="n">MODULE</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1698060232-14">[</span><span class="p" data-group-id="1698060232-14">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1698060232-15">[</span><span class="p" data-group-id="1698060232-15">]</span><span class="p" data-group-id="1698060232-11">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">push</span><span class="p" data-group-id="1698060232-16">(</span><span class="p" data-group-id="1698060232-16">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nc">gen_statem</span><span class="p">:</span><span class="nf">call</span><span class="p" data-group-id="1698060232-17">(</span><span class="nf">name</span><span class="p" data-group-id="1698060232-18">(</span><span class="p" data-group-id="1698060232-18">)</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p" data-group-id="1698060232-17">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">get_count</span><span class="p" data-group-id="1698060232-19">(</span><span class="p" data-group-id="1698060232-19">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nc">gen_statem</span><span class="p">:</span><span class="nf">call</span><span class="p" data-group-id="1698060232-20">(</span><span class="nf">name</span><span class="p" data-group-id="1698060232-21">(</span><span class="p" data-group-id="1698060232-21">)</span><span class="p">,</span><span class="w"> </span><span class="ss">get_count</span><span class="p" data-group-id="1698060232-20">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">stop</span><span class="p" data-group-id="1698060232-22">(</span><span class="p" data-group-id="1698060232-22">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nc">gen_statem</span><span class="p">:</span><span class="nf">stop</span><span class="p" data-group-id="1698060232-23">(</span><span class="nf">name</span><span class="p" data-group-id="1698060232-24">(</span><span class="p" data-group-id="1698060232-24">)</span><span class="p" data-group-id="1698060232-23">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%% Mandatory callback functions</span><span class="w">
-</span><span class="nf">terminate</span><span class="p" data-group-id="2993533625-25">(</span><span class="p">_</span><span class="n">Reason</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">State</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Data</span><span class="p" data-group-id="2993533625-25">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">terminate</span><span class="p" data-group-id="1698060232-25">(</span><span class="p">_</span><span class="n">Reason</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">State</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Data</span><span class="p" data-group-id="1698060232-25">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">void</span><span class="p">.</span><span class="w">
-</span><span class="nf">code_change</span><span class="p" data-group-id="2993533625-26">(</span><span class="p">_</span><span class="n">Vsn</span><span class="p">,</span><span class="w"> </span><span class="n">State</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Extra</span><span class="p" data-group-id="2993533625-26">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="2993533625-27">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">State</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="2993533625-27">}</span><span class="p">.</span><span class="w">
-</span><span class="nf">init</span><span class="p" data-group-id="2993533625-28">(</span><span class="p" data-group-id="2993533625-29">[</span><span class="p" data-group-id="2993533625-29">]</span><span class="p" data-group-id="2993533625-28">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">code_change</span><span class="p" data-group-id="1698060232-26">(</span><span class="p">_</span><span class="n">Vsn</span><span class="p">,</span><span class="w"> </span><span class="n">State</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Extra</span><span class="p" data-group-id="1698060232-26">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="1698060232-27">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">State</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="1698060232-27">}</span><span class="p">.</span><span class="w">
+</span><span class="nf">init</span><span class="p" data-group-id="1698060232-28">(</span><span class="p" data-group-id="1698060232-29">[</span><span class="p" data-group-id="1698060232-29">]</span><span class="p" data-group-id="1698060232-28">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Set the initial state + data.  Data is used only as a counter.</span><span class="w">
     </span><span class="n">State</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ss">off</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="2993533625-30">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">State</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="2993533625-30">}</span><span class="p">.</span><span class="w">
-</span><span class="nf">callback_mode</span><span class="p" data-group-id="2993533625-31">(</span><span class="p" data-group-id="2993533625-31">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">state_functions</span><span class="p">.</span><span class="w">
+    </span><span class="p" data-group-id="1698060232-30">{</span><span class="ss">ok</span><span class="p">,</span><span class="n">State</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="1698060232-30">}</span><span class="p">.</span><span class="w">
+</span><span class="nf">callback_mode</span><span class="p" data-group-id="1698060232-31">(</span><span class="p" data-group-id="1698060232-31">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">state_functions</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%% state callback(s)</span><span class="w">
 
-</span><span class="nf">off</span><span class="p" data-group-id="2993533625-32">(</span><span class="p" data-group-id="2993533625-33">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="2993533625-33">}</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="2993533625-32">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">off</span><span class="p" data-group-id="1698060232-32">(</span><span class="p" data-group-id="1698060232-33">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="1698060232-33">}</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="1698060232-32">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Go to &#39;on&#39;, increment count and reply</span><span class="w">
     </span><span class="c1">%% that the resulting status is &#39;on&#39;</span><span class="w">
-    </span><span class="p" data-group-id="2993533625-34">{</span><span class="ss">next_state</span><span class="p">,</span><span class="ss">on</span><span class="p">,</span><span class="n">Data</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="p" data-group-id="2993533625-35">[</span><span class="p" data-group-id="2993533625-36">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="ss">on</span><span class="p" data-group-id="2993533625-36">}</span><span class="p" data-group-id="2993533625-35">]</span><span class="p" data-group-id="2993533625-34">}</span><span class="p">;</span><span class="w">
-</span><span class="nf">off</span><span class="p" data-group-id="2993533625-37">(</span><span class="n">EventType</span><span class="p">,</span><span class="w"> </span><span class="n">EventContent</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="2993533625-37">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nf">handle_event</span><span class="p" data-group-id="2993533625-38">(</span><span class="n">EventType</span><span class="p">,</span><span class="w"> </span><span class="n">EventContent</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="2993533625-38">)</span><span class="p">.</span><span class="w">
+    </span><span class="p" data-group-id="1698060232-34">{</span><span class="ss">next_state</span><span class="p">,</span><span class="ss">on</span><span class="p">,</span><span class="n">Data</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="p" data-group-id="1698060232-35">[</span><span class="p" data-group-id="1698060232-36">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="ss">on</span><span class="p" data-group-id="1698060232-36">}</span><span class="p" data-group-id="1698060232-35">]</span><span class="p" data-group-id="1698060232-34">}</span><span class="p">;</span><span class="w">
+</span><span class="nf">off</span><span class="p" data-group-id="1698060232-37">(</span><span class="n">EventType</span><span class="p">,</span><span class="w"> </span><span class="n">EventContent</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="1698060232-37">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nf">handle_event</span><span class="p" data-group-id="1698060232-38">(</span><span class="n">EventType</span><span class="p">,</span><span class="w"> </span><span class="n">EventContent</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="1698060232-38">)</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">on</span><span class="p" data-group-id="2993533625-39">(</span><span class="p" data-group-id="2993533625-40">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="2993533625-40">}</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="2993533625-39">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">on</span><span class="p" data-group-id="1698060232-39">(</span><span class="p" data-group-id="1698060232-40">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="1698060232-40">}</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="1698060232-39">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Go to &#39;off&#39; and reply that the resulting status is &#39;off&#39;</span><span class="w">
-    </span><span class="p" data-group-id="2993533625-41">{</span><span class="ss">next_state</span><span class="p">,</span><span class="ss">off</span><span class="p">,</span><span class="n">Data</span><span class="p">,</span><span class="p" data-group-id="2993533625-42">[</span><span class="p" data-group-id="2993533625-43">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="ss">off</span><span class="p" data-group-id="2993533625-43">}</span><span class="p" data-group-id="2993533625-42">]</span><span class="p" data-group-id="2993533625-41">}</span><span class="p">;</span><span class="w">
-</span><span class="nf">on</span><span class="p" data-group-id="2993533625-44">(</span><span class="n">EventType</span><span class="p">,</span><span class="w"> </span><span class="n">EventContent</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="2993533625-44">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nf">handle_event</span><span class="p" data-group-id="2993533625-45">(</span><span class="n">EventType</span><span class="p">,</span><span class="w"> </span><span class="n">EventContent</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="2993533625-45">)</span><span class="p">.</span><span class="w">
+    </span><span class="p" data-group-id="1698060232-41">{</span><span class="ss">next_state</span><span class="p">,</span><span class="ss">off</span><span class="p">,</span><span class="n">Data</span><span class="p">,</span><span class="p" data-group-id="1698060232-42">[</span><span class="p" data-group-id="1698060232-43">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="ss">off</span><span class="p" data-group-id="1698060232-43">}</span><span class="p" data-group-id="1698060232-42">]</span><span class="p" data-group-id="1698060232-41">}</span><span class="p">;</span><span class="w">
+</span><span class="nf">on</span><span class="p" data-group-id="1698060232-44">(</span><span class="n">EventType</span><span class="p">,</span><span class="w"> </span><span class="n">EventContent</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="1698060232-44">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nf">handle_event</span><span class="p" data-group-id="1698060232-45">(</span><span class="n">EventType</span><span class="p">,</span><span class="w"> </span><span class="n">EventContent</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="1698060232-45">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%% Handle events common to all states</span><span class="w">
-</span><span class="nf">handle_event</span><span class="p" data-group-id="2993533625-46">(</span><span class="p" data-group-id="2993533625-47">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="2993533625-47">}</span><span class="p">,</span><span class="w"> </span><span class="ss">get_count</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="2993533625-46">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">handle_event</span><span class="p" data-group-id="1698060232-46">(</span><span class="p" data-group-id="1698060232-47">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="1698060232-47">}</span><span class="p">,</span><span class="w"> </span><span class="ss">get_count</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="1698060232-46">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Reply with the current count</span><span class="w">
-    </span><span class="p" data-group-id="2993533625-48">{</span><span class="ss">keep_state</span><span class="p">,</span><span class="n">Data</span><span class="p">,</span><span class="p" data-group-id="2993533625-49">[</span><span class="p" data-group-id="2993533625-50">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="2993533625-50">}</span><span class="p" data-group-id="2993533625-49">]</span><span class="p" data-group-id="2993533625-48">}</span><span class="p">;</span><span class="w">
-</span><span class="nf">handle_event</span><span class="p" data-group-id="2993533625-51">(</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="2993533625-51">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="1698060232-48">{</span><span class="ss">keep_state</span><span class="p">,</span><span class="n">Data</span><span class="p">,</span><span class="p" data-group-id="1698060232-49">[</span><span class="p" data-group-id="1698060232-50">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="1698060232-50">}</span><span class="p" data-group-id="1698060232-49">]</span><span class="p" data-group-id="1698060232-48">}</span><span class="p">;</span><span class="w">
+</span><span class="nf">handle_event</span><span class="p" data-group-id="1698060232-51">(</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="1698060232-51">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Ignore all other events</span><span class="w">
-    </span><span class="p" data-group-id="2993533625-52">{</span><span class="ss">keep_state</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="2993533625-52">}</span><span class="p">.</span></code></pre><p>The following is a shell session when running it:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="8651650657-1">(</span><span class="p" data-group-id="8651650657-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="8651650657-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="o">&lt;</span><span class="mf">0.36</span><span class="p">.</span><span class="mi">0</span><span class="o">&gt;</span><span class="p" data-group-id="8651650657-2">}</span><span class="gp unselectable">
-2&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">get_count</span><span class="p" data-group-id="8651650657-3">(</span><span class="p" data-group-id="8651650657-3">)</span><span class="p">.</span><span class="w">
+    </span><span class="p" data-group-id="1698060232-52">{</span><span class="ss">keep_state</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="1698060232-52">}</span><span class="p">.</span></code></pre><p>The following is a shell session when running it:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">start</span><span class="p" data-group-id="6436255772-1">(</span><span class="p" data-group-id="6436255772-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="6436255772-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="o">&lt;</span><span class="mf">0.36</span><span class="p">.</span><span class="mi">0</span><span class="o">&gt;</span><span class="p" data-group-id="6436255772-2">}</span><span class="gp unselectable">
+2&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">get_count</span><span class="p" data-group-id="6436255772-3">(</span><span class="p" data-group-id="6436255772-3">)</span><span class="p">.</span><span class="w">
 </span><span class="mi">0</span><span class="gp unselectable">
-3&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">push</span><span class="p" data-group-id="8651650657-4">(</span><span class="p" data-group-id="8651650657-4">)</span><span class="p">.</span><span class="w">
+3&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">push</span><span class="p" data-group-id="6436255772-4">(</span><span class="p" data-group-id="6436255772-4">)</span><span class="p">.</span><span class="w">
 </span><span class="ss">on</span><span class="gp unselectable">
-4&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">get_count</span><span class="p" data-group-id="8651650657-5">(</span><span class="p" data-group-id="8651650657-5">)</span><span class="p">.</span><span class="w">
+4&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">get_count</span><span class="p" data-group-id="6436255772-5">(</span><span class="p" data-group-id="6436255772-5">)</span><span class="p">.</span><span class="w">
 </span><span class="mi">1</span><span class="gp unselectable">
-5&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">push</span><span class="p" data-group-id="8651650657-6">(</span><span class="p" data-group-id="8651650657-6">)</span><span class="p">.</span><span class="w">
+5&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">push</span><span class="p" data-group-id="6436255772-6">(</span><span class="p" data-group-id="6436255772-6">)</span><span class="p">.</span><span class="w">
 </span><span class="ss">off</span><span class="gp unselectable">
-6&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">get_count</span><span class="p" data-group-id="8651650657-7">(</span><span class="p" data-group-id="8651650657-7">)</span><span class="p">.</span><span class="w">
+6&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">get_count</span><span class="p" data-group-id="6436255772-7">(</span><span class="p" data-group-id="6436255772-7">)</span><span class="p">.</span><span class="w">
 </span><span class="mi">1</span><span class="gp unselectable">
-7&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">stop</span><span class="p" data-group-id="8651650657-8">(</span><span class="p" data-group-id="8651650657-8">)</span><span class="p">.</span><span class="w">
+7&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">stop</span><span class="p" data-group-id="6436255772-8">(</span><span class="p" data-group-id="6436255772-8">)</span><span class="p">.</span><span class="w">
 </span><span class="ss">ok</span><span class="gp unselectable">
-8&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">push</span><span class="p" data-group-id="8651650657-9">(</span><span class="p" data-group-id="8651650657-9">)</span><span class="p">.</span><span class="w">
+8&gt; </span><span class="nc">pushbutton</span><span class="p">:</span><span class="nf">push</span><span class="p" data-group-id="6436255772-9">(</span><span class="p" data-group-id="6436255772-9">)</span><span class="p">.</span><span class="w">
 </span><span class="gt">** exception exit: {noproc,{gen_statem,call,[pushbutton_statem,push,infinity]}}
      in function  gen:do_for_proc/2 (gen.erl, line 261)
      in call from gen_statem:call/3 (gen_statem.erl, line 386)</span></code></pre><p>To compare styles, here follows the same example using
 <a href="#t:callback_mode/0"><em>callback mode</em></a> <code class="inline">handle_event_function</code>,
 or rather, the code to replace after function <a href="#c:init/1"><code class="inline">init/1</code></a>
-of the <code class="inline">pushbutton.erl</code> example file above:</p><pre><code class="makeup erlang" translate="no"><span class="nf">callback_mode</span><span class="p" data-group-id="4927120131-1">(</span><span class="p" data-group-id="4927120131-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">handle_event_function</span><span class="p">.</span><span class="w">
+of the <code class="inline">pushbutton.erl</code> example file above:</p><pre><code class="makeup erlang" translate="no"><span class="nf">callback_mode</span><span class="p" data-group-id="6046325542-1">(</span><span class="p" data-group-id="6046325542-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="ss">handle_event_function</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%% state callback(s)</span><span class="w">
 
-</span><span class="nf">handle_event</span><span class="p" data-group-id="4927120131-2">(</span><span class="p" data-group-id="4927120131-3">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="4927120131-3">}</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p">,</span><span class="w"> </span><span class="ss">off</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="4927120131-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">handle_event</span><span class="p" data-group-id="6046325542-2">(</span><span class="p" data-group-id="6046325542-3">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="6046325542-3">}</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p">,</span><span class="w"> </span><span class="ss">off</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="6046325542-2">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Go to &#39;on&#39;, increment count and reply</span><span class="w">
     </span><span class="c1">%% that the resulting status is &#39;on&#39;</span><span class="w">
-    </span><span class="p" data-group-id="4927120131-4">{</span><span class="ss">next_state</span><span class="p">,</span><span class="ss">on</span><span class="p">,</span><span class="n">Data</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="p" data-group-id="4927120131-5">[</span><span class="p" data-group-id="4927120131-6">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="ss">on</span><span class="p" data-group-id="4927120131-6">}</span><span class="p" data-group-id="4927120131-5">]</span><span class="p" data-group-id="4927120131-4">}</span><span class="p">;</span><span class="w">
-</span><span class="nf">handle_event</span><span class="p" data-group-id="4927120131-7">(</span><span class="p" data-group-id="4927120131-8">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="4927120131-8">}</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p">,</span><span class="w"> </span><span class="ss">on</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="4927120131-7">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="6046325542-4">{</span><span class="ss">next_state</span><span class="p">,</span><span class="ss">on</span><span class="p">,</span><span class="n">Data</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="p" data-group-id="6046325542-5">[</span><span class="p" data-group-id="6046325542-6">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="ss">on</span><span class="p" data-group-id="6046325542-6">}</span><span class="p" data-group-id="6046325542-5">]</span><span class="p" data-group-id="6046325542-4">}</span><span class="p">;</span><span class="w">
+</span><span class="nf">handle_event</span><span class="p" data-group-id="6046325542-7">(</span><span class="p" data-group-id="6046325542-8">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="6046325542-8">}</span><span class="p">,</span><span class="w"> </span><span class="ss">push</span><span class="p">,</span><span class="w"> </span><span class="ss">on</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="6046325542-7">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Go to &#39;off&#39; and reply that the resulting status is &#39;off&#39;</span><span class="w">
-    </span><span class="p" data-group-id="4927120131-9">{</span><span class="ss">next_state</span><span class="p">,</span><span class="ss">off</span><span class="p">,</span><span class="n">Data</span><span class="p">,</span><span class="p" data-group-id="4927120131-10">[</span><span class="p" data-group-id="4927120131-11">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="ss">off</span><span class="p" data-group-id="4927120131-11">}</span><span class="p" data-group-id="4927120131-10">]</span><span class="p" data-group-id="4927120131-9">}</span><span class="p">;</span><span class="w">
+    </span><span class="p" data-group-id="6046325542-9">{</span><span class="ss">next_state</span><span class="p">,</span><span class="ss">off</span><span class="p">,</span><span class="n">Data</span><span class="p">,</span><span class="p" data-group-id="6046325542-10">[</span><span class="p" data-group-id="6046325542-11">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="ss">off</span><span class="p" data-group-id="6046325542-11">}</span><span class="p" data-group-id="6046325542-10">]</span><span class="p" data-group-id="6046325542-9">}</span><span class="p">;</span><span class="w">
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Event handling common to all states</span><span class="w">
-</span><span class="nf">handle_event</span><span class="p" data-group-id="4927120131-12">(</span><span class="p" data-group-id="4927120131-13">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="4927120131-13">}</span><span class="p">,</span><span class="w"> </span><span class="ss">get_count</span><span class="p">,</span><span class="w"> </span><span class="n">State</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="4927120131-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">handle_event</span><span class="p" data-group-id="6046325542-12">(</span><span class="p" data-group-id="6046325542-13">{</span><span class="ss">call</span><span class="p">,</span><span class="n">From</span><span class="p" data-group-id="6046325542-13">}</span><span class="p">,</span><span class="w"> </span><span class="ss">get_count</span><span class="p">,</span><span class="w"> </span><span class="n">State</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="6046325542-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Reply with the current count</span><span class="w">
-    </span><span class="p" data-group-id="4927120131-14">{</span><span class="ss">next_state</span><span class="p">,</span><span class="n">State</span><span class="p">,</span><span class="n">Data</span><span class="p">,</span><span class="p" data-group-id="4927120131-15">[</span><span class="p" data-group-id="4927120131-16">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="4927120131-16">}</span><span class="p" data-group-id="4927120131-15">]</span><span class="p" data-group-id="4927120131-14">}</span><span class="p">;</span><span class="w">
-</span><span class="nf">handle_event</span><span class="p" data-group-id="4927120131-17">(</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="n">State</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="4927120131-17">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="6046325542-14">{</span><span class="ss">next_state</span><span class="p">,</span><span class="n">State</span><span class="p">,</span><span class="n">Data</span><span class="p">,</span><span class="p" data-group-id="6046325542-15">[</span><span class="p" data-group-id="6046325542-16">{</span><span class="ss">reply</span><span class="p">,</span><span class="n">From</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="6046325542-16">}</span><span class="p" data-group-id="6046325542-15">]</span><span class="p" data-group-id="6046325542-14">}</span><span class="p">;</span><span class="w">
+</span><span class="nf">handle_event</span><span class="p" data-group-id="6046325542-17">(</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="n">State</span><span class="p">,</span><span class="w"> </span><span class="n">Data</span><span class="p" data-group-id="6046325542-17">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="c1">%% Ignore all other events</span><span class="w">
-    </span><span class="p" data-group-id="4927120131-18">{</span><span class="ss">next_state</span><span class="p">,</span><span class="n">State</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="4927120131-18">}</span><span class="p">.</span></code></pre><blockquote><h4 class="info">Note</h4><h2 id="module-api-changes" class="section-heading">
+    </span><span class="p" data-group-id="6046325542-18">{</span><span class="ss">next_state</span><span class="p">,</span><span class="n">State</span><span class="p">,</span><span class="n">Data</span><span class="p" data-group-id="6046325542-18">}</span><span class="p">.</span></code></pre><blockquote><h4 class="info">Note</h4><h2 id="module-api-changes" class="section-heading">
   <a href="#module-api-changes" class="hover-link">
     <i class="ri-link-m" aria-hidden="true"></i>
   </a>
@@ -701,7 +701,7 @@ or regular process message; &quot;info&quot;.</p></div>
 
       </div>
 
-        <div class="summary-synopsis"><p>Server specification: <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a> or registered <a href="#t:server_name/0"><code class="inline">server_name/0</code></a>.</p></div>
+        <div class="summary-synopsis"><p>Server specification: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a> or registered <a href="#t:server_name/0"><code class="inline">server_name/0</code></a>.</p></div>
 
     </div>
 
@@ -1292,7 +1292,7 @@ to a request identifier collection.</p></div>
     </a>
     <h1 class="signature" translate="no">action()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1096" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1096" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1310,8 +1310,8 @@ to a request identifier collection.</p></div>
           postpone |
           {postpone, Postpone :: <a href="#t:postpone/0">postpone</a>()} |
           {next_event, EventType :: <a href="#t:event_type/0">event_type</a>(), EventContent :: <a href="#t:event_content/0">event_content</a>()} |
-          {change_callback_module, NewModule :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>()} |
-          {push_callback_module, NewModule :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>()} |
+          {change_callback_module, NewModule :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>()} |
+          {push_callback_module, NewModule :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>()} |
           pop_callback_module |
           <a href="#t:enter_action/0">enter_action</a>().</pre>
 
@@ -1368,7 +1368,7 @@ Otherwise like <code class="inline">{change_callback_module, NewModule}</code> 
     </a>
     <h1 class="signature" translate="no">callback_mode()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L725" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L725" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1412,7 +1412,7 @@ The result is cached for subsequent calls to
     </a>
     <h1 class="signature" translate="no">callback_mode_result()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L697" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L697" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1446,7 +1446,7 @@ or not.</p>
     </a>
     <h1 class="signature" translate="no">data()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L623" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L623" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1462,7 +1462,7 @@ or not.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> data() :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> data() :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1483,7 +1483,7 @@ should be part of the <a href="#t:state/0"><code class="inline">state/0</code></
     </a>
     <h1 class="signature" translate="no">enter_action()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1148" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1148" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1523,7 +1523,7 @@ the last <a href="#t:event_timeout/0"><code class="inline">event_timeout/0</code
     </a>
     <h1 class="signature" translate="no">enter_loop_opt()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2182" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2182" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1538,7 +1538,7 @@ the last <a href="#t:event_timeout/0"><code class="inline">event_timeout/0</code
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> enter_loop_opt() ::
-          {hibernate_after, HibernateAfterTimeout :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} | {debug, Dbgs :: [<a href="sys.html#t:debug_option/0">sys:debug_option</a>()]}.</pre>
+          {hibernate_after, HibernateAfterTimeout :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} | {debug, Dbgs :: [<a href="sys.html#t:debug_option/0">sys:debug_option</a>()]}.</pre>
 
       </div>
 
@@ -1557,7 +1557,7 @@ and <a href="#start_monitor/3"><code class="inline">start_monitor/3,4</code></a>
     </a>
     <h1 class="signature" translate="no">event_content()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L684" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L684" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1573,7 +1573,7 @@ and <a href="#start_monitor/3"><code class="inline">start_monitor/3,4</code></a>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> event_content() :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> event_content() :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1592,7 +1592,7 @@ comes from.</p>
     </a>
     <h1 class="signature" translate="no">event_handler_result(StateType)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1337" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1337" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1606,7 +1606,7 @@ comes from.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> event_handler_result(StateType) :: <a href="#t:event_handler_result/2">event_handler_result</a>(StateType, <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
+          <pre translate="no"><span class="attribute">-type</span> event_handler_result(StateType) :: <a href="#t:event_handler_result/2">event_handler_result</a>(StateType, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
 
       </div>
 
@@ -1622,7 +1622,7 @@ comes from.</p>
     </a>
     <h1 class="signature" translate="no">event_handler_result(StateType, DataType)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1357" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1357" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1664,7 +1664,7 @@ is a <em>state change</em>.</li></ul>
     </a>
     <h1 class="signature" translate="no">event_timeout()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L924" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L924" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1680,15 +1680,15 @@ is a <em>state change</em>.</li></ul>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> event_timeout() :: Time :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | <a href="../../../../erts-15.2/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> event_timeout() :: Time :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
 <p>How long to wait for an event.</p><p>Starts a timer set by <a href="#t:timeout_action/0"><code class="inline">timeout_action/0</code></a>
 <code class="inline">Time</code>, or <code class="inline">{timeout, Time, EventContent [, Options]}</code>.</p><p>When the timer expires an event of <a href="#t:event_type/0"><code class="inline">event_type/0</code></a> <code class="inline">timeout</code>
-will be generated. See <a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> for how <code class="inline">Time</code>
+will be generated. See <a href="../../../../erts-15.2.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> for how <code class="inline">Time</code>
 and <a href="#t:timeout_option/0"><code class="inline">Options</code></a> are interpreted.  Future
-<a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> <code class="inline">Options</code> will not necessarily be supported.</p><p>Any event that arrives cancels this time-out. Note that a retried
+<a href="../../../../erts-15.2.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> <code class="inline">Options</code> will not necessarily be supported.</p><p>Any event that arrives cancels this time-out. Note that a retried
 or inserted event counts as arrived. So does a state time-out zero event,
 if it was generated before this time-out is requested.</p><p>If <code class="inline">Time</code> is <code class="inline">infinity</code>, no timer is started,
 as it never would expire anyway.</p><p>If <code class="inline">Time</code> is relative and <code class="inline">0</code> no timer is actually started,
@@ -1711,7 +1711,7 @@ action without affecting the time of expiry.</p>
     </a>
     <h1 class="signature" translate="no">event_type()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L633" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L633" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1743,7 +1743,7 @@ through the <em>transition action</em> <a href="#t:action/0"><code class="inline
     </a>
     <h1 class="signature" translate="no">external_event_type()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L651" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L651" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1780,7 +1780,7 @@ sent to the <code class="inline">gen_statem</code> process.</p>
     </a>
     <h1 class="signature" translate="no">format_status()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1904" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1904" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1797,7 +1797,7 @@ sent to the <code class="inline">gen_statem</code> process.</p>
           <pre translate="no"><span class="attribute">-type</span> format_status() ::
           #{state => <a href="#t:state/0">state</a>(),
             data => <a href="#t:data/0">data</a>(),
-            reason => <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+            reason => <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
             queue => [{<a href="#t:event_type/0">event_type</a>(), <a href="#t:event_content/0">event_content</a>()}],
             postponed => [{<a href="#t:event_type/0">event_type</a>(), <a href="#t:event_content/0">event_content</a>()}],
             timeouts => [{<a href="#t:timeout_event_type/0">timeout_event_type</a>(), <a href="#t:event_content/0">event_content</a>()}],
@@ -1817,7 +1817,7 @@ sent to the <code class="inline">gen_statem</code> process.</p>
     </a>
     <h1 class="signature" translate="no">from()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L560" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L560" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1831,7 +1831,7 @@ sent to the <code class="inline">gen_statem</code> process.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> from() :: {To :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0">pid</a>(), Tag :: <a href="#t:reply_tag/0">reply_tag</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> from() :: {To :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0">pid</a>(), Tag :: <a href="#t:reply_tag/0">reply_tag</a>()}.</pre>
 
       </div>
 
@@ -1850,7 +1850,7 @@ using <a href="#call/3"><code class="inline">call/2,3</code></a>.</p>
     </a>
     <h1 class="signature" translate="no">generic_timeout()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L959" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L959" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1866,15 +1866,15 @@ using <a href="#call/3"><code class="inline">call/2,3</code></a>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> generic_timeout() :: Time :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | <a href="../../../../erts-15.2/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> generic_timeout() :: Time :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
 <p>How long to wait for a named time-out event.</p><p>Starts a timer set by <a href="#t:timeout_action/0"><code class="inline">timeout_action/0</code></a>
 <code class="inline">{{timeout, Name}, Time, EventContent [, Options]}</code>.</p><p>When the timer expires an event of <a href="#t:event_type/0"><code class="inline">event_type/0</code></a> <code class="inline">{timeout, Name}</code>
-will be generated. See <a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> for how <code class="inline">Time</code>
+will be generated. See <a href="../../../../erts-15.2.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> for how <code class="inline">Time</code>
 and <a href="#t:timeout_option/0"><code class="inline">Options</code></a> are interpreted. Future
-<a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> <code class="inline">Options</code> will not necessarily be supported.</p><p>If <code class="inline">Time</code> is <code class="inline">infinity</code>, no timer is started,
+<a href="../../../../erts-15.2.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> <code class="inline">Options</code> will not necessarily be supported.</p><p>If <code class="inline">Time</code> is <code class="inline">infinity</code>, no timer is started,
 as it never would expire anyway.</p><p>If <code class="inline">Time</code> is relative and <code class="inline">0</code> no timer is actually started,
 instead the time-out event is enqueued to ensure
 that it gets processed before any not yet received external event.</p><p>Setting a timer with the same <code class="inline">Name</code> while it is running
@@ -1895,7 +1895,7 @@ action without affecting the time of expiry.</p>
     </a>
     <h1 class="signature" translate="no">hibernate()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L887" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L887" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1911,7 +1911,7 @@ action without affecting the time of expiry.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> hibernate() :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> hibernate() :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
 
       </div>
 
@@ -1920,7 +1920,7 @@ before going into <code class="inline">receive</code> to wait for a new external
 <a href="#t:enter_loop_opt/0"><code class="inline">{hibernate_after, Timeout}</code></a>
 for automatic hibernation.</p><blockquote><h4 class="info">Note</h4><p>If there are enqueued events to process when hibernation is requested,
 this is optimized by not hibernating but instead calling
-<a href="../../../../erts-15.2/doc/html/erlang.html#garbage_collect/0"><code class="inline">erlang:garbage_collect/0</code></a> to simulate,
+<a href="../../../../erts-15.2.2/doc/html/erlang.html#garbage_collect/0"><code class="inline">erlang:garbage_collect/0</code></a> to simulate,
 in a more effective way, that the <code class="inline">gen_statem</code> entered hibernation
 and immediately got awakened by an enqueued event.</p></blockquote>
   </section>
@@ -1934,7 +1934,7 @@ and immediately got awakened by an enqueued event.</p></blockquote>
     </a>
     <h1 class="signature" translate="no">init_result(StateType)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1273" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1273" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1948,7 +1948,7 @@ and immediately got awakened by an enqueued event.</p></blockquote>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> init_result(StateType) :: <a href="#t:init_result/2">init_result</a>(StateType, <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
+          <pre translate="no"><span class="attribute">-type</span> init_result(StateType) :: <a href="#t:init_result/2">init_result</a>(StateType, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
 
       </div>
 
@@ -1964,7 +1964,7 @@ and immediately got awakened by an enqueued event.</p></blockquote>
     </a>
     <h1 class="signature" translate="no">init_result(StateType, DataType)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1296" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1296" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -1982,8 +1982,8 @@ and immediately got awakened by an enqueued event.</p></blockquote>
           {ok, State :: StateType, Data :: DataType} |
           {ok, State :: StateType, Data :: DataType, Actions :: [<a href="#t:action/0">action</a>()] | <a href="#t:action/0">action</a>()} |
           ignore |
-          {stop, Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} |
-          {error, Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          {stop, Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} |
+          {error, Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -2006,7 +2006,7 @@ before that they were not <code class="inline">ok</code> tagged.  This was befor
     </a>
     <h1 class="signature" translate="no">postpone()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L863" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L863" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2022,7 +2022,7 @@ before that they were not <code class="inline">ok</code> tagged.  This was befor
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> postpone() :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> postpone() :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
 
       </div>
 
@@ -2039,7 +2039,7 @@ After a <em>state change</em> (<code class="inline">NextState =/= State</code>
     </a>
     <h1 class="signature" translate="no">reply_action()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1269" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1269" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2053,7 +2053,7 @@ After a <em>state change</em> (<code class="inline">NextState =/= State</code>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> reply_action() :: {reply, From :: <a href="#t:from/0">from</a>(), Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> reply_action() :: {reply, From :: <a href="#t:from/0">from</a>(), Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -2078,7 +2078,7 @@ on the border of witchcraft since there has been no earlier call to a
     </a>
     <h1 class="signature" translate="no">reply_tag()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L565" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L565" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2108,7 +2108,7 @@ on the border of witchcraft since there has been no earlier call to a
     </a>
     <h1 class="signature" translate="no">request_id()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1441" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1441" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2138,7 +2138,7 @@ on the border of witchcraft since there has been no earlier call to a
     </a>
     <h1 class="signature" translate="no">request_id_collection()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1450" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1450" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2169,7 +2169,7 @@ a label chosen by the user.  For more information see <a href="#reqids_new/0"><c
     </a>
     <h1 class="signature" translate="no">response_timeout()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1479" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1479" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2185,7 +2185,7 @@ a label chosen by the user.  For more information see <a href="#reqids_new/0"><c
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> response_timeout() :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | {abs, <a href="../../../../erts-15.2/doc/html/erlang.html#t:integer/0">integer</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> response_timeout() :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | {abs, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:integer/0">integer</a>()}.</pre>
 
       </div>
 
@@ -2193,9 +2193,9 @@ a label chosen by the user.  For more information see <a href="#reqids_new/0"><c
 <a href="#receive_response/2"><code class="inline">receive_response/2</code></a>, <a href="#receive_response/3"><code class="inline">receive_response/3</code></a>, <a href="#wait_response/2"><code class="inline">wait_response/2</code></a>, or
 <a href="#wait_response/3"><code class="inline">wait_response/3</code></a>.  The time unit used is <code class="inline">millisecond</code>.</p><p> Currently valid values:</p><ul><li><p><strong><code class="inline">0..4294967295</code></strong> - Time-out relative to current time in milliseconds.</p></li><li><p><strong><code class="inline">infinity</code></strong> - Infinite time-out. That is,
 the operation will never time out.</p></li><li><p><strong><code class="inline">{abs, Timeout}</code></strong> - An absolute
-<a href="../../../../erts-15.2/doc/html/erlang.html#monotonic_time/1">Erlang monotonic time</a>
+<a href="../../../../erts-15.2.2/doc/html/erlang.html#monotonic_time/1">Erlang monotonic time</a>
 time-out in milliseconds.  That is, the operation will time out when
-<a href="../../../../erts-15.2/doc/html/erlang.html#monotonic_time/1"><code class="inline">erlang:monotonic_time(millisecond)</code></a>
+<a href="../../../../erts-15.2.2/doc/html/erlang.html#monotonic_time/1"><code class="inline">erlang:monotonic_time(millisecond)</code></a>
 returns a value larger than or equal to <code class="inline">Timeout</code>.
 <code class="inline">Timeout</code> is not allowed to identify a time further into the future
 than <code class="inline">4294967295</code> milliseconds.  Specifying the time-out
@@ -2214,7 +2214,7 @@ recalculate the relative time until the deadline over and over again.</p></li></
     </a>
     <h1 class="signature" translate="no">server_name()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2125" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2125" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2229,7 +2229,7 @@ recalculate the relative time until the deadline over and over again.</p></li></
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> server_name() ::
-          {local, <a href="../../../../erts-15.2/doc/html/erlang.html#t:atom/0">atom</a>()} | {global, GlobalName :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {via, RegMod :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(), Name :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          {local, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:atom/0">atom</a>()} | {global, GlobalName :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {via, RegMod :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(), Name :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -2246,7 +2246,7 @@ See <a href="#start_link/3"><code class="inline">start_link/3</code></a> and <a 
     </a>
     <h1 class="signature" translate="no">server_ref()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2153" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2153" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2261,21 +2261,21 @@ See <a href="#start_link/3"><code class="inline">start_link/3</code></a> and <a 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> server_ref() ::
-          <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0">pid</a>() |
-          (LocalName :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:atom/0">atom</a>()) |
-          {Name :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:atom/0">atom</a>(), Node :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
-          {global, GlobalName :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} |
-          {via, RegMod :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(), ViaName :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0">pid</a>() |
+          (LocalName :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:atom/0">atom</a>()) |
+          {Name :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:atom/0">atom</a>(), Node :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:atom/0">atom</a>()} |
+          {global, GlobalName :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} |
+          {via, RegMod :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(), ViaName :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
-<p>Server specification: <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a> or registered <a href="#t:server_name/0"><code class="inline">server_name/0</code></a>.</p><p>To be used in <a href="#call/3"><code class="inline">call/2,3</code></a> to specify the server.</p><p>It can be:</p><ul><li><p><strong><code class="inline">pid() | LocalName</code></strong> - The <code class="inline">gen_statem</code> is locally registered.</p></li><li><p><strong><code class="inline">{Name, Node}</code></strong> - The <code class="inline">gen_statem</code> is locally registered
+<p>Server specification: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a> or registered <a href="#t:server_name/0"><code class="inline">server_name/0</code></a>.</p><p>To be used in <a href="#call/3"><code class="inline">call/2,3</code></a> to specify the server.</p><p>It can be:</p><ul><li><p><strong><code class="inline">pid() | LocalName</code></strong> - The <code class="inline">gen_statem</code> is locally registered.</p></li><li><p><strong><code class="inline">{Name, Node}</code></strong> - The <code class="inline">gen_statem</code> is locally registered
 on another node.</p></li><li><p><strong><code class="inline">{global, GlobalName}</code></strong> - The <code class="inline">gen_statem</code> is globally registered
-in <a href="../../../../lib/kernel-10.2/doc/html/global.html"><code class="inline">global</code></a>.</p></li><li><p><strong><code class="inline">{via, RegMod, ViaName}</code></strong> - The <code class="inline">gen_statem</code> is registered
+in <a href="../../../../lib/kernel-10.2.2/doc/html/global.html"><code class="inline">global</code></a>.</p></li><li><p><strong><code class="inline">{via, RegMod, ViaName}</code></strong> - The <code class="inline">gen_statem</code> is registered
 in an alternative process registry.  The registry callback module
 <code class="inline">RegMod</code> is to export functions <code class="inline">register_name/2</code>, <code class="inline">unregister_name/1</code>,
 <code class="inline">whereis_name/1</code>, and <code class="inline">send/2</code>, which are to behave like
-the corresponding functions in <a href="../../../../lib/kernel-10.2/doc/html/global.html"><code class="inline">global</code></a>.
+the corresponding functions in <a href="../../../../lib/kernel-10.2.2/doc/html/global.html"><code class="inline">global</code></a>.
 Thus, <code class="inline">{via, global, GlobalName}</code> is the same as <code class="inline">{global, GlobalName}</code>.</p></li></ul>
   </section>
 </section>
@@ -2288,7 +2288,7 @@ Thus, <code class="inline">{via, global, GlobalName}</code> is the same as <co
     </a>
     <h1 class="signature" translate="no">start_mon_ret()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2207" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2207" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2302,13 +2302,13 @@ Thus, <code class="inline">{via, global, GlobalName}</code> is the same as <co
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> start_mon_ret() :: {ok, {<a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0">pid</a>(), <a href="../../../../erts-15.2/doc/html/erlang.html#t:reference/0">reference</a>()}} | ignore | {error, <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> start_mon_ret() :: {ok, {<a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0">pid</a>(), <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:reference/0">reference</a>()}} | ignore | {error, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
 <p>Return value from the <a href="#start_monitor/3"><code class="inline">start_monitor/3,4</code></a> functions.</p><p>As for <a href="#start-return-values"><code class="inline">start_link/4</code></a> but a succesful return
-wraps the process ID and the <a href="../../../../erts-15.2/doc/html/erlang.html#monitor/2">monitor reference</a> in a
-<code class="inline">{ok, {</code><a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid()</code></a><code class="inline">,</code><a href="../../../../erts-15.2/doc/html/erlang.html#t:reference/0"><code class="inline">reference()</code></a><code class="inline">}}</code>
+wraps the process ID and the <a href="../../../../erts-15.2.2/doc/html/erlang.html#monitor/2">monitor reference</a> in a
+<code class="inline">{ok, {</code><a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid()</code></a><code class="inline">,</code><a href="../../../../erts-15.2.2/doc/html/erlang.html#t:reference/0"><code class="inline">reference()</code></a><code class="inline">}}</code>
 tuple.</p>
   </section>
 </section>
@@ -2321,7 +2321,7 @@ tuple.</p>
     </a>
     <h1 class="signature" translate="no">start_opt()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2168" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2168" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2336,7 +2336,7 @@ tuple.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> start_opt() ::
-          {timeout, Time :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} | {spawn_opt, [<a href="proc_lib.html#t:start_spawn_option/0">proc_lib:start_spawn_option</a>()]} | <a href="#t:enter_loop_opt/0">enter_loop_opt</a>().</pre>
+          {timeout, Time :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} | {spawn_opt, [<a href="proc_lib.html#t:start_spawn_option/0">proc_lib:start_spawn_option</a>()]} | <a href="#t:enter_loop_opt/0">enter_loop_opt</a>().</pre>
 
       </div>
 
@@ -2354,7 +2354,7 @@ and <a href="#start_monitor/3"><code class="inline">start_monitor/3,4</code></a>
     </a>
     <h1 class="signature" translate="no">start_ret()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2193" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2193" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2368,7 +2368,7 @@ and <a href="#start_monitor/3"><code class="inline">start_monitor/3,4</code></a>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> start_ret() :: {ok, <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0">pid</a>()} | ignore | {error, <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> start_ret() :: {ok, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0">pid</a>()} | ignore | {error, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -2385,7 +2385,7 @@ and <a href="#start_link/3"><code class="inline">start_link/3,4</code></a> funct
     </a>
     <h1 class="signature" translate="no">state()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L596" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L596" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2401,7 +2401,7 @@ and <a href="#start_link/3"><code class="inline">start_link/3,4</code></a> funct
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> state() :: <a href="#t:state_name/0">state_name</a>() | <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> state() :: <a href="#t:state_name/0">state_name</a>() | <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -2429,7 +2429,7 @@ the safe choice.</p></blockquote>
     </a>
     <h1 class="signature" translate="no">state_callback_result(ActionType, DataType)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1405" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1405" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2455,11 +2455,11 @@ the safe choice.</p></blockquote>
           repeat_state_and_data |
           {repeat_state_and_data, Actions :: [ActionType] | ActionType} |
           stop |
-          {stop, Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} |
-          {stop, Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), NewData :: DataType} |
-          {stop_and_reply, Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Replies :: [<a href="#t:reply_action/0">reply_action</a>()] | <a href="#t:reply_action/0">reply_action</a>()} |
+          {stop, Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} |
+          {stop, Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), NewData :: DataType} |
+          {stop_and_reply, Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Replies :: [<a href="#t:reply_action/0">reply_action</a>()] | <a href="#t:reply_action/0">reply_action</a>()} |
           {stop_and_reply,
-           Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+           Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
            Replies :: [<a href="#t:reply_action/0">reply_action</a>()] | <a href="#t:reply_action/0">reply_action</a>(),
            NewData :: DataType}.</pre>
 
@@ -2492,7 +2492,7 @@ in all future versions of <code class="inline">gen_statem</code>.</p>
     </a>
     <h1 class="signature" translate="no">state_enter()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L769" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L769" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2549,7 +2549,7 @@ but will happen when repeating the <em>state enter call</em>.</p>
     </a>
     <h1 class="signature" translate="no">state_enter_result(State)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1312" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1312" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2563,7 +2563,7 @@ but will happen when repeating the <em>state enter call</em>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> state_enter_result(State) :: <a href="#t:state_enter_result/2">state_enter_result</a>(State, <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
+          <pre translate="no"><span class="attribute">-type</span> state_enter_result(State) :: <a href="#t:state_enter_result/2">state_enter_result</a>(State, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
 
       </div>
 
@@ -2579,7 +2579,7 @@ but will happen when repeating the <em>state enter call</em>.</p>
     </a>
     <h1 class="signature" translate="no">state_enter_result(State, DataType)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1327" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1327" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2617,7 +2617,7 @@ equal to the current state, sets <code class="inline">NewData</code>, and execut
     </a>
     <h1 class="signature" translate="no">state_name()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L610" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L610" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2633,7 +2633,7 @@ equal to the current state, sets <code class="inline">NewData</code>, and execut
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> state_name() :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> state_name() :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:atom/0">atom</a>().</pre>
 
       </div>
 
@@ -2653,7 +2653,7 @@ callback function <a href="#c:terminate/3"><code class="inline">Module:terminate
     </a>
     <h1 class="signature" translate="no">state_timeout()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1009" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1009" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2669,15 +2669,15 @@ callback function <a href="#c:terminate/3"><code class="inline">Module:terminate
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> state_timeout() :: Time :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | <a href="../../../../erts-15.2/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> state_timeout() :: Time :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
 <p>How long to wait in the current state.</p><p>Starts a timer set by <a href="#t:timeout_action/0"><code class="inline">timeout_action/0</code></a>, or
 <code class="inline">{state_timeout, Time, EventContent [, Options]}</code>.</p><p>When the timer expires an event of <a href="#t:event_type/0"><code class="inline">event_type/0</code></a> <code class="inline">state_timeout</code>
-will be generated. See <a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> for how <code class="inline">Time</code>
+will be generated. See <a href="../../../../erts-15.2.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> for how <code class="inline">Time</code>
 and <a href="#t:timeout_option/0"><code class="inline">Options</code></a> are interpreted. Future
-<a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> <code class="inline">Options</code> will not necessarily be supported.</p><p>A <em>state change</em> cancels this timer, if it is running.
+<a href="../../../../erts-15.2.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> <code class="inline">Options</code> will not necessarily be supported.</p><p>A <em>state change</em> cancels this timer, if it is running.
 That is, if the <a href="#t:timeout_action/0"><code class="inline">timeout_action/0</code></a> that starts this timer
 is part of a list of <a href="#t:action/0"><code class="inline">action/0</code></a>s for a <em>state change</em>,
 <code class="inline">NextState =/= CurrentState</code>, the timer runs in the <strong><code class="inline">NextState</code></strong>.</p><p>If the state machine stays in that new state, now the current state,
@@ -2708,7 +2708,7 @@ action without affecting the time of expiry.</p>
     </a>
     <h1 class="signature" translate="no">timeout_action()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1188" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1188" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2731,8 +2731,8 @@ action without affecting the time of expiry.</p>
            Time :: <a href="#t:event_timeout/0">event_timeout</a>(),
            EventContent :: <a href="#t:event_content/0">event_content</a>(),
            Options :: <a href="#t:timeout_option/0">timeout_option</a>() | [<a href="#t:timeout_option/0">timeout_option</a>()]} |
-          {{timeout, Name :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}, Time :: <a href="#t:generic_timeout/0">generic_timeout</a>(), EventContent :: <a href="#t:event_content/0">event_content</a>()} |
-          {{timeout, Name :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()},
+          {{timeout, Name :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}, Time :: <a href="#t:generic_timeout/0">generic_timeout</a>(), EventContent :: <a href="#t:event_content/0">event_content</a>()} |
+          {{timeout, Name :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()},
            Time :: <a href="#t:generic_timeout/0">generic_timeout</a>(),
            EventContent :: <a href="#t:event_content/0">event_content</a>(),
            Options :: <a href="#t:timeout_option/0">timeout_option</a>() | [<a href="#t:timeout_option/0">timeout_option</a>()]} |
@@ -2774,7 +2774,7 @@ with <code class="inline">EventContent</code>, and time-out options
     </a>
     <h1 class="signature" translate="no">timeout_cancel_action()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1225" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1225" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2791,7 +2791,7 @@ with <code class="inline">EventContent</code>, and time-out options
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> timeout_cancel_action() ::
-          {timeout, cancel} | {{timeout, Name :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}, cancel} | {state_timeout, cancel}.</pre>
+          {timeout, cancel} | {{timeout, Name :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}, cancel} | {state_timeout, cancel}.</pre>
 
       </div>
 
@@ -2812,7 +2812,7 @@ will expire).  Using this action shows the intention more clearly.</p>
     </a>
     <h1 class="signature" translate="no">timeout_event_type()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L672" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L672" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2828,7 +2828,7 @@ will expire).  Using this action shows the intention more clearly.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> timeout_event_type() :: timeout | {timeout, Name :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | state_timeout.</pre>
+          <pre translate="no"><span class="attribute">-type</span> timeout_event_type() :: timeout | {timeout, Name :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | state_timeout.</pre>
 
       </div>
 
@@ -2848,7 +2848,7 @@ for itself with the corresponding <a href="#t:timeout_action/0"><code class="inl
     </a>
     <h1 class="signature" translate="no">timeout_option()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1022" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1022" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2864,13 +2864,13 @@ for itself with the corresponding <a href="#t:timeout_action/0"><code class="inl
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> timeout_option() :: {abs, Abs :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> timeout_option() :: {abs, Abs :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
 
       </div>
 
 <p>Time-out timer start option, to select absolute time of expiry.</p><p>If <code class="inline">Abs</code> is <code class="inline">true</code> an absolute timer is started,
 and if it is <code class="inline">false</code> a relative, which is the default.
-See <a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> for details.</p>
+See <a href="../../../../erts-15.2.2/doc/html/erlang.html#start_timer/4"><code class="inline">erlang:start_timer/4</code></a> for details.</p>
   </section>
 </section>
 <section class="detail" id="t:timeout_update_action/0">
@@ -2882,7 +2882,7 @@ See <a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code cla
     </a>
     <h1 class="signature" translate="no">timeout_update_action()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1244" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1244" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -2900,7 +2900,7 @@ See <a href="../../../../erts-15.2/doc/html/erlang.html#start_timer/4"><code cla
 
           <pre translate="no"><span class="attribute">-type</span> timeout_update_action() ::
           {timeout, update, EventContent :: <a href="#t:event_content/0">event_content</a>()} |
-          {{timeout, Name :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}, update, EventContent :: <a href="#t:event_content/0">event_content</a>()} |
+          {{timeout, Name :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}, update, EventContent :: <a href="#t:event_content/0">event_content</a>()} |
           {state_timeout, update, EventContent :: <a href="#t:event_content/0">event_content</a>()}.</pre>
 
       </div>
@@ -2922,7 +2922,7 @@ if a generic time-out name was misspelled.</p>
     </a>
     <h1 class="signature" translate="no">transition_option()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L852" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L852" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3011,7 +3011,7 @@ receive any external event.</p><p><a href="gen_server.html"><code class="inline"
     </a>
     <h1 class="signature" translate="no">callback_mode()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1551" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1551" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3058,7 +3058,7 @@ the callback module is doing something strange.</p></blockquote>
     </a>
     <h1 class="signature" translate="no">code_change(OldVsn, OldState, OldData, Extra)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1809" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1809" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3074,11 +3074,11 @@ the callback module is doing something strange.</p></blockquote>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-callback</span> code_change(OldVsn :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>() | {down, <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()},
+          <pre translate="no"><span class="attribute">-callback</span> code_change(OldVsn :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>() | {down, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()},
                       OldState :: <a href="#t:state/0">state</a>(),
                       OldData :: <a href="#t:data/0">data</a>(),
-                      Extra :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()) ->
-                         {ok, NewState :: <a href="#t:state/0">state</a>(), NewData :: <a href="#t:data/0">data</a>()} | (Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
+                      Extra :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()) ->
+                         {ok, NewState :: <a href="#t:state/0">state</a>(), NewData :: <a href="#t:data/0">data</a>()} | (Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
 
       </div>
 
@@ -3144,7 +3144,7 @@ the process will crash with exit reason <code class="inline">undef</code>.</p></
     </a>
     <h1 class="signature" translate="no">format_status(Status)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1969" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1969" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3177,15 +3177,15 @@ of the <code class="inline">gen_statem</code>, and shall return a map <code clas
 containing the same keys as the input map,
 but it may transform some values.</p><p>One use case for this function is to return compact alternative state
 representations to avoid having large state terms printed in log files.
-Another is to hide sensitive data from being written to the error log.</p><p>Example:</p><pre><code class="makeup erlang" translate="no"><span class="nf">format_status</span><span class="p" data-group-id="1385071678-1">(</span><span class="n">Status</span><span class="p" data-group-id="1385071678-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-  </span><span class="nc">maps</span><span class="p">:</span><span class="nf">map</span><span class="p" data-group-id="1385071678-2">(</span><span class="w">
-    </span><span class="nf">fun</span><span class="p" data-group-id="1385071678-3">(</span><span class="ss">state</span><span class="p">,</span><span class="n">State</span><span class="p" data-group-id="1385071678-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="nc">maps</span><span class="p">:</span><span class="nf">remove</span><span class="p" data-group-id="1385071678-4">(</span><span class="ss">private_key</span><span class="p">,</span><span class="w"> </span><span class="n">State</span><span class="p" data-group-id="1385071678-4">)</span><span class="p">;</span><span class="w">
-       </span><span class="p" data-group-id="1385071678-5">(</span><span class="ss">message</span><span class="p">,</span><span class="p" data-group-id="1385071678-6">{</span><span class="ss">password</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Pass</span><span class="p" data-group-id="1385071678-6">}</span><span class="p" data-group-id="1385071678-5">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-            </span><span class="p" data-group-id="1385071678-7">{</span><span class="ss">password</span><span class="p">,</span><span class="w"> </span><span class="ss">removed</span><span class="p" data-group-id="1385071678-7">}</span><span class="p">;</span><span class="w">
-       </span><span class="p" data-group-id="1385071678-8">(</span><span class="p">_</span><span class="p">,</span><span class="n">Value</span><span class="p" data-group-id="1385071678-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+Another is to hide sensitive data from being written to the error log.</p><p>Example:</p><pre><code class="makeup erlang" translate="no"><span class="nf">format_status</span><span class="p" data-group-id="6894039257-1">(</span><span class="n">Status</span><span class="p" data-group-id="6894039257-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+  </span><span class="nc">maps</span><span class="p">:</span><span class="nf">map</span><span class="p" data-group-id="6894039257-2">(</span><span class="w">
+    </span><span class="nf">fun</span><span class="p" data-group-id="6894039257-3">(</span><span class="ss">state</span><span class="p">,</span><span class="n">State</span><span class="p" data-group-id="6894039257-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="nc">maps</span><span class="p">:</span><span class="nf">remove</span><span class="p" data-group-id="6894039257-4">(</span><span class="ss">private_key</span><span class="p">,</span><span class="w"> </span><span class="n">State</span><span class="p" data-group-id="6894039257-4">)</span><span class="p">;</span><span class="w">
+       </span><span class="p" data-group-id="6894039257-5">(</span><span class="ss">message</span><span class="p">,</span><span class="p" data-group-id="6894039257-6">{</span><span class="ss">password</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Pass</span><span class="p" data-group-id="6894039257-6">}</span><span class="p" data-group-id="6894039257-5">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+            </span><span class="p" data-group-id="6894039257-7">{</span><span class="ss">password</span><span class="p">,</span><span class="w"> </span><span class="ss">removed</span><span class="p" data-group-id="6894039257-7">}</span><span class="p">;</span><span class="w">
+       </span><span class="p" data-group-id="6894039257-8">(</span><span class="p">_</span><span class="p">,</span><span class="n">Value</span><span class="p" data-group-id="6894039257-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
             </span><span class="n">Value</span><span class="w">
-    </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p" data-group-id="1385071678-2">)</span><span class="p">.</span></code></pre><blockquote><h4 class="info">Note</h4><p>This callback is optional, so a callback module does not need
+    </span><span class="k">end</span><span class="p">,</span><span class="w"> </span><span class="n">Status</span><span class="p" data-group-id="6894039257-2">)</span><span class="p">.</span></code></pre><blockquote><h4 class="info">Note</h4><p>This callback is optional, so a callback module does not need
 to export it.  The <code class="inline">gen_statem</code> module provides
 a default implementation of this function that returns <code class="inline">{State, Data}</code>.</p><p>If this callback is exported but fails, to hide possibly sensitive data,
 the default function will instead return <code class="inline">{State, Info}</code>,
@@ -3202,7 +3202,7 @@ where <code class="inline">Info</code> says nothing but the fact that
     </a>
     <h1 class="signature" translate="no">format_status/2</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1881" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1881" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3222,8 +3222,8 @@ where <code class="inline">Info</code> says nothing but the fact that
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-callback</span> format_status(StatusOption, [[{Key :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Value :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}] | <a href="#t:state/0">state</a>() | <a href="#t:data/0">data</a>()]) ->
-                           Status :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()
+          <pre translate="no"><span class="attribute">-callback</span> format_status(StatusOption, [[{Key :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Value :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}] | <a href="#t:state/0">state</a>() | <a href="#t:data/0">data</a>()]) ->
+                           Status :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()
                            when StatusOption :: normal | terminate.</pre>
 
       </div>
@@ -3266,7 +3266,7 @@ where <code class="inline">Info</code> says nothing but the fact that
     </a>
     <h1 class="signature" translate="no">handle_event/4</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1650" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1650" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3318,9 +3318,9 @@ just a weird way of looping, and there are better ways to loop in Erlang.</p><p>
 or if you use <code class="inline">{repeat_state_and_data, _}</code> or <code class="inline">repeat_state_and_data</code>
 you have an infinite loop!</p><p>You are advised to use <code class="inline">{keep_state, ...}</code>, <code class="inline">{keep_state_and_data, _}</code>
 or <code class="inline">keep_state_and_data</code> since changing states
-from a <em>state enter call</em> is not possible anyway.</p></li></ul><p>Note the fact that you can use <a href="../../../../erts-15.2/doc/html/erlang.html#throw/1"><code class="inline">throw</code></a>
+from a <em>state enter call</em> is not possible anyway.</p></li></ul><p>Note the fact that you can use <a href="../../../../erts-15.2.2/doc/html/erlang.html#throw/1"><code class="inline">throw</code></a>
 to return the result, which can be useful.  For example to bail out with
-<a href="../../../../erts-15.2/doc/html/erlang.html#throw/1"><code class="inline">throw(keep_state_and_data)</code></a> from deep within complex code
+<a href="../../../../erts-15.2.2/doc/html/erlang.html#throw/1"><code class="inline">throw(keep_state_and_data)</code></a> from deep within complex code
 that cannot return <code class="inline">{next_state, State, Data}</code> because <code class="inline">State</code> or <code class="inline">Data</code>
 is no longer in scope.</p>
   </section>
@@ -3334,7 +3334,7 @@ is no longer in scope.</p>
     </a>
     <h1 class="signature" translate="no">init(Args)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1511" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1511" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3348,7 +3348,7 @@ is no longer in scope.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-callback</span> init(Args :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="#t:init_result/1">init_result</a>(<a href="#t:state/0">state</a>()).</pre>
+          <pre translate="no"><span class="attribute">-callback</span> init(Args :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="#t:init_result/1">init_result</a>(<a href="#t:state/0">state</a>()).</pre>
 
       </div>
 
@@ -3359,8 +3359,8 @@ is no longer in scope.</p>
 to initialize the implementation state and server data.</p><p><code class="inline">Args</code> is the <code class="inline">Args</code> argument provided to that start function.</p><blockquote><h4 class="info">Note</h4><p>Note that if the <code class="inline">gen_statem</code> is started through <a href="proc_lib.html"><code class="inline">proc_lib</code></a>
 and <a href="#enter_loop/6"><code class="inline">enter_loop/4,5,6</code></a>, this callback
 will never be called.  Since this callback is not optional
-it can in that case be implemented as:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">spec</span><span class="w"> </span><span class="nf">init</span><span class="p" data-group-id="5273225032-1">(</span><span class="p">_</span><span class="p" data-group-id="5273225032-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nf">no_return</span><span class="p" data-group-id="5273225032-2">(</span><span class="p" data-group-id="5273225032-2">)</span><span class="p">.</span><span class="w">
-</span><span class="nf">init</span><span class="p" data-group-id="5273225032-3">(</span><span class="n">Args</span><span class="p" data-group-id="5273225032-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">erlang</span><span class="p">:</span><span class="nf">error</span><span class="p" data-group-id="5273225032-4">(</span><span class="ss">not_implemented</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5273225032-5">[</span><span class="n">Args</span><span class="p" data-group-id="5273225032-5">]</span><span class="p" data-group-id="5273225032-4">)</span><span class="p">.</span></code></pre></blockquote>
+it can in that case be implemented as:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">spec</span><span class="w"> </span><span class="nf">init</span><span class="p" data-group-id="9198450525-1">(</span><span class="p">_</span><span class="p" data-group-id="9198450525-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nf">no_return</span><span class="p" data-group-id="9198450525-2">(</span><span class="p" data-group-id="9198450525-2">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">init</span><span class="p" data-group-id="9198450525-3">(</span><span class="n">Args</span><span class="p" data-group-id="9198450525-3">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">erlang</span><span class="p">:</span><span class="nf">error</span><span class="p" data-group-id="9198450525-4">(</span><span class="ss">not_implemented</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9198450525-5">[</span><span class="n">Args</span><span class="p" data-group-id="9198450525-5">]</span><span class="p" data-group-id="9198450525-4">)</span><span class="p">.</span></code></pre></blockquote>
   </section>
 </section>
 <section class="detail" id="c:StateName/3">
@@ -3372,7 +3372,7 @@ it can in that case be implemented as:</p><pre><code class="makeup erlang" trans
     </a>
     <h1 class="signature" translate="no">'StateName'/3</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1582" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1582" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3397,9 +3397,9 @@ it can in that case be implemented as:</p><pre><code class="makeup erlang" trans
 <p><a href="#state-callback"><em>State callback</em></a> in
 <a href="#t:callback_mode/0"><em>callback mode</em></a> <code class="inline">state_functions</code>.</p><p>State callback that handles all events in state <code class="inline">StateName</code>, where
 <a href="#t:state_name/0"><code class="inline">StateName :: state_name()</code></a>
-has to be an <a href="../../../../erts-15.2/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>.</p><p><code class="inline">StateName</code> cannot be <code class="inline">terminate</code> since that would collide
+has to be an <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>.</p><p><code class="inline">StateName</code> cannot be <code class="inline">terminate</code> since that would collide
 with the callback function <a href="#c:terminate/3"><code class="inline">Module:terminate/3</code></a>.</p><p>Besides that when doing a <a href="#state-callback"><em>state change</em></a>
-the next state always has to be an <a href="../../../../erts-15.2/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>,
+the next state always has to be an <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:atom/0"><code class="inline">atom/0</code></a>,
 this function is equivalent to
 <a href="#c:handle_event/4"><code class="inline">Module:handle_event(​EventType, EventContent, ?FUNCTION_NAME, Data)</code></a>,
 which is the <a href="#state-callback"><em>state callback</em></a> in
@@ -3415,7 +3415,7 @@ which is the <a href="#state-callback"><em>state callback</em></a> in
     </a>
     <h1 class="signature" translate="no">terminate/3</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L1722" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L1722" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3431,10 +3431,10 @@ which is the <a href="#state-callback"><em>state callback</em></a> in
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-callback</span> terminate(Reason :: normal | shutdown | {shutdown, <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+          <pre translate="no"><span class="attribute">-callback</span> terminate(Reason :: normal | shutdown | {shutdown, <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
                     CurrentState :: <a href="#t:state/0">state</a>(),
                     <a href="#t:data/0">data</a>()) ->
-                       <a href="../../../../erts-15.2/doc/html/erlang.html#t:any/0">any</a>().</pre>
+                       <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:any/0">any</a>().</pre>
 
       </div>
 
@@ -3454,7 +3454,7 @@ from its parent. <code class="inline">Reason</code> is the same as in the <code 
 exit signals it is immediately terminated, just like any process,
 and this function is not called.</p><p>Notice that for any other reason than <code class="inline">normal</code>, <code class="inline">shutdown</code>, or
 <code class="inline">{shutdown, Term}</code>, the <code class="inline">gen_statem</code> is assumed to terminate
-because of an error and an error report is issued using <a href="../../../../lib/kernel-10.2/doc/html/logger.html"><code class="inline">logger</code></a>.</p><p>When the <code class="inline">gen_statem</code> process exits, an exit signal
+because of an error and an error report is issued using <a href="../../../../lib/kernel-10.2.2/doc/html/logger.html"><code class="inline">logger</code></a>.</p><p>When the <code class="inline">gen_statem</code> process exits, an exit signal
 with the same reason is sent to linked processes and ports,
 just as for any process.</p>
   </section>
@@ -3480,7 +3480,7 @@ just as for any process.</p>
     </a>
     <h1 class="signature" translate="no">call(ServerRef, Request)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2526" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2526" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3494,7 +3494,7 @@ just as for any process.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> call(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(), Request :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()) -> Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> call(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(), Request :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()) -> Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -3510,7 +3510,7 @@ just as for any process.</p>
     </a>
     <h1 class="signature" translate="no">call(ServerRef, Request, Timeout)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2578" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2578" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3525,9 +3525,9 @@ just as for any process.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> call(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(),
-           Request :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
-           Timeout :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | {clean_timeout, T :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} | {dirty_timeout, T :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>()}) ->
-              Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
+           Request :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
+           Timeout :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>() | {clean_timeout, T :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>()} | {dirty_timeout, T :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>()}) ->
+              Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -3549,7 +3549,7 @@ is now prevented by use of
 <code class="inline">{clean_timeout, T}</code> and <code class="inline">{dirty_timeout, T}</code> therefore
 no longer serves any purpose and will work the same as <code class="inline">Timeout</code>
 while all of them also being equally efficient.</p><p>The call can also fail, for example, if the <code class="inline">gen_statem</code>
-dies before or during this function call.</p><p>When this call fails it <a href="../../../../erts-15.2/doc/html/erlang.html#exit/1">exits</a>
+dies before or during this function call.</p><p>When this call fails it <a href="../../../../erts-15.2.2/doc/html/erlang.html#exit/1">exits</a>
 the calling process.  The exit term is on the form
 <code class="inline">{Reason, Location}</code> where <code class="inline">Location = {gen_statem, call, ArgList}</code>.
 See <a href="gen_server.html#call/3"><code class="inline">gen_server:call/3</code></a> that has a description
@@ -3565,7 +3565,7 @@ of relevant values for the <code class="inline">Reason</code> in the exit term.<
     </a>
     <h1 class="signature" translate="no">cast(ServerRef, Msg)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2501" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2501" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3579,7 +3579,7 @@ of relevant values for the <code class="inline">Reason</code> in the exit term.<
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> cast(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(), Msg :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> cast(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(), Msg :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -3599,7 +3599,7 @@ with <a href="#t:event_type/0"><code class="inline">event_type/0</code></a> <cod
     </a>
     <h1 class="signature" translate="no">check_response(Msg, ReqId)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2958" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2958" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3615,10 +3615,10 @@ with <a href="#t:event_type/0"><code class="inline">event_type/0</code></a> <cod
 
           <pre translate="no"><span class="attribute">-spec</span> check_response(Msg, ReqId) -> Result
                         when
-                            Msg :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+                            Msg :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
                             ReqId :: <a href="#t:request_id/0">request_id</a>(),
                             Response ::
-                                {reply, Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
+                                {reply, Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
                             Result :: Response | no_reply.</pre>
 
       </div>
@@ -3643,7 +3643,7 @@ this function returns an <code class="inline">error</code> return with the exit 
     </a>
     <h1 class="signature" translate="no">check_response(Msg, ReqIdCollection, Delete)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3024" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3024" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3659,14 +3659,14 @@ this function returns an <code class="inline">error</code> return with the exit 
 
           <pre translate="no"><span class="attribute">-spec</span> check_response(Msg, ReqIdCollection, Delete) -> Result
                         when
-                            Msg :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+                            Msg :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
                             ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>(),
-                            Delete :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
+                            Delete :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
                             Response ::
-                                {reply, Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
+                                {reply, Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
                             Result ::
                                 {Response,
-                                 Label :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                 Label :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
                                  NewReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()} |
                                 no_request | no_reply.</pre>
 
@@ -3711,7 +3711,7 @@ this function, it will always return <code class="inline">no_reply</code>.</p>
     </a>
     <h1 class="signature" translate="no">enter_loop(Module, Opts, State, Data)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3159" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3159" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3725,7 +3725,7 @@ this function, it will always return <code class="inline">no_reply</code>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enter_loop(Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), State :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Data :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="../../../../erts-15.2/doc/html/erlang.html#t:no_return/0">no_return</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> enter_loop(Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), State :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Data :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:no_return/0">no_return</a>().</pre>
 
       </div>
 
@@ -3741,7 +3741,7 @@ this function, it will always return <code class="inline">no_reply</code>.</p>
     </a>
     <h1 class="signature" translate="no">enter_loop(Module, Opts, State, Data, Server_or_Actions)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3183" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3183" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3755,12 +3755,12 @@ this function, it will always return <code class="inline">no_reply</code>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enter_loop(Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), State :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Data :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Actions) ->
-                    <a href="../../../../erts-15.2/doc/html/erlang.html#t:no_return/0">no_return</a>()
-                    when Actions :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:list/0">list</a>();
-                (Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), State :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Data :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Server) ->
-                    <a href="../../../../erts-15.2/doc/html/erlang.html#t:no_return/0">no_return</a>()
-                    when Server :: <a href="#t:server_name/0">server_name</a>() | <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0">pid</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> enter_loop(Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), State :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Data :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Actions) ->
+                    <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:no_return/0">no_return</a>()
+                    when Actions :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:list/0">list</a>();
+                (Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), State :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Data :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Server) ->
+                    <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:no_return/0">no_return</a>()
+                    when Server :: <a href="#t:server_name/0">server_name</a>() | <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0">pid</a>().</pre>
 
       </div>
 
@@ -3778,7 +3778,7 @@ this function, it will always return <code class="inline">no_reply</code>.</p>
     </a>
     <h1 class="signature" translate="no">enter_loop(Module, Opts, State, Data, Server, Actions)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3231" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3231" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3792,13 +3792,13 @@ this function, it will always return <code class="inline">no_reply</code>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enter_loop(Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(),
+          <pre translate="no"><span class="attribute">-spec</span> enter_loop(Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(),
                  Opts :: [<a href="#t:enter_loop_opt/0">enter_loop_opt</a>()],
                  State :: <a href="#t:state/0">state</a>(),
                  Data :: <a href="#t:data/0">data</a>(),
-                 Server :: <a href="#t:server_name/0">server_name</a>() | <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0">pid</a>(),
+                 Server :: <a href="#t:server_name/0">server_name</a>() | <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0">pid</a>(),
                  Actions :: [<a href="#t:action/0">action</a>()] | <a href="#t:action/0">action</a>()) ->
-                    <a href="../../../../erts-15.2/doc/html/erlang.html#t:no_return/0">no_return</a>().</pre>
+                    <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:no_return/0">no_return</a>().</pre>
 
       </div>
 
@@ -3809,7 +3809,7 @@ in <a href="proc_lib.html"><code class="inline">proc_lib</code></a>.  The user i
 of the process, including registering a name for it.</p><p>This function is useful when a more complex initialization procedure
 is needed than the <code class="inline">gen_statem</code> <a href="#c:init/1"><code class="inline">Module:init/1</code></a>
 callback offers.</p><p><code class="inline">Module</code> and <code class="inline">Opts</code> have the same meanings as when calling
-<a href="#start_link/3"><code class="inline">start[link | monitor]/3,4</code></a>.</p><p>If <code class="inline">Server</code> is <a href="../../../../erts-15.2/doc/html/erlang.html#self/0"><code class="inline">self/0</code></a> an anonymous server is created just as when using
+<a href="#start_link/3"><code class="inline">start[link | monitor]/3,4</code></a>.</p><p>If <code class="inline">Server</code> is <a href="../../../../erts-15.2.2/doc/html/erlang.html#self/0"><code class="inline">self/0</code></a> an anonymous server is created just as when using
 <a href="#start_link/3"><code class="inline">start[link |_monitor]/3</code></a>.  If <code class="inline">Server</code>
 is a <a href="#t:server_name/0"><code class="inline">server_name/0</code></a> a named server is created just as when using
 <a href="#start_link/4"><code class="inline">start[link |_monitor]/4</code></a>.  However,
@@ -3831,7 +3831,7 @@ according to <a href="#t:server_name/0"><code class="inline">server_name/0</code
     </a>
     <h1 class="signature" translate="no">receive_response(ReqId)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2805" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2805" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3849,7 +3849,7 @@ according to <a href="#t:server_name/0"><code class="inline">server_name/0</code
                           when
                               ReqId :: <a href="#t:request_id/0">request_id</a>(),
                               Response ::
-                                  {reply, Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
+                                  {reply, Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
                               Result :: Response | timeout.</pre>
 
       </div>
@@ -3866,7 +3866,7 @@ according to <a href="#t:server_name/0"><code class="inline">server_name/0</code
     </a>
     <h1 class="signature" translate="no">receive_response(ReqId, Timeout)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2845" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2845" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3885,7 +3885,7 @@ according to <a href="#t:server_name/0"><code class="inline">server_name/0</code
                               ReqId :: <a href="#t:request_id/0">request_id</a>(),
                               Timeout :: <a href="#t:response_timeout/0">response_timeout</a>(),
                               Response ::
-                                  {reply, Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
+                                  {reply, Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
                               Result :: Response | timeout.</pre>
 
       </div>
@@ -3917,7 +3917,7 @@ while <a href="#wait_response/2"><code class="inline">wait_response/2</code></a>
     </a>
     <h1 class="signature" translate="no">receive_response(ReqIdCollection, Timeout, Delete)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2922" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2922" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -3935,12 +3935,12 @@ while <a href="#wait_response/2"><code class="inline">wait_response/2</code></a>
                           when
                               ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>(),
                               Timeout :: <a href="#t:response_timeout/0">response_timeout</a>(),
-                              Delete :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
+                              Delete :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
                               Response ::
-                                  {reply, Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
+                                  {reply, Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
                               Result ::
                                   {Response,
-                                   Label :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                   Label :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
                                    NewReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()} |
                                   no_request | timeout.</pre>
 
@@ -3994,7 +3994,7 @@ and then return <code class="inline">timeout</code>.</p>
     </a>
     <h1 class="signature" translate="no">reply(Replies)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3125" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3125" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4027,7 +4027,7 @@ from a <a href="#state-callback"><em>state callback</em></a>.</p><blockquote><h4
     </a>
     <h1 class="signature" translate="no">reply(From, Reply)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3146" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3146" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4041,7 +4041,7 @@ from a <a href="#state-callback"><em>state callback</em></a>.</p><blockquote><h4
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> reply(From :: <a href="#t:from/0">from</a>(), Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> reply(From :: <a href="#t:from/0">from</a>(), Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()) -> ok.</pre>
 
       </div>
 
@@ -4060,7 +4060,7 @@ from a <a href="#state-callback"><em>state callback</em></a>.</p><blockquote><h4
     </a>
     <h1 class="signature" translate="no">reqids_add(ReqId, Label, ReqIdCollection)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3083" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3083" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4074,7 +4074,7 @@ from a <a href="#state-callback"><em>state callback</em></a>.</p><blockquote><h4
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> reqids_add(ReqId :: <a href="#t:request_id/0">request_id</a>(), Label :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()) ->
+          <pre translate="no"><span class="attribute">-spec</span> reqids_add(ReqId :: <a href="#t:request_id/0">request_id</a>(), Label :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()) ->
                     NewReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>().</pre>
 
       </div>
@@ -4093,7 +4093,7 @@ the resulting request identifier collection.</p>
     </a>
     <h1 class="signature" translate="no">reqids_new()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3054" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3054" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4131,7 +4131,7 @@ request identifiers in a collection.</p>
     </a>
     <h1 class="signature" translate="no">reqids_size(ReqIdCollection)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3063" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3063" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4145,7 +4145,7 @@ request identifiers in a collection.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> reqids_size(ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()) -> <a href="../../../../erts-15.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> reqids_size(ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()) -> <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
 
       </div>
 
@@ -4161,7 +4161,7 @@ request identifiers in a collection.</p>
     </a>
     <h1 class="signature" translate="no">reqids_to_list(ReqIdCollection)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L3102" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L3102" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4176,7 +4176,7 @@ request identifiers in a collection.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> reqids_to_list(ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()) ->
-                        [{ReqId :: <a href="#t:request_id/0">request_id</a>(), Label :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()}].</pre>
+                        [{ReqId :: <a href="#t:request_id/0">request_id</a>(), Label :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()}].</pre>
 
       </div>
 
@@ -4194,7 +4194,7 @@ in <a href="#t:request_id_collection/0"><code class="inline">ReqIdCollection</co
     </a>
     <h1 class="signature" translate="no">send_request(ServerRef, Request)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2625" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2625" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4208,7 +4208,7 @@ in <a href="#t:request_id_collection/0"><code class="inline">ReqIdCollection</co
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> send_request(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(), Request :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()) -> ReqId :: <a href="#t:request_id/0">request_id</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> send_request(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(), Request :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()) -> ReqId :: <a href="#t:request_id/0">request_id</a>().</pre>
 
       </div>
 
@@ -4242,7 +4242,7 @@ or <a href="#check_response/2"><code class="inline">check_response/2</code></a> 
     </a>
     <h1 class="signature" translate="no">send_request(ServerRef, Request, Label, ReqIdCollection)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2658" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2658" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4257,8 +4257,8 @@ or <a href="#check_response/2"><code class="inline">check_response/2</code></a> 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> send_request(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(),
-                   Request :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
-                   Label :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+                   Request :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
+                   Label :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
                    ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()) ->
                       NewReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>().</pre>
 
@@ -4285,7 +4285,7 @@ but slightly more efficient.</p>
     </a>
     <h1 class="signature" translate="no">start(Module, Args, Opts)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2227" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2227" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4299,7 +4299,7 @@ but slightly more efficient.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> start(Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) -> <a href="#t:start_ret/0">start_ret</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> start(Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) -> <a href="#t:start_ret/0">start_ret</a>().</pre>
 
       </div>
 
@@ -4316,7 +4316,7 @@ is not registered with any <a href="#t:server_name/0">name service</a>.</p>
     </a>
     <h1 class="signature" translate="no">start(ServerName, Module, Args, Opts)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2250" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2250" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4330,7 +4330,7 @@ is not registered with any <a href="#t:server_name/0">name service</a>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> start(ServerName :: <a href="#t:server_name/0">server_name</a>(), Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) ->
+          <pre translate="no"><span class="attribute">-spec</span> start(ServerName :: <a href="#t:server_name/0">server_name</a>(), Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) ->
                <a href="#t:start_ret/0">start_ret</a>().</pre>
 
       </div>
@@ -4351,7 +4351,7 @@ see <a href="#start_link/4"><code class="inline">start_link/4</code></a>.</p>
     </a>
     <h1 class="signature" translate="no">start_link(Module, Args, Opts)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2268" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2268" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4365,7 +4365,7 @@ see <a href="#start_link/4"><code class="inline">start_link/4</code></a>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> start_link(Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) -> <a href="#t:start_ret/0">start_ret</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> start_link(Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) -> <a href="#t:start_ret/0">start_ret</a>().</pre>
 
       </div>
 
@@ -4382,7 +4382,7 @@ is not registered with any <a href="#t:server_name/0">name service</a>.</p>
     </a>
     <h1 class="signature" translate="no">start_link(ServerName, Module, Args, Opts)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2391" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2391" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4396,7 +4396,7 @@ is not registered with any <a href="#t:server_name/0">name service</a>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> start_link(ServerName :: <a href="#t:server_name/0">server_name</a>(), Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) ->
+          <pre translate="no"><span class="attribute">-spec</span> start_link(ServerName :: <a href="#t:server_name/0">server_name</a>(), Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) ->
                     <a href="#t:start_ret/0">start_ret</a>().</pre>
 
       </div>
@@ -4415,7 +4415,7 @@ for the <code class="inline">gen_statem</code> process.  If the <code class="inl
 is allowed to spend <code class="inline">Time</code> milliseconds before returning
 from <a href="#c:init/1"><code class="inline">Module:init/1</code></a>, or it is terminated
 and this start function returns <a href="#t:start_ret/0"><code class="inline">{error, timeout}</code></a>.</p></li><li><p><strong><a href="#t:start_opt/0"><code class="inline">{spawn_opt, SpawnOpts}</code></a></strong> -
-<code class="inline">SpawnOpts</code> is passed as option list to <a href="../../../../erts-15.2/doc/html/erlang.html#spawn_opt/2"><code class="inline">erlang:spawn_opt/2</code></a>,
+<code class="inline">SpawnOpts</code> is passed as option list to <a href="../../../../erts-15.2.2/doc/html/erlang.html#spawn_opt/2"><code class="inline">erlang:spawn_opt/2</code></a>,
 which is used to spawn the <code class="inline">gen_statem</code> process.
 See <a href="proc_lib.html#t:start_spawn_option/0"><code class="inline">proc_lib:start_spawn_option/0</code></a>.</p><blockquote><h4 class="info">Note</h4><p>Using spawn option <code class="inline">monitor</code> is not allowed,
 it causes a <code class="inline">badarg</code> failure.</p></blockquote></li><li><p><strong><a href="#t:enter_loop_opt/0"><code class="inline">{hibernate_after, HibernateAfterTimeout}</code></a></strong> -
@@ -4430,16 +4430,16 @@ debugging through <a href="sys.html"><code class="inline">sys</code></a>.  For e
 the corresponding function in <a href="sys.html"><code class="inline">sys</code></a> is called. This option is also
 allowed for the <a href="#enter_loop/6"><code class="inline">enter_loop</code></a> functions.</p></li></ul><h4 id="start-return-values">Return values</h4><ul><li><p><strong><a href="#t:start_ret/0"><code class="inline">{ok, Pid}</code></a></strong> -
 The <code class="inline">gen_statem</code> server process was successfully created and
-initialized.  <code class="inline">Pid</code> is the <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a> of the process.</p></li><li><p><strong><a href="#t:start_ret/0"><code class="inline">ignore</code></a></strong> -
+initialized.  <code class="inline">Pid</code> is the <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a> of the process.</p></li><li><p><strong><a href="#t:start_ret/0"><code class="inline">ignore</code></a></strong> -
 <a href="#c:init/1"><code class="inline">Module:init/1</code></a> returned <a href="#t:init_result/1"><code class="inline">ignore</code></a>.
 The <code class="inline">gen_statem</code> process has exited with reason <code class="inline">normal</code>.</p></li><li><p><strong><a href="#t:start_ret/0"><code class="inline">{error, {already_started, OtherPid}}</code></a></strong> -
 A process with the specified <a href="#t:server_name/0"><code class="inline">ServerName</code></a>
-already exists.  <code class="inline">OtherPid</code> is the <a href="../../../../erts-15.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a> of that process.
+already exists.  <code class="inline">OtherPid</code> is the <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a> of that process.
 The <code class="inline">gen_statem</code> process exited with reason <code class="inline">normal</code>
 before calling <a href="#c:init/1"><code class="inline">Module:init/1</code></a>.</p></li><li><p><strong><a href="#t:start_ret/0"><code class="inline">{error, timeout}</code></a></strong> -
 <a href="#c:init/1"><code class="inline">Module:init/1</code></a> did not return within
 the <a href="#t:start_opt/0">start time-out</a>.  The <code class="inline">gen_statem</code> process
-has been killed with <a href="../../../../erts-15.2/doc/html/erlang.html#exit/2"><code class="inline">exit(_, kill)</code></a>.</p></li><li><p><strong><a href="#t:start_ret/0"><code class="inline">{error, Reason}</code></a></strong></p><ul><li>Either <a href="#c:init/1"><code class="inline">Module:init/1</code></a> returned
+has been killed with <a href="../../../../erts-15.2.2/doc/html/erlang.html#exit/2"><code class="inline">exit(_, kill)</code></a>.</p></li><li><p><strong><a href="#t:start_ret/0"><code class="inline">{error, Reason}</code></a></strong></p><ul><li>Either <a href="#c:init/1"><code class="inline">Module:init/1</code></a> returned
 <a href="#t:init_result/1"><code class="inline">{stop, Reason}</code></a> or failed with reason <code class="inline">Reason</code>,
 The <code class="inline">gen_statem</code> process exited with reason <code class="inline">Reason</code>.</li><li>Or <a href="#c:init/1"><code class="inline">Module:init/1</code></a> returned
 <a href="#t:init_result/1"><code class="inline">{error, Reason}</code></a>.
@@ -4471,7 +4471,7 @@ was cleaned up in OTP 26.0.</p></blockquote>
     </a>
     <h1 class="signature" translate="no">start_monitor(Module, Args, Opts)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2409" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2409" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4485,7 +4485,7 @@ was cleaned up in OTP 26.0.</p></blockquote>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> start_monitor(Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) -> <a href="#t:start_mon_ret/0">start_mon_ret</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> start_monitor(Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(), Args :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) -> <a href="#t:start_mon_ret/0">start_mon_ret</a>().</pre>
 
       </div>
 
@@ -4502,7 +4502,7 @@ process is not registered with any <a href="#t:server_name/0">name service</a>.<
     </a>
     <h1 class="signature" translate="no">start_monitor(ServerName, Module, Args, Opts)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2440" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2440" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4517,8 +4517,8 @@ process is not registered with any <a href="#t:server_name/0">name service</a>.<
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> start_monitor(ServerName :: <a href="#t:server_name/0">server_name</a>(),
-                    Module :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:module/0">module</a>(),
-                    Args :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+                    Module :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:module/0">module</a>(),
+                    Args :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
                     Opts :: [<a href="#t:start_opt/0">start_opt</a>()]) ->
                        <a href="#t:start_mon_ret/0">start_mon_ret</a>().</pre>
 
@@ -4546,7 +4546,7 @@ and removed from the caller's message queue.</p>
     </a>
     <h1 class="signature" translate="no">stop(ServerRef)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2451" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2451" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4576,7 +4576,7 @@ and removed from the caller's message queue.</p>
     </a>
     <h1 class="signature" translate="no">stop(ServerRef, Reason, Timeout)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2483" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2483" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4590,7 +4590,7 @@ and removed from the caller's message queue.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> stop(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(), Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), Timeout :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:timeout/0">timeout</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> stop(ServerRef :: <a href="#t:server_ref/0">server_ref</a>(), Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), Timeout :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:timeout/0">timeout</a>()) -> ok.</pre>
 
       </div>
 
@@ -4599,7 +4599,7 @@ specified <code class="inline">Reason</code> and waits for it to terminate. The 
 <a href="#c:terminate/3"><code class="inline">Module:terminate/3</code></a> before exiting.</p><p>This function returns <code class="inline">ok</code> if the server terminates
 with the expected reason.  Any other reason than <code class="inline">normal</code>, <code class="inline">shutdown</code>,
 or <code class="inline">{shutdown, Term}</code> causes an error report to be issued
-through <a href="../../../../lib/kernel-10.2/doc/html/logger.html"><code class="inline">logger</code></a>.  An exit signal with the same reason is
+through <a href="../../../../lib/kernel-10.2.2/doc/html/logger.html"><code class="inline">logger</code></a>.  An exit signal with the same reason is
 sent to linked processes and ports. The default <code class="inline">Reason</code> is <code class="inline">normal</code>.</p><p><code class="inline">Timeout</code> is an integer &gt; 0, which specifies how many milliseconds
 to wait for the server to terminate, or the atom <code class="inline">infinity</code>
 to wait indefinitely.  Defaults to <code class="inline">infinity</code>.
@@ -4618,7 +4618,7 @@ if the connection fails to the remote <code class="inline">Node</code> where the
     </a>
     <h1 class="signature" translate="no">wait_response(ReqId)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2676" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2676" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4636,7 +4636,7 @@ if the connection fails to the remote <code class="inline">Node</code> where the
                        when
                            ReqId :: <a href="#t:request_id/0">request_id</a>(),
                            Response ::
-                               {reply, Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
+                               {reply, Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
                            Result :: Response | timeout.</pre>
 
       </div>
@@ -4653,7 +4653,7 @@ if the connection fails to the remote <code class="inline">Node</code> where the
     </a>
     <h1 class="signature" translate="no">wait_response(ReqId, WaitTime)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2713" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2713" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4672,7 +4672,7 @@ if the connection fails to the remote <code class="inline">Node</code> where the
                            ReqId :: <a href="#t:request_id/0">request_id</a>(),
                            WaitTime :: <a href="#t:response_timeout/0">response_timeout</a>(),
                            Response ::
-                               {reply, Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
+                               {reply, Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
                            Result :: Response | timeout.</pre>
 
       </div>
@@ -4701,7 +4701,7 @@ while <a href="#wait_response/2"><code class="inline">wait_response/2</code></a>
     </a>
     <h1 class="signature" translate="no">wait_response(ReqIdCollection, WaitTime, Delete)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.2/lib/stdlib/src/gen_statem.erl#L2788" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.2.4/lib/stdlib/src/gen_statem.erl#L2788" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -4719,12 +4719,12 @@ while <a href="#wait_response/2"><code class="inline">wait_response/2</code></a>
                        when
                            ReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>(),
                            WaitTime :: <a href="#t:response_timeout/0">response_timeout</a>(),
-                           Delete :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
+                           Delete :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:boolean/0">boolean</a>(),
                            Response ::
-                               {reply, Reply :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
+                               {reply, Reply :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>()} | {error, {Reason :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="#t:server_ref/0">server_ref</a>()}},
                            Result ::
                                {Response,
-                                Label :: <a href="../../../../erts-15.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                Label :: <a href="../../../../erts-15.2.2/doc/html/erlang.html#t:term/0">term</a>(),
                                 NewReqIdCollection :: <a href="#t:request_id_collection/0">request_id_collection</a>()} |
                                no_request | timeout.</pre>
 
@@ -4793,7 +4793,7 @@ and then return <code class="inline">timeout</code>.</p>
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
       </p>
-<p>Copyright © 1996-2024 <a href="https://www.ericsson.com">Ericsson AB</a></p>
+<p>Copyright © 1996-2025 <a href="https://www.ericsson.com">Ericsson AB</a></p>
     </footer>
   </div>
 </main>
