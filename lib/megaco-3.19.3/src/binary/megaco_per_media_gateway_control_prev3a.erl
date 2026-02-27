@@ -9,11 +9,11 @@
 -asn1_info([{vsn,'5.0.14'},
             {module,'megaco_per_media_gateway_control_prev3a'},
             {options,[warnings,per,errors,
- {cwd,"c:/ldisk/jenkins/workspace/WindowsWSL_opu/lib/megaco/src/binary"},
- {outdir,"c:/ldisk/jenkins/workspace/WindowsWSL_opu/lib/megaco/src/binary"},
+ {cwd,"/daily_build/otp_src/lib/megaco/src/binary"},
+ {outdir,"/daily_build/otp_src/lib/megaco/src/binary"},
  legacy_erlang_types,noobj,
  {i,"."},
- {i,"c:/ldisk/jenkins/workspace/WindowsWSL_opu/lib/megaco/src/binary"}]}]).
+ {i,"/daily_build/otp_src/lib/megaco/src/binary"}]}]).
 
 -export([encoding_rule/0,maps/0,bit_string_format/0,
          legacy_erlang_types/0]).

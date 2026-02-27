@@ -9,7 +9,7 @@
 -include("megaco_text_mini_parser.hrl").
 
 
--file("c:/ldisk/jenkins/workspace/WindowsWSL_opu/bootstrap/lib/parsetools/include/yeccpre.hrl", 0).
+-file("/daily_build/otp_src/bootstrap/lib/parsetools/include/yeccpre.hrl", 0).
 %%
 %% %CopyrightBegin%
 %%
