@@ -12,7 +12,7 @@ value({Token, _Line}) ->
 value({_Token, _Line, Value}) ->
 	Value.
 
--file("/net/isildur/ldisk/daily_build/22_prebuild_opu_o.2019-12-09_21/otp_src_22/bootstrap/lib/parsetools/include/yeccpre.hrl", 0).
+-file("/net/isildur/ldisk/daily_build/22_prebuild_opu_o.2020-03-15_22/otp_src_22/bootstrap/lib/parsetools/include/yeccpre.hrl", 0).
 %%
 %% %CopyrightBegin%
 %%

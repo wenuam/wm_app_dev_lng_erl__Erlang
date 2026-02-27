@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 10.6</p>
+<p class="section-version">Version 10.7</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-10.6.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-10.7.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -84,7 +84,7 @@
 <li title="Handling Other Messages"><a href="gen_server_concepts.html#handling-other-messages">Handling Other Messages</a></li>
 </ul>
 </li>
-<li id="no" title="gen_statem Behavior" expanded="false">gen_statem Behavior<ul>
+<li id="no" title="gen_statem Behaviour" expanded="false">gen_statem Behaviour<ul>
 <li><a href="statem.html">
               Top of chapter
             </a></li>
@@ -247,7 +247,7 @@
   
   <a name="distributed%20appl"></a>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-introduction-id89576').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id89576').style.visibility = 'hidden';"><span id="ghlink-introduction-id89576" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="introduction" href="#introduction">9.1 
+  <h3><span onMouseOver="document.getElementById('ghlink-introduction-id89928').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-id89928').style.visibility = 'hidden';"><span id="ghlink-introduction-id89928" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="introduction" href="#introduction">9.1 
           Introduction</a></span></h3>
     
     <p>In a distributed system with several Erlang nodes, it can be
@@ -266,7 +266,7 @@
       can be used for this purpose.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-specifying-distributed-applications-id89615').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-distributed-applications-id89615').style.visibility = 'hidden';"><span id="ghlink-specifying-distributed-applications-id89615" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifying-distributed-applications" href="#specifying-distributed-applications">9.2 
+  <h3><span onMouseOver="document.getElementById('ghlink-specifying-distributed-applications-id89966').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-distributed-applications-id89966').style.visibility = 'hidden';"><span id="ghlink-specifying-distributed-applications-id89966" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="specifying-distributed-applications" href="#specifying-distributed-applications">9.2 
           Specifying Distributed Applications</a></span></h3>
     
     <p>Distributed applications are controlled by both the application
@@ -279,7 +279,8 @@
     <ul>
       <li>Specifies where the application <span class="code">Application = atom()</span>
       can execute.</li>
-      <li>&gt;<span class="code">NodeDesc = [Node | {Node,...,Node}]</span> is a list of
+      <li>
+<span class="code">NodeDesc = [Node | {Node,...,Node}]</span> is a list of
       node names in priority order. The order between nodes in a tuple
       is undefined.</li>
       <li>
@@ -340,7 +341,7 @@
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id89815').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id89815').style.visibility = 'hidden';"><span id="ghlink-starting-and-stopping-distributed-applications-id89815" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-and-stopping-distributed-applications" href="#starting-and-stopping-distributed-applications">9.3 
+  <h3><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id90165').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-distributed-applications-id90165').style.visibility = 'hidden';"><span id="ghlink-starting-and-stopping-distributed-applications-id90165" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="starting-and-stopping-distributed-applications" href="#starting-and-stopping-distributed-applications">9.3 
           Starting and Stopping Distributed Applications</a></span></h3>
     
     <p>When all involved (mandatory) nodes have been started,
@@ -379,7 +380,7 @@
       <span class="code">application:stop(Application)</span> at all involved nodes.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-failover-id89923').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-failover-id89923').style.visibility = 'hidden';"><span id="ghlink-failover-id89923" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="failover" href="#failover">9.4 
+  <h3><span onMouseOver="document.getElementById('ghlink-failover-id90274').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-failover-id90274').style.visibility = 'hidden';"><span id="ghlink-failover-id90274" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="failover" href="#failover">9.4 
           Failover</a></span></h3>
     
     <p>If the node where the application is running goes down,
@@ -424,7 +425,7 @@
     </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-takeover-id90073').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takeover-id90073').style.visibility = 'hidden';"><span id="ghlink-takeover-id90073" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="takeover" href="#takeover">9.5 
+  <h3><span onMouseOver="document.getElementById('ghlink-takeover-id90424').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takeover-id90424').style.visibility = 'hidden';"><span id="ghlink-takeover-id90424" class="ghlink"><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil"></span></a></span><a class="title_link" name="takeover" href="#takeover">9.5 
           Takeover</a></span></h3>
     
     <p>If a node is started, which has higher priority according
@@ -466,7 +467,7 @@
 </div>
 <div class="footer">
 <hr>
-<p>Copyright © 1997-2019 Ericsson AB. All Rights Reserved.</p>
+<p>Copyright © 1997-2020 Ericsson AB. All Rights Reserved.</p>
 </div>
 </div>
 </div>
