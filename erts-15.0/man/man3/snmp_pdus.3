@@ -1,0 +1,302 @@
+.TH snmp_pdus 3 "snmp 5.16" "Ericsson AB" "Erlang Module Definition"
+.SH NAME
+snmp_pdus \- Encode and Decode Functions for SNMP PDUs
+.SH DESCRIPTION
+.LP
+RFC1157, RFC1905 and/or RFC2272 should be studied carefully before using this module, \fIsnmp_pdus\fR\&\&.
+.LP
+The module \fIsnmp_pdus\fR\& contains functions for encoding and decoding of SNMP protocol data units (PDUs)\&. In short, this module converts a list of bytes to Erlang record representations and vice versa\&. The record definitions can be found in the file \fIsnmp/include/snmp_types\&.hrl\fR\&\&. If snmpv3 is used, the module that includes \fIsnmp_types\&.hrl\fR\& must define the constant \fISNMP_USE_V3\fR\& before the header file is included\&. Example:
+.LP
+.nf
+
+-define(SNMP_USE_V3, true).
+-include_lib("snmp/include/snmp_types.hrl").    
+.fi
+.LP
+Encoding and decoding must be done explicitly when writing your own Net if process\&.
+.SH DATA TYPES
+.nf
+
+\fBmessage()\fR\& = #message{}
+.br
+.fi
+.RS
+.LP
+The message is version dependent\&. \&'vsn_hdr\&' is either a community string (v1 and v2) or a \&'v3_hdr\&' record (v3)\&. \&'data\&' is either a PDU (v1 and v2c) or a (possibly encrypted) \&'scopedPdu\&'\&.
+.RE
+.nf
+
+\fBtrappdu()\fR\& = #trappdu{}
+.br
+.fi
+.nf
+
+\fBpdu()\fR\& = #pdu{}
+.br
+.fi
+.nf
+
+\fBscoped_pdu()\fR\& = #scopedPdu{}
+.br
+.fi
+.nf
+
+\fBusm_security_parameters()\fR\& = #usmSecurityParameters{}
+.br
+.fi
+.SH EXPORTS
+.LP
+.nf
+
+.B
+dec_message(Bytes) -> Message
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Bytes = [byte()]
+.br
+Message = message()
+.br
+.RE
+.RE
+.RS
+.LP
+Decodes a list of bytes into an SNMP Message\&. Note, if there is a v3 message, the \fImsgSecurityParameters\fR\& are not decoded\&. They must be explicitly decoded by a call to a security model specific decoding function, e\&.g\&. \fIdec_usm_security_parameters/1\fR\&\&. Also note, if the \fIscopedPDU\fR\& is encrypted, the OCTET STRING encoded \fIencryptedPDU\fR\& will be present in the \fIdata\fR\& field\&.
+.RE
+.LP
+.nf
+
+.B
+dec_message_only(Bytes) -> Message
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Bytes = [byte()]
+.br
+Message = message()
+.br
+.RE
+.RE
+.RS
+.LP
+Decodes a list of bytes into an SNMP Message, but does not decode the data part of the Message\&. That means, data is still a list of bytes, normally an encoded \fIPDU\fR\& (v1 and V2) or an encoded and possibly encrypted \fIscopedPDU\fR\& (v3)\&.
+.RE
+.LP
+.nf
+
+.B
+dec_pdu(Bytes) -> Pdu
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Bytes = [byte()]
+.br
+Pdu = trappdu() | pdu()
+.br
+.RE
+.RE
+.RS
+.LP
+Decodes a list of bytes into an SNMP Pdu\&.
+.RE
+.LP
+.nf
+
+.B
+dec_scoped_pdu(Bytes) -> ScopedPDU
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Bytes = [byte()]
+.br
+ScopedPDU = scoped_pdu()
+.br
+.RE
+.RE
+.RS
+.LP
+Decodes a list of bytes into an SNMP ScopedPdu\&.
+.RE
+.LP
+.nf
+
+.B
+dec_scoped_pdu_data(Bytes) -> ScopedPduData
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Bytes = [byte()]
+.br
+ScopedPduData = scoped_pdu() | EncryptedPDU
+.br
+EncryptedPDU = [byte()]
+.br
+.RE
+.RE
+.RS
+.LP
+Decodes a list of bytes into either a scoped pdu record, or - if the scoped pdu was encrypted - to a list of bytes\&.
+.RE
+.LP
+.nf
+
+.B
+dec_usm_security_parameters(Bytes) -> UsmSecParams
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Bytes = [byte()]
+.br
+UsmSecParams = usm_security_parameters()
+.br
+.RE
+.RE
+.RS
+.LP
+Decodes a list of bytes into an SNMP UsmSecurityParameters\&.
+.RE
+.LP
+.nf
+
+.B
+enc_message(Message) -> Bytes
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Message = message()
+.br
+Bytes = [byte()]
+.br
+.RE
+.RE
+.RS
+.LP
+Encodes a message record to a list of bytes\&.
+.RE
+.LP
+.nf
+
+.B
+enc_message_only(Message) -> Bytes
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Message = message()
+.br
+Bytes = [byte()]
+.br
+.RE
+.RE
+.RS
+.LP
+\fIMessage\fR\& is a record where the \fIdata\fR\& field is assumed to be encoded (a list of bytes)\&. If there is a v1 or v2 message, the \fIdata\fR\& field is an encoded \fIPDU\fR\&, and if there is a v3 message, \fIdata\fR\& is an encoded and possibly encrypted \fIscopedPDU\fR\&\&.
+.RE
+.LP
+.nf
+
+.B
+enc_pdu(Pdu) -> Bytes
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Pdu = pdu()
+.br
+Bytes = [byte()]
+.br
+.RE
+.RE
+.RS
+.LP
+Encodes an SNMP Pdu into a list of bytes\&.
+.RE
+.LP
+.nf
+
+.B
+enc_scoped_pdu(ScopedPdu) -> Bytes
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ScopedPdu = scoped_pdu()
+.br
+Bytes = [byte()]
+.br
+.RE
+.RE
+.RS
+.LP
+Encodes an SNMP ScopedPdu into a list of bytes, which can be encrypted, and after encryption, encoded with a call to \fIenc_encrypted_scoped_pdu/1\fR\&; or it can be used as the \fIdata\fR\& field in a \fImessage\fR\& record, which then can be encoded with \fIenc_message_only/1\fR\&\&.
+.RE
+.LP
+.nf
+
+.B
+enc_usm_security_parameters(UsmSecParams) -> Bytes
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+UsmSecParams = usm_security_parameters()
+.br
+Bytes = [byte()]
+.br
+.RE
+.RE
+.RS
+.LP
+Encodes SNMP UsmSecurityParameters into a list of bytes\&.
+.RE

@@ -1,0 +1,63 @@
+.TH megaco_digit_map 3 "megaco 4.6" "Ericsson AB" "Erlang Module Definition"
+.SH NAME
+megaco_digit_map \- Digit Map utility module.
+.SH DESCRIPTION
+.LP
+This is a Digit Map utility module (types)\&.
+.SH DATA TYPES
+.nf
+
+\fBvalue()\fR\& = #\&'DigitMapValue\&'{}
+.br
+.fi
+.nf
+
+\fBkind()\fR\& = full | unambiguous
+.br
+.fi
+.nf
+
+\fBevent()\fR\& = letter() | pause() | cancel()
+.br
+.fi
+.nf
+
+\fBletter()\fR\& = 48\&.\&.57 | 97\&.\&.107 | 65\&.\&.75
+.br
+.fi
+.RS
+.LP
+\fI$0\&.\&.$9 | $a\&.\&.$k | $A\&.\&.$K\fR\& 
+.RE
+.nf
+
+\fBpause()\fR\& = one_second() | ten_seconds()
+.br
+.fi
+.nf
+
+\fBone_second()\fR\& = 115 | 83
+.br
+.fi
+.RS
+.LP
+\fI$s | $S\fR\& 
+.RE
+.nf
+
+\fBten_seconds()\fR\& = 108 | 76
+.br
+.fi
+.RS
+.LP
+\fI$l | $L\fR\& 
+.RE
+.nf
+
+\fBcancel()\fR\& = 122 | 90 | cancel
+.br
+.fi
+.RS
+.LP
+\fI$z | $Z | cancel\fR\& 
+.RE

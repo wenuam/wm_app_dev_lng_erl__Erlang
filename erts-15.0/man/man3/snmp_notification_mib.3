@@ -1,0 +1,135 @@
+.TH snmp_notification_mib 3 "snmp 5.16" "Ericsson AB" "Erlang Module Definition"
+.SH NAME
+snmp_notification_mib \- Instrumentation Functions for SNMP-NOTIFICATION-MIB
+.SH DESCRIPTION
+.LP
+The module \fIsnmp_notification_mib\fR\& implements the instrumentation functions for the SNMP-NOTIFICATION-MIB, and functions for configuring the database\&.
+.LP
+The configuration files are described in the SNMP User\&'s Manual\&.
+.SH DATA TYPES
+.nf
+
+\fBnotify_name()\fR\& = snmp_framework_mib:admin_string()
+.br
+.fi
+.RS
+.LP
+\fISnmpAdminString (SIZE(1\&.\&.32))\fR\& 
+.RE
+.nf
+
+\fBnotify_tag()\fR\& = snmp_target_mib:tag_value()
+.br
+.fi
+.nf
+
+\fBnotify_type()\fR\& = trap | inform
+.br
+.fi
+.SH EXPORTS
+.LP
+.nf
+
+.B
+configure(ConfDir) -> snmp:void()
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConfDir = string()
+.br
+.RE
+.RE
+.RS
+.LP
+This function is called from the supervisor at system start-up\&.
+.LP
+Inserts all data in the configuration files into the database and destroys all old rows with StorageType \fIvolatile\fR\&\&. The rows created from the configuration file will have StorageType \fInonVolatile\fR\&\&.
+.LP
+If an error is found in the configuration file, it is reported using the function \fIconfig_err/2\fR\& of the error report module, and the function fails with reason \fIconfiguration_error\fR\&\&.
+.LP
+\fIConfDir\fR\& is a string which points to the directory where the configuration files are found\&.
+.LP
+The configuration file read is: \fInotify\&.conf\fR\&\&.
+.RE
+.LP
+.nf
+
+.B
+reconfigure(ConfDir) -> snmp:void()
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConfDir = string()
+.br
+.RE
+.RE
+.RS
+.LP
+Inserts all data in the configuration files into the database and destroys all old data, including the rows with StorageType \fInonVolatile\fR\&\&. The rows created from the configuration file will have StorageType \fInonVolatile\fR\&\&.
+.LP
+Thus, the data in the SNMP-NOTIFICATION-MIB, after this function has been called, is from the configuration files\&.
+.LP
+If an error is found in the configuration file, it is reported using the function \fIconfig_err/2\fR\& of the error report module, and the function fails with reason \fIconfiguration_error\fR\&\&.
+.LP
+\fIConfDir\fR\& is a string which points to the directory where the configuration files are found\&.
+.LP
+The configuration file read is: \fInotify\&.conf\fR\&\&.
+.RE
+.LP
+.nf
+
+.B
+add_notify(Name, Tag, Type) -> {ok, Key} | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Name = notify_name()
+.br
+Tag = notify_tag()
+.br
+Type = notify_type()
+.br
+Key = Reason = term()
+.br
+.RE
+.RE
+.RS
+.LP
+Adds a notify definition to the agent config\&. Equivalent to one line in the \fInotify\&.conf\fR\& file\&.
+.RE
+.LP
+.nf
+
+.B
+delete_notify(Key) -> ok | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Key = Reason = term()
+.br
+.RE
+.RE
+.RS
+.LP
+Delete a notify definition from the agent config\&.
+.RE

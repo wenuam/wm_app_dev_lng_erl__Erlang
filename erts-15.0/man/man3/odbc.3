@@ -1,0 +1,766 @@
+.TH odbc 3 "odbc 2.14.1" "Ericsson AB" "Erlang Module Definition"
+.SH NAME
+odbc \- Erlang ODBC application
+.SH DESCRIPTION
+.LP
+This application provides an Erlang interface to communicate with relational SQL-databases\&. It is built on top of Microsofts ODBC interface and therefore requires that you have an ODBC driver to the database that you want to connect to\&.
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+The functions \fIfirst/[1,2]\fR\&, \fIlast/[1,2]\fR\&, \fInext/[1,2]\fR\&, \fIprev[1,2]\fR\& and \fIselect/[3,4]\fR\& assumes there is a result set associated with the connection to work on\&. Calling the function \fIselect_count/[2,3]\fR\& associates such a result set with the connection\&. Calling select_count again will remove the current result set association and create a new one\&. Calling a function which dose not operate on an associated result sets, such as \fIsql_query/[2,3]\fR\&, will remove the current result set association\&.
+.LP
+Alas some drivers only support sequential traversal of the result set, e\&.i\&. they do not support what in the ODBC world is known as scrollable cursors\&. This will have the effect that functions such as \fIfirst/[1,2]\fR\&, \fIlast/[1,2]\fR\&, \fIprev[1,2]\fR\&, etc will return \fI{error, driver_does_not_support_function}\fR\&
+
+.SH DATA TYPES
+.SS Types used in ODBC application
+.nf
+
+\fBconnection_reference()\fR\&
+.br
+.fi
+.RS
+.LP
+Opaque reference to an ODBC connection as returnded by connect/2\&.
+.RE
+.nf
+
+\fBcol_name()\fR\& = string()
+.br
+.fi
+.RS
+.LP
+Name of column in the result set\&.
+.RE
+.nf
+
+\fBrow()\fR\& = tuple()
+.br
+.fi
+.RS
+.LP
+A tuple, with the number of elements selected form columns in a database row, containg the values of the columns such as \fI{value(), value() \&.\&.\&. value()} \fR\&\&.
+.RE
+.nf
+
+\fBvalue()\fR\& = null | term()
+.br
+.fi
+.RS
+.LP
+Erlang data type that corresponds to the ODBC data type being handled\&.
+.RE
+.nf
+
+\fBselected()\fR\& = {selected, [col_name()], [row()]}
+.br
+.fi
+.RS
+.LP
+Return value for queries that select data from database tabels\&.
+.RE
+.nf
+
+\fBupdated()\fR\& = {updated, n_rows()}
+.br
+.fi
+.RS
+.LP
+Return value for queries that update database tables\&.
+.RE
+.nf
+
+\fBn_rows()\fR\& = integer()
+.br
+.fi
+.RS
+.LP
+The number of affected rows for UPDATE, INSERT, or DELETE queries\&. For other query types the value is driver defined, and hence should be ignored\&.
+.RE
+.nf
+
+\fBodbc_data_type()\fR\& = 
+.br
+    sql_integer | sql_smallint | sql_tinyint |
+.br
+    {sql_decimal, Precision :: integer(), Scale :: integer()} |
+.br
+    {sql_numeric, Precision :: integer(), Scale :: integer()} |
+.br
+    {sql_char, Size :: integer()} |
+.br
+    {sql_wchar, Size :: integer()} |
+.br
+    {sql_varchar, Size :: integer()} |
+.br
+    {sql_wvarchar, Size :: integer()} |
+.br
+    {sql_float, Precision :: integer()} |
+.br
+    {sql_wlongvarchar, Size :: integer()} |
+.br
+    {sql_float, Precision :: integer()} |
+.br
+    sql_real | sql_double | sql_bit |
+.br
+    atom()
+.br
+.fi
+.RS
+.LP
+Data type used by ODBC, to learn which Erlang data type corresponds to an ODBC data type see the Erlang to ODBC data type mapping in the User\&'s Guide\&.
+.RE
+.nf
+
+\fBcommon_reason()\fR\& = connection_closed | extended_error() | term()
+.br
+.fi
+.RS
+.LP
+An explanation of what went wrong\&. For common errors there will be atom decriptions\&.
+.RE
+.nf
+
+\fBextended_error()\fR\& = {string(), integer(), term()}
+.br
+.fi
+.RS
+.LP
+extended error type with ODBC and native database error codes, as well as the base reason that would have been returned had extended_errors not been enabled\&.
+.RE
+.SH "ERROR HANDLING "
+
+.LP
+The error handling strategy and possible errors sources are described in the Erlang ODBC User\&'s Guide\&.
+.SH EXPORTS
+.LP
+.nf
+
+.B
+commit(ConnectionReference, CommitMode) -> ok | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+commit(ConnectionReference, CommitMode, TimeOut) ->
+.B
+          ok | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+CommitMode = commit | rollback
+.br
+TimeOut = erlang:timeout()
+.br
+Reason = 
+.br
+    not_an_explicit_commit_connection |
+.br
+    process_not_owner_of_odbc_connection |
+.br
+    common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Commits or rollbacks a transaction\&. Needed on connections where automatic commit is turned off\&.
+.RE
+.LP
+.nf
+
+.B
+connect(ConnectionStr, Options) ->
+.B
+           {ok, ConnectionReferense} | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionStr = string()
+.br
+Options = 
+.br
+    [{auto_commit, on | off} |
+.br
+     {timeout, erlang:timeout()} |
+.br
+     {binary_strings, on | off} |
+.br
+     {tuple_row, on | off} |
+.br
+     {scrollable_cursors, on | off} |
+.br
+     {trace_driver, on | off} |
+.br
+     {extended_errors, on | off}]
+.br
+ConnectionReferense = connection_reference()
+.br
+Reason = port_program_executable_not_found | common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Opens a connection to the database\&. The connection is associated with the process that created it and can only be accessed through it\&. This function may spawn new processes to handle the connection\&. These processes will terminate if the process that created the connection dies or if you call disconnect/1\&.
+.LP
+If automatic commit mode is turned on, each query will be considered as an individual transaction and will be automatically committed after it has been executed\&. If you want more than one query to be part of the same transaction the automatic commit mode should be turned off\&. Then you will have to call commit/3 explicitly to end a transaction\&.
+.LP
+The default timeout is infinity
+.LP
+If the option binary_strings is turned on all strings will be returned as binaries and strings inputted to param_query will be expected to be binaries\&. The user needs to ensure that the binary is in an encoding that the database expects\&. By default this option is turned off\&.
+.LP
+As default result sets are returned as a lists of tuples\&. The \fITupleMode\fR\& option still exists to keep some degree of backwards compatibility\&. If the option is set to off, result sets will be returned as a lists of lists instead of a lists of tuples\&.
+.LP
+Scrollable cursors are nice but causes some overhead\&. For some connections speed might be more important than flexible data access and then you can disable scrollable cursor for a connection, limiting the API but gaining speed\&.
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+Turning the scrollable_cursors option off is noted to make old odbc-drivers able to connect that will otherwise fail\&.
+
+.LP
+If trace mode is turned on this tells the ODBC driver to write a trace log to the file SQL\&.LOG that is placed in the current directory of the erlang emulator\&. This information may be useful if you suspect there might be a bug in the erlang ODBC application, and it might be relevant for you to send this file to our support\&. Otherwise you will probably not have much use of this\&.
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+For more information about the \fIConnectStr\fR\& see description of the function SQLDriverConnect in [1]\&.
+
+.LP
+The \fIextended_errors\fR\& option enables extended ODBC error information when an operation fails\&. Rather than returning \fI{error, Reason}\fR\&, the failing function will return \fI{error, {ODBCErrorCode, NativeErrorCode, Reason}}\fR\&\&. Note that this information is probably of little use when writing database-independent code, but can be of assistance in providing more sophisticated error handling when dealing with a known underlying database\&.
+.RS 2
+.TP 2
+*
+\fIODBCErrorCode\fR\& is the ODBC error string returned by the ODBC driver\&.
+.LP
+.TP 2
+*
+\fINativeErrorCode\fR\& is the numeric error code returned by the underlying database\&. The possible values and their meanings are dependent on the database being used\&.
+.LP
+.TP 2
+*
+\fIReason\fR\& is as per the \fIReason\fR\& field when extended errors are not enabled\&.
+.LP
+.RE
+
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+The current implementation spawns a port program written in C that utilizes the actual ODBC driver\&. There is a default timeout of 5000 msec for this port program to connect to the Erlang ODBC application\&. This timeout can be changed by setting an application specific environment variable \&'port_timeout\&' with the number of milliseconds for the ODBC application\&. E\&.g\&.: [{odbc, [{port_timeout, 60000}]}] to set it to 60 seconds\&.
+
+.RE
+.LP
+.nf
+
+.B
+disconnect(ConnectionReferense) -> ok | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReferense = connection_reference()
+.br
+Reason = 
+.br
+    process_not_owner_of_odbc_connection | extended_error()
+.br
+.RE
+.RE
+.RS
+.LP
+Closes a connection to a database\&. This will also terminate all processes that may have been spawned when the connection was opened\&. This call will always succeed\&. If the connection cannot be disconnected gracefully it will be brutally killed\&. However you may receive an error message as result if you try to disconnect a connection started by another process\&. 
+.RE
+.LP
+.nf
+
+.B
+describe_table(ConnectionReference, Table) ->
+.B
+                  {ok, Description} | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+describe_table(ConnectionReference, Table, TimeOut) ->
+.B
+                  {ok, Description} | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+Table = string()
+.br
+TimeOut = erlang:timeout()
+.br
+Description = [{col_name(), odbc_data_type()}]
+.br
+Reason = process_not_owner_of_odbc_connection | common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Queries the database to find out the ODBC data types of the columns of the table \fITable\fR\&\&.
+.RE
+.LP
+.nf
+
+.B
+first(ConnectionReference) -> Result | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+first(ConnectionReference, TimeOut) -> Result | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+TimeOut = erlang:timeout()
+.br
+Result = selected()
+.br
+Reason = 
+.br
+    result_set_does_not_exist | driver_does_not_support_function |
+.br
+    scrollable_cursors_disabled |
+.br
+    process_not_owner_of_odbc_connection |
+.br
+    common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Returns the first row of the result set and positions a cursor at this row\&.
+.RE
+.LP
+.nf
+
+.B
+last(ConnectionReference) -> Result | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+last(ConnectionReference, TimeOut) -> Result | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+TimeOut = erlang:timeout()
+.br
+Result = selected()
+.br
+Reason = 
+.br
+    result_set_does_not_exist | driver_does_not_support_function |
+.br
+    scrollable_cursors_disabled |
+.br
+    process_not_owner_of_odbc_connection |
+.br
+    common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Returns the last row of the result set and positions a cursor at this row\&.
+.RE
+.LP
+.nf
+
+.B
+next(ConnectionReference) -> Result | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+next(ConnectionReference, TimeOut) -> Result | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+TimeOut = erlang:timeout()
+.br
+Result = selected()
+.br
+Reason = 
+.br
+    result_set_does_not_exist | driver_does_not_support_function |
+.br
+    scrollable_cursors_disabled |
+.br
+    process_not_owner_of_odbc_connection |
+.br
+    common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Returns the next row of the result set relative the current cursor position and positions the cursor at this row\&. If the cursor is positioned at the last row of the result set when this function is called the returned value will be \fI{selected, ColNames,[]}\fR\& e\&.i\&. the list of row values is empty indicating that there is no more data to fetch\&. 
+.RE
+.LP
+.nf
+
+.B
+param_query(ConnectionReference, SQLQuery, Params) ->
+.B
+               Result | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+param_query(ConnectionReference, SQLQuery, Params, TimeOut) ->
+.B
+               Result | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+SQLQuery = string()
+.br
+Params = 
+.br
+    [{odbc_data_type(), [value()]}] |
+.br
+    [{odbc_data_type(), in | out | inout, [value()]}]
+.br
+TimeOut = erlang:timeout()
+.br
+Result = selected() | updated()
+.br
+Reason = 
+.br
+    driver_does_not_support_function |
+.br
+    process_not_owner_of_odbc_connection |
+.br
+    common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Executes a parameterized SQL query\&. For an example see the "Using the Erlang API" in the Erlang ODBC User\&'s Guide\&.
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+Use the function describe_table/[2,3] to find out which ODBC data type that is expected for each column of that table\&. If a column has a data type that is described with capital letters, alas it is not currently supported by the param_query function\&. To learn which Erlang data type corresponds to an ODBC data type see the Erlang to ODBC data type mapping in the User\&'s Guide\&.
+
+.RE
+.LP
+.nf
+
+.B
+prev(ConnectionReference) -> Result | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+prev(ConnectionReference, TimeOut) -> Result | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+TimeOut = erlang:timeout()
+.br
+Result = selected()
+.br
+Reason = 
+.br
+    result_set_does_not_exist | driver_does_not_support_function |
+.br
+    scrollable_cursors_disabled |
+.br
+    process_not_owner_of_odbc_connection |
+.br
+    common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Returns the previous row of the result set relative the current cursor position and positions the cursor at this row\&.
+.RE
+.LP
+.nf
+
+.B
+start() -> ok | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+start(Type) -> ok | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Type = permanent | transient | temporary
+.br
+Reason = term()
+.br
+.RE
+.RE
+.RS
+.LP
+Starts the odbc application\&. Default type is temporary\&. See application(3) 
+.RE
+.LP
+.nf
+
+.B
+stop() -> ok
+.br
+.fi
+.br
+.RS
+.LP
+Stops the odbc application\&. See application(3) 
+.RE
+.LP
+.nf
+
+.B
+sql_query(ConnectionReference, SQLQuery) ->
+.B
+             Result | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+sql_query(ConnectionReference, SQLQuery, TimeOut) ->
+.B
+             Result | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+SQLQuery = string()
+.br
+TimeOut = erlang:timeout()
+.br
+Result = updated() | selected()
+.br
+Reason = process_not_owner_of_odbc_connection | common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Executes a SQL query or a batch of SQL queries\&. If it is a SELECT query the result set is returned, on the format \fI{selected, ColNames, Rows}\fR\&\&. For other query types the tuple \fI{updated, NRows}\fR\& is returned, and for batched queries, if the driver supports them, this function can also return a list of result tuples\&.
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+Some drivers may not have the information of the number of affected rows available and then the return value may be \fI{updated, undefined} \fR\&\&.
+.LP
+The list of column names is ordered in the same way as the list of values of a row, e\&.g\&. the first \fIColName\fR\& is associated with the first \fIValue\fR\& in a \fIRow\fR\&\&.
+
+.br
+
+.RE
+.LP
+.nf
+
+.B
+select_count(ConnectionReference, SQLQuery) ->
+.B
+                {ok, NrRows} | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+select_count(ConnectionReference, SQLQuery, TimeOut) ->
+.B
+                {ok, NrRows} | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+SQLQuery = string()
+.br
+TimeOut = erlang:timeout()
+.br
+NrRows = n_rows()
+.br
+Reason = process_not_owner_of_odbc_connection | common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Executes a SQL SELECT query and associates the result set with the connection\&. A cursor is positioned before the first row in the result set and the tuple \fI{ok, NrRows}\fR\& is returned\&.
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+Some drivers may not have the information of the number of rows in the result set, then \fINrRows\fR\& will have the value \fIundefined\fR\&\&.
+
+.RE
+.LP
+.nf
+
+.B
+select(ConnectionReference, Position, N) ->
+.B
+          Result | {error, Reason}
+.br
+.fi
+.br
+.nf
+
+.B
+select(ConnectionReference, Position, N, TimeOut) ->
+.B
+          Result | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+ConnectionReference = connection_reference()
+.br
+Position = next | {relative, integer()} | {absolute, integer()}
+.br
+N = integer()
+.br
+TimeOut = erlang:timeout()
+.br
+Result = selected()
+.br
+Reason = 
+.br
+    result_set_does_not_exist | driver_does_not_support_function |
+.br
+    scrollable_cursors_disabled |
+.br
+    process_not_owner_of_odbc_connection |
+.br
+    common_reason()
+.br
+.RE
+.RE
+.RS
+.LP
+Selects \fIN\fR\& consecutive rows of the result set\&. If \fIPosition\fR\& is \fInext\fR\& it is semantically equivalent of calling \fInext/[1,2]\fR\& \fIN\fR\& times\&. If \fIPosition\fR\& is \fI{relative, Pos}\fR\&, \fIPos\fR\& will be used as an offset from the current cursor position to determine the first selected row\&. If \fIPosition\fR\& is \fI{absolute, Pos}\fR\&, \fIPos\fR\& will be the number of the first row selected\&. After this function has returned the cursor is positioned at the last selected row\&. If there is less then \fIN\fR\& rows left of the result set the length of \fIRows\fR\& will be less than \fIN\fR\&\&. If the first row to select happens to be beyond the last row of the result set, the returned value will be \fI{selected, ColNames,[]}\fR\& e\&.i\&. the list of row values is empty indicating that there is no more data to fetch\&.
+.RE
+.SH "REFERENCES"
+
+.LP
+[1]: Microsoft ODBC 3\&.0, Programmer\&'s Reference and SDK Guide 
+.br
+See also http://msdn\&.microsoft\&.com/

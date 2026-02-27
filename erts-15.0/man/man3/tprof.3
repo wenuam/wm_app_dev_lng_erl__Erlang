@@ -1,0 +1,933 @@
+.TH tprof 3 "tools 4.0" "Maxim Fedorov, WhatsApp Inc." "Erlang Module Definition"
+.SH NAME
+tprof \- Process Tracing Profiling Tool
+.SH DESCRIPTION
+.LP
+\fItprof\fR\& provides convenience helpers for Erlang process profiling\&. Underlying mechanism is the Erlang trace BIFs\&.
+.LP
+
+.RS -4
+.B
+Warning:
+.RE
+This module aims to replace \fIeprof\fR\& and \fIcprof\fR\& into a unified API for measuring call count, time, and allocation\&. It is experimental in Erlang/OTP 27\&.0\&.
+
+.LP
+It is possible to analyze the number of calls, the time spent by function, and heap allocations by function\&. Profiling can be done ad-hoc or run in a server-aided mode for deeper introspection of the code running in production\&.
+.LP
+
+.RS -4
+.B
+Warning:
+.RE
+Avoid hot code reload for modules that are participating in the tracing\&. Reloading a module turns tracing off, discarding accumulated statistics\&. \fItprof\fR\& may not report correct amounts when code reload happened during profiling session\&.
+
+.LP
+The \fItype\fR\& option controls which type of profiling to perform\&. You can choose between \fIcall_count\fR\&, \fIcall_time\fR\&, and \fIcall_memory\fR\&\&. The default is \fIcall_count\fR\&, it has the smallest footprint on the system but it does not support per-process profiling\&. For this reason, all of the examples below use \fIcall_memory\fR\&, which measures heap allocation, and provide a more complex feature set to demonstrate\&.
+.LP
+Heap allocations happen for all Erlang terms that do not fit a single machine word\&. For example, a function returning tuple of 2 elements needs to allocate this tuple on the process heap\&. Actual consumption is more than 2 machine words, because Erlang runtime needs to store tuple size and other internal information\&.
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+When profiling is enabled, expect a slowdown in the program execution\&.
+.LP
+For profiling convenience, measurements are accumulated for functions that are not enabled in trace pattern\&. Consider this call stack example:
+.LP
+.nf
+
+      top_traced_function(...)
+      not_traced_function()
+      bottom_traced_function()
+      
+.fi
+.LP
+Allocations that happened within \fInot_traced_function\fR\& will be accounted into \fItop_traced_function\fR\&\&. However allocations happened within \fIbottom_traced_function\fR\& are not included in the \fItop_traced_function\fR\&\&. If you want to account only own allocations, you need to trace all functions\&.
+
+.SH "AD-HOC PROFILING"
+
+.LP
+Basic profiling providing accumulated memory allocation data\&. You can choose to print per-process statistics, total statistics, or omit printing and extract machine-readable data that you can later sort/print:
+.LP
+.nf
+
+      1> tprof:profile(lists, seq, [1, 16], #{type => call_memory}).
+
+      ****** Process <0.179.0>    -- 100.00 % of total allocations ***
+      FUNCTION          CALLS  WORDS  PER CALL  [     %]
+      lists:seq_loop/3      5     32         6  [100.00]
+      32            [ 100.0]
+      ok
+    
+.fi
+.LP
+By default tracing is enabled for all functions of all modules\&. When functions are created in the interactive shell, parts of shell code are also traced\&. It is however possible to limit the trace to specific functions or modules:
+.LP
+.nf
+
+      1> tprof:profile(fun() -> lists:seq(1, 16) end, #{type => call_memory}).
+
+      ****** Process <0.224.0>    -- 100.00 % of total allocations ***
+      FUNCTION                   CALLS  WORDS  PER CALL  [    %]
+      erl_eval:match_list/6          1      3         3  [ 3.19]
+      erl_eval:do_apply/7            1      3         3  [ 3.19]
+      lists:reverse/1                1      4         4  [ 4.26]
+      erl_eval:add_bindings/2        1      5         5  [ 5.32]
+      erl_eval:expr_list/7           3      7         2  [ 7.45]
+      erl_eval:ret_expr/3            4     16         4  [17.02]
+      erl_eval:merge_bindings/4      3     24         8  [25.53]
+      lists:seq_loop/3               5     32         6  [34.04]
+
+      2> tprof:profile(fun() -> lists:seq(1, 16) end,
+                       #{type => call_memory, pattern => [{lists, seq_loop, '_'}]}).
+      ****** Process <0.247.0>    -- 100.00 % of total allocations ***
+      FUNCTION          CALLS  WORDS  PER CALL  [     %]
+      lists:seq_loop/3      5     32         6  [100.00]
+    
+.fi
+.LP
+Ad-hoc profiling results may be printed in a few different ways\&. Following examples are using \fItest\fR\& module defined like this:
+.LP
+.nf
+
+      -module(test).
+      -export([test_spawn/0]).
+      test_spawn() ->
+          {Pid, MRef} = spawn_monitor(fun () -> lists:seq(1, 32) end),
+          receive
+              {'DOWN', MRef, process, Pid, normal} ->
+                  done
+          end.
+    
+.fi
+.LP
+Default format prints per-process statistics\&.
+.LP
+.nf
+
+        2> tprof:profile(test, test_spawn, [], #{type => call_memory}).
+
+        ****** Process <0.176.0>    -- 23.66 % of total allocations ***
+        FUNCTION                CALLS  WORDS  PER CALL  [    %]
+        erlang:spawn_monitor/1      1      2         2  [ 9.09]
+        erlang:spawn_opt/4          1      6         6  [27.27]
+        test:test_spawn/0           1     14        14  [63.64]
+                                          22            [100.0]
+
+        ****** Process <0.177.0>    -- 76.34 % of total allocations ***
+        FUNCTION           CALLS  WORDS  PER CALL  [    %]
+        erlang:apply/2         1      7         7  [ 9.86]
+        lists:seq_loop/3       9     64         7  [90.14]
+                                     71            [100.0]
+    
+.fi
+.LP
+This example prints the combined memory allocation of all processes, sorted by total allocated words in the descending order
+.LP
+.nf
+
+        5> tprof:profile(test, test_spawn, [],
+                         #{type => call_memory, report => {total, {words, descending}}}).
+
+        FUNCTION                CALLS  WORDS  PER CALL  [    %]
+        lists:seq_loop/3            9     64         7  [68.82]
+        test:test_spawn/0           1     14        14  [15.05]
+        erlang:apply/2              1      7         7  [ 7.53]
+        erlang:spawn_opt/4          1      6         6  [ 6.45]
+        erlang:spawn_monitor/1      1      2         2  [ 2.15]
+                                          93            [100.0]
+    
+.fi
+.LP
+You can also collect the profile for further inspection\&.
+.LP
+.nf
+
+      6> {done, ProfileData} = tprof:profile(fun test:test_spawn/0,
+                                             #{type => call_memory, report => return}).
+      <...>
+      7> tprof:format(tprof:inspect(ProfileData, process, {percent, descending})).
+
+      ****** Process <0.223.0>    -- 23.66 % of total allocations ***
+      FUNCTION                CALLS  WORDS  PER CALL  [    %]
+      test:test_spawn/0           1     14        14  [63.64]
+      erlang:spawn_opt/4          1      6         6  [27.27]
+      erlang:spawn_monitor/1      1      2         2  [ 9.09]
+      22            [100.0]
+
+      ****** Process <0.224.0>    -- 76.34 % of total allocations ***
+      FUNCTION           CALLS  WORDS  PER CALL  [    %]
+      lists:seq_loop/3       9     64         7  [90.14]
+      erlang:apply/2         1      7         7  [ 9.86]
+      71            [100.0]
+    
+.fi
+.LP
+The processes which are profiled depends on the profiling type\&. \fIcall_count\fR\&, the default, will count calls across all processes\&. The other types, \fIcall_time\fR\& and \fIcall_memory\fR\&, take into account all processes spawned from the user-provided function (using \fIset_on_spawn\fR\& argument for trace/3 BIF)\&. You cannot restrict the profiled processes for \fIcall_count\fR\&, but you can limit the trace to a single process for the other two:
+.LP
+.nf
+
+      2> tprof:profile(test, test_spawn, [],
+                       #{type => call_memory, set_on_spawn => false}).
+
+      ****** Process <0.183.0>    -- 100.00 % of total allocations ***
+      FUNCTION                CALLS  WORDS  PER CALL  [    %]
+      erlang:spawn_monitor/1      1      2         2  [ 9.09]
+      erlang:spawn_opt/4          1      6         6  [27.27]
+      test:test_spawn/0           1     14        14  [63.64]
+    
+.fi
+.LP
+Erlang programs may perform expensive operations in processes that are different from the original one\&. You can include multiple, new or even all processes in the trace when measuring time or memory:
+.LP
+.nf
+
+      7> pg:start_link().
+      {ok,<0.252.0>}
+      8> tprof:profile(fun() -> pg:join(group, self()) end,
+                       #{type => call_memory, rootset => [pg]}).
+      ****** Process <0.252.0>    -- 52.86 % of total allocations ***
+      FUNCTION                      CALLS  WORDS  PER CALL  [    %]
+      pg:leave_local_update_ets/5       1      2         2  [ 1.80]
+      gen:reply/2                       1      3         3  [ 2.70]
+      erlang:monitor/2                  1      3         3  [ 2.70]
+      gen_server:try_handle_call/4      1      3         3  [ 2.70]
+      gen_server:try_dispatch/4         1      3         3  [ 2.70]
+      maps:iterator/1                   2      4         2  [ 3.60]
+      maps:take/2                       1      6         6  [ 5.41]
+      pg:join_local_update_ets/5        1      8         8  [ 7.21]
+      pg:handle_info/2                  1      8         8  [ 7.21]
+      pg:handle_call/3                  1      9         9  [ 8.11]
+      gen_server:loop/7                 2      9         4  [ 8.11]
+      ets:lookup/2                      2     10         5  [ 9.01]
+      pg:join_local/3                   1     11        11  [ 9.91]
+      pg:notify_group/5                 2     16         8  [14.41]
+      erlang:setelement/3               2     16         8  [14.41]
+      111            [100.0]
+
+      ****** Process <0.255.0>    -- 47.14 % of total allocations ***
+      FUNCTION                   CALLS  WORDS  PER CALL  [    %]
+      erl_eval:match_list/6          1      3         3  [ 3.03]
+      erlang:monitor/2               1      3         3  [ 3.03]
+      lists:reverse/1                2      4         2  [ 4.04]
+      pg:join/3                      1      4         4  [ 4.04]
+      erl_eval:add_bindings/2        1      5         5  [ 5.05]
+      erl_eval:do_apply/7            2      6         3  [ 6.06]
+      gen:call/4                     1      8         8  [ 8.08]
+      erl_eval:expr_list/7           4     10         2  [10.10]
+      gen:do_call/4                  1     16        16  [16.16]
+      erl_eval:ret_expr/3            4     16         4  [16.16]
+      erl_eval:merge_bindings/4      3     24         8  [24.24]
+      99            [100.0]
+    
+.fi
+.LP
+There is no default limit on the profiling time\&. It is possible to define such limit for ad-hoc profile\&. If function being profiled does not return in a specified amount of time, process is terminated with \fIkill\fR\& reason\&. Any unlinked children started by the user-supplied function are kept, it is developer\&'s responsibility to ensure cleanup\&.
+.LP
+.nf
+
+      9> tprof:profile(timer, sleep, [100000], #{timeout => 1000}).
+    
+.fi
+.LP
+By default, only one ad-hoc or server-aided profiling session is allowed at any point in time\&. It is possible to force multiple ad-hoc sessions concurrently, but it is developer responsibility to ensure non-overlapping trace patterns\&.
+.LP
+.nf
+
+      1> tprof:profile(fun() -> lists:seq(1, 32) end,
+          #{registered => false, pattern => [{lists, '_', '_'}]}).
+    
+.fi
+.SH "SERVER-AIDED PROFILING"
+
+.LP
+Memory profiling can be done when your system is up and running\&. You can start the \fItprof\fR\& server, add trace patterns and processes to trace while your system handles actual traffic\&. You can extract the data any time, inspect, and print\&. The example below traces activity of all processes supervised by kernel:
+.LP
+.nf
+
+      1> tprof:start(#{type => call_memory}).
+      {ok,<0.200.0>}
+      2> tprof:enable_trace({all_children, kernel_sup}).
+      34
+      3> tprof:set_pattern('_', '_' , '_').
+      16728
+      4> Sample = tprof:collect().
+      [{gen_server,try_dispatch,4,[{<0.154.0>,2,6}]},
+      {erlang,iolist_to_iovec,1,[{<0.161.0>,1,8}]},
+      <...>
+      5 > tprof:format(tprof:inspect(Sample)).
+
+      ****** Process <0.154.0>    -- 14.21 % of total allocations ***
+      FUNCTION                   CALLS  WORDS  PER CALL  [    %]
+      maps:iterator/1                2      4         2  [15.38]
+      gen_server:try_dispatch/4      2      6         3  [23.08]
+      net_kernel:handle_info/2       2     16         8  [61.54]
+                                           26            [100.0]
+
+      ****** Process <0.161.0>    -- 85.79 % of total allocations ***
+      FUNCTION                        CALLS  WORDS  PER CALL  [    %]
+      disk_log:handle/2                   2      2         1  [ 1.27]
+      disk_log_1:maybe_start_timer/1      1      3         3  [ 1.91]
+      disk_log_1:mf_write_cache/1         1      3         3  [ 1.91]
+      <...>
+    
+.fi
+.LP
+It is possible to profile the entire running system, and then examine individual processes:
+.LP
+.nf
+
+      1> tprof:start(#{type => call_memory}).
+      2> tprof:enable_trace(processes), tprof:set_pattern('_', '_' , '_').
+      9041
+      3> timer:sleep(10000), tprof:disable_trace(processes), Sample = tprof:collect().
+      [{user_drv,server,3,[{<0.64.0>,12,136}]},
+      {user_drv,contains_ctrl_g_or_ctrl_c,1,[{<0.64.0>,80,10}]},
+      <...>
+      4> Inspected = tprof:inspect(Sample, process, words), Shell = maps:get(self(), Inspected).
+      {2743,
+      [{shell,{enc,0},1,2,2,0.07291286912139992},
+      <...>
+      5> tprof:format(Shell).
+
+      FUNCTION                           CALLS  WORDS  PER CALL  [    %]
+      <...>
+      erl_lint:start/2                       2    300       150  [10.94]
+      shell:used_records/1                 114    342         3  [12.47]
+    
+.fi
+.SH DATA TYPES
+.nf
+
+\fBprocess()\fR\& = pid() | atom()
+.br
+.fi
+.RS
+.LP
+Either process identified (pid), or a registered process name\&.
+.RE
+.nf
+
+\fBtrace_type()\fR\& = call_count | call_time | call_memory
+.br
+.fi
+.nf
+
+\fBtrace_map()\fR\& = #{module() => [{Fun :: atom(), arity()}]}
+.br
+.fi
+.RS
+.LP
+Traced functions (with their arities) grouped by module name\&.
+.RE
+.nf
+
+\fBtrace_pattern()\fR\& = {module(), Fun :: atom(), arity() | \&'_\&'}
+.br
+.fi
+.nf
+
+\fBtrace_options()\fR\& = #{set_on_spawn => boolean()}
+.br
+.fi
+.RS
+.LP
+Options for enabling profiling of the selected processes, see \fIenable_trace/2\fR\&\&.
+.RE
+.nf
+
+\fBtrace_info()\fR\& = 
+.br
+    {module(),
+.br
+     Fun :: atom(),
+.br
+     Arity :: integer() >= 0,
+.br
+     [{pid(),
+.br
+       Count :: integer() >= 1,
+.br
+       Measurement :: integer() >= 1}]}
+.br
+.fi
+.RS
+.LP
+Raw data extracted from tracing BIFs\&.
+.RE
+.nf
+
+\fBrootset()\fR\& = 
+.br
+    [process()] | processes | existing_processes | new_processes
+.br
+.fi
+.nf
+
+\fBprofile_options()\fR\& = 
+.br
+    #{type => trace_type(),
+.br
+      timeout => timeout(),
+.br
+      pattern => trace_pattern() | [trace_pattern()],
+.br
+      set_on_spawn => boolean(),
+.br
+      rootset => rootset(),
+.br
+      report =>
+.br
+          return | process | total |
+.br
+          {process, sort_by()} |
+.br
+          {total, sort_by()},
+.br
+      device => io:device(),
+.br
+      registered => false | {local, atom()}}
+.br
+.fi
+.RS
+.LP
+Ad-hoc profiler options, see \fIprofile\fR\&\&.
+.RE
+.nf
+
+\fBprofile_line()\fR\& = 
+.br
+    {module(),
+.br
+     Function :: {atom(), arity()},
+.br
+     Count :: integer() >= 1,
+.br
+     Measurement :: integer() >= 1,
+.br
+     MeasurementPerCall :: integer() >= 0,
+.br
+     Percent :: float()}
+.br
+.fi
+.RS
+.LP
+Inspected data for a single function of the specified \fIModule\fR\&\&.
+.RE
+.nf
+
+\fBprofile_result()\fR\& = 
+.br
+    {trace_type(),
+.br
+     TotalMeasurement :: integer() >= 0,
+.br
+     [profile_line()]}
+.br
+.fi
+.RS
+.LP
+Profile of a single process, or combined profile of multiple processes, sorted by a selected column\&.
+.RE
+.nf
+
+\fBsort_by()\fR\& = 
+.br
+    column() | {column(), ascending} | {column(), descending}
+.br
+.fi
+.nf
+
+\fBcolumn()\fR\& = 
+.br
+    module | function | calls | measurement |
+.br
+    measurement_per_call | percent
+.br
+.fi
+.RS
+.LP
+Column to sort by \fIinspect/3\fR\&, or \fIprofile\fR\&\&.
+.RS 2
+.TP 2
+.B
+\fImodule\fR\&:
+Module name\&. 
+.TP 2
+.B
+\fIfunction\fR\&:
+Function name\&. 
+.TP 2
+.B
+\fIcalls\fR\&:
+Number of calls to the function\&. 
+.TP 2
+.B
+\fImeasurement\fR\&:
+Total measurement (call count, time, or heap allocation) throughout all calls to the function\&. 
+.TP 2
+.B
+\fImeasurement_per_call\fR\&:
+Measurement (call count, time, or heap allocation) on average per function call\&. 
+.TP 2
+.B
+\fIpercent\fR\&:
+Percentage of measurement to total amount during the entire profile collection\&. 
+.RE
+.RE
+.SH EXPORTS
+.LP
+.nf
+
+.B
+start() -> {ok, Pid} | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Pid = pid()
+.br
+Reason = {already_started, Pid}
+.br
+.RE
+.RE
+.RS
+.LP
+Starts the server, not supervised\&. Profiling server stores current trace patterns and ensures a single instance of profiler is running\&.
+.RE
+.LP
+.nf
+
+.B
+start_link() -> {ok, Pid} | {error, Reason}
+.br
+.fi
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Pid = pid()
+.br
+Reason = {already_started, Pid}
+.br
+.RE
+.RE
+.RS
+.LP
+Starts the server, supervised by the calling process\&.
+.RE
+.LP
+.nf
+
+.B
+stop() -> ok
+.br
+.fi
+.br
+.RS
+.LP
+Stops the \fItprof\fR\&, disabling tracing that has been enabled\&.
+.RE
+.LP
+.nf
+
+.B
+set_pattern(Mod :: module(),
+.B
+            Fun :: atom(),
+.B
+            Arity :: arity() | \&'_\&') ->
+.B
+               ok | {error, {trace_pattern, trace_pattern()}}
+.br
+.fi
+.br
+.RS
+.LP
+Turns tracing on for the supplied pattern\&. Requires running \fItprof\fR\&\&. Patterns are additive, following the same rules as \fIerlang:trace_pattern/3\fR\&\&. Returns number of functions matching the supplied pattern\&.
+.LP
+.nf
+
+1> tprof:set_pattern(lists, seq, '_').
+2
+2> tprof:set_pattern(lists, keyfind, 3).
+1
+3> tprof:get_trace_map().
+#{lists => [{keyfind,3},{seq,2},{seq,3}]}
+        
+.fi
+.LP
+If there are no functions matching the pattern, error is returned
+.LP
+.nf
+
+> tprof:set_pattern(no_module, func, '_').
+{error,{trace_pattern,no_module,func,'_'}}
+        
+.fi
+.RE
+.LP
+.nf
+
+.B
+clear_pattern(Mod :: module(),
+.B
+              Fun :: atom(),
+.B
+              Arity :: arity() | \&'_\&') ->
+.B
+                 ok
+.br
+.fi
+.br
+.RS
+.LP
+Turns tracing off for the supplied pattern\&.
+.LP
+.nf
+
+1> tprof:set_pattern(lists, seq, '_').
+2
+2> tprof:clear_pattern(lists, seq, 3).
+1
+3> tprof:get_trace_map().
+#{lists => [{seq,2}]}
+        
+.fi
+.RE
+.LP
+.nf
+
+.B
+get_trace_map() -> trace_map()
+.br
+.fi
+.br
+.RS
+.LP
+Returns a map of module names to functions with their arities\&.
+.RE
+.LP
+.nf
+
+.B
+enable_trace(Spec) -> integer() >= 0
+.br
+.fi
+.br
+.nf
+
+.B
+enable_trace(Rootset :: [process()]) ->
+.B
+                integer() >= 0 |
+.B
+                {integer() >= 0, [process()]}
+.br
+.fi
+.br
+.RS
+.LP
+The same as \fIenable_trace\fR\&\fI(Spec, #{set_on_spawn => true})\fR\&\&.
+.RE
+.LP
+.nf
+
+.B
+enable_trace(Spec, Options :: trace_options()) ->
+.B
+                integer() >= 0
+.br
+.fi
+.br
+.nf
+
+.B
+enable_trace(Procs :: [process()], Options :: trace_options()) ->
+.B
+                integer() >= 0 |
+.B
+                {integer() >= 0, [process()]}
+.br
+.fi
+.br
+.RS
+.LP
+Similar to \fIerlang:trace/3\fR\&, but supports a few more options for tracing convenience\&. Tracing per process is not supported by \fIcall_count\fR\& profilers\&.
+.LP
+\fISpec\fR\& is either a process identifier (pid) for a local process, one of the following atoms, or a list of local process identifiers or their registered names:
+.RS 2
+.TP 2
+.B
+\fIprocesses\fR\&:
+All currently existing processes and all that will be created in the future\&. 
+.TP 2
+.B
+\fIexisting_processes\fR\&:
+All currently existing processes\&. 
+.TP 2
+.B
+\fInew_processes\fR\&:
+All processes that will be created in the future\&. 
+.TP 2
+.B
+\fIchildren\fR\&:
+All currently running processes that were directly spawned by the specified process\&. This mode is helpful for tracing workers of a single supervisor\&. 
+.TP 2
+.B
+\fIall_children\fR\&:
+All currently running processes that were spawned by the specified process, or any recursive descendant of it\&. This mode is designed to facilitate tracing of supervision trees\&. 
+.RE
+.LP
+
+.RS -4
+.B
+Note:
+.RE
+The profiling server does not keep track of processes that were added to the tracing set\&. It is permitted to stop the profiling server (wiping out any accumulated data), restart the server, set entirely different tracing pattern keeping the list of traced processes for future use\&. Use \fIdisable_trace\fR\&(processes) to clear the list of traced processes\&.
+
+.LP
+Specify \fIOptions\fR\& to modify tracing behaviour:
+.RS 2
+.TP 2
+.B
+\fIset_on_spawn\fR\&:
+Automatically start tracing for processes spawned by the traced process\&. On by default\&.
+.RE
+.RE
+.LP
+.nf
+
+.B
+disable_trace(Spec) -> integer() >= 0
+.br
+.fi
+.br
+.nf
+
+.B
+disable_trace(Rootset :: [process()]) ->
+.B
+                 integer() >= 0 |
+.B
+                 {integer() >= 0, [process()]}
+.br
+.fi
+.br
+.RS
+.LP
+The same as \fIdisable_trace\fR\&\fI(Spec, #{set_on_spawn => true})\fR\&\&.
+.RE
+.LP
+.nf
+
+.B
+disable_trace(Spec, Options :: trace_options()) ->
+.B
+                 integer() >= 0
+.br
+.fi
+.br
+.nf
+
+.B
+disable_trace(Procs :: [process()], Options :: trace_options()) ->
+.B
+                 integer() >= 0 |
+.B
+                 {integer() >= 0, [process()]}
+.br
+.fi
+.br
+.RS
+.LP
+Stops accumulating traces for specified processes\&. See \fIenable_trace/2\fR\& for options description\&.
+.LP
+Profile accumulated before process is removed from the traced list is retained\&. This allows to enable tracing for many or even all processes in the system, sleep for a short period of time, then disable tracing for all processes, avoiding system overload, but keeping profile data\&.
+.RE
+.LP
+.nf
+
+.B
+pause() -> ok | not_running
+.br
+.fi
+.br
+.RS
+.LP
+Pauses trace collection for all currently traced functions, keeping all traces intact\&. Use \fIcontinue/0\fR\& to resume trace collection\&.
+.RE
+.LP
+.nf
+
+.B
+continue() -> ok | not_paused
+.br
+.fi
+.br
+.RS
+.LP
+Resumes previously paused profiling\&.
+.RE
+.LP
+.nf
+
+.B
+restart() -> ok
+.br
+.fi
+.br
+.RS
+.LP
+Clears accumulated profiles\&. If profiling was paused prior to calling \fIrestart\fR\&, it gets continued\&.
+.RE
+.LP
+.nf
+
+.B
+profile(Fun :: fun(() -> term())) -> ok | {term(), [trace_info()]}
+.br
+.fi
+.br
+.nf
+
+.B
+profile(Fun :: fun(() -> term()), Options :: profile_options()) ->
+.B
+           ok | {term(), [trace_info()]}
+.br
+.fi
+.br
+.nf
+
+.B
+profile(Module :: module(), Fun :: atom(), Args :: [term()]) ->
+.B
+           ok | {term(), [trace_info()]}
+.br
+.fi
+.br
+.nf
+
+.B
+profile(Module :: module(),
+.B
+        Fun :: atom(),
+.B
+        Args :: [term()],
+.B
+        Options :: profile_options()) ->
+.B
+           ok | {term(), [trace_info()]}
+.br
+.fi
+.br
+.RS
+.LP
+Produces ad-hoc profile for function \fIFun\fR\& or \fIModule\fR\&:\fIFunction\fR\& call\&. By default, result is formatted to the output device, use \fIreport\fR\& option to change this behaviour\&.
+.LP
+Ad-hoc profiling starts a new instance of \fItprof\fR\& server, runs the profiling routine, extracts results and shuts the server down\&. If \fItprof\fR\& is already running (for server-aided profiling), default ad-hoc profiler options block this call to avoid mixing results from several independent instances\&. Use \fIregistered => false\fR\& option to override this behaviour\&.
+.LP
+Ad-hoc profiler supports following\fIOptions\fR\&:
+.RS 2
+.TP 2
+.B
+\fItype\fR\&:
+The type of profiling to perform\&.
+.TP 2
+.B
+\fIdevice\fR\&:
+Specifies I/O devices to print the profile to\&. Useful to redirect text output to console or \fIstandard_error\fR\&\&. 
+.TP 2
+.B
+\fIpattern\fR\&:
+Specifies trace pattern, or a list of trace patterns to enable\&. By default, all functions (\fI{\&'_\&', \&'_\&', \&'_\&'}\fR\&) are traced\&. 
+.TP 2
+.B
+\fIregistered\fR\&:
+Specifies \fItprof\fR\& registered process name\&. Use \fIfalse\fR\& to leave the process unregistered, or \fI{local, myname}\fR\& to register the process under a different name\&. 
+.TP 2
+.B
+\fIreport\fR\&:
+Controls output format\&. The default is \fIprocess\fR\&, printing per-process profiling data sorted by percentage of the total allocation\&. Specify \fIreport => return\fR\& to suppress printing and get the raw data for further evaluation with \fIinspect/3\fR\& and formatting with \fIformat/2\fR\&\&. 
+.TP 2
+.B
+\fIrootset\fR\&:
+Includes extra processes in the trace list\&. Useful for profiling allocations for \fIgen_server\fR\&, calls, or other allocations caused by inter-process communications\&. See example\&. 
+.TP 2
+.B
+\fIset_on_spawn\fR\&:
+Automatically start tracing for processes spawned by the traced process\&. On by default\&. 
+.TP 2
+.B
+\fItimeout\fR\&:
+Terminate profiling after the specified amount of time (milliseconds)\&. 
+.RE
+.RE
+.LP
+.nf
+
+.B
+format(Inspected :: #{pid() | all => profile_result()}) -> ok
+.br
+.fi
+.br
+.nf
+
+.B
+format(IoDevice :: io:device(),
+.B
+       Inspected :: #{pid() | all => profile_result()}) ->
+.B
+          ok
+.br
+.fi
+.br
+.RS
+.LP
+Formats profile transformed with \fIinspect\fR\& to a specified device\&.
+.RE
+.LP
+.nf
+
+.B
+inspect(Profile :: {trace_type(), [trace_info()]}) ->
+.B
+           #{pid() | all => profile_result()}
+.br
+.fi
+.br
+.RS
+.LP
+The same as \fIinspect\fR\&\fI(Profile, process, percent)\fR\&\&. Transforms raw profile into a map of process identifiers to a tuple containing total count of words allocated, and a list of all traced functions sorted in the ascending order by the allocation percentage\&.
+.RE
+.LP
+.nf
+
+.B
+inspect(X1 :: {trace_type(), [trace_info()]},
+.B
+        X2 :: process | total,
+.B
+        SortBy :: sort_by()) ->
+.B
+           #{pid() | all => profile_result()}
+.br
+.fi
+.br
+.RS
+.LP
+Transforms raw data returned by tracing BIFs into a form convenient for subsequent analysis and formatting\&.
+.LP
+When \fIprocess\fR\& is given as second argument, it returns a map of process identifiers with corresponding profiling results sorted by the selected column\&. When the second argument is \fItotal\fR\& or when profiling by \fIcall_count\fR\&, the returned map has a single \fIall\fR\& key with profiling results from all processes\&.
+.LP
+Inspected profile can be leveraged to print profiling results\&.
+.RE

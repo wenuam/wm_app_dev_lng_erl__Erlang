@@ -1,0 +1,213 @@
+.TH logger_handler 3 "kernel 9.3" "Ericsson AB" "Erlang Module Definition"
+.SH NAME
+logger_handler \- logger_handler behavior module.
+.SH DESCRIPTION
+.LP
+The behaviour module for logger handlers\&. A logger handler is a callback module that is called when a log event has passed all filters and is ready to be logged somewhere\&. For more information see Handlers in the Users Guide\&.
+.SH DATA TYPES
+.nf
+
+\fBconfig()\fR\& = 
+.br
+    #{id => id(),
+.br
+      config => term(),
+.br
+      level => logger:level() | all | none,
+.br
+      module => module(),
+.br
+      filter_default => log | stop,
+.br
+      filters => [{logger:filter_id(), logger:filter()}],
+.br
+      formatter => {module(), logger:formatter_config()}}
+.br
+.fi
+.RS
+.LP
+Handler configuration data for Logger\&. The following default values apply:
+.RS 2
+.TP 2
+*
+\fIlevel => all\fR\&
+.LP
+.TP 2
+*
+\fIfilter_default => log\fR\&
+.LP
+.TP 2
+*
+\fIfilters => []\fR\&
+.LP
+.TP 2
+*
+\fIformatter => {logger_formatter, DefaultFormatterConfig\fR\&}
+.LP
+.RE
+
+.LP
+In addition to these, the following fields are automatically inserted by Logger, values taken from the two first parameters to \fIlogger:add_handler/3\fR\&:
+.RS 2
+.TP 2
+*
+\fIid => HandlerId\fR\&
+.LP
+.TP 2
+*
+\fImodule => Module\fR\&
+.LP
+.RE
+
+.LP
+These are read-only and cannot be changed in runtime\&.
+.LP
+Handler specific configuration data is inserted by the handler callback itself, in a sub structure associated with the field named \fIconfig\fR\&\&. See the \fIlogger_std_h(3)\fR\& and \fIlogger_disk_log_h(3)\fR\& manual pages for information about the specific configuration for these handlers\&.
+.LP
+See the \fIlogger_formatter(3)\fR\& manual page for information about the default configuration for this formatter\&.
+.RE
+.nf
+
+\fBid()\fR\& = atom()
+.br
+.fi
+.RS
+.LP
+A unique identifier for a handler instance\&.
+.RE
+.SH EXPORTS
+.LP
+.B
+Module:adding_handler(Config1) -> {ok, Config2} | {error, Reason}
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Config1 = Config2 = config()
+.br
+Reason = term()
+.br
+.RE
+.RE
+.RS
+.LP
+This callback function is optional\&.
+.LP
+The function is called on a temporary process when a new handler is about to be added\&. The purpose is to verify the configuration and initiate all resources needed by the handler\&.
+.LP
+The handler identity is associated with the \fIid\fR\& key in \fIConfig1\fR\&\&.
+.LP
+If everything succeeds, the callback function can add possible default values or internal state values to the configuration, and return the adjusted map in \fI{ok,Config2}\fR\&\&.
+.LP
+If the configuration is faulty, or if the initiation fails, the callback function must return \fI{error,Reason}\fR\&\&.
+.RE
+.LP
+.B
+Module:changing_config(SetOrUpdate, OldConfig, NewConfig) -> {ok, Config} | {error, Reason}
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+SetOrUpdate = set | update
+.br
+OldConfig = NewConfig = Config = config()
+.br
+Reason = term()
+.br
+.RE
+.RE
+.RS
+.LP
+This callback function is optional\&.
+.LP
+The function is called on a temporary process when the configuration for a handler is about to change\&. The purpose is to verify and act on the new configuration\&.
+.LP
+\fIOldConfig\fR\& is the existing configuration and \fINewConfig\fR\& is the new configuration\&.
+.LP
+The handler identity is associated with the \fIid\fR\& key in \fIOldConfig\fR\&\&.
+.LP
+\fISetOrUpdate\fR\& has the value \fIset\fR\& if the configuration change originates from a call to \fIlogger:set_handler_config/2,3\fR\&, and \fIupdate\fR\& if it originates from \fIlogger:update_handler_config/2,3\fR\&\&. The handler can use this parameter to decide how to update the value of the \fIconfig\fR\& field, that is, the handler specific configuration data\&. Typically, if \fISetOrUpdate\fR\& equals \fIset\fR\&, values that are not specified must be given their default values\&. If \fISetOrUpdate\fR\& equals \fIupdate\fR\&, the values found in \fIOldConfig\fR\& must be used instead\&.
+.LP
+If everything succeeds, the callback function must return a possibly adjusted configuration in \fI{ok,Config}\fR\&\&.
+.LP
+If the configuration is faulty, the callback function must return \fI{error,Reason}\fR\&\&.
+.RE
+.LP
+.B
+Module:filter_config(Config) -> FilteredConfig
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Config = FilteredConfig = config()
+.br
+.RE
+.RE
+.RS
+.LP
+This callback function is optional\&.
+.LP
+The function is called when one of the Logger API functions for fetching the handler configuration is called, for example \fIlogger:get_handler_config/1\fR\&\&.
+.LP
+It allows the handler to remove internal data fields from its configuration data before it is returned to the caller\&.
+.RE
+.LP
+.B
+Module:log(LogEvent, Config) -> void()
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+LogEvent = logger:log_event()
+.br
+Config = config()
+.br
+.RE
+.RE
+.RS
+.LP
+This callback function is mandatory\&.
+.LP
+The function is called when all primary filters and all handler filters for the handler in question have passed for the given log event\&. It is called on the client process, that is, the process that issued the log event\&.
+.LP
+The handler identity is associated with the \fIid\fR\& key in \fIConfig\fR\&\&.
+.LP
+The handler must log the event\&.
+.LP
+The return value from this function is ignored by Logger\&.
+.RE
+.LP
+.B
+Module:removing_handler(Config) -> ok
+.br
+.RS
+.LP
+Types:
+
+.RS 3
+Config = config()
+.br
+.RE
+.RE
+.RS
+.LP
+This callback function is optional\&.
+.LP
+The function is called on a temporary process when a handler is about to be removed\&. The purpose is to release all resources used by the handler\&.
+.LP
+The handler identity is associated with the \fIid\fR\& key in \fIConfig\fR\&\&.
+.LP
+The return value is ignored by Logger\&.
+.RE
+.SH "SEE ALSO"
+
+.LP
+\fIlogger_filters(3)\fR\&, \fIlogger_formatter(3)\fR\&, \fIlogger(3)\fR\& 
