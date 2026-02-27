@@ -213,7 +213,7 @@ throw_error({Where, E}, L) when is_list(Where) ->
 
 %% vim: ft=erlang
 
--file("c:/ldisk/jenkins/workspace/WindowsWSL_maint-23-opu/bootstrap/lib/parsetools/include/yeccpre.hrl", 0).
+-file("c:/ldisk/jenkins/workspace/WindowsWSL_opu/bootstrap/lib/parsetools/include/yeccpre.hrl", 0).
 %%
 %% %CopyrightBegin%
 %%
