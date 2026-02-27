@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.0.4</p>
+<p class="section-version">Version 12.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.0.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -689,15 +689,17 @@ receive
 end</pre></div>
     <p>
       Fetches a received message present in the message queue of
-      the process. The patterns <span class="code">Pattern</span> are sequentially matched
-      against the first message in the message queue, then the second,
-      and so on. Messages in the message queue are
-      <span class="bold_code bc-15"><a href="processes.html#message-queue-order">ordered in the
-      order they were received</a></span>. If a match succeeds and the
-      optional guard sequence <span class="code">GuardSeq</span> is true, the corresponding
-      <span class="code">Body</span> is evaluated. The matching message is consumed, that
-      is, removed from the mail queue, while any other messages in
-      the mail queue remain unchanged.</p>
+      the process. The first message in the message queue is matched
+      sequentially against the patterns from top to bottom. If no
+      match was found, the matching sequence is repeated for the second
+      message in the queue, and so on. Messages are queued in the
+      <span class="bold_code bc-15"><a href="processes.html#message-queue-order">order they were
+      received</a></span>. If a match succeeds, that
+      is, if the <span class="code">Pattern</span> matches and the optional guard sequence
+      <span class="code">GuardSeq</span> is true, then the message is removed from the message
+      queue and the corresponding <span class="code">Body</span> is evaluated. All other
+      messages in the message queue remain unchanged.
+    </p>
     <p>The return value of <span class="code">Body</span> is the return value of
       the <span class="code">receive</span> expression.</p>
     <p><span class="code">receive</span> never fails. The execution is suspended, possibly
@@ -727,13 +729,21 @@ after
     ExprT -&gt;
         BodyT
 end</pre></div>
-    <p><span class="code">ExprT</span> is to evaluate to an integer. The highest allowed
-      value is 16#FFFFFFFF, that is, the value must fit in 32 bits.
-      <span class="code">receive..after</span> works exactly as <span class="code">receive</span>, except
+    <p><span class="code">receive..after</span> works exactly as <span class="code">receive</span>, except
       that if no matching message has arrived within <span class="code">ExprT</span>
       milliseconds, then <span class="code">BodyT</span> is evaluated instead. The
       return value of <span class="code">BodyT</span> then becomes the return value
-      of the <span class="code">receive..after</span> expression.</p>
+      of the <span class="code">receive..after</span> expression. <span class="code">ExprT</span> is to
+      evaluate to an integer, or the atom <span class="code">infinity</span>. The allowed
+      integer range is from 0 to 4294967295, that is, the longest possible
+      timeout is almost 50 days. With a zero value the timeout occurs
+      immediately if there is no matching message in the message queue.
+    </p>
+    <p>
+      The atom <span class="code">infinity</span> will make the process wait indefinitely for a
+      matching message. This is the same as not using a timeout. It can be
+      useful for timeout values that are calculated at runtime.
+    </p>
     <p><strong>Example:</strong></p>
     <div class="example"><pre>
 wait_for_onhook() -&gt;
@@ -771,20 +781,10 @@ timer(Pid) -&gt;
         5000 -&gt;
             Pid ! timeout
     end.</pre></div>
-    <p>There are two special cases for the timeout value <span class="code">ExprT</span>:</p>
-    <dl>
-      <dt><strong><span class="code">infinity</span></strong></dt>
-      <dd>The process is to wait indefinitely for a matching message;
-       this is the same as not using a timeout. This can be
-       useful for timeout values that are calculated at runtime.</dd>
-      <dt><strong>0</strong></dt>
-      <dd>If there is no matching message in the mailbox, the timeout
-       occurs immediately.</dd>
-    </dl>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-term-comparisons-idm1527').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-term-comparisons-idm1527').style.visibility = 'hidden';"><a class="title_link" name="term-comparisons">8.11 
-          Term Comparisons</a><span id="ghlink-term-comparisons-idm1527" class="ghlink-after"><a href="#term-comparisons" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L529" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-term-comparisons-idm1522').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-term-comparisons-idm1522').style.visibility = 'hidden';"><a class="title_link" name="term-comparisons">8.11 
+          Term Comparisons</a><span id="ghlink-term-comparisons-idm1522" class="ghlink-after"><a href="#term-comparisons" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L529" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 Expr1 <span class="bold_code bc-12">op</span> Expr2</pre></div>
@@ -881,8 +881,8 @@ false
 </pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-arithmetic-expressions-idm1589').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-arithmetic-expressions-idm1589').style.visibility = 'hidden';"><a class="title_link" name="arithmetic-expressions">8.12 
-          Arithmetic Expressions</a><span id="ghlink-arithmetic-expressions-idm1589" class="ghlink-after"><a href="#arithmetic-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L621" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-arithmetic-expressions-idm1584').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-arithmetic-expressions-idm1584').style.visibility = 'hidden';"><a class="title_link" name="arithmetic-expressions">8.12 
+          Arithmetic Expressions</a><span id="ghlink-arithmetic-expressions-idm1584" class="ghlink-after"><a href="#arithmetic-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L621" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 <span class="bold_code bc-12">op</span> Expr
@@ -999,8 +999,8 @@ Expr1 <span class="bold_code bc-12">op</span> Expr2</pre></div>
         called as 1 bsl 18446744073709551616</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-boolean-expressions-idm1672').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boolean-expressions-idm1672').style.visibility = 'hidden';"><a class="title_link" name="boolean-expressions">8.13 
-          Boolean Expressions</a><span id="ghlink-boolean-expressions-idm1672" class="ghlink-after"><a href="#boolean-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L733" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-boolean-expressions-idm1667').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boolean-expressions-idm1667').style.visibility = 'hidden';"><a class="title_link" name="boolean-expressions">8.13 
+          Boolean Expressions</a><span id="ghlink-boolean-expressions-idm1667" class="ghlink-after"><a href="#boolean-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L733" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 <span class="bold_code bc-12">op</span> Expr
@@ -1047,8 +1047,8 @@ true
         called as true or garbage</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-short-circuit-expressions-idm1703').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-short-circuit-expressions-idm1703').style.visibility = 'hidden';"><a class="title_link" name="short-circuit-expressions">8.14 
-          Short-Circuit Expressions</a><span id="ghlink-short-circuit-expressions-idm1703" class="ghlink-after"><a href="#short-circuit-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L775" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-short-circuit-expressions-idm1698').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-short-circuit-expressions-idm1698').style.visibility = 'hidden';"><a class="title_link" name="short-circuit-expressions">8.14 
+          Short-Circuit Expressions</a><span id="ghlink-short-circuit-expressions-idm1698" class="ghlink-after"><a href="#short-circuit-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L775" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 Expr1 orelse Expr2
@@ -1094,8 +1094,8 @@ all(_, []) -&gt;
     true.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-list-operations-idm1743').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-operations-idm1743').style.visibility = 'hidden';"><a class="title_link" name="list-operations">8.15 
-          List Operations</a><span id="ghlink-list-operations-idm1743" class="ghlink-after"><a href="#list-operations" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L819" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-list-operations-idm1738').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-operations-idm1738').style.visibility = 'hidden';"><a class="title_link" name="list-operations">8.15 
+          List Operations</a><span id="ghlink-list-operations-idm1738" class="ghlink-after"><a href="#list-operations" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L819" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 Expr1 ++ Expr2
@@ -1116,12 +1116,12 @@ Expr1 -- Expr2</pre></div>
    
 
   <h3>
-<a name="map_expressions"></a><span onMouseOver="document.getElementById('ghlink-map-expressions-idm1755').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-expressions-idm1755').style.visibility = 'hidden';"><a class="title_link" name="map-expressions">8.16 
-          Map Expressions</a><span id="ghlink-map-expressions-idm1755" class="ghlink-after"><a href="#map-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L839" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="map_expressions"></a><span onMouseOver="document.getElementById('ghlink-map-expressions-idm1750').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-expressions-idm1750').style.visibility = 'hidden';"><a class="title_link" name="map-expressions">8.16 
+          Map Expressions</a><span id="ghlink-map-expressions-idm1750" class="ghlink-after"><a href="#map-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L839" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
 	
-	  <h4><span onMouseOver="document.getElementById('ghlink-creating-maps-idm1758').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-maps-idm1758').style.visibility = 'hidden';"><a class="title_link" name="creating-maps">Creating Maps</a><span id="ghlink-creating-maps-idm1758" class="ghlink-after"><a href="#creating-maps" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L842" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+	  <h4><span onMouseOver="document.getElementById('ghlink-creating-maps-idm1753').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-maps-idm1753').style.visibility = 'hidden';"><a class="title_link" name="creating-maps">Creating Maps</a><span id="ghlink-creating-maps-idm1753" class="ghlink-after"><a href="#creating-maps" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L842" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
 	  
 	  <p>
 		  Constructing a new map is done by letting an expression <span class="code">K</span> be associated with
@@ -1179,7 +1179,7 @@ M4 = #{{"w", 1} =&gt; f()}.  % compound key associated with an evaluated express
 	  </p>
   
 
-  <h4><span onMouseOver="document.getElementById('ghlink-updating-maps-idm1789').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-maps-idm1789').style.visibility = 'hidden';"><a class="title_link" name="updating-maps">Updating Maps</a><span id="ghlink-updating-maps-idm1789" class="ghlink-after"><a href="#updating-maps" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L901" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+  <h4><span onMouseOver="document.getElementById('ghlink-updating-maps-idm1784').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-maps-idm1784').style.visibility = 'hidden';"><a class="title_link" name="updating-maps">Updating Maps</a><span id="ghlink-updating-maps-idm1784" class="ghlink-after"><a href="#updating-maps" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L901" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
 	  
 	  <p>
 		  Updating a map has a similar syntax as constructing it.
@@ -1254,7 +1254,7 @@ M4 = M3#{a := 2, b := 3}.  % 'a' and 'b' was added in `M1` and `M2`.</pre></div>
 	  </p>
   
 
-  <h4><span onMouseOver="document.getElementById('ghlink-maps-in-patterns-idm1840').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-in-patterns-idm1840').style.visibility = 'hidden';"><a class="title_link" name="maps-in-patterns">Maps in Patterns</a><span id="ghlink-maps-in-patterns-idm1840" class="ghlink-after"><a href="#maps-in-patterns" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L977" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+  <h4><span onMouseOver="document.getElementById('ghlink-maps-in-patterns-idm1835').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-in-patterns-idm1835').style.visibility = 'hidden';"><a class="title_link" name="maps-in-patterns">Maps in Patterns</a><span id="ghlink-maps-in-patterns-idm1835" class="ghlink-after"><a href="#maps-in-patterns" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L977" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
 	  
 	  <p>
 		  Matching of key-value associations from maps is done as follows:
@@ -1355,7 +1355,7 @@ handle_call(change, From, #{ state := start } = S) -&gt;
     {reply, ok, S#{ state := changed }};</pre></div>
 	  
   
-  <h4><span onMouseOver="document.getElementById('ghlink-maps-in-guards-idm1900').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-in-guards-idm1900').style.visibility = 'hidden';"><a class="title_link" name="maps-in-guards">Maps in Guards</a><span id="ghlink-maps-in-guards-idm1900" class="ghlink-after"><a href="#maps-in-guards" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1074" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+  <h4><span onMouseOver="document.getElementById('ghlink-maps-in-guards-idm1895').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-in-guards-idm1895').style.visibility = 'hidden';"><a class="title_link" name="maps-in-guards">Maps in Guards</a><span id="ghlink-maps-in-guards-idm1895" class="ghlink-after"><a href="#maps-in-guards" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1074" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
 	  
 	  <p>
 		  Maps are allowed in guards as long as all subexpressions are valid guard expressions.
@@ -1366,6 +1366,10 @@ handle_call(change, From, #{ state := start } = S) -&gt;
 	  <ul>
 		  <li>
 			  <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#is_map-1');">is_map/1</a></span>
+			   in the <span class="code">erlang</span> module
+		  </li>
+		  <li>
+			  <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#is_map_key-2');">is_map_key/2</a></span>
 			   in the <span class="code">erlang</span> module
 		  </li>
 		  <li>
@@ -1381,8 +1385,8 @@ handle_call(change, From, #{ state := start } = S) -&gt;
   
 
   <h3>
-<a name="bit_syntax"></a><span onMouseOver="document.getElementById('ghlink-bit-syntax-expressions-idm1914').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-bit-syntax-expressions-idm1914').style.visibility = 'hidden';"><a class="title_link" name="bit-syntax-expressions">8.17 
-          Bit Syntax Expressions</a><span id="ghlink-bit-syntax-expressions-idm1914" class="ghlink-after"><a href="#bit-syntax-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1099" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="bit_syntax"></a><span onMouseOver="document.getElementById('ghlink-bit-syntax-expressions-idm1912').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-bit-syntax-expressions-idm1912').style.visibility = 'hidden';"><a class="title_link" name="bit-syntax-expressions">8.17 
+          Bit Syntax Expressions</a><span id="ghlink-bit-syntax-expressions-idm1912" class="ghlink-after"><a href="#bit-syntax-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1103" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -1561,8 +1565,8 @@ Ei = Value |
   
 
   <h3>
-<a name="funs"></a><span onMouseOver="document.getElementById('ghlink-fun-expressions-idm2070').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun-expressions-idm2070').style.visibility = 'hidden';"><a class="title_link" name="fun-expressions">8.18 
-          Fun Expressions</a><span id="ghlink-fun-expressions-idm2070" class="ghlink-after"><a href="#fun-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1270" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="funs"></a><span onMouseOver="document.getElementById('ghlink-fun-expressions-idm2068').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun-expressions-idm2068').style.visibility = 'hidden';"><a class="title_link" name="fun-expressions">8.18 
+          Fun Expressions</a><span id="ghlink-fun-expressions-idm2068" class="ghlink-after"><a href="#fun-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1274" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -1621,8 +1625,8 @@ fun (Arg1,...,ArgN) -&gt; Name(Arg1,...,ArgN) end</pre></div>
   
 
   <h3>
-<a name="catch"></a><span onMouseOver="document.getElementById('ghlink-catch-and-throw-idm2111').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-catch-and-throw-idm2111').style.visibility = 'hidden';"><a class="title_link" name="catch-and-throw">8.19 
-          Catch and Throw</a><span id="ghlink-catch-and-throw-idm2111" class="ghlink-after"><a href="#catch-and-throw" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1327" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="catch"></a><span onMouseOver="document.getElementById('ghlink-catch-and-throw-idm2109').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-catch-and-throw-idm2109').style.visibility = 'hidden';"><a class="title_link" name="catch-and-throw">8.19 
+          Catch and Throw</a><span id="ghlink-catch-and-throw-idm2109" class="ghlink-after"><a href="#catch-and-throw" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1331" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -1660,8 +1664,8 @@ hello</pre></div>
   
 
   <h3>
-<a name="try"></a><span onMouseOver="document.getElementById('ghlink-try-idm2148').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-try-idm2148').style.visibility = 'hidden';"><a class="title_link" name="try">8.20 
-          Try</a><span id="ghlink-try-idm2148" class="ghlink-after"><a href="#try" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1364" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="try"></a><span onMouseOver="document.getElementById('ghlink-try-idm2146').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-try-idm2146').style.visibility = 'hidden';"><a class="title_link" name="try">8.20 
+          Try</a><span id="ghlink-try-idm2146" class="ghlink-after"><a href="#try" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1368" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -1811,8 +1815,8 @@ catch
 end</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-parenthesized-expressions-idm2248').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parenthesized-expressions-idm2248').style.visibility = 'hidden';"><a class="title_link" name="parenthesized-expressions">8.21 
-          Parenthesized Expressions</a><span id="ghlink-parenthesized-expressions-idm2248" class="ghlink-after"><a href="#parenthesized-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1520" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-parenthesized-expressions-idm2246').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parenthesized-expressions-idm2246').style.visibility = 'hidden';"><a class="title_link" name="parenthesized-expressions">8.21 
+          Parenthesized Expressions</a><span id="ghlink-parenthesized-expressions-idm2246" class="ghlink-after"><a href="#parenthesized-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1524" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 (Expr)</pre></div>
@@ -1826,8 +1830,8 @@ end</pre></div>
 9</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-block-expressions-idm2256').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-block-expressions-idm2256').style.visibility = 'hidden';"><a class="title_link" name="block-expressions">8.22 
-          Block Expressions</a><span id="ghlink-block-expressions-idm2256" class="ghlink-after"><a href="#block-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1534" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-block-expressions-idm2254').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-block-expressions-idm2254').style.visibility = 'hidden';"><a class="title_link" name="block-expressions">8.22 
+          Block Expressions</a><span id="ghlink-block-expressions-idm2254" class="ghlink-after"><a href="#block-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1538" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 begin
@@ -1841,8 +1845,8 @@ end</pre></div>
   
 
   <h3>
-<a name="lcs"></a><span onMouseOver="document.getElementById('ghlink-list-comprehensions-idm2261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-comprehensions-idm2261').style.visibility = 'hidden';"><a class="title_link" name="list-comprehensions">8.23 
-          List Comprehensions</a><span id="ghlink-list-comprehensions-idm2261" class="ghlink-after"><a href="#list-comprehensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1547" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="lcs"></a><span onMouseOver="document.getElementById('ghlink-list-comprehensions-idm2259').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-comprehensions-idm2259').style.visibility = 'hidden';"><a class="title_link" name="list-comprehensions">8.23 
+          List Comprehensions</a><span id="ghlink-list-comprehensions-idm2259" class="ghlink-after"><a href="#list-comprehensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1551" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -1872,11 +1876,12 @@ end</pre></div>
       <li>A <strong>filter</strong> is an expression, which evaluates to
       <span class="code">true</span> or <span class="code">false</span>.</li>
     </ul>
-    <p>The variables in the generator patterns, shadow variables in the function
-    clause, surrounding the list comprehensions.</p> <p>A list comprehension
-    returns a list, where the elements are the result of evaluating <span class="code">Expr</span>
-    for each combination of generator list elements and bit string generator
-    elements, for which all filters are true.</p>
+    <p>The variables in the generator patterns shadow previously bound variables,
+    including variables bound in a previous generator pattern.</p>
+    <p>A list comprehension returns a list, where the elements are the
+    result of evaluating <span class="code">Expr</span> for each combination of generator
+    list elements and bit string generator elements, for which all
+    filters are true.</p>
     <p><strong>Example:</strong></p>
     <div class="example"><pre>
 1&gt; <span class="bold_code bc-12">[X*2 || X &lt;- [1,2,3]].</span>
@@ -1896,8 +1901,8 @@ end</pre></div>
 
   
 
-<h3><span onMouseOver="document.getElementById('ghlink-bit-string-comprehensions-idm2306').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-bit-string-comprehensions-idm2306').style.visibility = 'hidden';"><a class="title_link" name="bit-string-comprehensions">8.24 
-          Bit String Comprehensions</a><span id="ghlink-bit-string-comprehensions-idm2306" class="ghlink-after"><a href="#bit-string-comprehensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1600" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3><span onMouseOver="document.getElementById('ghlink-bit-string-comprehensions-idm2304').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-bit-string-comprehensions-idm2304').style.visibility = 'hidden';"><a class="title_link" name="bit-string-comprehensions">8.24 
+          Bit String Comprehensions</a><span id="ghlink-bit-string-comprehensions-idm2304" class="ghlink-after"><a href="#bit-string-comprehensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1605" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
      
    
     <p>Bit string comprehensions are
@@ -1924,8 +1929,8 @@ end</pre></div>
       <li>A <strong>filter</strong> is an expression that evaluates to
       <span class="code">true</span> or <span class="code">false</span>.</li>
     </ul>
-    <p>The variables in the generator patterns, shadow variables in
-      the function clause, surrounding the bit string comprehensions.</p>
+    <p>The variables in the generator patterns shadow previously bound variables,
+    including variables bound in a previous generator pattern.</p>
     <p>A bit string comprehension returns a bit string, which is 
       created by concatenating the results of evaluating <span class="code">BitString</span> 
       for each combination of bit string generator elements, for which all
@@ -1941,8 +1946,8 @@ end</pre></div>
   
 
   <h3>
-<a name="guards"></a><span onMouseOver="document.getElementById('ghlink-guard-sequences-idm2341').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-guard-sequences-idm2341').style.visibility = 'hidden';"><a class="title_link" name="guard-sequences">8.25 
-          Guard Sequences</a><span id="ghlink-guard-sequences-idm2341" class="ghlink-after"><a href="#guard-sequences" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1643" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="guards"></a><span onMouseOver="document.getElementById('ghlink-guard-sequences-idm2339').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-guard-sequences-idm2339').style.visibility = 'hidden';"><a class="title_link" name="guard-sequences">8.25 
+          Guard Sequences</a><span id="ghlink-guard-sequences-idm2339" class="ghlink-after"><a href="#guard-sequences" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1648" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -1959,8 +1964,8 @@ end</pre></div>
   
 
   <h3>
-<a name="guard_expressions"></a><span onMouseOver="document.getElementById('ghlink-guard-expressions-idm2353').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-guard-expressions-idm2353').style.visibility = 'hidden';"><a class="title_link" name="guard-expressions">8.26 
-          Guard Expressions</a><span id="ghlink-guard-expressions-idm2353" class="ghlink-after"><a href="#guard-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1658" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="guard_expressions"></a><span onMouseOver="document.getElementById('ghlink-guard-expressions-idm2351').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-guard-expressions-idm2351').style.visibility = 'hidden';"><a class="title_link" name="guard-expressions">8.26 
+          Guard Expressions</a><span id="ghlink-guard-expressions-idm2351" class="ghlink-after"><a href="#guard-expressions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1663" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -2071,6 +2076,9 @@ end</pre></div>
         <td align="left" valign="middle"><span class="code">hd(List)</span></td>
       </tr>
 <tr>
+        <td align="left" valign="middle"><span class="code">is_map_key(Key, Map)</span></td>
+      </tr>
+<tr>
         <td align="left" valign="middle"><span class="code">length(List)</span></td>
       </tr>
 <tr>
@@ -2119,8 +2127,8 @@ end</pre></div>
   
 
   <h3>
-<a name="prec"></a><span onMouseOver="document.getElementById('ghlink-operator-precedence-idm2484').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-operator-precedence-idm2484').style.visibility = 'hidden';"><a class="title_link" name="operator-precedence">8.27 
-          Operator Precedence</a><span id="ghlink-operator-precedence-idm2484" class="ghlink-after"><a href="#operator-precedence" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1803" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="prec"></a><span onMouseOver="document.getElementById('ghlink-operator-precedence-idm2485').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-operator-precedence-idm2485').style.visibility = 'hidden';"><a class="title_link" name="operator-precedence">8.27 
+          Operator Precedence</a><span id="ghlink-operator-precedence-idm2485" class="ghlink-after"><a href="#operator-precedence" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/expressions.xml#L1811" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     

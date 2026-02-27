@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.0.4</p>
+<p class="section-version">Version 12.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.0.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -92,6 +92,7 @@
               Top of chapter
             </a></li>
 <li title="Timer Module"><a href="commoncaveats.html#timer-module">Timer Module</a></li>
+<li title="Accidental Copying and Loss of Sharing"><a href="commoncaveats.html#accidental-copying-and-loss-of-sharing">Accidental Copying and Loss of Sharing</a></li>
 <li title="list_to_atom/1"><a href="commoncaveats.html#list_to_atom-1">list_to_atom/1</a></li>
 <li title="length/1"><a href="commoncaveats.html#length-1">length/1</a></li>
 <li title="setelement/3"><a href="commoncaveats.html#setelement-3">setelement/3</a></li>
@@ -107,6 +108,19 @@
 <li title="Constructing Binaries"><a href="binaryhandling.html#constructing-binaries">Constructing Binaries</a></li>
 <li title="Matching Binaries"><a href="binaryhandling.html#matching-binaries">Matching Binaries</a></li>
 <li title="Historical Note"><a href="binaryhandling.html#historical-note">Historical Note</a></li>
+</ul>
+</li>
+<li id="no" title="Maps" expanded="false">Maps<ul>
+<li><a href="maps.html">
+              Top of chapter
+            </a></li>
+<li title="Maps or Records?"><a href="maps.html#maps-or-records-">Maps or Records?</a></li>
+<li title="Using Maps as an Alternative to Records"><a href="maps.html#using-maps-as-an-alternative-to-records">Using Maps as an Alternative to Records</a></li>
+<li title="Using Maps as Dictionaries"><a href="maps.html#using-maps-as-dictionaries">Using Maps as Dictionaries</a></li>
+<li title="Using Maps as Sets"><a href="maps.html#using-maps-as-sets">Using Maps as Sets</a></li>
+<li title="How Maps are Implemented"><a href="maps.html#how-maps-are-implemented">How Maps are Implemented</a></li>
+<li title="Using the Map Syntax"><a href="maps.html#using-the-map-syntax">Using the Map Syntax</a></li>
+<li title="Using the Functions in the maps Module"><a href="maps.html#using-the-functions-in-the-maps-module">Using the Functions in the maps Module</a></li>
 </ul>
 </li>
 <li id="no" title="List Handling" expanded="false">List Handling<ul>
@@ -142,7 +156,10 @@
               Top of chapter
             </a></li>
 <li title="Creating an Erlang Process"><a href="processes.html#creating-an-erlang-process">Creating an Erlang Process</a></li>
-<li title="Process Messages"><a href="processes.html#process-messages">Process Messages</a></li>
+<li title="Sending Messages"><a href="processes.html#sending-messages">Sending Messages</a></li>
+<li title="Receiving messages"><a href="processes.html#receiving-messages">Receiving messages</a></li>
+<li title="Literal Pool"><a href="processes.html#literal-pool">Literal Pool</a></li>
+<li title="Loss of Sharing"><a href="processes.html#loss-of-sharing">Loss of Sharing</a></li>
 <li title="SMP Emulator"><a href="processes.html#smp-emulator">SMP Emulator</a></li>
 </ul>
 </li>
@@ -189,11 +206,11 @@
 </div></div>
 <div id="content">
 <div class="innertube">
-<h1>6 Functions</h1>
+<h1>7 Functions</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-pattern-matching-idm534').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pattern-matching-idm534').style.visibility = 'hidden';"><a class="title_link" name="pattern-matching">6.1 
-          Pattern Matching</a><span id="ghlink-pattern-matching-idm534" class="ghlink-after"><a href="#pattern-matching" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-pattern-matching-idm976').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pattern-matching-idm976').style.visibility = 'hidden';"><a class="title_link" name="pattern-matching">7.1 
+          Pattern Matching</a><span id="ghlink-pattern-matching-idm976" class="ghlink-after"><a href="#pattern-matching" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>Pattern matching in function head as well as in <span class="code">case</span> and
     <span class="code">receive</span> clauses are optimized by the compiler. With a few
@@ -313,8 +330,8 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
     for the <span class="code">Xs</span> variable.)</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-function-calls-idm590').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-calls-idm590').style.visibility = 'hidden';"><a class="title_link" name="function-calls">6.2 
-          Function Calls</a><span id="ghlink-function-calls-idm590" class="ghlink-after"><a href="#function-calls" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-function-calls-idm1032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-calls-idm1032').style.visibility = 'hidden';"><a class="title_link" name="function-calls">7.2 
+          Function Calls</a><span id="ghlink-function-calls-idm1032" class="ghlink-after"><a href="#function-calls" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p>This is an intentionally rough guide to the relative costs of
@@ -335,7 +352,7 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
     function.</li>
     </ul>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-notes-and-implementation-details-idm605').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-notes-and-implementation-details-idm605').style.visibility = 'hidden';"><a class="title_link" name="notes-and-implementation-details">Notes and Implementation Details</a><span id="ghlink-notes-and-implementation-details-idm605" class="ghlink-after"><a href="#notes-and-implementation-details" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L179" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-notes-and-implementation-details-idm1047').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-notes-and-implementation-details-idm1047').style.visibility = 'hidden';"><a class="title_link" name="notes-and-implementation-details">Notes and Implementation Details</a><span id="ghlink-notes-and-implementation-details-idm1047" class="ghlink-after"><a href="#notes-and-implementation-details" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L179" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
        
 
        <p>Calling and applying a fun does not involve any hash-table lookup.
@@ -366,8 +383,8 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-memory-usage-in-recursion-idm617').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-usage-in-recursion-idm617').style.visibility = 'hidden';"><a class="title_link" name="memory-usage-in-recursion">6.3 
-          Memory Usage in Recursion</a><span id="ghlink-memory-usage-in-recursion-idm617" class="ghlink-after"><a href="#memory-usage-in-recursion" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-memory-usage-in-recursion-idm1059').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-usage-in-recursion-idm1059').style.visibility = 'hidden';"><a class="title_link" name="memory-usage-in-recursion">7.3 
+          Memory Usage in Recursion</a><span id="ghlink-memory-usage-in-recursion-idm1059" class="ghlink-after"><a href="#memory-usage-in-recursion" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>When writing recursive functions, it is preferable to make them
       tail-recursive so that they can execute in constant memory space:</p>

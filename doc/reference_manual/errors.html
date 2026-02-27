@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.0.4</p>
+<p class="section-version">Version 12.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.0.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -267,61 +267,55 @@
 <h1>11 Errors and Error Handling</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-terminology-idm2873').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terminology-idm2873').style.visibility = 'hidden';"><a class="title_link" name="terminology">11.1 
-          Terminology</a><span id="ghlink-terminology-idm2873" class="ghlink-after"><a href="#terminology" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-terminology-idm2874').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terminology-idm2874').style.visibility = 'hidden';"><a class="title_link" name="terminology">11.1 
+          Terminology</a><span id="ghlink-terminology-idm2874" class="ghlink-after"><a href="#terminology" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>Errors can roughly be divided into four different types:</p>
-    <ul>
-      <li>Compile-time errors</li>
-      <li>Logical errors</li>
-      <li>Run-time errors</li>
-      <li>Generated errors</li>
-    </ul>
-    <p>A compile-time error, for example a syntax error, does not
-      cause much trouble as it is caught by the compiler.</p>
-    <p>A logical error is when a program does not behave as intended,
-      but does not crash. An example is that nothing happens when
-      a button in a graphical user interface is clicked.</p>
-    <p>A run-time error is when a crash occurs. An example is
-      when an operator is applied to arguments of the wrong type.
-      The Erlang programming language has built-in features for
-      handling of run-time errors.</p>
-    <p>A run-time error can also be emulated by calling
-      <span class="code">erlang:error(Reason)</span> or <span class="code">erlang:error(Reason, Args)</span>.</p>
-    <p>A run-time error is another name for an exception
-      of class <span class="code">error</span>.
-      </p>
-    <p>A generated error is when the code itself calls
-      <span class="code">exit/1</span> or <span class="code">throw/1</span>. Notice that emulated run-time
-      errors are not denoted as generated errors here.
-      </p>
-    <p>Generated errors are exceptions of classes <span class="code">exit</span> and
-      <span class="code">throw</span>.
-      </p>
-    <p>When a run-time error or generated error occurs in Erlang, 
-      execution for the process that evaluated
-      the erroneous expression is stopped.
-      This is referred to as a <strong>failure</strong>, that execution or
-      evaluation <strong>fails</strong>, or that the process <strong>fails</strong>,
-      <strong>terminates</strong>, or <strong>exits</strong>. Notice that a process can
-      terminate/exit for other reasons than a failure.</p>
+    <dl>
+      <dt><strong>Compile-time errors</strong></dt>
+      <dd>When the compiler fails to compile the program, for example a syntax error.</dd>
+      <dt><strong>Logical errors</strong></dt>
+      <dd>When a program does not behave as intended, but does not crash.
+        An example is that nothing happens when a button in a graphical user
+        interface is clicked.</dd>
+      <dt><strong><a name="run-time-errors"></a>Run-time errors</strong></dt>
+      <dd>When a crash occurs. An example is
+        when an operator is applied to arguments of the wrong type.
+        The Erlang programming language has built-in features for
+        handling of run-time errors. A run-time error can also be
+        emulated by calling <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#error-1');">
+        <span class="code">error(Reason)</span></a></span>. Run-time errors are exceptions of
+        class <span class="code">error</span>.</dd>
+      <dt><strong><a name="generated-errors"></a>Generated errors</strong></dt>
+      <dd>When the code itself calls <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#exit-1');">
+        <span class="code">exit/1</span></a></span> or <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#throw-1');">
+        <span class="code">throw/1</span></a></span>. Generated errors are exceptions of
+        class <span class="code">exit</span> or <span class="code">throw</span>.</dd>
+    </dl>
+    <p>When an exception occurs in Erlang, execution of the process that
+      evaluated the erroneous expression is stopped. This is referred to as a
+      <strong>failure</strong>, that execution or evaluation <strong>fails</strong>, or that the
+      process <strong>fails</strong>, <strong>terminates</strong>, or <strong>exits</strong>. Notice that
+      a process can terminate/exit for other reasons than a failure.</p>
     <p>A process that terminates emits an <strong>exit signal</strong> with
-      an <strong>exit reason</strong> that says something about which error
-      has occurred. Normally, some information about the error is
-      printed to the terminal.</p>
+      an <strong>exit reason</strong> that describes why the process terminated.
+      Normally, some information about any erroneous termination is printed
+      to the terminal. See <span class="bold_code bc-15"><a href="processes.html#term">
+      Process Termination</a></span> in the Processes chapter for more details
+      on termination.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-exceptions-idm2904').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exceptions-idm2904').style.visibility = 'hidden';"><a class="title_link" name="exceptions">11.2 
-          Exceptions</a><span id="ghlink-exceptions-idm2904" class="ghlink-after"><a href="#exceptions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L76" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-exceptions-idm2907').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exceptions-idm2907').style.visibility = 'hidden';"><a class="title_link" name="exceptions">11.2 
+          Exceptions</a><span id="ghlink-exceptions-idm2907" class="ghlink-after"><a href="#exceptions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
-    <p>Exceptions are run-time errors or generated errors and 
+    <p>Exceptions are <span class="bold_code bc-17"><a href="#run-time-errors">run-time errors</a></span> or
+      <span class="bold_code bc-17"><a href="#generated-errors">generated errors</a></span> and
       are of three different classes, with different origins. The
-      <span class="bold_code bc-15"><a href="expressions.html#try">try</a></span> expression 
+      <span class="bold_code bc-15"><a href="expressions.html#try">try</a></span> expression
       can distinguish between the different classes, whereas the
       <span class="bold_code bc-15"><a href="expressions.html#catch">catch</a></span>
-      expression cannot. They are described in
-      <span class="bold_code bc-19"><a href="expressions.html">Expressions
-      </a></span>.</p>
+      expression cannot. <span class="code">try</span> and <span class="code">catch</span> are described in
+      <span class="bold_code bc-19"><a href="expressions.html">Expressions</a></span>.</p>
     <div class="doc-table-wrapper">
 <table class="doc-table">
 <tr>
@@ -332,7 +326,7 @@
         <td align="left" valign="middle"><span class="code">error</span></td>
         <td align="left" valign="middle">Run-time error,
         for example, <span class="code">1+a</span>, or the process called
-        <span class="code">erlang:error/1,2</span>
+        <span class="code">error/1,2</span>
 </td>
       </tr>
 <tr>
@@ -351,25 +345,35 @@
          
         Exception Classes.</p>
 </div>
+    <p>All of the above exceptions can also be generated by calling
+      <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#raise-3');"><span class="code">erlang:raise/3</span></a></span>.</p>
     <p>An exception consists of its class, an exit reason
       (see <span class="bold_code bc-17"><a href="#exit_reasons">Exit Reason</a></span>),
       and a stack trace (which aids in finding the code location of
       the exception).</p>
-    <p>The stack trace can be bound to a variable from within
-      a <span class="code">try</span> expression.</p>
-    <p>An exception of class <span class="code">error</span> is also known as a run-time 
-      error.</p>
-
+    <p>The stack trace can be bound to a variable from within a <span class="code">try</span>
+      expression for any exception class, or as part of the exit reason when
+      a run-time error is caught by a <span class="code">catch</span>. Example:</p>
+      <div class="example"><pre>
+&gt; <span class="bold_code bc-12">{'EXIT',{test,Stacktrace}} = (catch error(test)), Stacktrace.</span>
+[{shell,apply_fun,3,[]},
+ {erl_eval,do_apply,6,[]},
+ ...]
+&gt; <span class="bold_code bc-12">try throw(test) catch Class:Reason:Stacktrace -&gt; Stacktrace end.</span>
+[{shell,apply_fun,3,[]},
+ {erl_eval,do_apply,6,[]},
+ ...]</pre></div>
       <h4>
-<a name="stacktrace"></a><span onMouseOver="document.getElementById('ghlink-the-call-stack-back-trace--stacktrace--idm2939').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-call-stack-back-trace--stacktrace--idm2939').style.visibility = 'hidden';"><a class="title_link" name="the-call-stack-back-trace--stacktrace-">The call-stack back trace (stacktrace)</a><span id="ghlink-the-call-stack-back-trace--stacktrace--idm2939" class="ghlink-after"><a href="#the-call-stack-back-trace--stacktrace-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L116" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="stacktrace"></a><span onMouseOver="document.getElementById('ghlink-the-call-stack-back-trace--stacktrace--idm2951').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-call-stack-back-trace--stacktrace--idm2951').style.visibility = 'hidden';"><a class="title_link" name="the-call-stack-back-trace--stacktrace-">The call-stack back trace (stacktrace)</a><span id="ghlink-the-call-stack-back-trace--stacktrace--idm2951" class="ghlink-after"><a href="#the-call-stack-back-trace--stacktrace-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h4>
 	
 	
-        <p>The stack back-trace (<strong>stacktrace</strong>) is a list of
-          <span class="code">{Module,Function,Arity,ExtraInfo}</span>
-          tuples. The field <span class="code">Arity</span> in the first tuple can be the
-          argument list of that function call instead of an arity integer,
-          depending on the exception.</p>
+        <p>The stack back-trace
+          (<span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#type-stacktrace');"><strong>stacktrace</strong></a></span>)
+          is a list contains <span class="code">{Module, Function, Arity, ExtraInfo}</span>
+          and/or <span class="code">{Fun, Arity, ExtraInfo}</span> tuples. The field <span class="code">Arity</span> in the
+          tuple can be the argument list of that function call instead of an
+          arity integer, depending on the exception.</p>
 	  <p><span class="code">ExtraInfo</span> is a (possibly empty) list of two-element tuples
 	  in any order that provides additional information about the exception.
 	  The first element is an atom describing the type of
@@ -379,7 +383,11 @@
           <dt><strong><span class="code">error_info</span></strong></dt>
           <dd>The second element of the tuple is a map
 	  providing additional information about what caused the
-	  exception.
+	  exception. This information can be created by calling
+          <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#error-3');"><span class="code">error/3</span></a></span>
+          and is used by
+          <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','erl_error.html#format_exception-4');">
+            <span class="code">erl_error:format_exception/4</span></a></span>.
           </dd>
           <dt><strong><span class="code">file</span></strong></dt>
           <dd>The second element of the tuple is a string (list of
@@ -413,22 +421,21 @@
   
 
 
-  <h3><span onMouseOver="document.getElementById('ghlink-handling-of-run-time-errors-in-erlang-idm2967').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-of-run-time-errors-in-erlang-idm2967').style.visibility = 'hidden';"><a class="title_link" name="handling-of-run-time-errors-in-erlang">11.3 
-          Handling of Run-time Errors in Erlang</a><span id="ghlink-handling-of-run-time-errors-in-erlang-idm2967" class="ghlink-after"><a href="#handling-of-run-time-errors-in-erlang" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L164" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-handling-of-run-time-errors-in-erlang-idm2985').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-of-run-time-errors-in-erlang-idm2985').style.visibility = 'hidden';"><a class="title_link" name="handling-of-run-time-errors-in-erlang">11.3 
+          Handling of Run-time Errors in Erlang</a><span id="ghlink-handling-of-run-time-errors-in-erlang-idm2985" class="ghlink-after"><a href="#handling-of-run-time-errors-in-erlang" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-error-handling-within-processes-idm2969').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-within-processes-idm2969').style.visibility = 'hidden';"><a class="title_link" name="error-handling-within-processes">Error Handling Within Processes</a><span id="ghlink-error-handling-within-processes-idm2969" class="ghlink-after"><a href="#error-handling-within-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L167" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-error-handling-within-processes-idm2987').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-within-processes-idm2987').style.visibility = 'hidden';"><a class="title_link" name="error-handling-within-processes">Error Handling Within Processes</a><span id="ghlink-error-handling-within-processes-idm2987" class="ghlink-after"><a href="#error-handling-within-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L175" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p>It is possible to prevent run-time errors and other
-        exceptions from causing
-        the process to terminate by using <span class="code">catch</span> or
+        exceptions from causing the process to terminate by using <span class="code">catch</span> or
         <span class="code">try</span>, see <span class="bold_code bc-19"><a href="expressions.html">
         Expressions</a></span> about
         <span class="bold_code bc-15"><a href="expressions.html#catch">catch</a></span>
         and <span class="bold_code bc-15"><a href="expressions.html#try">try</a></span>.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-error-handling-between-processes-idm2977').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-between-processes-idm2977').style.visibility = 'hidden';"><a class="title_link" name="error-handling-between-processes">Error Handling Between Processes</a><span id="ghlink-error-handling-between-processes-idm2977" class="ghlink-after"><a href="#error-handling-between-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L178" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-error-handling-between-processes-idm2995').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-between-processes-idm2995').style.visibility = 'hidden';"><a class="title_link" name="error-handling-between-processes">Error Handling Between Processes</a><span id="ghlink-error-handling-between-processes-idm2995" class="ghlink-after"><a href="#error-handling-between-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p>Processes can monitor other processes and detect process
         terminations, see
@@ -437,13 +444,12 @@
   
 
   <h3>
-<a name="exit_reasons"></a><span onMouseOver="document.getElementById('ghlink-exit-reasons-idm2981').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exit-reasons-idm2981').style.visibility = 'hidden';"><a class="title_link" name="exit-reasons">11.4 
-          Exit Reasons</a><span id="ghlink-exit-reasons-idm2981" class="ghlink-after"><a href="#exit-reasons" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L186" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="exit_reasons"></a><span onMouseOver="document.getElementById('ghlink-exit-reasons-idm2999').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exit-reasons-idm2999').style.visibility = 'hidden';"><a class="title_link" name="exit-reasons">11.4 
+          Exit Reasons</a><span id="ghlink-exit-reasons-idm2999" class="ghlink-after"><a href="#exit-reasons" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L193" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
-    <p>When a run-time error occurs,
-      that is an exception of class <span class="code">error</span>.
+    <p>When a run-time error occurs, that is an exception of class <span class="code">error</span>.
       The exit reason is a tuple <span class="code">{Reason,Stack}</span>, where
       <span class="code">Reason</span> is a term indicating the type of error:</p>
     <div class="doc-table-wrapper">

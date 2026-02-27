@@ -185,6 +185,7 @@ yecctoken2string(Other) ->
 -file("xmerl_xpath_parse.erl", 185).
 
 -dialyzer({nowarn_function, yeccpars2/7}).
+-compile({nowarn_unused_function,  yeccpars2/7}).
 yeccpars2(0=S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_0(S, Cat, Ss, Stack, T, Ts, Tzr);
 %% yeccpars2(1=S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -437,20 +438,28 @@ yeccpars2_0(S, var_reference, Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_0(S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_55(S, Cat, Ss, Stack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_1/7}).
+-compile({nowarn_unused_function,  yeccpars2_1/7}).
 yeccpars2_1(S, '|', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 109, Ss, Stack, T, Ts, Tzr);
 yeccpars2_1(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_1_(Stack),
  'yeccgoto_\'UnaryExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_2/7}).
+-compile({nowarn_unused_function,  yeccpars2_2/7}).
 yeccpars2_2(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_2_(Stack),
  'yeccgoto_\'MultiplicativeExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_3/7}).
+-compile({nowarn_unused_function,  yeccpars2_3/7}).
 yeccpars2_3(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_3_(Stack),
  'yeccgoto_\'RelativeLocationPath\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_4/7}).
+-compile({nowarn_unused_function,  yeccpars2_4/7}).
 yeccpars2_4(S, '/', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 68, Ss, Stack, T, Ts, Tzr);
 yeccpars2_4(S, '//', Ss, Stack, T, Ts, Tzr) ->
@@ -459,6 +468,8 @@ yeccpars2_4(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_4_(Stack),
  'yeccgoto_\'LocationPath\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_5/7}).
+-compile({nowarn_unused_function,  yeccpars2_5/7}).
 yeccpars2_5(S, '<', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 92, Ss, Stack, T, Ts, Tzr);
 yeccpars2_5(S, '<=', Ss, Stack, T, Ts, Tzr) ->
@@ -471,30 +482,42 @@ yeccpars2_5(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_5_(Stack),
  'yeccgoto_\'EqualityExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_6/7}).
+-compile({nowarn_unused_function,  yeccpars2_6/7}).
 yeccpars2_6(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_6_(Stack),
  'yeccgoto_\'FilterExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_7/7}).
+-compile({nowarn_unused_function,  yeccpars2_7/7}).
 yeccpars2_7(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_7_(Stack),
  'yeccgoto_\'UnionExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_8/7}).
+-compile({nowarn_unused_function,  yeccpars2_8/7}).
 yeccpars2_8(S, 'or', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 107, Ss, Stack, T, Ts, Tzr);
 yeccpars2_8(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_8_(Stack),
  'yeccgoto_\'Expr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_9/7}).
+-compile({nowarn_unused_function,  yeccpars2_9/7}).
 yeccpars2_9(S, '[', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 60, Ss, Stack, T, Ts, Tzr);
 yeccpars2_9(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_9_(Stack),
  'yeccgoto_\'Step\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_10/7}).
+-compile({nowarn_unused_function,  yeccpars2_10/7}).
 yeccpars2_10(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_10_(Stack),
  'yeccgoto_\'NodeTest\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_11/7}).
+-compile({nowarn_unused_function,  yeccpars2_11/7}).
 yeccpars2_11(S, '*', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 80, Ss, Stack, T, Ts, Tzr);
 yeccpars2_11(S, 'div', Ss, Stack, T, Ts, Tzr) ->
@@ -505,14 +528,20 @@ yeccpars2_11(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_11_(Stack),
  'yeccgoto_\'AdditiveExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_12/7}).
+-compile({nowarn_unused_function,  yeccpars2_12/7}).
 yeccpars2_12(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_12_(Stack),
  'yeccgoto_\'PathExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_13/7}).
+-compile({nowarn_unused_function,  yeccpars2_13/7}).
 yeccpars2_13(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_13_(Stack),
  'yeccgoto_\'PrimaryExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_14/7}).
+-compile({nowarn_unused_function,  yeccpars2_14/7}).
 yeccpars2_14(S, '/', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 102, Ss, Stack, T, Ts, Tzr);
 yeccpars2_14(S, '//', Ss, Stack, T, Ts, Tzr) ->
@@ -524,11 +553,14 @@ yeccpars2_14(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  'yeccgoto_\'PathExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_15/7}).
+-compile({nowarn_unused_function,  yeccpars2_15/7}).
 yeccpars2_15(_S, '$end', _Ss, Stack, _T, _Ts, _Tzr) ->
  {ok, hd(Stack)};
 yeccpars2_15(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_16/7}).
+-compile({nowarn_unused_function,  yeccpars2_16/7}).
 yeccpars2_16(S, '!=', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 89, Ss, Stack, T, Ts, Tzr);
 yeccpars2_16(S, '=', Ss, Stack, T, Ts, Tzr) ->
@@ -537,12 +569,16 @@ yeccpars2_16(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_16_(Stack),
  'yeccgoto_\'AndExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_17/7}).
+-compile({nowarn_unused_function,  yeccpars2_17/7}).
 yeccpars2_17(S, 'and', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 87, Ss, Stack, T, Ts, Tzr);
 yeccpars2_17(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_17_(Stack),
  'yeccgoto_\'OrExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_18/7}).
+-compile({nowarn_unused_function,  yeccpars2_18/7}).
 yeccpars2_18(S, '+', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 76, Ss, Stack, T, Ts, Tzr);
 yeccpars2_18(S, '-', Ss, Stack, T, Ts, Tzr) ->
@@ -551,18 +587,26 @@ yeccpars2_18(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_18_(Stack),
  'yeccgoto_\'RelationalExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_19/7}).
+-compile({nowarn_unused_function,  yeccpars2_19/7}).
 yeccpars2_19(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_19_(Stack),
  'yeccgoto_\'LocationPath\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_20/7}).
+-compile({nowarn_unused_function,  yeccpars2_20/7}).
 yeccpars2_20(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_20_(Stack),
  'yeccgoto_\'Step\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_21/7}).
+-compile({nowarn_unused_function,  yeccpars2_21/7}).
 yeccpars2_21(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_21_(Stack),
  'yeccgoto_\'RelativeLocationPath\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_22/7}).
+-compile({nowarn_unused_function,  yeccpars2_22/7}).
 yeccpars2_22(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_22_(Stack),
  'yeccgoto_\'RelativeLocationPath\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
@@ -571,14 +615,20 @@ yeccpars2_22(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_24: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_25/7}).
+-compile({nowarn_unused_function,  yeccpars2_25/7}).
 yeccpars2_25(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_25_(Stack),
  'yeccgoto_\'AbbreviatedStep\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_26/7}).
+-compile({nowarn_unused_function,  yeccpars2_26/7}).
 yeccpars2_26(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_26_(Stack),
  'yeccgoto_\'AbbreviatedStep\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_27/7}).
+-compile({nowarn_unused_function,  yeccpars2_27/7}).
 yeccpars2_27(S, '.', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 25, Ss, Stack, T, Ts, Tzr);
 yeccpars2_27(S, '..', Ss, Stack, T, Ts, Tzr) ->
@@ -617,60 +667,78 @@ yeccpars2_28(S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_55(S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_29/7}).
+-compile({nowarn_unused_function,  yeccpars2_29/7}).
 yeccpars2_29(S, name, Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 65, Ss, Stack, T, Ts, Tzr);
 yeccpars2_29(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_30/7}).
+-compile({nowarn_unused_function,  yeccpars2_30/7}).
 yeccpars2_30(S, '::', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 55, Ss, Stack, T, Ts, Tzr);
 yeccpars2_30(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
 -dialyzer({nowarn_function, yeccpars2_31/7}).
+-compile({nowarn_unused_function,  yeccpars2_31/7}).
 yeccpars2_31(S, '(', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 46, Ss, Stack, T, Ts, Tzr);
 yeccpars2_31(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_32/7}).
+-compile({nowarn_unused_function,  yeccpars2_32/7}).
 yeccpars2_32(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_32_(Stack),
  'yeccgoto_\'PrimaryExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_33/7}).
+-compile({nowarn_unused_function,  yeccpars2_33/7}).
 yeccpars2_33(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_33_(Stack),
  'yeccgoto_\'NameTest\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_34/7}).
+-compile({nowarn_unused_function,  yeccpars2_34/7}).
 yeccpars2_34(S, '(', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 44, Ss, Stack, T, Ts, Tzr);
 yeccpars2_34(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_35/7}).
+-compile({nowarn_unused_function,  yeccpars2_35/7}).
 yeccpars2_35(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_35_(Stack),
  'yeccgoto_\'PrimaryExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_36/7}).
+-compile({nowarn_unused_function,  yeccpars2_36/7}).
 yeccpars2_36(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_36_(Stack),
  'yeccgoto_\'NameTest\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_37/7}).
+-compile({nowarn_unused_function,  yeccpars2_37/7}).
 yeccpars2_37(S, '(', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 40, Ss, Stack, T, Ts, Tzr);
 yeccpars2_37(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_38/7}).
+-compile({nowarn_unused_function,  yeccpars2_38/7}).
 yeccpars2_38(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_38_(Stack),
  'yeccgoto_\'PrimaryExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_39/7}).
+-compile({nowarn_unused_function,  yeccpars2_39/7}).
 yeccpars2_39(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_39_(Stack),
  'yeccgoto_\'NameTest\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_40/7}).
+-compile({nowarn_unused_function,  yeccpars2_40/7}).
 yeccpars2_40(S, ')', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 41, Ss, Stack, T, Ts, Tzr);
 yeccpars2_40(S, literal, Ss, Stack, T, Ts, Tzr) ->
@@ -678,28 +746,36 @@ yeccpars2_40(S, literal, Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_40(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_41/7}).
+-compile({nowarn_unused_function,  yeccpars2_41/7}).
 yeccpars2_41(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_41_(Stack),
  'yeccgoto_\'NodeTest\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_42/7}).
+-compile({nowarn_unused_function,  yeccpars2_42/7}).
 yeccpars2_42(S, ')', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 43, Ss, Stack, T, Ts, Tzr);
 yeccpars2_42(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_43/7}).
+-compile({nowarn_unused_function,  yeccpars2_43/7}).
 yeccpars2_43(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_,_|Nss] = Ss,
  NewStack = yeccpars2_43_(Stack),
  'yeccgoto_\'NodeTest\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_44/7}).
+-compile({nowarn_unused_function,  yeccpars2_44/7}).
 yeccpars2_44(S, ')', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 45, Ss, Stack, T, Ts, Tzr);
 yeccpars2_44(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_45/7}).
+-compile({nowarn_unused_function,  yeccpars2_45/7}).
 yeccpars2_45(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_45_(Stack),
@@ -734,14 +810,20 @@ yeccpars2_46(S, var_reference, Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_46(S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_55(S, Cat, Ss, Stack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_47/7}).
+-compile({nowarn_unused_function,  yeccpars2_47/7}).
 yeccpars2_47(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_47_(Stack),
  'yeccgoto_\'Argument\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_48/7}).
+-compile({nowarn_unused_function,  yeccpars2_48/7}).
 yeccpars2_48(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_48_(Stack),
  'yeccgoto_\'<ArgumentMember>\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_49/7}).
+-compile({nowarn_unused_function,  yeccpars2_49/7}).
 yeccpars2_49(S, ',', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 53, Ss, Stack, T, Ts, Tzr);
 yeccpars2_49(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -749,16 +831,21 @@ yeccpars2_49(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  'yeccgoto_\'<ArgumentList>\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_50/7}).
+-compile({nowarn_unused_function,  yeccpars2_50/7}).
 yeccpars2_50(S, ')', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 52, Ss, Stack, T, Ts, Tzr);
 yeccpars2_50(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_51/7}).
+-compile({nowarn_unused_function,  yeccpars2_51/7}).
 yeccpars2_51(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_51_(Stack),
  'yeccgoto_\'FunctionCall\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_52/7}).
+-compile({nowarn_unused_function,  yeccpars2_52/7}).
 yeccpars2_52(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_,_|Nss] = Ss,
  NewStack = yeccpars2_52_(Stack),
@@ -766,12 +853,15 @@ yeccpars2_52(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_53: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_54/7}).
+-compile({nowarn_unused_function,  yeccpars2_54/7}).
 yeccpars2_54(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_54_(Stack),
  'yeccgoto_\'<ArgumentMember>\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_55/7}).
+-compile({nowarn_unused_function,  yeccpars2_55/7}).
 yeccpars2_55(S, name, Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 33, Ss, Stack, T, Ts, Tzr);
 yeccpars2_55(S, node_type, Ss, Stack, T, Ts, Tzr) ->
@@ -785,6 +875,8 @@ yeccpars2_55(S, wildcard, Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_55(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_56/7}).
+-compile({nowarn_unused_function,  yeccpars2_56/7}).
 yeccpars2_56(S, '[', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 60, Ss, Stack, T, Ts, Tzr);
 yeccpars2_56(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -792,16 +884,22 @@ yeccpars2_56(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_56_(Stack),
  'yeccgoto_\'Step\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_57/7}).
+-compile({nowarn_unused_function,  yeccpars2_57/7}).
 yeccpars2_57(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_57_(Stack),
  'yeccgoto_\'<PredicateMember>\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_58/7}).
+-compile({nowarn_unused_function,  yeccpars2_58/7}).
 yeccpars2_58(S, '[', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 60, Ss, Stack, T, Ts, Tzr);
 yeccpars2_58(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_58_(Stack),
  'yeccgoto_\'<PredicateList>\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_59/7}).
+-compile({nowarn_unused_function,  yeccpars2_59/7}).
 yeccpars2_59(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_,_|Nss] = Ss,
  NewStack = yeccpars2_59_(Stack),
@@ -810,25 +908,34 @@ yeccpars2_59(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 %% yeccpars2_60: see yeccpars2_0
 
 -dialyzer({nowarn_function, yeccpars2_61/7}).
+-compile({nowarn_unused_function,  yeccpars2_61/7}).
 yeccpars2_61(S, ']', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 63, Ss, Stack, T, Ts, Tzr);
 yeccpars2_61(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_62/7}).
+-compile({nowarn_unused_function,  yeccpars2_62/7}).
 yeccpars2_62(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_62_(Stack),
  'yeccgoto_\'PredicateExpr\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_63/7}).
+-compile({nowarn_unused_function,  yeccpars2_63/7}).
 yeccpars2_63(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_63_(Stack),
  'yeccgoto_\'Predicate\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_64/7}).
+-compile({nowarn_unused_function,  yeccpars2_64/7}).
 yeccpars2_64(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_64_(Stack),
  'yeccgoto_\'<PredicateMember>\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_65/7}).
+-compile({nowarn_unused_function,  yeccpars2_65/7}).
 yeccpars2_65(S, '[', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 60, Ss, Stack, T, Ts, Tzr);
 yeccpars2_65(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -836,11 +943,15 @@ yeccpars2_65(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_65_(Stack),
  'yeccgoto_\'Step\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_66/7}).
+-compile({nowarn_unused_function,  yeccpars2_66/7}).
 yeccpars2_66(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_66_(Stack),
  'yeccgoto_\'Step\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_67/7}).
+-compile({nowarn_unused_function,  yeccpars2_67/7}).
 yeccpars2_67(S, '/', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 68, Ss, Stack, T, Ts, Tzr);
 yeccpars2_67(S, '//', Ss, Stack, T, Ts, Tzr) ->
@@ -863,16 +974,22 @@ yeccpars2_68(S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_69: see yeccpars2_68
 
+-dialyzer({nowarn_function, yeccpars2_70/7}).
+-compile({nowarn_unused_function,  yeccpars2_70/7}).
 yeccpars2_70(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_70_(Stack),
  'yeccgoto_\'AbbreviatedRelativeLocationPath\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_71/7}).
+-compile({nowarn_unused_function,  yeccpars2_71/7}).
 yeccpars2_71(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_71_(Stack),
  'yeccgoto_\'RelativeLocationPath\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_72/7}).
+-compile({nowarn_unused_function,  yeccpars2_72/7}).
 yeccpars2_72(S, '/', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 68, Ss, Stack, T, Ts, Tzr);
 yeccpars2_72(S, '//', Ss, Stack, T, Ts, Tzr) ->
@@ -882,17 +999,22 @@ yeccpars2_72(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_72_(Stack),
  'yeccgoto_\'AbsoluteLocationPath\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_73/7}).
+-compile({nowarn_unused_function,  yeccpars2_73/7}).
 yeccpars2_73(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_73_(Stack),
  'yeccgoto_\'UnaryExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, yeccpars2_74/7}).
+-compile({nowarn_unused_function,  yeccpars2_74/7}).
 yeccpars2_74(S, ')', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 75, Ss, Stack, T, Ts, Tzr);
 yeccpars2_74(_, _, _, _, T, _, _) ->
  yeccerror(T).
 
+-dialyzer({nowarn_function, yeccpars2_75/7}).
+-compile({nowarn_unused_function,  yeccpars2_75/7}).
 yeccpars2_75(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_75_(Stack),
@@ -902,6 +1024,8 @@ yeccpars2_75(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_77: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_78/7}).
+-compile({nowarn_unused_function,  yeccpars2_78/7}).
 yeccpars2_78(S, '*', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 80, Ss, Stack, T, Ts, Tzr);
 yeccpars2_78(S, 'div', Ss, Stack, T, Ts, Tzr) ->
@@ -915,6 +1039,8 @@ yeccpars2_78(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_79: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_80/7}).
+-compile({nowarn_unused_function,  yeccpars2_80/7}).
 yeccpars2_80(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_80_(Stack),
  'yeccgoto_\'MultiplyOperator\''(hd(Ss), Cat, Ss, NewStack, T, Ts, Tzr).
@@ -923,21 +1049,29 @@ yeccpars2_80(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_82: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_83/7}).
+-compile({nowarn_unused_function,  yeccpars2_83/7}).
 yeccpars2_83(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_83_(Stack),
  'yeccgoto_\'MultiplicativeExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_84/7}).
+-compile({nowarn_unused_function,  yeccpars2_84/7}).
 yeccpars2_84(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_84_(Stack),
  'yeccgoto_\'MultiplicativeExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_85/7}).
+-compile({nowarn_unused_function,  yeccpars2_85/7}).
 yeccpars2_85(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_85_(Stack),
  'yeccgoto_\'MultiplicativeExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_86/7}).
+-compile({nowarn_unused_function,  yeccpars2_86/7}).
 yeccpars2_86(S, '*', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 80, Ss, Stack, T, Ts, Tzr);
 yeccpars2_86(S, 'div', Ss, Stack, T, Ts, Tzr) ->
@@ -951,6 +1085,8 @@ yeccpars2_86(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_87: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_88/7}).
+-compile({nowarn_unused_function,  yeccpars2_88/7}).
 yeccpars2_88(S, '!=', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 89, Ss, Stack, T, Ts, Tzr);
 yeccpars2_88(S, '=', Ss, Stack, T, Ts, Tzr) ->
@@ -964,6 +1100,8 @@ yeccpars2_88(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_90: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_91/7}).
+-compile({nowarn_unused_function,  yeccpars2_91/7}).
 yeccpars2_91(S, '<', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 92, Ss, Stack, T, Ts, Tzr);
 yeccpars2_91(S, '<=', Ss, Stack, T, Ts, Tzr) ->
@@ -985,6 +1123,8 @@ yeccpars2_91(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_95: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_96/7}).
+-compile({nowarn_unused_function,  yeccpars2_96/7}).
 yeccpars2_96(S, '+', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 76, Ss, Stack, T, Ts, Tzr);
 yeccpars2_96(S, '-', Ss, Stack, T, Ts, Tzr) ->
@@ -994,6 +1134,8 @@ yeccpars2_96(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_96_(Stack),
  'yeccgoto_\'RelationalExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_97/7}).
+-compile({nowarn_unused_function,  yeccpars2_97/7}).
 yeccpars2_97(S, '+', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 76, Ss, Stack, T, Ts, Tzr);
 yeccpars2_97(S, '-', Ss, Stack, T, Ts, Tzr) ->
@@ -1003,6 +1145,8 @@ yeccpars2_97(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_97_(Stack),
  'yeccgoto_\'RelationalExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_98/7}).
+-compile({nowarn_unused_function,  yeccpars2_98/7}).
 yeccpars2_98(S, '+', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 76, Ss, Stack, T, Ts, Tzr);
 yeccpars2_98(S, '-', Ss, Stack, T, Ts, Tzr) ->
@@ -1012,6 +1156,8 @@ yeccpars2_98(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_98_(Stack),
  'yeccgoto_\'RelationalExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_99/7}).
+-compile({nowarn_unused_function,  yeccpars2_99/7}).
 yeccpars2_99(S, '+', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 76, Ss, Stack, T, Ts, Tzr);
 yeccpars2_99(S, '-', Ss, Stack, T, Ts, Tzr) ->
@@ -1021,6 +1167,8 @@ yeccpars2_99(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_99_(Stack),
  'yeccgoto_\'RelationalExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_100/7}).
+-compile({nowarn_unused_function,  yeccpars2_100/7}).
 yeccpars2_100(S, '<', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 92, Ss, Stack, T, Ts, Tzr);
 yeccpars2_100(S, '<=', Ss, Stack, T, Ts, Tzr) ->
@@ -1034,6 +1182,8 @@ yeccpars2_100(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_100_(Stack),
  'yeccgoto_\'EqualityExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_101/7}).
+-compile({nowarn_unused_function,  yeccpars2_101/7}).
 yeccpars2_101(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_101_(Stack),
@@ -1043,6 +1193,8 @@ yeccpars2_101(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_103: see yeccpars2_28
 
+-dialyzer({nowarn_function, yeccpars2_104/7}).
+-compile({nowarn_unused_function,  yeccpars2_104/7}).
 yeccpars2_104(S, '/', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 68, Ss, Stack, T, Ts, Tzr);
 yeccpars2_104(S, '//', Ss, Stack, T, Ts, Tzr) ->
@@ -1052,6 +1204,8 @@ yeccpars2_104(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_104_(Stack),
  'yeccgoto_\'PathExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_105/7}).
+-compile({nowarn_unused_function,  yeccpars2_105/7}).
 yeccpars2_105(S, '/', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 68, Ss, Stack, T, Ts, Tzr);
 yeccpars2_105(S, '//', Ss, Stack, T, Ts, Tzr) ->
@@ -1061,6 +1215,8 @@ yeccpars2_105(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  NewStack = yeccpars2_105_(Stack),
  'yeccgoto_\'PathExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_106/7}).
+-compile({nowarn_unused_function,  yeccpars2_106/7}).
 yeccpars2_106(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_|Nss] = Ss,
  NewStack = yeccpars2_106_(Stack),
@@ -1068,6 +1224,8 @@ yeccpars2_106(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
 
 %% yeccpars2_107: see yeccpars2_0
 
+-dialyzer({nowarn_function, yeccpars2_108/7}).
+-compile({nowarn_unused_function,  yeccpars2_108/7}).
 yeccpars2_108(S, 'and', Ss, Stack, T, Ts, Tzr) ->
  yeccpars1(S, 87, Ss, Stack, T, Ts, Tzr);
 yeccpars2_108(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1100,20 +1258,25 @@ yeccpars2_109(S, var_reference, Ss, Stack, T, Ts, Tzr) ->
 yeccpars2_109(S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_55(S, Cat, Ss, Stack, T, Ts, Tzr).
 
+-dialyzer({nowarn_function, yeccpars2_110/7}).
+-compile({nowarn_unused_function,  yeccpars2_110/7}).
 yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  [_,_|Nss] = Ss,
  NewStack = yeccpars2_110_(Stack),
  'yeccgoto_\'UnionExpr\''(hd(Nss), Cat, Nss, NewStack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'<ArgumentList>\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'<ArgumentList>\''/7}).
 'yeccgoto_\'<ArgumentList>\''(46, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_50(50, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'<ArgumentMember>\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'<ArgumentMember>\''/7}).
 'yeccgoto_\'<ArgumentMember>\''(46, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_49(49, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'<PredicateList>\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'<PredicateList>\''/7}).
 'yeccgoto_\'<PredicateList>\''(9=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_106(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'<PredicateList>\''(56=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1122,6 +1285,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_66(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'<PredicateMember>\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'<PredicateMember>\''/7}).
 'yeccgoto_\'<PredicateMember>\''(9, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_58(58, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'<PredicateMember>\''(56, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1130,6 +1294,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_58(58, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'AbbreviatedAbsoluteLocationPath\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'AbbreviatedAbsoluteLocationPath\''/7}).
 'yeccgoto_\'AbbreviatedAbsoluteLocationPath\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_22(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'AbbreviatedAbsoluteLocationPath\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1180,6 +1345,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_22(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'AbbreviatedRelativeLocationPath\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'AbbreviatedRelativeLocationPath\''/7}).
 'yeccgoto_\'AbbreviatedRelativeLocationPath\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_21(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'AbbreviatedRelativeLocationPath\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1230,6 +1396,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_21(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'AbbreviatedStep\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'AbbreviatedStep\''/7}).
 'yeccgoto_\'AbbreviatedStep\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_20(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'AbbreviatedStep\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1284,6 +1451,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_20(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'AbsoluteLocationPath\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'AbsoluteLocationPath\''/7}).
 'yeccgoto_\'AbsoluteLocationPath\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_19(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'AbsoluteLocationPath\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1326,6 +1494,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_19(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'AdditiveExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'AdditiveExpr\''/7}).
 'yeccgoto_\'AdditiveExpr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_18(18, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'AdditiveExpr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1354,6 +1523,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_18(18, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'AndExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'AndExpr\''/7}).
 'yeccgoto_\'AndExpr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_17(17, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'AndExpr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1368,12 +1538,14 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_108(108, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'Argument\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'Argument\''/7}).
 'yeccgoto_\'Argument\''(46=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_48(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'Argument\''(53=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_54(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'EqualityExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'EqualityExpr\''/7}).
 'yeccgoto_\'EqualityExpr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_16(16, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'EqualityExpr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1390,6 +1562,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_16(16, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'Expr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'Expr\''/7}).
 'yeccgoto_\'Expr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_15(15, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'Expr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1402,6 +1575,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_62(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'FilterExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'FilterExpr\''/7}).
 'yeccgoto_\'FilterExpr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_14(14, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'FilterExpr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1444,6 +1618,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_14(14, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'FunctionCall\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'FunctionCall\''/7}).
 'yeccgoto_\'FunctionCall\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_13(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'FunctionCall\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1486,6 +1661,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_13(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'LocationPath\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'LocationPath\''/7}).
 'yeccgoto_\'LocationPath\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'LocationPath\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1528,6 +1704,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_12(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'MultiplicativeExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'MultiplicativeExpr\''/7}).
 'yeccgoto_\'MultiplicativeExpr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_11(11, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'MultiplicativeExpr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1560,6 +1737,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_11(11, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'MultiplyOperator\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'MultiplyOperator\''/7}).
 'yeccgoto_\'MultiplyOperator\''(11, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_0(79, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'MultiplyOperator\''(78, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1568,6 +1746,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_0(79, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'NameTest\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'NameTest\''/7}).
 'yeccgoto_\'NameTest\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_10(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'NameTest\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1624,6 +1803,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_10(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'NodeTest\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'NodeTest\''/7}).
 'yeccgoto_\'NodeTest\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_9(9, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'NodeTest\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1680,6 +1860,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_9(9, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'OrExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'OrExpr\''/7}).
 'yeccgoto_\'OrExpr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_8(8, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'OrExpr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1692,6 +1873,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_8(8, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'PathExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'PathExpr\''/7}).
 'yeccgoto_\'PathExpr\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_7(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'PathExpr\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1734,6 +1916,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'Predicate\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'Predicate\''/7}).
 'yeccgoto_\'Predicate\''(9=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_57(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'Predicate\''(14=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1746,10 +1929,12 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_57(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'PredicateExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'PredicateExpr\''/7}).
 'yeccgoto_\'PredicateExpr\''(60, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_61(61, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'PrimaryExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'PrimaryExpr\''/7}).
 'yeccgoto_\'PrimaryExpr\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_6(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'PrimaryExpr\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1792,6 +1977,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_6(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'RelationalExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'RelationalExpr\''/7}).
 'yeccgoto_\'RelationalExpr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_5(5, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'RelationalExpr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1812,6 +1998,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_5(5, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'RelativeLocationPath\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'RelativeLocationPath\''/7}).
 'yeccgoto_\'RelativeLocationPath\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_4(4, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'RelativeLocationPath\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1862,6 +2049,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_4(4, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'Step\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'Step\''/7}).
 'yeccgoto_\'Step\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_3(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'Step\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1916,6 +2104,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_3(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'UnaryExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'UnaryExpr\''/7}).
 'yeccgoto_\'UnaryExpr\''(0=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_2(_S, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'UnaryExpr\''(23=_S, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1956,6 +2145,7 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_2(_S, Cat, Ss, Stack, T, Ts, Tzr).
 
 -dialyzer({nowarn_function, 'yeccgoto_\'UnionExpr\''/7}).
+-compile({nowarn_unused_function,  'yeccgoto_\'UnionExpr\''/7}).
 'yeccgoto_\'UnionExpr\''(0, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_1(1, Cat, Ss, Stack, T, Ts, Tzr);
 'yeccgoto_\'UnionExpr\''(23, Cat, Ss, Stack, T, Ts, Tzr) ->
@@ -1996,6 +2186,8 @@ yeccpars2_110(_S, Cat, Ss, Stack, T, Ts, Tzr) ->
  yeccpars2_1(1, Cat, Ss, Stack, T, Ts, Tzr).
 
 -compile({inline,yeccpars2_1_/1}).
+-dialyzer({nowarn_function, yeccpars2_1_/1}).
+-compile({nowarn_unused_function,  yeccpars2_1_/1}).
 -file("xmerl_xpath_parse.yrl", 263).
 yeccpars2_1_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2004,6 +2196,8 @@ yeccpars2_1_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_2_/1}).
+-dialyzer({nowarn_function, yeccpars2_2_/1}).
+-compile({nowarn_unused_function,  yeccpars2_2_/1}).
 -file("xmerl_xpath_parse.yrl", 253).
 yeccpars2_2_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2012,6 +2206,8 @@ yeccpars2_2_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_3_/1}).
+-dialyzer({nowarn_function, yeccpars2_3_/1}).
+-compile({nowarn_unused_function,  yeccpars2_3_/1}).
 -file("xmerl_xpath_parse.yrl", 106).
 yeccpars2_3_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2020,6 +2216,8 @@ yeccpars2_3_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_4_/1}).
+-dialyzer({nowarn_function, yeccpars2_4_/1}).
+-compile({nowarn_unused_function,  yeccpars2_4_/1}).
 -file("xmerl_xpath_parse.yrl", 97).
 yeccpars2_4_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2028,6 +2226,8 @@ yeccpars2_4_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_5_/1}).
+-dialyzer({nowarn_function, yeccpars2_5_/1}).
+-compile({nowarn_unused_function,  yeccpars2_5_/1}).
 -file("xmerl_xpath_parse.yrl", 226).
 yeccpars2_5_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2036,6 +2236,8 @@ yeccpars2_5_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_6_/1}).
+-dialyzer({nowarn_function, yeccpars2_6_/1}).
+-compile({nowarn_unused_function,  yeccpars2_6_/1}).
 -file("xmerl_xpath_parse.yrl", 210).
 yeccpars2_6_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2044,6 +2246,8 @@ yeccpars2_6_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_7_/1}).
+-dialyzer({nowarn_function, yeccpars2_7_/1}).
+-compile({nowarn_unused_function,  yeccpars2_7_/1}).
 -file("xmerl_xpath_parse.yrl", 199).
 yeccpars2_7_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2052,6 +2256,8 @@ yeccpars2_7_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_8_/1}).
+-dialyzer({nowarn_function, yeccpars2_8_/1}).
+-compile({nowarn_unused_function,  yeccpars2_8_/1}).
 -file("xmerl_xpath_parse.yrl", 172).
 yeccpars2_8_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2060,6 +2266,8 @@ yeccpars2_8_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_9_/1}).
+-dialyzer({nowarn_function, yeccpars2_9_/1}).
+-compile({nowarn_unused_function,  yeccpars2_9_/1}).
 -file("xmerl_xpath_parse.yrl", 123).
 yeccpars2_9_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2068,6 +2276,8 @@ yeccpars2_9_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_10_/1}).
+-dialyzer({nowarn_function, yeccpars2_10_/1}).
+-compile({nowarn_unused_function,  yeccpars2_10_/1}).
 -file("xmerl_xpath_parse.yrl", 142).
 yeccpars2_10_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2076,6 +2286,8 @@ yeccpars2_10_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_11_/1}).
+-dialyzer({nowarn_function, yeccpars2_11_/1}).
+-compile({nowarn_unused_function,  yeccpars2_11_/1}).
 -file("xmerl_xpath_parse.yrl", 245).
 yeccpars2_11_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2084,6 +2296,8 @@ yeccpars2_11_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_12_/1}).
+-dialyzer({nowarn_function, yeccpars2_12_/1}).
+-compile({nowarn_unused_function,  yeccpars2_12_/1}).
 -file("xmerl_xpath_parse.yrl", 204).
 yeccpars2_12_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2092,6 +2306,8 @@ yeccpars2_12_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_13_/1}).
+-dialyzer({nowarn_function, yeccpars2_13_/1}).
+-compile({nowarn_unused_function,  yeccpars2_13_/1}).
 -file("xmerl_xpath_parse.yrl", 179).
 yeccpars2_13_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2100,6 +2316,8 @@ yeccpars2_13_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_14_/1}).
+-dialyzer({nowarn_function, yeccpars2_14_/1}).
+-compile({nowarn_unused_function,  yeccpars2_14_/1}).
 -file("xmerl_xpath_parse.yrl", 205).
 yeccpars2_14_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2108,6 +2326,8 @@ yeccpars2_14_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_16_/1}).
+-dialyzer({nowarn_function, yeccpars2_16_/1}).
+-compile({nowarn_unused_function,  yeccpars2_16_/1}).
 -file("xmerl_xpath_parse.yrl", 221).
 yeccpars2_16_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2116,6 +2336,8 @@ yeccpars2_16_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_17_/1}).
+-dialyzer({nowarn_function, yeccpars2_17_/1}).
+-compile({nowarn_unused_function,  yeccpars2_17_/1}).
 -file("xmerl_xpath_parse.yrl", 215).
 yeccpars2_17_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2124,6 +2346,8 @@ yeccpars2_17_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_18_/1}).
+-dialyzer({nowarn_function, yeccpars2_18_/1}).
+-compile({nowarn_unused_function,  yeccpars2_18_/1}).
 -file("xmerl_xpath_parse.yrl", 233).
 yeccpars2_18_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2132,6 +2356,8 @@ yeccpars2_18_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_19_/1}).
+-dialyzer({nowarn_function, yeccpars2_19_/1}).
+-compile({nowarn_unused_function,  yeccpars2_19_/1}).
 -file("xmerl_xpath_parse.yrl", 98).
 yeccpars2_19_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2140,6 +2366,8 @@ yeccpars2_19_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_20_/1}).
+-dialyzer({nowarn_function, yeccpars2_20_/1}).
+-compile({nowarn_unused_function,  yeccpars2_20_/1}).
 -file("xmerl_xpath_parse.yrl", 125).
 yeccpars2_20_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2148,6 +2376,8 @@ yeccpars2_20_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_21_/1}).
+-dialyzer({nowarn_function, yeccpars2_21_/1}).
+-compile({nowarn_unused_function,  yeccpars2_21_/1}).
 -file("xmerl_xpath_parse.yrl", 109).
 yeccpars2_21_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2156,6 +2386,8 @@ yeccpars2_21_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_22_/1}).
+-dialyzer({nowarn_function, yeccpars2_22_/1}).
+-compile({nowarn_unused_function,  yeccpars2_22_/1}).
 -file("xmerl_xpath_parse.yrl", 105).
 yeccpars2_22_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2164,6 +2396,8 @@ yeccpars2_22_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_25_/1}).
+-dialyzer({nowarn_function, yeccpars2_25_/1}).
+-compile({nowarn_unused_function,  yeccpars2_25_/1}).
 -file("xmerl_xpath_parse.yrl", 164).
 yeccpars2_25_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2172,6 +2406,8 @@ yeccpars2_25_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_26_/1}).
+-dialyzer({nowarn_function, yeccpars2_26_/1}).
+-compile({nowarn_unused_function,  yeccpars2_26_/1}).
 -file("xmerl_xpath_parse.yrl", 165).
 yeccpars2_26_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2180,6 +2416,8 @@ yeccpars2_26_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_27_/1}).
+-dialyzer({nowarn_function, yeccpars2_27_/1}).
+-compile({nowarn_unused_function,  yeccpars2_27_/1}).
 -file("xmerl_xpath_parse.yrl", 102).
 yeccpars2_27_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2188,6 +2426,8 @@ yeccpars2_27_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_32_/1}).
+-dialyzer({nowarn_function, yeccpars2_32_/1}).
+-compile({nowarn_unused_function,  yeccpars2_32_/1}).
 -file("xmerl_xpath_parse.yrl", 177).
 yeccpars2_32_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2196,6 +2436,8 @@ yeccpars2_32_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_33_/1}).
+-dialyzer({nowarn_function, yeccpars2_33_/1}).
+-compile({nowarn_unused_function,  yeccpars2_33_/1}).
 -file("xmerl_xpath_parse.yrl", 295).
 yeccpars2_33_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2204,6 +2446,8 @@ yeccpars2_33_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_35_/1}).
+-dialyzer({nowarn_function, yeccpars2_35_/1}).
+-compile({nowarn_unused_function,  yeccpars2_35_/1}).
 -file("xmerl_xpath_parse.yrl", 178).
 yeccpars2_35_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2212,6 +2456,8 @@ yeccpars2_35_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_36_/1}).
+-dialyzer({nowarn_function, yeccpars2_36_/1}).
+-compile({nowarn_unused_function,  yeccpars2_36_/1}).
 -file("xmerl_xpath_parse.yrl", 294).
 yeccpars2_36_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2220,6 +2466,8 @@ yeccpars2_36_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_38_/1}).
+-dialyzer({nowarn_function, yeccpars2_38_/1}).
+-compile({nowarn_unused_function,  yeccpars2_38_/1}).
 -file("xmerl_xpath_parse.yrl", 175).
 yeccpars2_38_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2228,6 +2476,8 @@ yeccpars2_38_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_39_/1}).
+-dialyzer({nowarn_function, yeccpars2_39_/1}).
+-compile({nowarn_unused_function,  yeccpars2_39_/1}).
 -file("xmerl_xpath_parse.yrl", 293).
 yeccpars2_39_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2236,6 +2486,8 @@ yeccpars2_39_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_41_/1}).
+-dialyzer({nowarn_function, yeccpars2_41_/1}).
+-compile({nowarn_unused_function,  yeccpars2_41_/1}).
 -file("xmerl_xpath_parse.yrl", 144).
 yeccpars2_41_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2244,6 +2496,8 @@ yeccpars2_41_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_43_/1}).
+-dialyzer({nowarn_function, yeccpars2_43_/1}).
+-compile({nowarn_unused_function,  yeccpars2_43_/1}).
 -file("xmerl_xpath_parse.yrl", 146).
 yeccpars2_43_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
@@ -2252,6 +2506,8 @@ yeccpars2_43_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_45_/1}).
+-dialyzer({nowarn_function, yeccpars2_45_/1}).
+-compile({nowarn_unused_function,  yeccpars2_45_/1}).
 -file("xmerl_xpath_parse.yrl", 143).
 yeccpars2_45_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2260,6 +2516,8 @@ yeccpars2_45_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_47_/1}).
+-dialyzer({nowarn_function, yeccpars2_47_/1}).
+-compile({nowarn_unused_function,  yeccpars2_47_/1}).
 -file("xmerl_xpath_parse.yrl", 195).
 yeccpars2_47_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2268,6 +2526,8 @@ yeccpars2_47_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_48_/1}).
+-dialyzer({nowarn_function, yeccpars2_48_/1}).
+-compile({nowarn_unused_function,  yeccpars2_48_/1}).
 -file("xmerl_xpath_parse.yrl", 191).
 yeccpars2_48_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2276,6 +2536,8 @@ yeccpars2_48_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_49_/1}).
+-dialyzer({nowarn_function, yeccpars2_49_/1}).
+-compile({nowarn_unused_function,  yeccpars2_49_/1}).
 -file("xmerl_xpath_parse.yrl", 187).
 yeccpars2_49_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2284,6 +2546,8 @@ yeccpars2_49_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_51_/1}).
+-dialyzer({nowarn_function, yeccpars2_51_/1}).
+-compile({nowarn_unused_function,  yeccpars2_51_/1}).
 -file("xmerl_xpath_parse.yrl", 183).
 yeccpars2_51_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2292,6 +2556,8 @@ yeccpars2_51_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_52_/1}).
+-dialyzer({nowarn_function, yeccpars2_52_/1}).
+-compile({nowarn_unused_function,  yeccpars2_52_/1}).
 -file("xmerl_xpath_parse.yrl", 185).
 yeccpars2_52_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
@@ -2300,6 +2566,8 @@ yeccpars2_52_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_54_/1}).
+-dialyzer({nowarn_function, yeccpars2_54_/1}).
+-compile({nowarn_unused_function,  yeccpars2_54_/1}).
 -file("xmerl_xpath_parse.yrl", 190).
 yeccpars2_54_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2308,6 +2576,8 @@ yeccpars2_54_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_56_/1}).
+-dialyzer({nowarn_function, yeccpars2_56_/1}).
+-compile({nowarn_unused_function,  yeccpars2_56_/1}).
 -file("xmerl_xpath_parse.yrl", 115).
 yeccpars2_56_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2316,6 +2586,8 @@ yeccpars2_56_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_57_/1}).
+-dialyzer({nowarn_function, yeccpars2_57_/1}).
+-compile({nowarn_unused_function,  yeccpars2_57_/1}).
 -file("xmerl_xpath_parse.yrl", 133).
 yeccpars2_57_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2324,6 +2596,8 @@ yeccpars2_57_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_58_/1}).
+-dialyzer({nowarn_function, yeccpars2_58_/1}).
+-compile({nowarn_unused_function,  yeccpars2_58_/1}).
 -file("xmerl_xpath_parse.yrl", 128).
 yeccpars2_58_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2332,6 +2606,8 @@ yeccpars2_58_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_59_/1}).
+-dialyzer({nowarn_function, yeccpars2_59_/1}).
+-compile({nowarn_unused_function,  yeccpars2_59_/1}).
 -file("xmerl_xpath_parse.yrl", 113).
 yeccpars2_59_(__Stack0) ->
  [___4,___3,___2,___1 | __Stack] = __Stack0,
@@ -2340,6 +2616,8 @@ yeccpars2_59_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_62_/1}).
+-dialyzer({nowarn_function, yeccpars2_62_/1}).
+-compile({nowarn_unused_function,  yeccpars2_62_/1}).
 -file("xmerl_xpath_parse.yrl", 153).
 yeccpars2_62_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2348,6 +2626,8 @@ yeccpars2_62_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_63_/1}).
+-dialyzer({nowarn_function, yeccpars2_63_/1}).
+-compile({nowarn_unused_function,  yeccpars2_63_/1}).
 -file("xmerl_xpath_parse.yrl", 150).
 yeccpars2_63_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2356,6 +2636,8 @@ yeccpars2_63_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_64_/1}).
+-dialyzer({nowarn_function, yeccpars2_64_/1}).
+-compile({nowarn_unused_function,  yeccpars2_64_/1}).
 -file("xmerl_xpath_parse.yrl", 132).
 yeccpars2_64_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
@@ -2364,6 +2646,8 @@ yeccpars2_64_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_65_/1}).
+-dialyzer({nowarn_function, yeccpars2_65_/1}).
+-compile({nowarn_unused_function,  yeccpars2_65_/1}).
 -file("xmerl_xpath_parse.yrl", 119).
 yeccpars2_65_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
@@ -2372,6 +2656,8 @@ yeccpars2_65_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_66_/1}).
+-dialyzer({nowarn_function, yeccpars2_66_/1}).
+-compile({nowarn_unused_function,  yeccpars2_66_/1}).
 -file("xmerl_xpath_parse.yrl", 117).
 yeccpars2_66_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2380,6 +2666,8 @@ yeccpars2_66_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_67_/1}).
+-dialyzer({nowarn_function, yeccpars2_67_/1}).
+-compile({nowarn_unused_function,  yeccpars2_67_/1}).
 -file("xmerl_xpath_parse.yrl", 157).
 yeccpars2_67_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
@@ -2388,6 +2676,8 @@ yeccpars2_67_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_70_/1}).
+-dialyzer({nowarn_function, yeccpars2_70_/1}).
+-compile({nowarn_unused_function,  yeccpars2_70_/1}).
 -file("xmerl_xpath_parse.yrl", 161).
 yeccpars2_70_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2396,6 +2686,8 @@ yeccpars2_70_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_71_/1}).
+-dialyzer({nowarn_function, yeccpars2_71_/1}).
+-compile({nowarn_unused_function,  yeccpars2_71_/1}).
 -file("xmerl_xpath_parse.yrl", 107).
 yeccpars2_71_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2405,6 +2697,8 @@ yeccpars2_71_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_72_/1}).
+-dialyzer({nowarn_function, yeccpars2_72_/1}).
+-compile({nowarn_unused_function,  yeccpars2_72_/1}).
 -file("xmerl_xpath_parse.yrl", 101).
 yeccpars2_72_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
@@ -2413,6 +2707,8 @@ yeccpars2_72_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_73_/1}).
+-dialyzer({nowarn_function, yeccpars2_73_/1}).
+-compile({nowarn_unused_function,  yeccpars2_73_/1}).
 -file("xmerl_xpath_parse.yrl", 264).
 yeccpars2_73_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
@@ -2421,6 +2717,8 @@ yeccpars2_73_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_75_/1}).
+-dialyzer({nowarn_function, yeccpars2_75_/1}).
+-compile({nowarn_unused_function,  yeccpars2_75_/1}).
 -file("xmerl_xpath_parse.yrl", 176).
 yeccpars2_75_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2429,6 +2727,8 @@ yeccpars2_75_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_78_/1}).
+-dialyzer({nowarn_function, yeccpars2_78_/1}).
+-compile({nowarn_unused_function,  yeccpars2_78_/1}).
 -file("xmerl_xpath_parse.yrl", 249).
 yeccpars2_78_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2437,6 +2737,8 @@ yeccpars2_78_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_80_/1}).
+-dialyzer({nowarn_function, yeccpars2_80_/1}).
+-compile({nowarn_unused_function,  yeccpars2_80_/1}).
 -file("xmerl_xpath_parse.yrl", 289).
 yeccpars2_80_(__Stack0) ->
  [___1 | __Stack] = __Stack0,
@@ -2445,6 +2747,8 @@ yeccpars2_80_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_83_/1}).
+-dialyzer({nowarn_function, yeccpars2_83_/1}).
+-compile({nowarn_unused_function,  yeccpars2_83_/1}).
 -file("xmerl_xpath_parse.yrl", 259).
 yeccpars2_83_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2453,6 +2757,8 @@ yeccpars2_83_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_84_/1}).
+-dialyzer({nowarn_function, yeccpars2_84_/1}).
+-compile({nowarn_unused_function,  yeccpars2_84_/1}).
 -file("xmerl_xpath_parse.yrl", 257).
 yeccpars2_84_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2461,6 +2767,8 @@ yeccpars2_84_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_85_/1}).
+-dialyzer({nowarn_function, yeccpars2_85_/1}).
+-compile({nowarn_unused_function,  yeccpars2_85_/1}).
 -file("xmerl_xpath_parse.yrl", 255).
 yeccpars2_85_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2469,6 +2777,8 @@ yeccpars2_85_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_86_/1}).
+-dialyzer({nowarn_function, yeccpars2_86_/1}).
+-compile({nowarn_unused_function,  yeccpars2_86_/1}).
 -file("xmerl_xpath_parse.yrl", 247).
 yeccpars2_86_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2477,6 +2787,8 @@ yeccpars2_86_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_88_/1}).
+-dialyzer({nowarn_function, yeccpars2_88_/1}).
+-compile({nowarn_unused_function,  yeccpars2_88_/1}).
 -file("xmerl_xpath_parse.yrl", 223).
 yeccpars2_88_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2485,6 +2797,8 @@ yeccpars2_88_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_91_/1}).
+-dialyzer({nowarn_function, yeccpars2_91_/1}).
+-compile({nowarn_unused_function,  yeccpars2_91_/1}).
 -file("xmerl_xpath_parse.yrl", 228).
 yeccpars2_91_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2493,6 +2807,8 @@ yeccpars2_91_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_96_/1}).
+-dialyzer({nowarn_function, yeccpars2_96_/1}).
+-compile({nowarn_unused_function,  yeccpars2_96_/1}).
 -file("xmerl_xpath_parse.yrl", 241).
 yeccpars2_96_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2501,6 +2817,8 @@ yeccpars2_96_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_97_/1}).
+-dialyzer({nowarn_function, yeccpars2_97_/1}).
+-compile({nowarn_unused_function,  yeccpars2_97_/1}).
 -file("xmerl_xpath_parse.yrl", 237).
 yeccpars2_97_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2509,6 +2827,8 @@ yeccpars2_97_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_98_/1}).
+-dialyzer({nowarn_function, yeccpars2_98_/1}).
+-compile({nowarn_unused_function,  yeccpars2_98_/1}).
 -file("xmerl_xpath_parse.yrl", 239).
 yeccpars2_98_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2517,6 +2837,8 @@ yeccpars2_98_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_99_/1}).
+-dialyzer({nowarn_function, yeccpars2_99_/1}).
+-compile({nowarn_unused_function,  yeccpars2_99_/1}).
 -file("xmerl_xpath_parse.yrl", 235).
 yeccpars2_99_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2525,6 +2847,8 @@ yeccpars2_99_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_100_/1}).
+-dialyzer({nowarn_function, yeccpars2_100_/1}).
+-compile({nowarn_unused_function,  yeccpars2_100_/1}).
 -file("xmerl_xpath_parse.yrl", 230).
 yeccpars2_100_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2533,6 +2857,8 @@ yeccpars2_100_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_101_/1}).
+-dialyzer({nowarn_function, yeccpars2_101_/1}).
+-compile({nowarn_unused_function,  yeccpars2_101_/1}).
 -file("xmerl_xpath_parse.yrl", 211).
 yeccpars2_101_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
@@ -2541,6 +2867,8 @@ yeccpars2_101_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_104_/1}).
+-dialyzer({nowarn_function, yeccpars2_104_/1}).
+-compile({nowarn_unused_function,  yeccpars2_104_/1}).
 -file("xmerl_xpath_parse.yrl", 207).
 yeccpars2_104_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2549,6 +2877,8 @@ yeccpars2_104_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_105_/1}).
+-dialyzer({nowarn_function, yeccpars2_105_/1}).
+-compile({nowarn_unused_function,  yeccpars2_105_/1}).
 -file("xmerl_xpath_parse.yrl", 206).
 yeccpars2_105_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2557,6 +2887,8 @@ yeccpars2_105_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_106_/1}).
+-dialyzer({nowarn_function, yeccpars2_106_/1}).
+-compile({nowarn_unused_function,  yeccpars2_106_/1}).
 -file("xmerl_xpath_parse.yrl", 121).
 yeccpars2_106_(__Stack0) ->
  [___2,___1 | __Stack] = __Stack0,
@@ -2565,6 +2897,8 @@ yeccpars2_106_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_108_/1}).
+-dialyzer({nowarn_function, yeccpars2_108_/1}).
+-compile({nowarn_unused_function,  yeccpars2_108_/1}).
 -file("xmerl_xpath_parse.yrl", 217).
 yeccpars2_108_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,
@@ -2573,6 +2907,8 @@ yeccpars2_108_(__Stack0) ->
   end | __Stack].
 
 -compile({inline,yeccpars2_110_/1}).
+-dialyzer({nowarn_function, yeccpars2_110_/1}).
+-compile({nowarn_unused_function,  yeccpars2_110_/1}).
 -file("xmerl_xpath_parse.yrl", 200).
 yeccpars2_110_(__Stack0) ->
  [___3,___2,___1 | __Stack] = __Stack0,

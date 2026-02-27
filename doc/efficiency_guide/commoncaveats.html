@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.0.4</p>
+<p class="section-version">Version 12.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.0.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -92,6 +92,7 @@
               Top of chapter
             </a></li>
 <li title="Timer Module"><a href="commoncaveats.html#timer-module">Timer Module</a></li>
+<li title="Accidental Copying and Loss of Sharing"><a href="commoncaveats.html#accidental-copying-and-loss-of-sharing">Accidental Copying and Loss of Sharing</a></li>
 <li title="list_to_atom/1"><a href="commoncaveats.html#list_to_atom-1">list_to_atom/1</a></li>
 <li title="length/1"><a href="commoncaveats.html#length-1">length/1</a></li>
 <li title="setelement/3"><a href="commoncaveats.html#setelement-3">setelement/3</a></li>
@@ -107,6 +108,19 @@
 <li title="Constructing Binaries"><a href="binaryhandling.html#constructing-binaries">Constructing Binaries</a></li>
 <li title="Matching Binaries"><a href="binaryhandling.html#matching-binaries">Matching Binaries</a></li>
 <li title="Historical Note"><a href="binaryhandling.html#historical-note">Historical Note</a></li>
+</ul>
+</li>
+<li id="no" title="Maps" expanded="false">Maps<ul>
+<li><a href="maps.html">
+              Top of chapter
+            </a></li>
+<li title="Maps or Records?"><a href="maps.html#maps-or-records-">Maps or Records?</a></li>
+<li title="Using Maps as an Alternative to Records"><a href="maps.html#using-maps-as-an-alternative-to-records">Using Maps as an Alternative to Records</a></li>
+<li title="Using Maps as Dictionaries"><a href="maps.html#using-maps-as-dictionaries">Using Maps as Dictionaries</a></li>
+<li title="Using Maps as Sets"><a href="maps.html#using-maps-as-sets">Using Maps as Sets</a></li>
+<li title="How Maps are Implemented"><a href="maps.html#how-maps-are-implemented">How Maps are Implemented</a></li>
+<li title="Using the Map Syntax"><a href="maps.html#using-the-map-syntax">Using the Map Syntax</a></li>
+<li title="Using the Functions in the maps Module"><a href="maps.html#using-the-functions-in-the-maps-module">Using the Functions in the maps Module</a></li>
 </ul>
 </li>
 <li id="no" title="List Handling" expanded="false">List Handling<ul>
@@ -142,7 +156,10 @@
               Top of chapter
             </a></li>
 <li title="Creating an Erlang Process"><a href="processes.html#creating-an-erlang-process">Creating an Erlang Process</a></li>
-<li title="Process Messages"><a href="processes.html#process-messages">Process Messages</a></li>
+<li title="Sending Messages"><a href="processes.html#sending-messages">Sending Messages</a></li>
+<li title="Receiving messages"><a href="processes.html#receiving-messages">Receiving messages</a></li>
+<li title="Literal Pool"><a href="processes.html#literal-pool">Literal Pool</a></li>
+<li title="Loss of Sharing"><a href="processes.html#loss-of-sharing">Loss of Sharing</a></li>
 <li title="SMP Emulator"><a href="processes.html#smp-emulator">SMP Emulator</a></li>
 </ul>
 </li>
@@ -196,7 +213,7 @@
   from a performance point of view.</p>
 
   <h3><span onMouseOver="document.getElementById('ghlink-timer-module-idm142').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-timer-module-idm142').style.visibility = 'hidden';"><a class="title_link" name="timer-module">3.1 
-          Timer Module</a><span id="ghlink-timer-module-idm142" class="ghlink-after"><a href="#timer-module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+          Timer Module</a><span id="ghlink-timer-module-idm142" class="ghlink-after"><a href="#timer-module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
      
 
      <p>Creating timers using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#send_after-3');">erlang:send_after/3</a></span>
@@ -213,8 +230,88 @@
      timer-server process and are therefore harmless.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-list_to_atom-1-idm153').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list_to_atom-1-idm153').style.visibility = 'hidden';"><a class="title_link" name="list_to_atom-1">3.2 
-          list_to_atom/1</a><span id="ghlink-list_to_atom-1-idm153" class="ghlink-after"><a href="#list_to_atom-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-accidental-copying-and-loss-of-sharing-idm153').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-accidental-copying-and-loss-of-sharing-idm153').style.visibility = 'hidden';"><a class="title_link" name="accidental-copying-and-loss-of-sharing">3.2 
+          Accidental Copying and Loss of Sharing</a><span id="ghlink-accidental-copying-and-loss-of-sharing-idm153" class="ghlink-after"><a href="#accidental-copying-and-loss-of-sharing" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+    
+
+    <p>When spawning a new process using a fun, one can accidentally
+    copy more data to the process than intended. For example:</p>
+
+    <p><strong>DO NOT</strong></p>
+<div class="example example-none"><pre>accidental1(State) -&gt;
+    spawn(fun() -&gt;
+                  io:format("~p\n", [State#state.info])
+          end).</pre></div>
+    <p>The code in the fun will extract one element from the record
+    and print it. The rest of the <span class="code">state</span> record is not used.
+    However, when the <span class="code">spawn/1</span> function is executed, the entire
+    record is copied to the newly created process.</p>
+
+    <p>The same kind of problem can happen with a map:</p>
+    <p><strong>DO NOT</strong></p>
+<div class="example example-none"><pre>accidental2(State) -&gt;
+    spawn(fun() -&gt;
+                  io:format("~p\n", [map_get(info, State)])
+          end).</pre></div>
+    <p>In the following example (part of a module implementing the
+    <span class="bold_code bc-18"><a href="javascript:erlhref('../../','stdlib','gen_server.html');">gen_server</a></span> behavior)
+    the created fun is sent to another process:</p>
+
+    <p><strong>DO NOT</strong></p>
+<div class="example example-none"><pre>handle_call(give_me_a_fun, _From, State) -&gt;
+    Fun = fun() -&gt; State#state.size =:= 42 end,
+    {reply, Fun, State}.</pre></div>
+    <p>How bad that unnecessary copy is depends on the contents of
+    the record or the map.</p>
+
+    <p>For example, if the <span class="code">state</span> record is initialized like
+    this:</p>
+<div class="example example-none"><pre>init1() -&gt;
+    #state{data=lists:seq(1, 10000)}.</pre></div>
+    <p>a list with 10000 elements (or about 20000 heap words) will be
+    copied to the newly created process.</p>
+
+    <p>An unncessary copy of 10000 element list can be bad enough, but it
+    can get even worse if the <span class="code">state</span> record contains <strong>shared subterms</strong>.
+    Here is a simple example of a term with a shared subterm:</p>
+
+    <div class="example example-erl"><pre>{SubTerm, SubTerm}</pre></div>
+
+    <p>When a term is copied to another process, sharing of subterms
+    will be lost and the copied term can be many times larger than the
+    original term. For example:</p>
+
+<div class="example example-none"><pre>init2() -&gt;
+    SharedSubTerms = lists:foldl(fun(_, A) -&gt; [A|A] end, [0], lists:seq(1, 15)),
+    #state{data=Shared}.</pre></div>
+    <p>In the process that calls <span class="code">init2/0</span>, the size of the
+    <span class="code">data</span> field in the <span class="code">state</span> record will be 32 heap
+    words. When the record is copied to the newly created process,
+    sharing will be lost and the size of the copied <span class="code">data</span> field
+    will be 131070 heap words. More details about <span class="bold_code bc-15"><a href="processes.html#loss-of-sharing">loss off sharing</a></span> are
+    found in a later section.</p>
+
+    <p>To avoid the problem, outside of the fun extract only the
+    fields of the record that are actually used:</p>
+
+    <p><strong>DO</strong></p>
+<div class="example example-none"><pre>fixed_accidental1(State) -&gt;
+    Info = State#state.info,
+    spawn(fun() -&gt;
+                  io:format("~p\n", [Info])
+          end).</pre></div>
+    <p>Similarly, outside of the fun extract only the map elements
+    that are actually used:</p>
+
+    <p><strong>DO</strong></p>
+<div class="example example-none"><pre>fixed_accidental2(State) -&gt;
+    Info = map_get(info, State),
+    spawn(fun() -&gt;
+                  io:format("~p\n", [Info])
+          end).</pre></div>  
+
+  <h3><span onMouseOver="document.getElementById('ghlink-list_to_atom-1-idm196').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list_to_atom-1-idm196').style.visibility = 'hidden';"><a class="title_link" name="list_to_atom-1">3.3 
+          list_to_atom/1</a><span id="ghlink-list_to_atom-1-idm196" class="ghlink-after"><a href="#list_to_atom-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p>Atoms are not garbage-collected. Once an atom is created, it is never
@@ -236,8 +333,8 @@
     <div class="example example-erl"><pre>apply(list_to_atom("some_prefix"++Var), foo, Args)</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-length-1-idm162').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-length-1-idm162').style.visibility = 'hidden';"><a class="title_link" name="length-1">3.3 
-          length/1</a><span id="ghlink-length-1-idm162" class="ghlink-after"><a href="#length-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L76" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-length-1-idm205').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-length-1-idm205').style.visibility = 'hidden';"><a class="title_link" name="length-1">3.4 
+          length/1</a><span id="ghlink-length-1-idm205" class="ghlink-after"><a href="#length-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p>The time for calculating the length of a list is proportional to the
@@ -252,25 +349,25 @@
     <p>Some uses of <span class="code">length/1</span> can be replaced by matching.
     For example, the following code:</p>
     <div class="example example-erl"><pre>foo(L) when length(L) &gt;= 3 -&gt;
-    ...</pre></div>    
+    ...</pre></div>
 
     <p>can be rewritten to:</p>
     <div class="example example-erl"><pre>foo([_,_,_|_]=L) -&gt;
-   ...</pre></div>    
+   ...</pre></div>
 
    <p>One slight difference is that <span class="code">length(L)</span> fails if <span class="code">L</span>
    is an improper list, while the pattern in the second code fragment
    accepts an improper list.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-setelement-3-idm178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-setelement-3-idm178').style.visibility = 'hidden';"><a class="title_link" name="setelement-3">3.4 
-          setelement/3</a><span id="ghlink-setelement-3-idm178" class="ghlink-after"><a href="#setelement-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L104" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-setelement-3-idm221').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-setelement-3-idm221').style.visibility = 'hidden';"><a class="title_link" name="setelement-3">3.5 
+          setelement/3</a><span id="ghlink-setelement-3-idm221" class="ghlink-after"><a href="#setelement-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L173" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#setelement-3');">setelement/3</a></span>
     copies the tuple it modifies. Therefore, updating a tuple in a loop
     using <span class="code">setelement/3</span> creates a new copy of the tuple every time.</p>
-    
+
     <p>There is one exception to the rule that the tuple is copied.
     If the compiler clearly can see that destructively updating the tuple would
     give the same result as if the tuple was copied, the call to
@@ -280,7 +377,7 @@
     <div class="example example-erl"><pre>multiple_setelement(T0) -&gt;
     T1 = setelement(9, T0, bar),
     T2 = setelement(7, T1, foobar),
-    setelement(5, T2, new_value).</pre></div>    
+    setelement(5, T2, new_value).</pre></div>
 
     <p>The two following <span class="code">setelement/3</span> calls modify
     the tuple in place.</p>
@@ -303,8 +400,8 @@
     a tuple.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-size-1-idm202').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-size-1-idm202').style.visibility = 'hidden';"><a class="title_link" name="size-1">3.5 
-          size/1</a><span id="ghlink-size-1-idm202" class="ghlink-after"><a href="#size-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L144" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-size-1-idm245').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-size-1-idm245').style.visibility = 'hidden';"><a class="title_link" name="size-1">3.6 
+          size/1</a><span id="ghlink-size-1-idm245" class="ghlink-after"><a href="#size-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p><span class="code">size/1</span> returns the size for both tuples and binaries.</p>
@@ -315,8 +412,8 @@
     type information.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-split_binary-2-idm209').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-split_binary-2-idm209').style.visibility = 'hidden';"><a class="title_link" name="split_binary-2">3.6 
-          split_binary/2</a><span id="ghlink-split_binary-2-idm209" class="ghlink-after"><a href="#split_binary-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xml#L155" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-split_binary-2-idm252').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-split_binary-2-idm252').style.visibility = 'hidden';"><a class="title_link" name="split_binary-2">3.7 
+          split_binary/2</a><span id="ghlink-split_binary-2-idm252" class="ghlink-after"><a href="#split_binary-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L224" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
       <p>It is usually more efficient to split a binary using matching
       instead of calling the <span class="code">split_binary/2</span> function.
@@ -328,7 +425,6 @@
         <p><strong>DO NOT</strong></p>
         <div class="example example-none"><pre>        {Bin1,Bin2} = split_binary(Bin, Num)</pre></div>
    
-
 </div>
 <div class="footer">
 <hr>

@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Installation Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.0.4</p>
+<p class="section-version">Version 12.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.0.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -424,15 +424,23 @@ be built.
 $ make</pre></div>
 <p>
 <span class="code">&lt;HOST&gt;</span> is the host/target system that you build for. It does not have to be
-a full <span class="code">CPU-VENDOR-OS</span> triplet, but can be. The full <span class="code">CPU-VENDOR-OS</span> triplet
-will be created by executing <span class="code">$ERL_TOP/erts/autoconf/config.sub &lt;HOST&gt;</span>. If
-<span class="code">config.sub</span> fails, you need to be more specific.
+a full <span class="code">CPU-VENDOR-OS</span> triplet, but can be. The full canonicalized
+<span class="code">CPU-VENDOR-OS</span> triplet will be created by executing
+<span class="code">$ERL_TOP/erts/autoconf/config.sub &lt;HOST&gt;</span>. If <span class="code">config.sub</span> fails, you need
+to be more specific.
 </p>
 
 <p>
 <span class="code">&lt;BUILD&gt;</span> should equal the <span class="code">CPU-VENDOR-OS</span> triplet of the system that you
 build on. If you execute <span class="code">$ERL_TOP/erts/autoconf/config.guess</span>, it will in
 most cases print the triplet you want to use for this.
+</p>
+
+<p>
+The use of <span class="code">&lt;HOST&gt;</span> and <span class="code">&lt;BUILD&gt;</span> values that differ will trigger cross
+compilation. Note that if <span class="code">&lt;HOST&gt;</span> and <span class="code">&lt;BUILD&gt;</span> differ, the canonicalized
+values of <span class="code">&lt;HOST&gt;</span> and <span class="code">&lt;BUILD&gt;</span> must also differ. If they do not, the
+configuration will fail.
 </p>
 
 <p>
@@ -614,7 +622,7 @@ $ ./Install [-minimal|-sasl] &lt;ABSOLUTE_INSTALL_DIR_ON_TARGET&gt;</pre></div>
 
 
 <h4>
-<a name="Build-and-Install-Procedure_Building-With-the-otpbuild-Script"></a><span onMouseOver="document.getElementById('ghlink-building-with-the-otp_build-script-idm1096').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-with-the-otp_build-script-idm1096').style.visibility = 'hidden';"><a class="title_link" name="building-with-the-otp_build-script">Building With the otp_build Script</a><span id="ghlink-building-with-the-otp_build-script-idm1096" class="ghlink-after"><a href="#building-with-the-otp_build-script" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Build-and-Install-Procedure_Building-With-the-otpbuild-Script"></a><span onMouseOver="document.getElementById('ghlink-building-with-the-otp_build-script-idm1103').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-with-the-otp_build-script-idm1103').style.visibility = 'hidden';"><a class="title_link" name="building-with-the-otp_build-script">Building With the otp_build Script</a><span id="ghlink-building-with-the-otp_build-script-idm1103" class="ghlink-after"><a href="#building-with-the-otp_build-script" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h4>
 
 
@@ -674,8 +682,8 @@ to do a manual install either by doing (6), or (7).
 
 
 <h3>
-<a name="Building-and-Installing-the-Documentation"></a><span onMouseOver="document.getElementById('ghlink-building-and-installing-the-documentation-idm1126').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-and-installing-the-documentation-idm1126').style.visibility = 'hidden';"><a class="title_link" name="building-and-installing-the-documentation">3.3 
-          Building and Installing the Documentation</a><span id="ghlink-building-and-installing-the-documentation-idm1126" class="ghlink-after"><a href="#building-and-installing-the-documentation" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Building-and-Installing-the-Documentation"></a><span onMouseOver="document.getElementById('ghlink-building-and-installing-the-documentation-idm1133').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-and-installing-the-documentation-idm1133').style.visibility = 'hidden';"><a class="title_link" name="building-and-installing-the-documentation">3.3 
+          Building and Installing the Documentation</a><span id="ghlink-building-and-installing-the-documentation-idm1133" class="ghlink-after"><a href="#building-and-installing-the-documentation" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -690,8 +698,8 @@ document for information on how to build the documentation.
 
 
 <h3>
-<a name="Testing-the-cross-compiled-system"></a><span onMouseOver="document.getElementById('ghlink-testing-the-cross-compiled-system-idm1132').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-testing-the-cross-compiled-system-idm1132').style.visibility = 'hidden';"><a class="title_link" name="testing-the-cross-compiled-system">3.4 
-          Testing the cross compiled system</a><span id="ghlink-testing-the-cross-compiled-system-idm1132" class="ghlink-after"><a href="#testing-the-cross-compiled-system" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Testing-the-cross-compiled-system"></a><span onMouseOver="document.getElementById('ghlink-testing-the-cross-compiled-system-idm1139').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-testing-the-cross-compiled-system-idm1139').style.visibility = 'hidden';"><a class="title_link" name="testing-the-cross-compiled-system">3.4 
+          Testing the cross compiled system</a><span id="ghlink-testing-the-cross-compiled-system-idm1139" class="ghlink-after"><a href="#testing-the-cross-compiled-system" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -737,8 +745,8 @@ details about how to use ts run <span class="code">erl -s ts help -s init stop</
 
 
 <h3>
-<a name="Currently-Used-Configuration-Variables"></a><span onMouseOver="document.getElementById('ghlink-currently-used-configuration-variables-idm1151').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-currently-used-configuration-variables-idm1151').style.visibility = 'hidden';"><a class="title_link" name="currently-used-configuration-variables">3.5 
-          Currently Used Configuration Variables</a><span id="ghlink-currently-used-configuration-variables-idm1151" class="ghlink-after"><a href="#currently-used-configuration-variables" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Currently-Used-Configuration-Variables"></a><span onMouseOver="document.getElementById('ghlink-currently-used-configuration-variables-idm1158').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-currently-used-configuration-variables-idm1158').style.visibility = 'hidden';"><a class="title_link" name="currently-used-configuration-variables">3.5 
+          Currently Used Configuration Variables</a><span id="ghlink-currently-used-configuration-variables-idm1158" class="ghlink-after"><a href="#currently-used-configuration-variables" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -752,7 +760,7 @@ the environment.
 </p>
 
 <h4>
-<a name="Currently-Used-Configuration-Variables_Variables-for-otpbuild-Only"></a><span onMouseOver="document.getElementById('ghlink-variables-for-otp_build-only-idm1157').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-variables-for-otp_build-only-idm1157').style.visibility = 'hidden';"><a class="title_link" name="variables-for-otp_build-only">Variables for otp_build Only</a><span id="ghlink-variables-for-otp_build-only-idm1157" class="ghlink-after"><a href="#variables-for-otp_build-only" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Currently-Used-Configuration-Variables_Variables-for-otpbuild-Only"></a><span onMouseOver="document.getElementById('ghlink-variables-for-otp_build-only-idm1164').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-variables-for-otp_build-only-idm1164').style.visibility = 'hidden';"><a class="title_link" name="variables-for-otp_build-only">Variables for otp_build Only</a><span id="ghlink-variables-for-otp_build-only-idm1164" class="ghlink-after"><a href="#variables-for-otp_build-only" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h4>
 
 
@@ -802,7 +810,7 @@ full <span class="code">CPU-VENDOR-OS</span> triplet will be created by
 
 
 <h4>
-<a name="Currently-Used-Configuration-Variables_Cross-Compiler-and-Other-Tools"></a><span onMouseOver="document.getElementById('ghlink-cross-compiler-and-other-tools-idm1189').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cross-compiler-and-other-tools-idm1189').style.visibility = 'hidden';"><a class="title_link" name="cross-compiler-and-other-tools">Cross Compiler and Other Tools</a><span id="ghlink-cross-compiler-and-other-tools-idm1189" class="ghlink-after"><a href="#cross-compiler-and-other-tools" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Currently-Used-Configuration-Variables_Cross-Compiler-and-Other-Tools"></a><span onMouseOver="document.getElementById('ghlink-cross-compiler-and-other-tools-idm1196').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cross-compiler-and-other-tools-idm1196').style.visibility = 'hidden';"><a class="title_link" name="cross-compiler-and-other-tools">Cross Compiler and Other Tools</a><span id="ghlink-cross-compiler-and-other-tools-idm1196" class="ghlink-after"><a href="#cross-compiler-and-other-tools" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h4>
 
 
@@ -820,7 +828,7 @@ section of the <span class="bold_code bc-19"><a href="INSTALL.html">$ERL_TOP/HOW
 
 
 <h4>
-<a name="Currently-Used-Configuration-Variables_Cross-System-Root-Locations"></a><span onMouseOver="document.getElementById('ghlink-cross-system-root-locations-idm1200').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cross-system-root-locations-idm1200').style.visibility = 'hidden';"><a class="title_link" name="cross-system-root-locations">Cross System Root Locations</a><span id="ghlink-cross-system-root-locations-idm1200" class="ghlink-after"><a href="#cross-system-root-locations" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Currently-Used-Configuration-Variables_Cross-System-Root-Locations"></a><span onMouseOver="document.getElementById('ghlink-cross-system-root-locations-idm1207').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cross-system-root-locations-idm1207').style.visibility = 'hidden';"><a class="title_link" name="cross-system-root-locations">Cross System Root Locations</a><span id="ghlink-cross-system-root-locations-idm1207" class="ghlink-after"><a href="#cross-system-root-locations" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h4>
 
 
@@ -847,7 +855,7 @@ root path is not the same as the system root path.
 
 
 <h4>
-<a name="Currently-Used-Configuration-Variables_Optional-Feature-and-Bug-Tests"></a><span onMouseOver="document.getElementById('ghlink-optional-feature,-and-bug-tests-idm1216').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-optional-feature,-and-bug-tests-idm1216').style.visibility = 'hidden';"><a class="title_link" name="optional-feature,-and-bug-tests">Optional Feature, and Bug Tests</a><span id="ghlink-optional-feature,-and-bug-tests-idm1216" class="ghlink-after"><a href="#optional-feature,-and-bug-tests" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Currently-Used-Configuration-Variables_Optional-Feature-and-Bug-Tests"></a><span onMouseOver="document.getElementById('ghlink-optional-feature,-and-bug-tests-idm1223').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-optional-feature,-and-bug-tests-idm1223').style.visibility = 'hidden';"><a class="title_link" name="optional-feature,-and-bug-tests">Optional Feature, and Bug Tests</a><span id="ghlink-optional-feature,-and-bug-tests-idm1223" class="ghlink-after"><a href="#optional-feature,-and-bug-tests" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h4>
 
 
