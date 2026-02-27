@@ -116,7 +116,7 @@ Pages
 <div id="top-content">
   <h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L24" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L24" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -274,7 +274,7 @@ processes in <code class="inline">Rootset</code> (and any new processes spawned 
 
       </div>
 
-        <div class="summary-synopsis"><p>This function spawns a process <code class="inline">P</code> that <a href="../../../../erts-15.1/doc/html/erlang.html#apply/3"><code class="inline">apply(Module, Function, Args)</code></a>, and then starts profiling for <code class="inline">P</code> and the
+        <div class="summary-synopsis"><p>This function spawns a process <code class="inline">P</code> that <a href="../../../../erts-15.1.3/doc/html/erlang.html#apply/3"><code class="inline">apply(Module, Function, Args)</code></a>, and then starts profiling for <code class="inline">P</code> and the
 processes in <code class="inline">Rootset</code> (and any new processes spawned from them).</p></div>
 
     </div>
@@ -362,7 +362,7 @@ from them).</p></div>
     </a>
     <h1 class="signature" translate="no">analyze_type()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L105" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L105" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -392,7 +392,7 @@ from them).</p></div>
     </a>
     <h1 class="signature" translate="no">trace_pattern_mfa()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L196" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L196" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -406,7 +406,7 @@ from them).</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> trace_pattern_mfa() :: {<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-15.1/doc/html/erlang.html#t:arity/0">arity</a>() | '_'}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> trace_pattern_mfa() :: {<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:arity/0">arity</a>() | '_'}.</pre>
 
       </div>
 
@@ -434,7 +434,7 @@ from them).</p></div>
     </a>
     <h1 class="signature" translate="no">analyze()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L102" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L102" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -464,7 +464,7 @@ from them).</p></div>
     </a>
     <h1 class="signature" translate="no">analyze(TypeOpts)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L118" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L118" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -496,7 +496,7 @@ call is equivalent to <a href="#analyze/2"><code class="inline">analyze(procs, T
     </a>
     <h1 class="signature" translate="no">analyze(Type, Options)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L143" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L143" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -515,7 +515,7 @@ call is equivalent to <a href="#analyze/2"><code class="inline">analyze(procs, T
                      Type :: <a href="#t:analyze_type/0">analyze_type</a>(),
                      Options :: [Option],
                      Option :: {filter, Filter} | {sort, Sort},
-                     Filter :: [{calls, <a href="../../../../erts-15.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} | {time, <a href="../../../../erts-15.1/doc/html/erlang.html#t:float/0">float</a>()}],
+                     Filter :: [{calls, <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} | {time, <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:float/0">float</a>()}],
                      Sort :: time | calls | mfa.</pre>
 
       </div>
@@ -534,7 +534,7 @@ for each profiled process.</p><p>Time is shown as percentage of total time and a
     </a>
     <h1 class="signature" translate="no">log(File)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L324" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L324" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -546,7 +546,7 @@ for each profiled process.</p><p>Time is shown as percentage of total time and a
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> log(File) -> ok when File :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../lib/kernel-10.1/doc/html/file.html#t:filename/0">file:filename</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> log(File) -> ok when File :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../lib/kernel-10.1.2/doc/html/file.html#t:filename/0">file:filename</a>().</pre>
 
       </div>
 
@@ -564,7 +564,7 @@ screen.</p>
     </a>
     <h1 class="signature" translate="no">profile(FunRootset)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L164" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L164" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -577,8 +577,8 @@ screen.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> profile(Fun) -> {ok, Value} | {error, Reason}
-                 when Fun :: fun(() -> <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>()), Value :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>(), Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>();
-             (Rootset) -> profiling | {error, Reason} when Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()], Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                 when Fun :: fun(() -> <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>()), Value :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>(), Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>();
+             (Rootset) -> profiling | {error, Reason} when Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()], Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -596,7 +596,7 @@ call is equivalent to <a href="#start_profiling/1"><code class="inline">start_pr
     </a>
     <h1 class="signature" translate="no">profile(Arg1, Arg2)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L190" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L190" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -610,16 +610,16 @@ call is equivalent to <a href="#start_profiling/1"><code class="inline">start_pr
 
           <pre translate="no"><span class="attribute">-spec</span> profile(Fun, Options) -> {ok, Value} | {error, Reason}
                  when
-                     Fun :: fun(() -> <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>()),
-                     Options :: [set_on_spawn | {set_on_spawn, <a href="../../../../erts-15.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}],
-                     Value :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>(),
-                     Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>();
+                     Fun :: fun(() -> <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>()),
+                     Options :: [set_on_spawn | {set_on_spawn, <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:boolean/0">boolean</a>()}],
+                     Value :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>(),
+                     Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>();
              (Rootset, Fun) -> {ok, Value} | {error, Reason}
                  when
-                     Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()],
-                     Fun :: fun(() -> <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>()),
-                     Value :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>(),
-                     Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                     Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()],
+                     Fun :: fun(() -> <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>()),
+                     Value :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>(),
+                     Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -637,7 +637,7 @@ call is equivalent to <a href="#start_profiling/1"><code class="inline">start_pr
     </a>
     <h1 class="signature" translate="no">profile(Rootset, Fun, Pattern)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L207" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L207" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -653,11 +653,11 @@ call is equivalent to <a href="#start_profiling/1"><code class="inline">start_pr
 
           <pre translate="no"><span class="attribute">-spec</span> profile(Rootset, Fun, Pattern) -> {ok, Value} | {error, Reason}
                  when
-                     Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()],
-                     Fun :: fun(() -> <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>()),
+                     Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()],
+                     Fun :: fun(() -> <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>()),
                      Pattern :: <a href="#t:trace_pattern_mfa/0">trace_pattern_mfa</a>(),
-                     Value :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>(),
-                     Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                     Value :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>(),
+                     Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -673,7 +673,7 @@ call is equivalent to <a href="#start_profiling/1"><code class="inline">start_pr
     </a>
     <h1 class="signature" translate="no">profile(Rootset, Arg1, Arg2, Arg3)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L246" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L246" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -687,20 +687,20 @@ call is equivalent to <a href="#start_profiling/1"><code class="inline">start_pr
 
           <pre translate="no"><span class="attribute">-spec</span> profile(Rootset, Module, Function, Args) -> {ok, Value} | {error, Reason}
                  when
-                     Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()],
-                     Module :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:module/0">module</a>(),
-                     Function :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>(),
-                     Args :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>()],
-                     Value :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>(),
-                     Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>();
+                     Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()],
+                     Module :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:module/0">module</a>(),
+                     Function :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>(),
+                     Args :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>()],
+                     Value :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>(),
+                     Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>();
              (Rootset, Fun, Pattern, Options) -> {ok, Value} | {error, Reason}
                  when
-                     Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()],
-                     Fun :: fun(() -> <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>()),
+                     Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()],
+                     Fun :: fun(() -> <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>()),
                      Pattern :: <a href="#t:trace_pattern_mfa/0">trace_pattern_mfa</a>(),
-                     Options :: [set_on_spawn | {set_on_spawn, <a href="../../../../erts-15.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}],
-                     Value :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>(),
-                     Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                     Options :: [set_on_spawn | {set_on_spawn, <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:boolean/0">boolean</a>()}],
+                     Value :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>(),
+                     Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -722,7 +722,7 @@ to:</p><p><a href="#profile/6"><code class="inline">profile(Rootset, Arg1, Arg2,
     </a>
     <h1 class="signature" translate="no">profile(Rootset, Module, Function, Args, Pattern)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L266" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L266" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -738,13 +738,13 @@ to:</p><p><a href="#profile/6"><code class="inline">profile(Rootset, Arg1, Arg2,
 
           <pre translate="no"><span class="attribute">-spec</span> profile(Rootset, Module, Function, Args, Pattern) -> {ok, Value} | {error, Reason}
                  when
-                     Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()],
-                     Module :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:module/0">module</a>(),
-                     Function :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>(),
-                     Args :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>()],
+                     Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()],
+                     Module :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:module/0">module</a>(),
+                     Function :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>(),
+                     Args :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>()],
                      Pattern :: <a href="#t:trace_pattern_mfa/0">trace_pattern_mfa</a>(),
-                     Value :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>(),
-                     Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                     Value :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>(),
+                     Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -760,7 +760,7 @@ to:</p><p><a href="#profile/6"><code class="inline">profile(Rootset, Arg1, Arg2,
     </a>
     <h1 class="signature" translate="no">profile(Rootset, Module, Function, Args, Pattern, Options)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L304" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L304" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -776,18 +776,18 @@ to:</p><p><a href="#profile/6"><code class="inline">profile(Rootset, Arg1, Arg2,
 
           <pre translate="no"><span class="attribute">-spec</span> profile(Rootset, Module, Function, Args, Pattern, Options) -> {ok, Value} | {error, Reason}
                  when
-                     Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()],
-                     Module :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:module/0">module</a>(),
-                     Function :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>(),
-                     Args :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>()],
+                     Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()],
+                     Module :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:module/0">module</a>(),
+                     Function :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>(),
+                     Args :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>()],
                      Pattern :: <a href="#t:trace_pattern_mfa/0">trace_pattern_mfa</a>(),
-                     Options :: [set_on_spawn | {set_on_spawn, <a href="../../../../erts-15.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}],
-                     Value :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>(),
-                     Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                     Options :: [set_on_spawn | {set_on_spawn, <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:boolean/0">boolean</a>()}],
+                     Value :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>(),
+                     Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
-<p>This function spawns a process <code class="inline">P</code> that <a href="../../../../erts-15.1/doc/html/erlang.html#apply/3"><code class="inline">apply(Module, Function, Args)</code></a>, and then starts profiling for <code class="inline">P</code> and the
+<p>This function spawns a process <code class="inline">P</code> that <a href="../../../../erts-15.1.3/doc/html/erlang.html#apply/3"><code class="inline">apply(Module, Function, Args)</code></a>, and then starts profiling for <code class="inline">P</code> and the
 processes in <code class="inline">Rootset</code> (and any new processes spawned from them).</p><p><code class="inline">Rootset</code> is a list of pids and registered names.</p><p>Information about activity in any profiled process is stored in the Eprof
 database.</p><p>If tracing could be enabled for <code class="inline">P</code> and all processes in <code class="inline">Rootset</code>, the function
 returns <code class="inline">{ok,Value}</code> when <code class="inline">Fun()</code>/<code class="inline">apply</code> returns with the value <code class="inline">Value</code>, or
@@ -806,7 +806,7 @@ synchronous and that no work continues after the function has returned a value.<
     </a>
     <h1 class="signature" translate="no">start()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L90" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L90" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -818,7 +818,7 @@ synchronous and that no work continues after the function has returned a value.<
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> start() -> {ok, Pid} | {error, Reason} when Pid :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>(), Reason :: {already_started, Pid}.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> start() -> {ok, Pid} | {error, Reason} when Pid :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>(), Reason :: {already_started, Pid}.</pre>
 
       </div>
 
@@ -834,7 +834,7 @@ synchronous and that no work continues after the function has returned a value.<
     </a>
     <h1 class="signature" translate="no">start_profiling(Rootset)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L333" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L333" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -847,7 +847,7 @@ synchronous and that no work continues after the function has returned a value.<
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> start_profiling(Rootset) -> profiling | {error, Reason}
-                         when Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()], Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                         when Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()], Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -863,7 +863,7 @@ synchronous and that no work continues after the function has returned a value.<
     </a>
     <h1 class="signature" translate="no">start_profiling(Rootset, Pattern)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L343" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L343" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -879,9 +879,9 @@ synchronous and that no work continues after the function has returned a value.<
 
           <pre translate="no"><span class="attribute">-spec</span> start_profiling(Rootset, Pattern) -> profiling | {error, Reason}
                          when
-                             Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()],
+                             Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()],
                              Pattern :: <a href="#t:trace_pattern_mfa/0">trace_pattern_mfa</a>(),
-                             Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                             Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -897,7 +897,7 @@ synchronous and that no work continues after the function has returned a value.<
     </a>
     <h1 class="signature" translate="no">start_profiling(Rootset, Pattern, Options)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L373" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L373" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -913,10 +913,10 @@ synchronous and that no work continues after the function has returned a value.<
 
           <pre translate="no"><span class="attribute">-spec</span> start_profiling(Rootset, Pattern, Options) -> profiling | {error, Reason}
                          when
-                             Rootset :: [<a href="../../../../erts-15.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1/doc/html/erlang.html#t:pid/0">pid</a>()],
+                             Rootset :: [<a href="../../../../erts-15.1.3/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pid/0">pid</a>()],
                              Pattern :: <a href="#t:trace_pattern_mfa/0">trace_pattern_mfa</a>(),
-                             Options :: [set_on_spawn | {set_on_spawn, <a href="../../../../erts-15.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}],
-                             Reason :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                             Options :: [set_on_spawn | {set_on_spawn, <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:boolean/0">boolean</a>()}],
+                             Reason :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -938,7 +938,7 @@ spawned by processes in the rootset. This is the default behaviour.</p>
     </a>
     <h1 class="signature" translate="no">stop()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L95" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L95" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -966,7 +966,7 @@ spawned by processes in the rootset. This is the default behaviour.</p>
     </a>
     <h1 class="signature" translate="no">stop_profiling()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/tools/src/eprof.erl#L380" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/tools/src/eprof.erl#L380" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>

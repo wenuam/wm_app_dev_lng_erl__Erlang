@@ -116,7 +116,7 @@ Pages
 <div id="top-content">
   <h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L20" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L20" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -150,7 +150,7 @@ process should only use POSIX conformant commands (<code class="inline">true</co
 is <code class="inline">false</code>. Setting this parameter to <code class="inline">true</code> can be necessary on embedded
 systems with stripped-down versions of Unix tools like <code class="inline">df</code>. The returned disk
 data and alarms can be different when using this option.</p><p>The parameter is ignored on platforms that are known to not be POSIX
-compatible (Windows and SunOS).</p></li></ul><p>See <a href="../../../../lib/kernel-10.1/doc/html/config.html">config</a> for information about how to change the
+compatible (Windows and SunOS).</p></li></ul><p>See <a href="../../../../lib/kernel-10.1.2/doc/html/config.html">config</a> for information about how to change the
 value of configuration parameters.</p><h2 id="module-see-also" class="section-heading">
   <a href="#module-see-also" class="hover-link">
     <i class="ri-link-m" aria-hidden="true"></i>
@@ -283,7 +283,7 @@ utilization.</p></div>
     </a>
     <h1 class="signature" translate="no">time()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L99" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L99" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -297,12 +297,12 @@ utilization.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> time() :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | {TimeUnit :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:time_unit/0">erlang:time_unit</a>(), Time :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> time() :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>() | {TimeUnit :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:time_unit/0">erlang:time_unit</a>(), Time :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:pos_integer/0">pos_integer</a>()}.</pre>
 
       </div>
 
 <p>Time unit used for disklog APIs.</p><p>Supported units are:</p><ul><li><p><strong><code class="inline">integer() &gt;= 1</code></strong> - The time interval in minutes.</p></li><li><p><strong><code class="inline">{TimeUnit, Time}</code></strong> - The time interval <code class="inline">Time</code> in a time unit specified by
-<code class="inline">TimeUnit</code> where <code class="inline">TimeUnit</code> is of the type <a href="../../../../erts-15.1/doc/html/erlang.html#t:time_unit/0"><code class="inline">erlang:time_unit/0</code></a> and <code class="inline">Time</code>
+<code class="inline">TimeUnit</code> where <code class="inline">TimeUnit</code> is of the type <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:time_unit/0"><code class="inline">erlang:time_unit/0</code></a> and <code class="inline">Time</code>
 is a positive integer. The time interval needs to be at least one millisecond
 long.</p></li></ul>
   </section>
@@ -328,7 +328,7 @@ long.</p></li></ul>
     </a>
     <h1 class="signature" translate="no">get_almost_full_threshold()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L197" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L197" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -340,7 +340,7 @@ long.</p></li></ul>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_almost_full_threshold() -> Percent :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_almost_full_threshold() -> Percent :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
@@ -356,7 +356,7 @@ long.</p></li></ul>
     </a>
     <h1 class="signature" translate="no">get_check_interval()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L174" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L174" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -368,7 +368,7 @@ long.</p></li></ul>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_check_interval() -> Milliseconds :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_check_interval() -> Milliseconds :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
@@ -384,7 +384,7 @@ long.</p></li></ul>
     </a>
     <h1 class="signature" translate="no">get_disk_data()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L128" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L128" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -399,9 +399,9 @@ long.</p></li></ul>
           <pre translate="no"><span class="attribute">-spec</span> get_disk_data() -> [DiskData]
                        when
                            DiskData :: {Id, TotalKiB, Capacity},
-                           Id :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:string/0">string</a>(),
-                           TotalKiB :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>(),
-                           Capacity :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+                           Id :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:string/0">string</a>(),
+                           TotalKiB :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>(),
+                           Capacity :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
@@ -420,7 +420,7 @@ but returns the latest available value.</p><p>Returns <code class="inline">[{&qu
     </a>
     <h1 class="signature" translate="no">get_disk_info()</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L147" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L147" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -437,10 +437,10 @@ but returns the latest available value.</p><p>Returns <code class="inline">[{&qu
           <pre translate="no"><span class="attribute">-spec</span> get_disk_info() -> [DiskData]
                        when
                            DiskData :: {Id, TotalKiB, AvailableKiB, Capacity},
-                           Id :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:string/0">string</a>(),
-                           TotalKiB :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>(),
-                           AvailableKiB :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>(),
-                           Capacity :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+                           Id :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:string/0">string</a>(),
+                           TotalKiB :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>(),
+                           AvailableKiB :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>(),
+                           Capacity :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
@@ -458,7 +458,7 @@ used in kibibytes. <code class="inline">Capacity</code> is the percentage of dis
     </a>
     <h1 class="signature" translate="no">get_disk_info(Path)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L167" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L167" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -472,13 +472,13 @@ used in kibibytes. <code class="inline">Capacity</code> is the percentage of dis
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_disk_info(Path :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:string/0">string</a>()) -> [DiskData]
+          <pre translate="no"><span class="attribute">-spec</span> get_disk_info(Path :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:string/0">string</a>()) -> [DiskData]
                        when
                            DiskData :: {Id, TotalKiB, AvailableKiB, Capacity},
-                           Id :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:string/0">string</a>(),
-                           TotalKiB :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>(),
-                           AvailableKiB :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>(),
-                           Capacity :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+                           Id :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:string/0">string</a>(),
+                           TotalKiB :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>(),
+                           AvailableKiB :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>(),
+                           Capacity :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
@@ -497,7 +497,7 @@ Returns <code class="inline">[{&quot;none&quot;,0,0,0}]</code> if <code class="i
     </a>
     <h1 class="signature" translate="no">set_almost_full_threshold(Float)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L208" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L208" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
@@ -509,7 +509,7 @@ Returns <code class="inline">[{&quot;none&quot;,0,0,0}]</code> if <code class="i
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> set_almost_full_threshold(Float :: <a href="../../../../erts-15.1/doc/html/erlang.html#t:float/0">float</a>()) -> ok.</pre>
+          <pre translate="no"><span class="attribute">-spec</span> set_almost_full_threshold(Float :: <a href="../../../../erts-15.1.3/doc/html/erlang.html#t:float/0">float</a>()) -> ok.</pre>
 
       </div>
 
@@ -528,7 +528,7 @@ value will be used. See <a href="disksup.html#module-configuration">Configuratio
     </a>
     <h1 class="signature" translate="no">set_check_interval(Value)</h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.1/lib/os_mon/src/disksup.erl#L185" class="icon-action" rel="help" title="View Source">
+      <a href="https://github.com/erlang/otp/blob/OTP-27.1.3/lib/os_mon/src/disksup.erl#L185" class="icon-action" rel="help" title="View Source">
        <i class="ri-code-s-slash-line" aria-hidden="true"></i>
        <span class="sr-only">View Source</span>
      </a>
