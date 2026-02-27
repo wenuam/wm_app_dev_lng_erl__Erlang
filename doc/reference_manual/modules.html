@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.0.4</p>
+<p class="section-version">Version 13.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.0.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-13.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -108,6 +108,11 @@
             </a></li>
 <li title="Module Syntax"><a href="modules.html#module-syntax">Module Syntax</a></li>
 <li title="Module Attributes"><a href="modules.html#module-attributes">Module Attributes</a></li>
+<li title="
+      The feature directive
+    "><a href="modules.html#-------the-feature-directive-----">
+      The feature directive
+    </a></li>
 <li title="Comments"><a href="modules.html#comments">Comments</a></li>
 <li title="module_info/0 and module_info/1 functions"><a href="modules.html#module_info-0-and-module_info-1-functions">module_info/0 and module_info/1 functions</a></li>
 </ul>
@@ -183,6 +188,11 @@
 <li title="Predefined Macros"><a href="macros.html#predefined-macros">Predefined Macros</a></li>
 <li title="Macros Overloading"><a href="macros.html#macros-overloading">Macros Overloading</a></li>
 <li title="Flow Control in Macros"><a href="macros.html#flow-control-in-macros">Flow Control in Macros</a></li>
+<li title="
+      The -feature() directive
+    "><a href="macros.html#-------the--feature---directive-----">
+      The -feature() directive
+    </a></li>
 <li title="-error() and -warning() directives"><a href="macros.html#-error---and--warning---directives">-error() and -warning() directives</a></li>
 <li title="Stringifying Macro Arguments"><a href="macros.html#stringifying-macro-arguments">Stringifying Macro Arguments</a></li>
 </ul>
@@ -528,10 +538,36 @@ behaviour_info(callbacks) -&gt; Callbacks.</pre></div>
     
   
 
-  <h3 id="comments" class="title-link" onMouseOver="document.getElementById('ghlink-comments-idm731').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-comments-idm731').style.visibility = 'hidden';">
+  <h3 id="-------the-feature-directive-----" class="title-link" onMouseOver="document.getElementById('ghlink--------the-feature-directive------idm731').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--------the-feature-directive------idm731').style.visibility = 'hidden';">
 <div class="title-name">5.3 
+        
+      The feature directive
+    </div>
+<div class="title-anchors"><span id="ghlink--------the-feature-directive------idm731" class="ghlink-after"><a href="#-------the-feature-directive-----" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L253" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
+    
+
+    <p>
+      While not a module attribute, but rather a directive (since it
+      might affect syntax), there is the <span class="code">-feature(..)</span>
+      directive used for enabling and disabling <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/reference_manual','features.html#features');">features</a></span>.
+    </p>
+    <p>
+      The syntax is similar to that of an attribute, but has two
+      arguments:
+    </p>
+    <div class="example"><pre>
+-feature(FeatureName, enable | disable).</pre></div>
+    <p>
+      Note that the <span class="bold_code bc-15"><a href="macros.html#feature-directive">feature directive</a></span>
+      can only appear in a prefix of the module.
+    </p>
+  
+
+  <h3 id="comments" class="title-link" onMouseOver="document.getElementById('ghlink-comments-idm740').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-comments-idm740').style.visibility = 'hidden';">
+<div class="title-name">5.4 
         Comments</div>
-<div class="title-anchors"><span id="ghlink-comments-idm731" class="ghlink-after"><a href="#comments" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L253" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-comments-idm740" class="ghlink-after"><a href="#comments" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L277" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Comments can be placed anywhere in a module except within strings
@@ -541,10 +577,10 @@ behaviour_info(callbacks) -&gt; Callbacks.</pre></div>
       the effect of white space.</p>
   
 
-  <h3 id="module_info-0-and-module_info-1-functions" class="title-link" onMouseOver="document.getElementById('ghlink-module_info-0-and-module_info-1-functions-idm734').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module_info-0-and-module_info-1-functions-idm734').style.visibility = 'hidden';">
-<div class="title-name">5.4 
+  <h3 id="module_info-0-and-module_info-1-functions" class="title-link" onMouseOver="document.getElementById('ghlink-module_info-0-and-module_info-1-functions-idm743').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module_info-0-and-module_info-1-functions-idm743').style.visibility = 'hidden';">
+<div class="title-name">5.5 
         module_info/0 and module_info/1 functions</div>
-<div class="title-anchors"><span id="ghlink-module_info-0-and-module_info-1-functions-idm734" class="ghlink-after"><a href="#module_info-0-and-module_info-1-functions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L262" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-module_info-0-and-module_info-1-functions-idm743" class="ghlink-after"><a href="#module_info-0-and-module_info-1-functions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L286" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
 
@@ -557,9 +593,9 @@ behaviour_info(callbacks) -&gt; Callbacks.</pre></div>
       <p>These functions can be called to retrieve information
         about the module.</p>
 
-    <h4 id="module_info-0" class="title-link" onMouseOver="document.getElementById('ghlink-module_info-0-idm743').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module_info-0-idm743').style.visibility = 'hidden';">
+    <h4 id="module_info-0" class="title-link" onMouseOver="document.getElementById('ghlink-module_info-0-idm752').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module_info-0-idm752').style.visibility = 'hidden';">
 <div class="title-name">module_info/0</div>
-<div class="title-anchors"><span id="ghlink-module_info-0-idm743" class="ghlink-after"><a href="#module_info-0" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L274" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-module_info-0-idm752" class="ghlink-after"><a href="#module_info-0" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L298" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p>The <span class="code">module_info/0</span> function in each module, returns
@@ -571,9 +607,9 @@ behaviour_info(callbacks) -&gt; Callbacks.</pre></div>
       may change without prior notice.</p>
     
 
-    <h4 id="module_info-1" class="title-link" onMouseOver="document.getElementById('ghlink-module_info-1-idm755').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module_info-1-idm755').style.visibility = 'hidden';">
+    <h4 id="module_info-1" class="title-link" onMouseOver="document.getElementById('ghlink-module_info-1-idm764').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module_info-1-idm764').style.visibility = 'hidden';">
 <div class="title-name">module_info/1</div>
-<div class="title-anchors"><span id="ghlink-module_info-1-idm755" class="ghlink-after"><a href="#module_info-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L285" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-module_info-1-idm764" class="ghlink-after"><a href="#module_info-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/modules.xml#L309" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p>The call <span class="code">module_info(Key)</span>, where <span class="code">Key</span> is an atom,

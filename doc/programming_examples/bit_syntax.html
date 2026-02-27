@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Programming Examples</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.0.4</p>
+<p class="section-version">Version 13.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.0.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-13.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -301,7 +301,7 @@ end.</pre></div>
       matching, this default value is only valid for the last
       element. All other binary elements in matching must have a size
       specification.</p>
-    <p>The default unit depends on the the type. For <span class="code">integer</span>,
+    <p>The default unit depends on the type. For <span class="code">integer</span>,
       <span class="code">float</span>, and <span class="code">bitstring</span> it is 1. For binary it is 8.</p>
     <p>The default signedness is <span class="code">unsigned</span>.</p>
     <p>The default endianness is <span class="code">big</span>.</p>
@@ -415,8 +415,8 @@ end.</pre></div>
 </h4>
       
       <p>There is one exception to the rule that a variable that is
-      as size must be previously bound. It is possible to match and
-      bind a variable, and use it as a size within the the same
+      used as size must be previously bound. It is possible to match and
+      bind a variable, and use it as a size within the same
       binary pattern. For example:</p>
 
     <div class="example example-none"><pre>bar(&lt;&lt;Sz:8,Payload:Sz/binary-unit:8,Rest/binary&gt;&gt;) -&gt;

@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Interoperability Tutorial</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.0.4</p>
+<p class="section-version">Version 13.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.0.4.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-13.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -120,6 +120,17 @@
 <li title="Running the Example"><a href="nif.html#running-the-example">Running the Example</a></li>
 </ul>
 </li>
+<li id="no" title="Debugging NIFs and Port Drivers" expanded="false">Debugging NIFs and Port Drivers<ul>
+<li><a href="debugging.html">
+              Top of chapter
+            </a></li>
+<li title="With great power comes great responsibilty"><a href="debugging.html#with-great-power-comes-great-responsibilty">With great power comes great responsibilty</a></li>
+<li title="The debug emulator"><a href="debugging.html#the-debug-emulator">The debug emulator</a></li>
+<li title="Address Sanitizer"><a href="debugging.html#address-sanitizer">Address Sanitizer</a></li>
+<li title="Valgrind"><a href="debugging.html#valgrind">Valgrind</a></li>
+<li title="rr - Record and Replay"><a href="debugging.html#rr---record-and-replay">rr - Record and Replay</a></li>
+</ul>
+</li>
 </ul></nav></aside><div id="content">
 <div class="innertube">
 <h1 id="NIFs">8 NIFs</h1>
@@ -127,8 +138,7 @@
   <p>This section outlines an example of how to solve the example
     problem in <span class="bold_code bc-19"><a href="example.html">Problem Example</a></span>
     by using Native Implemented Functions (NIFs).</p>
-  <p>NIFs were introduced in Erlang/OTP R13B03 as an experimental
-    feature. It is a simpler and more efficient way of calling C-code
+  <p>NIFs are a simpler and more efficient way of calling C-code
     than using port drivers. NIFs are most suitable for synchronous
     functions, such as <span class="code">foo</span> and <span class="code">bar</span> in the example, that
     do some relatively short calculations without side effects and
@@ -148,7 +158,7 @@
   <h3 id="erlang-program" class="title-link" onMouseOver="document.getElementById('ghlink-erlang-program-idm514').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-idm514').style.visibility = 'hidden';">
 <div class="title-name">8.1 
         Erlang Program</div>
-<div class="title-anchors"><span id="ghlink-erlang-program-idm514" class="ghlink-after"><a href="#erlang-program" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-erlang-program-idm514" class="ghlink-after"><a href="#erlang-program" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Even if all functions of a module are NIFs, an Erlang
@@ -170,6 +180,7 @@
 
 <div class="example example-none"><pre>-module(complex6).
 -export([foo/1, bar/1]).
+-nifs([foo/1, bar/1]).
 -on_load(init/0).
 
 init() -&gt;
@@ -193,7 +204,7 @@ bar(_Y) -&gt;
   <h3 id="nif-library-code" class="title-link" onMouseOver="document.getElementById('ghlink-nif-library-code-idm532').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nif-library-code-idm532').style.visibility = 'hidden';">
 <div class="title-name">8.2 
         NIF Library Code</div>
-<div class="title-anchors"><span id="ghlink-nif-library-code-idm532" class="ghlink-after"><a href="#nif-library-code" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L84" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-nif-library-code-idm532" class="ghlink-after"><a href="#nif-library-code" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L83" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>The NIFs of the module are compiled and linked into a
@@ -242,7 +253,7 @@ static ErlNifFunc nif_funcs[] = {
 
 ERL_NIF_INIT(complex6, nif_funcs, NULL, NULL, NULL, NULL)</pre></div>
 
-    <p>Here,<span class="code">ERL_NIF_INIT</span> has the following arguments:</p>
+    <p>Here, <span class="code">ERL_NIF_INIT</span> has the following arguments:</p>
     <ul>
       <li>
 <p>The first argument must be the name of the
@@ -268,7 +279,7 @@ ERL_NIF_INIT(complex6, nif_funcs, NULL, NULL, NULL, NULL)</pre></div>
   <h3 id="running-the-example" class="title-link" onMouseOver="document.getElementById('ghlink-running-the-example-idm559').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-idm559').style.visibility = 'hidden';">
 <div class="title-name">8.3 
         Running the Example</div>
-<div class="title-anchors"><span id="ghlink-running-the-example-idm559" class="ghlink-after"><a href="#running-the-example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L124" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-running-the-example-idm559" class="ghlink-after"><a href="#running-the-example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/nif.xmlsrc#L123" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p><strong>Step 1.</strong> Compile the C code:</p>

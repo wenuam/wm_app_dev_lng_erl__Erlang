@@ -1086,7 +1086,7 @@
               table is aborted, unless a majority of the table
               replicas are available for the commit. When used on a
               fragmented table, all fragments are given the same
-              the same majority setting.</p>
+              majority setting.</p>
           </li>
           <li>
             <p><span class="code">{ram_copies, Nodelist}</span>, where
@@ -3442,7 +3442,7 @@ oid(Rec) -&gt; {element(1, Rec), element(2, Rec)}.</pre></div>
         <p><span class="code">-mnesia dump_log_write_threshold Max</span>.
           <span class="code">Max</span> is an integer that specifies the maximum
           number of writes allowed to the transaction log before
-          a new dump of the log is performed. Default is <span class="code">100</span>
+          a new dump of the log is performed. Default is <span class="code">1000</span>
           log writes.</p>
       </li>
       <li>
