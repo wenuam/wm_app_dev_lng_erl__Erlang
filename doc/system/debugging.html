@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="ExDoc v0.37.3">
-    <meta name="project" content="Erlang System Documentation v27.3.3">
+    <meta name="generator" content="ExDoc v0.38.1">
+    <meta name="project" content="Erlang System Documentation v28.0">
 
 
-    <title>Debugging NIFs and Port Drivers — Erlang System Documentation v27.3.3</title>
+    <title>Debugging NIFs and Port Drivers — Erlang System Documentation v28.0</title>
 
-    <link rel="stylesheet" href="dist/html-erlang-FDBURIED.css" />
+    <link rel="stylesheet" href="dist/html-erlang-ZK43ZOAC.css" />
 
-    <script defer src="dist/sidebar_items-4A143270.js"></script>
+    <script defer src="dist/sidebar_items-09F1912C.js"></script>
     <script defer src="docs_config.js"></script>
-    <script defer src="dist/html-ALU6OERS.js"></script>
+    <script defer src="dist/html-DPJLHKSM.js"></script>
 
   </head>
   <body>
@@ -41,7 +41,7 @@
 Erlang System Documentation
         </a>
         <div class="sidebar-projectVersion" translate="no">
-          v27.3.3
+          v28.0
         </div>
       </div>
     </div>
@@ -81,20 +81,15 @@ Erlang System Documentation
     <h1>Debugging NIFs and Port Drivers</h1>
 
 
-      <a href="https://github.com/erlang/otp/blob/OTP-27.3.3/system/doc/tutorial/debugging.md#L1" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.0/system/doc/tutorial/debugging.md#L1" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
 
   </div>
 
-<h2 id="with-great-power-comes-great-responsibilty" class="section-heading">
-  <a href="#with-great-power-comes-great-responsibilty" class="hover-link">
-    <i class="ri-link-m" aria-hidden="true"></i>
-  </a>
-  <span class="text">With great power comes great responsibilty</span>
-</h2>
-<p>NIFs and port driver code run inside the Erlang VM OS process (the &quot;Beam&quot;). To
+
+<h2 id="with-great-power-comes-great-responsibilty" class="section-heading"><a href="#with-great-power-comes-great-responsibilty" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">With great power comes great responsibilty</span></h2><p>NIFs and port driver code run inside the Erlang VM OS process (the &quot;Beam&quot;). To
 maximize performance the code is called directly by the same threads executing
 Erlang beam code and has full access to all the memory of the OS process. A
 buggy NIF/driver can thus make severe damage by corrupting memory.</p><p>In a best case scenario such memory corruption is detected immediately causing
@@ -108,20 +103,14 @@ caused the corruption may be long gone.</p><p>Another kind of bugs that are hard
 unnoticed and not cause problem until a deployed system has been running for a
 long time.</p><p>The following sections describe tools that make it easier to both detect and
 find the root cause of bugs like this. These tools are actively used during
-development, testing and troubleshooting of the Erlang runtime system itself.</p><ul><li><a href="debugging.html#debug">Debug emulator</a></li><li><a href="debugging.html#asan">Address Sanitizer</a></li><li><a href="debugging.html#valgrind">Valgrind</a></li><li><a href="debugging.html#rr">rr - Record and Replay</a></li></ul><p><a href="" id="debug"></a></p><h2 id="debug-emulator" class="section-heading">
-  <a href="#debug-emulator" class="hover-link">
-    <i class="ri-link-m" aria-hidden="true"></i>
-  </a>
-  <span class="text">Debug emulator</span>
-</h2>
-<p>One way to make debugging easier is to run an emulator built with target
+development, testing and troubleshooting of the Erlang runtime system itself.</p><ul><li><a href="debugging.html#debug">Debug emulator</a></li><li><a href="debugging.html#asan">Address Sanitizer</a></li><li><a href="debugging.html#valgrind">Valgrind</a></li><li><a href="debugging.html#rr">rr - Record and Replay</a></li></ul><p><a href="" id="debug"></a></p><h2 id="debug-emulator" class="section-heading"><a href="#debug-emulator" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Debug emulator</span></h2><p>One way to make debugging easier is to run an emulator built with target
 <code class="inline">debug</code>. It will</p><ul><li><em>Increase probability of detecting bugs earlier</em>. It contains a lot more
 runtime checks to ensure correct use of internal interfaces and data
 structures.</li><li><em>Generate a core dump that is easier to analyze</em>. Compiler optimizations are
 turned off, which stops the compiler from &quot;optimizing away&quot; variables, thus
 making it easier/possible to inspect their state.</li><li><em>Detect lock order violations</em>. A runtime lock checker will verify that the
-locks in the <a href="../../erts-15.2.6/doc/html/erl_nif.html"><code class="inline">erl_nif</code></a> and
-<a href="../../erts-15.2.6/doc/html/erl_driver.html"><code class="inline">erl_driver</code></a> APIs are seized in a consistent order
+locks in the <a href="../../erts-16.0/doc/html/erl_nif.html"><code class="inline">erl_nif</code></a> and
+<a href="../../erts-16.0/doc/html/erl_driver.html"><code class="inline">erl_driver</code></a> APIs are seized in a consistent order
 that cannot result in deadlock bugs.</li></ul><p>In fact, we recommend to use the debug emulator as default during development of
 NIFs and drivers, regardless if you are troubleshooting bugs or not. Some subtle
 bugs may not be detected by the normal emulator and just happen to work anyway
@@ -131,7 +120,7 @@ kinds of problems.</p><p>The main disadvantage of the <code class="inline">debug
 extra runtime checks and lack of compiler optimizations may result in a slowdown
 with a factor of two or more depending on load. The memory footprint should be
 about the same.</p><p>If the <code class="inline">debug</code> emulator is part of the Erlang/OTP installation, it can be
-started with the <a href="../../erts-15.2.6/doc/html/erl_cmd.html#emu_type"><code class="inline">-emu_type</code></a> option.</p><pre><code class="text">&gt; erl -emu_type debug
+started with the <a href="../../erts-16.0/doc/html/erl_cmd.html#emu_type"><code class="inline">-emu_type</code></a> option.</p><pre><code class="text">&gt; erl -emu_type debug
 Erlang/OTP 25 [erts-13.0.2] ... [type-assertions] [debug-compiled] [lock-checking]
 
 Eshell V13.0.2  (abort with ^G)
@@ -150,13 +139,7 @@ runs <code class="inline">gdb</code> directly in the terminal. Apart from starti
 <code class="inline">beam.debug.smp</code> executable file it will also read the file
 <code class="inline">$ERL_TOP/erts/etc/unix/etp-commands</code> which contains a lot of <code class="inline">gdb</code> command for
 inspecting a beam core dump. For example, the command <code class="inline">etp</code> that will print the
-content of an Erlang term (<code class="inline">Eterm</code>) in plain Erlang syntax.</p><p><a href="" id="asan"></a></p><h2 id="address-sanitizer" class="section-heading">
-  <a href="#address-sanitizer" class="hover-link">
-    <i class="ri-link-m" aria-hidden="true"></i>
-  </a>
-  <span class="text">Address Sanitizer</span>
-</h2>
-<p><a href="https://clang.llvm.org/docs/AddressSanitizer.html">AddressSanitizer</a> (asan) is
+content of an Erlang term (<code class="inline">Eterm</code>) in plain Erlang syntax.</p><p><a href="" id="asan"></a></p><h2 id="address-sanitizer" class="section-heading"><a href="#address-sanitizer" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Address Sanitizer</span></h2><p><a href="https://clang.llvm.org/docs/AddressSanitizer.html">AddressSanitizer</a> (asan) is
 an open source programming tool that detects memory corruption bugs such as
 buffer overflows, use-after-free and memory leaks. AddressSanitizer is based on
 compiler instrumentation and is supported by both gcc and clang.</p><p>Similar to the <code class="inline">debug</code> emulator, the <code class="inline">asan</code> emulator runs slower than normal,
@@ -181,13 +164,7 @@ Erlang/OTP with <code class="inline">erl -emu_type asan</code> you need to set t
 <code class="inline">LSAN_OPTIONS</code> (LSAN=LeakSanitizer):</p><pre><code class="text">&gt; export LSAN_OPTIONS=&quot;suppressions=$ERL_TOP/erts/emulator/asan/suppress&quot;</code></pre><p>The <code class="inline">suppress</code> file is currently not installed but can be copied manually from
 the source tree to wherever you want it.</p></li></ul><p>Memory corruption errors are reported by AddressSanitizer when they happen, but
 memory leaks are only checked and reported by default then the emulator
-terminates.</p><h2 id="valgrind" class="section-heading">
-  <a href="#valgrind" class="hover-link">
-    <i class="ri-link-m" aria-hidden="true"></i>
-  </a>
-  <span class="text">Valgrind</span>
-</h2>
-<p>An even more heavy weight debugging tool is <a href="https://valgrind.org">Valgrind</a>. It
+terminates.</p><h2 id="valgrind" class="section-heading"><a href="#valgrind" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Valgrind</span></h2><p>An even more heavy weight debugging tool is <a href="https://valgrind.org">Valgrind</a>. It
 can also find memory corruption bugs and memory leaks similar to <code class="inline">asan</code>.
 Valgrind is not as good at buffer overflow bugs, but it will find use of
 undefined data, which is a type of error that <code class="inline">asan</code> cannot detect.</p><p>Valgrind is much slower than <code class="inline">asan</code> and it is incapable at exploiting CPU
@@ -204,13 +181,7 @@ files will be generated.</p><pre><code class="text">&gt; export VALGRIND_LOG_DIR
 Erlang/OTP 25 [erts-13.0.2] ... [valgrind-compiled]
 
 Eshell V13.0.2  (abort with ^G)
-1&gt;</code></pre><p><a href="" id="rr"></a></p><h2 id="rr-record-and-replay" class="section-heading">
-  <a href="#rr-record-and-replay" class="hover-link">
-    <i class="ri-link-m" aria-hidden="true"></i>
-  </a>
-  <span class="text">rr - Record and Replay</span>
-</h2>
-<p>Last but not least, the fantastic interactive debugging tool
+1&gt;</code></pre><p><a href="" id="rr"></a></p><h2 id="rr-record-and-replay" class="section-heading"><a href="#rr-record-and-replay" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">rr - Record and Replay</span></h2><p>Last but not least, the fantastic interactive debugging tool
 <a href="https://rr-project.org/">rr</a>, developed by Mozilla as open source. <code class="inline">rr</code> stands
 for Record and Replay. While a core dump represents only a static snapshot of
 the OS process when it crashed, with <code class="inline">rr</code> you instead record the entire session,
@@ -258,6 +229,7 @@ New value = 0</code></pre><p>And here we are at the position when someone wrote 
 heap. Note that &quot;Old value&quot; and &quot;New value&quot; are reversed when we execute
 backwards. In this case the value 42 was written on the heap. Let's see who the
 guilty one is:</p><pre><code class="text">(rr) backtrace</code></pre>
+
 </div>
 
 <div class="bottom-actions" id="bottom-actions">
@@ -303,7 +275,7 @@ Introduction
 
       <p class="built-using">
         Built using
-        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.37.3) for the
+        <a href="https://github.com/elixir-lang/ex_doc" title="ExDoc" target="_blank" rel="help noopener" translate="no">ExDoc</a> (v0.38.1) for the
 
           <a href="https://erlang.org" title="Erlang" target="_blank" translate="no">Erlang programming language</a>
 
@@ -313,28 +285,34 @@ Introduction
   </div>
 </main>
 </div>
-<script>
-  function mermaidLoaded() {
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: document.body.className.includes("dark") ? "dark" : "default"
-    });
-    let id = 0;
-    for (const codeEl of document.querySelectorAll("pre code.mermaid")) {
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <script>
+  let initialized = false;
+
+  window.addEventListener("exdoc:loaded", () => {
+      if (!initialized) {
+      mermaid.initialize({
+          startOnLoad: false,
+          theme: document.body.className.includes("dark") ? "dark" : "default"
+      });
+      initialized = true;
+      }
+
+      let id = 0;
+      for (const codeEl of document.querySelectorAll("pre code.mermaid")) {
       const preEl = codeEl.parentElement;
       const graphDefinition = codeEl.textContent;
       const graphEl = document.createElement("div");
       const graphId = "mermaid-graph-" + id++;
       mermaid.render(graphId, graphDefinition).then(({svg, bindFunctions}) => {
-        graphEl.innerHTML = svg;
-        bindFunctions?.(graphEl);
-        preEl.insertAdjacentElement("afterend", graphEl);
-        preEl.remove();
+          graphEl.innerHTML = svg;
+          bindFunctions?.(graphEl);
+          preEl.insertAdjacentElement("afterend", graphEl);
+          preEl.remove();
       });
-    }
-  }
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mermaid@10.2.3/dist/mermaid.min.js" onload="mermaidLoaded();"></script>
+      }
+  });
+  </script>
 
   </body>
 </html>
