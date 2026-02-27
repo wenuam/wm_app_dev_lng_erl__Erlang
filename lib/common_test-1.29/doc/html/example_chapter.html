@@ -81,7 +81,7 @@ common_test
     <h1>Examples and Templates</h1>
 
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/common_test/doc/guides/example_chapter.md#L1" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/common_test/doc/guides/example_chapter.md#L1" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -89,19 +89,19 @@ common_test
   </div>
 
 
-<p><a href="" id="top"></a></p><h2 id="test-suite-example" class="section-heading"><a href="#test-suite-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Test Suite Example</span></h2><p>The following example test suite shows some tests of a database server:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="5261229339-1">(</span><span class="ss">db_data_type_SUITE</span><span class="p" data-group-id="5261229339-1">)</span><span class="p">.</span><span class="w">
+<p><a href="" id="top"></a></p><h2 id="test-suite-example" class="section-heading"><a href="#test-suite-example" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Test Suite Example</span></h2><p>The following example test suite shows some tests of a database server:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="7914765539-1">(</span><span class="ss">db_data_type_SUITE</span><span class="p" data-group-id="7914765539-1">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="5261229339-2">(</span><span class="s">&quot;common_test/include/ct.hrl&quot;</span><span class="p" data-group-id="5261229339-2">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="7914765539-2">(</span><span class="s">&quot;common_test/include/ct.hrl&quot;</span><span class="p" data-group-id="7914765539-2">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%% Test server callbacks</span><span class="w">
-</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="5261229339-3">(</span><span class="p" data-group-id="5261229339-4">[</span><span class="ss">suite</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="ss">all</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="w">
+</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="7914765539-3">(</span><span class="p" data-group-id="7914765539-4">[</span><span class="ss">suite</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="ss">all</span><span class="p">/</span><span class="mi">0</span><span class="p">,</span><span class="w">
          </span><span class="ss">init_per_suite</span><span class="p">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">end_per_suite</span><span class="p">/</span><span class="mi">1</span><span class="p">,</span><span class="w">
-         </span><span class="ss">init_per_testcase</span><span class="p">/</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="ss">end_per_testcase</span><span class="p">/</span><span class="mi">2</span><span class="p" data-group-id="5261229339-4">]</span><span class="p" data-group-id="5261229339-3">)</span><span class="p">.</span><span class="w">
+         </span><span class="ss">init_per_testcase</span><span class="p">/</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="ss">end_per_testcase</span><span class="p">/</span><span class="mi">2</span><span class="p" data-group-id="7914765539-4">]</span><span class="p" data-group-id="7914765539-3">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%% Test cases</span><span class="w">
-</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="5261229339-5">(</span><span class="p" data-group-id="5261229339-6">[</span><span class="ss">string</span><span class="p">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">integer</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="5261229339-6">]</span><span class="p" data-group-id="5261229339-5">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">export</span><span class="p" data-group-id="7914765539-5">(</span><span class="p" data-group-id="7914765539-6">[</span><span class="ss">string</span><span class="p">/</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">integer</span><span class="p">/</span><span class="mi">1</span><span class="p" data-group-id="7914765539-6">]</span><span class="p" data-group-id="7914765539-5">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">define</span><span class="p" data-group-id="5261229339-7">(</span><span class="n">CONNECT_STR</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;DSN=sqlserver;UID=alladin;PWD=sesame&quot;</span><span class="p" data-group-id="5261229339-7">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">define</span><span class="p" data-group-id="7914765539-7">(</span><span class="n">CONNECT_STR</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;DSN=sqlserver;UID=alladin;PWD=sesame&quot;</span><span class="p" data-group-id="7914765539-7">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% COMMON TEST CALLBACK FUNCTIONS</span><span class="w">
@@ -116,8 +116,8 @@ common_test
 </span><span class="c1">%% Description: Returns list of tuples to set default properties</span><span class="w">
 </span><span class="c1">%%              for the suite.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">suite</span><span class="p" data-group-id="5261229339-8">(</span><span class="p" data-group-id="5261229339-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="5261229339-9">[</span><span class="p" data-group-id="5261229339-10">{</span><span class="ss">timetrap</span><span class="p">,</span><span class="p" data-group-id="5261229339-11">{</span><span class="ss">minutes</span><span class="p">,</span><span class="mi">1</span><span class="p" data-group-id="5261229339-11">}</span><span class="p" data-group-id="5261229339-10">}</span><span class="p" data-group-id="5261229339-9">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">suite</span><span class="p" data-group-id="7914765539-8">(</span><span class="p" data-group-id="7914765539-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="7914765539-9">[</span><span class="p" data-group-id="7914765539-10">{</span><span class="ss">timetrap</span><span class="p">,</span><span class="p" data-group-id="7914765539-11">{</span><span class="ss">minutes</span><span class="p">,</span><span class="mi">1</span><span class="p" data-group-id="7914765539-11">}</span><span class="p" data-group-id="7914765539-10">}</span><span class="p" data-group-id="7914765539-9">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: init_per_suite(Config0) -&gt; Config1</span><span class="w">
@@ -127,10 +127,10 @@ common_test
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Initialization before the suite.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">init_per_suite</span><span class="p" data-group-id="5261229339-12">(</span><span class="n">Config</span><span class="p" data-group-id="5261229339-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="5261229339-13">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Ref</span><span class="p" data-group-id="5261229339-13">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="5261229339-14">(</span><span class="o">?</span><span class="n">CONNECT_STR</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5261229339-15">[</span><span class="p" data-group-id="5261229339-15">]</span><span class="p" data-group-id="5261229339-14">)</span><span class="p">,</span><span class="w">
-    </span><span class="n">TableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db_lib</span><span class="p">:</span><span class="nf">unique_table_name</span><span class="p" data-group-id="5261229339-16">(</span><span class="p" data-group-id="5261229339-16">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="5261229339-17">[</span><span class="p" data-group-id="5261229339-18">{</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Ref</span><span class="w"> </span><span class="p" data-group-id="5261229339-18">}</span><span class="p">,</span><span class="p" data-group-id="5261229339-19">{</span><span class="ss">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p" data-group-id="5261229339-19">}</span><span class="p">|</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-17">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">init_per_suite</span><span class="p" data-group-id="7914765539-12">(</span><span class="n">Config</span><span class="p" data-group-id="7914765539-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="7914765539-13">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="n">Ref</span><span class="p" data-group-id="7914765539-13">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">connect</span><span class="p" data-group-id="7914765539-14">(</span><span class="o">?</span><span class="n">CONNECT_STR</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7914765539-15">[</span><span class="p" data-group-id="7914765539-15">]</span><span class="p" data-group-id="7914765539-14">)</span><span class="p">,</span><span class="w">
+    </span><span class="n">TableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db_lib</span><span class="p">:</span><span class="nf">unique_table_name</span><span class="p" data-group-id="7914765539-16">(</span><span class="p" data-group-id="7914765539-16">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="7914765539-17">[</span><span class="p" data-group-id="7914765539-18">{</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Ref</span><span class="w"> </span><span class="p" data-group-id="7914765539-18">}</span><span class="p">,</span><span class="p" data-group-id="7914765539-19">{</span><span class="ss">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p" data-group-id="7914765539-19">}</span><span class="p">|</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-17">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: end_per_suite(Config) -&gt; term()</span><span class="w">
@@ -140,9 +140,9 @@ common_test
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Cleanup after the suite.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">end_per_suite</span><span class="p" data-group-id="5261229339-20">(</span><span class="n">Config</span><span class="p" data-group-id="5261229339-20">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="n">Ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="5261229339-21">(</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-21">)</span><span class="p">,</span><span class="w">
-    </span><span class="nc">db</span><span class="p">:</span><span class="nf">disconnect</span><span class="p" data-group-id="5261229339-22">(</span><span class="n">Ref</span><span class="p" data-group-id="5261229339-22">)</span><span class="p">,</span><span class="w">
+</span><span class="nf">end_per_suite</span><span class="p" data-group-id="7914765539-20">(</span><span class="n">Config</span><span class="p" data-group-id="7914765539-20">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="n">Ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="7914765539-21">(</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-21">)</span><span class="p">,</span><span class="w">
+    </span><span class="nc">db</span><span class="p">:</span><span class="nf">disconnect</span><span class="p" data-group-id="7914765539-22">(</span><span class="n">Ref</span><span class="p" data-group-id="7914765539-22">)</span><span class="p">,</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -155,10 +155,10 @@ common_test
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Initialization before each test case.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">init_per_testcase</span><span class="p" data-group-id="5261229339-23">(</span><span class="n">Case</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-23">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="n">Ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="5261229339-24">(</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-24">)</span><span class="p">,</span><span class="w">
-    </span><span class="n">TableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="5261229339-25">(</span><span class="ss">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-25">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">create_table</span><span class="p" data-group-id="5261229339-26">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="nf">table_type</span><span class="p" data-group-id="5261229339-27">(</span><span class="n">Case</span><span class="p" data-group-id="5261229339-27">)</span><span class="p" data-group-id="5261229339-26">)</span><span class="p">,</span><span class="w">
+</span><span class="nf">init_per_testcase</span><span class="p" data-group-id="7914765539-23">(</span><span class="n">Case</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-23">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="n">Ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="7914765539-24">(</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-24">)</span><span class="p">,</span><span class="w">
+    </span><span class="n">TableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="7914765539-25">(</span><span class="ss">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-25">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">create_table</span><span class="p" data-group-id="7914765539-26">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="nf">table_type</span><span class="p" data-group-id="7914765539-27">(</span><span class="n">Case</span><span class="p" data-group-id="7914765539-27">)</span><span class="p" data-group-id="7914765539-26">)</span><span class="p">,</span><span class="w">
     </span><span class="n">Config</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -171,10 +171,10 @@ common_test
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Cleanup after each test case.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">end_per_testcase</span><span class="p" data-group-id="5261229339-28">(</span><span class="p">_</span><span class="n">Case</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-28">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="n">Ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="5261229339-29">(</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-29">)</span><span class="p">,</span><span class="w">
-    </span><span class="n">TableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="5261229339-30">(</span><span class="ss">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-30">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">delete_table</span><span class="p" data-group-id="5261229339-31">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p" data-group-id="5261229339-31">)</span><span class="p">,</span><span class="w">
+</span><span class="nf">end_per_testcase</span><span class="p" data-group-id="7914765539-28">(</span><span class="p">_</span><span class="n">Case</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-28">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="n">Ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="7914765539-29">(</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-29">)</span><span class="p">,</span><span class="w">
+    </span><span class="n">TableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="7914765539-30">(</span><span class="ss">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-30">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">delete_table</span><span class="p" data-group-id="7914765539-31">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p" data-group-id="7914765539-31">)</span><span class="p">,</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -189,28 +189,28 @@ common_test
 </span><span class="c1">%% Description: Returns the list of groups and test cases that</span><span class="w">
 </span><span class="c1">%%              are to be executed.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">all</span><span class="p" data-group-id="5261229339-32">(</span><span class="p" data-group-id="5261229339-32">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="5261229339-33">[</span><span class="ss">string</span><span class="p">,</span><span class="w"> </span><span class="ss">integer</span><span class="p" data-group-id="5261229339-33">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">all</span><span class="p" data-group-id="7914765539-32">(</span><span class="p" data-group-id="7914765539-32">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="7914765539-33">[</span><span class="ss">string</span><span class="p">,</span><span class="w"> </span><span class="ss">integer</span><span class="p" data-group-id="7914765539-33">]</span><span class="p">.</span><span class="w">
 
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% TEST CASES</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 
-</span><span class="nf">string</span><span class="p" data-group-id="5261229339-34">(</span><span class="n">Config</span><span class="p" data-group-id="5261229339-34">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nf">insert_and_lookup</span><span class="p" data-group-id="5261229339-35">(</span><span class="ss">dummy_key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Dummy string&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-35">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">string</span><span class="p" data-group-id="7914765539-34">(</span><span class="n">Config</span><span class="p" data-group-id="7914765539-34">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nf">insert_and_lookup</span><span class="p" data-group-id="7914765539-35">(</span><span class="ss">dummy_key</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Dummy string&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-35">)</span><span class="p">.</span><span class="w">
 
-</span><span class="nf">integer</span><span class="p" data-group-id="5261229339-36">(</span><span class="n">Config</span><span class="p" data-group-id="5261229339-36">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="nf">insert_and_lookup</span><span class="p" data-group-id="5261229339-37">(</span><span class="ss">dummy_key</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-37">)</span><span class="p">.</span><span class="w">
+</span><span class="nf">integer</span><span class="p" data-group-id="7914765539-36">(</span><span class="n">Config</span><span class="p" data-group-id="7914765539-36">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="nf">insert_and_lookup</span><span class="p" data-group-id="7914765539-37">(</span><span class="ss">dummy_key</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-37">)</span><span class="p">.</span><span class="w">
 
 
-</span><span class="nf">insert_and_lookup</span><span class="p" data-group-id="5261229339-38">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-38">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="n">Ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="5261229339-39">(</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-39">)</span><span class="p">,</span><span class="w">
-    </span><span class="n">TableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="5261229339-40">(</span><span class="ss">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="5261229339-40">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">insert</span><span class="p" data-group-id="5261229339-41">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p" data-group-id="5261229339-41">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="5261229339-42">[</span><span class="n">Value</span><span class="p" data-group-id="5261229339-42">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">lookup</span><span class="p" data-group-id="5261229339-43">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p" data-group-id="5261229339-43">)</span><span class="p">,</span><span class="w">
-    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">delete</span><span class="p" data-group-id="5261229339-44">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p" data-group-id="5261229339-44">)</span><span class="p">,</span><span class="w">
-    </span><span class="p" data-group-id="5261229339-45">[</span><span class="p" data-group-id="5261229339-45">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">lookup</span><span class="p" data-group-id="5261229339-46">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p" data-group-id="5261229339-46">)</span><span class="p">,</span><span class="w">
+</span><span class="nf">insert_and_lookup</span><span class="p" data-group-id="7914765539-38">(</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-38">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="n">Ref</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="7914765539-39">(</span><span class="ss">con_ref</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-39">)</span><span class="p">,</span><span class="w">
+    </span><span class="n">TableName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">proplists</span><span class="p">:</span><span class="nf">get_value</span><span class="p" data-group-id="7914765539-40">(</span><span class="ss">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7914765539-40">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">insert</span><span class="p" data-group-id="7914765539-41">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p" data-group-id="7914765539-41">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="7914765539-42">[</span><span class="n">Value</span><span class="p" data-group-id="7914765539-42">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">lookup</span><span class="p" data-group-id="7914765539-43">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p" data-group-id="7914765539-43">)</span><span class="p">,</span><span class="w">
+    </span><span class="ss">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">delete</span><span class="p" data-group-id="7914765539-44">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p" data-group-id="7914765539-44">)</span><span class="p">,</span><span class="w">
+    </span><span class="p" data-group-id="7914765539-45">[</span><span class="p" data-group-id="7914765539-45">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">db</span><span class="p">:</span><span class="nf">lookup</span><span class="p" data-group-id="7914765539-46">(</span><span class="n">Ref</span><span class="p">,</span><span class="w"> </span><span class="n">TableName</span><span class="p">,</span><span class="w"> </span><span class="n">Key</span><span class="p" data-group-id="7914765539-46">)</span><span class="p">,</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span></code></pre><h2 id="test-suite-templates" class="section-heading"><a href="#test-suite-templates" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Test Suite Templates</span></h2><p>The Erlang mode for the Emacs editor includes two <code class="inline">Common Test</code> test suite
 templates, one with extensive information in the function headers, and one with
 minimal information. A test suite template provides a quick start for
@@ -222,12 +222,12 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%%</span><span class="w">
 </span><span class="c1">%%% Created :</span><span class="w">
 </span><span class="c1">%%%-------------------------------------------------------------------</span><span class="w">
-</span><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="3211878161-1">(</span><span class="ss">example_SUITE</span><span class="p" data-group-id="3211878161-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="1459912602-1">(</span><span class="ss">example_SUITE</span><span class="p" data-group-id="1459912602-1">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%% Note: This directive should only be used in test suites.</span><span class="w">
-</span><span class="p">-</span><span class="na">compile</span><span class="p" data-group-id="3211878161-2">(</span><span class="ss">export_all</span><span class="p" data-group-id="3211878161-2">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">compile</span><span class="p" data-group-id="1459912602-2">(</span><span class="ss">export_all</span><span class="p" data-group-id="1459912602-2">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="3211878161-3">(</span><span class="s">&quot;common_test/include/ct.hrl&quot;</span><span class="p" data-group-id="3211878161-3">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="1459912602-3">(</span><span class="s">&quot;common_test/include/ct.hrl&quot;</span><span class="p" data-group-id="1459912602-3">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% COMMON TEST CALLBACK FUNCTIONS</span><span class="w">
@@ -245,8 +245,8 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Note: The suite/0 function is only meant to be used to return</span><span class="w">
 </span><span class="c1">%% default data values, not perform any other operations.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">suite</span><span class="p" data-group-id="3211878161-4">(</span><span class="p" data-group-id="3211878161-4">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="3211878161-5">[</span><span class="p" data-group-id="3211878161-6">{</span><span class="ss">timetrap</span><span class="p">,</span><span class="p" data-group-id="3211878161-7">{</span><span class="ss">minutes</span><span class="p">,</span><span class="mi">10</span><span class="p" data-group-id="3211878161-7">}</span><span class="p" data-group-id="3211878161-6">}</span><span class="p" data-group-id="3211878161-5">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">suite</span><span class="p" data-group-id="1459912602-4">(</span><span class="p" data-group-id="1459912602-4">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="1459912602-5">[</span><span class="p" data-group-id="1459912602-6">{</span><span class="ss">timetrap</span><span class="p">,</span><span class="p" data-group-id="1459912602-7">{</span><span class="ss">minutes</span><span class="p">,</span><span class="mi">10</span><span class="p" data-group-id="1459912602-7">}</span><span class="p" data-group-id="1459912602-6">}</span><span class="p" data-group-id="1459912602-5">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: init_per_suite(Config0) -&gt;</span><span class="w">
@@ -262,7 +262,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Note: This function is free to add any key/value pairs to the Config</span><span class="w">
 </span><span class="c1">%% variable, but should NOT alter/remove any existing entries.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">init_per_suite</span><span class="p" data-group-id="3211878161-8">(</span><span class="n">Config</span><span class="p" data-group-id="3211878161-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">init_per_suite</span><span class="p" data-group-id="1459912602-8">(</span><span class="n">Config</span><span class="p" data-group-id="1459912602-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="n">Config</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -273,7 +273,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Cleanup after the suite.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">end_per_suite</span><span class="p" data-group-id="3211878161-9">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="3211878161-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">end_per_suite</span><span class="p" data-group-id="1459912602-9">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="1459912602-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -289,7 +289,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Initialization before each test case group.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">init_per_group</span><span class="p" data-group-id="3211878161-10">(</span><span class="p">_</span><span class="n">GroupName</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="3211878161-10">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">init_per_group</span><span class="p" data-group-id="1459912602-10">(</span><span class="p">_</span><span class="n">GroupName</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="1459912602-10">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="n">Config</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -303,7 +303,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Cleanup after each test case group.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">end_per_group</span><span class="p" data-group-id="3211878161-11">(</span><span class="p">_</span><span class="n">GroupName</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="3211878161-11">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">end_per_group</span><span class="p" data-group-id="1459912602-11">(</span><span class="p">_</span><span class="n">GroupName</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="1459912602-11">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -322,7 +322,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Note: This function is free to add any key/value pairs to the Config</span><span class="w">
 </span><span class="c1">%% variable, but should NOT alter/remove any existing entries.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">init_per_testcase</span><span class="p" data-group-id="3211878161-12">(</span><span class="p">_</span><span class="n">TestCase</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="3211878161-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">init_per_testcase</span><span class="p" data-group-id="1459912602-12">(</span><span class="p">_</span><span class="n">TestCase</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="1459912602-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="n">Config</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -338,7 +338,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Cleanup after each test case.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">end_per_testcase</span><span class="p" data-group-id="3211878161-13">(</span><span class="p">_</span><span class="n">TestCase</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="3211878161-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">end_per_testcase</span><span class="p" data-group-id="1459912602-13">(</span><span class="p">_</span><span class="n">TestCase</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="1459912602-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -362,8 +362,8 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%</span><span class="w">
 </span><span class="c1">%% Description: Returns a list of test case group definitions.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">groups</span><span class="p" data-group-id="3211878161-14">(</span><span class="p" data-group-id="3211878161-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="3211878161-15">[</span><span class="p" data-group-id="3211878161-15">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">groups</span><span class="p" data-group-id="1459912602-14">(</span><span class="p" data-group-id="1459912602-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="1459912602-15">[</span><span class="p" data-group-id="1459912602-15">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: all() -&gt; GroupsAndTestCases | {skip,Reason}</span><span class="w">
@@ -379,8 +379,8 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Description: Returns the list of groups and test cases that</span><span class="w">
 </span><span class="c1">%%              are to be executed.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">all</span><span class="p" data-group-id="3211878161-16">(</span><span class="p" data-group-id="3211878161-16">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="3211878161-17">[</span><span class="ss">my_test_case</span><span class="p" data-group-id="3211878161-17">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">all</span><span class="p" data-group-id="1459912602-16">(</span><span class="p" data-group-id="1459912602-16">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="1459912602-17">[</span><span class="ss">my_test_case</span><span class="p" data-group-id="1459912602-17">]</span><span class="p">.</span><span class="w">
 
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -399,8 +399,8 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Note: This function is only meant to be used to return a list of</span><span class="w">
 </span><span class="c1">%% values, not perform any other operations.</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">my_test_case</span><span class="p" data-group-id="3211878161-18">(</span><span class="p" data-group-id="3211878161-18">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="3211878161-19">[</span><span class="p" data-group-id="3211878161-19">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">my_test_case</span><span class="p" data-group-id="1459912602-18">(</span><span class="p" data-group-id="1459912602-18">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="1459912602-19">[</span><span class="p" data-group-id="1459912602-19">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: TestCase(Config0) -&gt;</span><span class="w">
@@ -418,7 +418,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%              the all/0 list or in a test case group for the test case</span><span class="w">
 </span><span class="c1">%%              to be executed).</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">my_test_case</span><span class="p" data-group-id="3211878161-20">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="3211878161-20">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">my_test_case</span><span class="p" data-group-id="1459912602-20">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="1459912602-20">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span></code></pre><p><em>Small Common Test Suite</em></p><pre><code class="makeup erlang" translate="no"><span class="c1">%%%-------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%%% File    : example_SUITE.erl</span><span class="w">
 </span><span class="c1">%%% Author  :</span><span class="w">
@@ -426,18 +426,18 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%%</span><span class="w">
 </span><span class="c1">%%% Created :</span><span class="w">
 </span><span class="c1">%%%-------------------------------------------------------------------</span><span class="w">
-</span><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="7804025913-1">(</span><span class="ss">example_SUITE</span><span class="p" data-group-id="7804025913-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">module</span><span class="p" data-group-id="4729554158-1">(</span><span class="ss">example_SUITE</span><span class="p" data-group-id="4729554158-1">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">compile</span><span class="p" data-group-id="7804025913-2">(</span><span class="ss">export_all</span><span class="p" data-group-id="7804025913-2">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">compile</span><span class="p" data-group-id="4729554158-2">(</span><span class="ss">export_all</span><span class="p" data-group-id="4729554158-2">)</span><span class="p">.</span><span class="w">
 </span><span class="w">
-</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="7804025913-3">(</span><span class="s">&quot;common_test/include/ct.hrl&quot;</span><span class="p" data-group-id="7804025913-3">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="4729554158-3">(</span><span class="s">&quot;common_test/include/ct.hrl&quot;</span><span class="p" data-group-id="4729554158-3">)</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: suite() -&gt; Info</span><span class="w">
 </span><span class="c1">%% Info = [tuple()]</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">suite</span><span class="p" data-group-id="7804025913-4">(</span><span class="p" data-group-id="7804025913-4">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="7804025913-5">[</span><span class="p" data-group-id="7804025913-6">{</span><span class="ss">timetrap</span><span class="p">,</span><span class="p" data-group-id="7804025913-7">{</span><span class="ss">seconds</span><span class="p">,</span><span class="mi">30</span><span class="p" data-group-id="7804025913-7">}</span><span class="p" data-group-id="7804025913-6">}</span><span class="p" data-group-id="7804025913-5">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">suite</span><span class="p" data-group-id="4729554158-4">(</span><span class="p" data-group-id="4729554158-4">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="4729554158-5">[</span><span class="p" data-group-id="4729554158-6">{</span><span class="ss">timetrap</span><span class="p">,</span><span class="p" data-group-id="4729554158-7">{</span><span class="ss">seconds</span><span class="p">,</span><span class="mi">30</span><span class="p" data-group-id="4729554158-7">}</span><span class="p" data-group-id="4729554158-6">}</span><span class="p" data-group-id="4729554158-5">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: init_per_suite(Config0) -&gt;</span><span class="w">
@@ -445,14 +445,14 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Config0 = Config1 = [tuple()]</span><span class="w">
 </span><span class="c1">%% Reason = term()</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">init_per_suite</span><span class="p" data-group-id="7804025913-8">(</span><span class="n">Config</span><span class="p" data-group-id="7804025913-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">init_per_suite</span><span class="p" data-group-id="4729554158-8">(</span><span class="n">Config</span><span class="p" data-group-id="4729554158-8">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="n">Config</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: end_per_suite(Config0) -&gt; term() | {save_config,Config1}</span><span class="w">
 </span><span class="c1">%% Config0 = Config1 = [tuple()]</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">end_per_suite</span><span class="p" data-group-id="7804025913-9">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="7804025913-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">end_per_suite</span><span class="p" data-group-id="4729554158-9">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="4729554158-9">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -462,7 +462,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Config0 = Config1 = [tuple()]</span><span class="w">
 </span><span class="c1">%% Reason = term()</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">init_per_group</span><span class="p" data-group-id="7804025913-10">(</span><span class="p">_</span><span class="n">GroupName</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7804025913-10">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">init_per_group</span><span class="p" data-group-id="4729554158-10">(</span><span class="p">_</span><span class="n">GroupName</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="4729554158-10">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="n">Config</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -471,7 +471,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% GroupName = atom()</span><span class="w">
 </span><span class="c1">%% Config0 = Config1 = [tuple()]</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">end_per_group</span><span class="p" data-group-id="7804025913-11">(</span><span class="p">_</span><span class="n">GroupName</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="7804025913-11">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">end_per_group</span><span class="p" data-group-id="4729554158-11">(</span><span class="p">_</span><span class="n">GroupName</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="4729554158-11">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -481,7 +481,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Config0 = Config1 = [tuple()]</span><span class="w">
 </span><span class="c1">%% Reason = term()</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">init_per_testcase</span><span class="p" data-group-id="7804025913-12">(</span><span class="p">_</span><span class="n">TestCase</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="7804025913-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">init_per_testcase</span><span class="p" data-group-id="4729554158-12">(</span><span class="p">_</span><span class="n">TestCase</span><span class="p">,</span><span class="w"> </span><span class="n">Config</span><span class="p" data-group-id="4729554158-12">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="n">Config</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -491,7 +491,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Config0 = Config1 = [tuple()]</span><span class="w">
 </span><span class="c1">%% Reason = term()</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">end_per_testcase</span><span class="p" data-group-id="7804025913-13">(</span><span class="p">_</span><span class="n">TestCase</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="7804025913-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">end_per_testcase</span><span class="p" data-group-id="4729554158-13">(</span><span class="p">_</span><span class="n">TestCase</span><span class="p">,</span><span class="w"> </span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="4729554158-13">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
@@ -506,8 +506,8 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%%              repeat_until_any_ok | repeat_until_any_fail</span><span class="w">
 </span><span class="c1">%% N = integer() | forever</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">groups</span><span class="p" data-group-id="7804025913-14">(</span><span class="p" data-group-id="7804025913-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="7804025913-15">[</span><span class="p" data-group-id="7804025913-15">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">groups</span><span class="p" data-group-id="4729554158-14">(</span><span class="p" data-group-id="4729554158-14">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="4729554158-15">[</span><span class="p" data-group-id="4729554158-15">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: all() -&gt; GroupsAndTestCases | {skip,Reason}</span><span class="w">
@@ -516,15 +516,15 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% TestCase = atom()</span><span class="w">
 </span><span class="c1">%% Reason = term()</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">all</span><span class="p" data-group-id="7804025913-16">(</span><span class="p" data-group-id="7804025913-16">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="7804025913-17">[</span><span class="ss">my_test_case</span><span class="p" data-group-id="7804025913-17">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">all</span><span class="p" data-group-id="4729554158-16">(</span><span class="p" data-group-id="4729554158-16">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="4729554158-17">[</span><span class="ss">my_test_case</span><span class="p" data-group-id="4729554158-17">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: TestCase() -&gt; Info</span><span class="w">
 </span><span class="c1">%% Info = [tuple()]</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">my_test_case</span><span class="p" data-group-id="7804025913-18">(</span><span class="p" data-group-id="7804025913-18">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-    </span><span class="p" data-group-id="7804025913-19">[</span><span class="p" data-group-id="7804025913-19">]</span><span class="p">.</span><span class="w">
+</span><span class="nf">my_test_case</span><span class="p" data-group-id="4729554158-18">(</span><span class="p" data-group-id="4729554158-18">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+    </span><span class="p" data-group-id="4729554158-19">[</span><span class="p" data-group-id="4729554158-19">]</span><span class="p">.</span><span class="w">
 
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
 </span><span class="c1">%% Function: TestCase(Config0) -&gt;</span><span class="w">
@@ -534,7 +534,7 @@ callback functions. The two templates follows:</p><p><em>Large Common Test Suite
 </span><span class="c1">%% Reason = term()</span><span class="w">
 </span><span class="c1">%% Comment = term()</span><span class="w">
 </span><span class="c1">%%--------------------------------------------------------------------</span><span class="w">
-</span><span class="nf">my_test_case</span><span class="p" data-group-id="7804025913-20">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="7804025913-20">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+</span><span class="nf">my_test_case</span><span class="p" data-group-id="4729554158-20">(</span><span class="p">_</span><span class="n">Config</span><span class="p" data-group-id="4729554158-20">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
     </span><span class="ss">ok</span><span class="p">.</span></code></pre>
 
 </div>

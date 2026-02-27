@@ -84,7 +84,7 @@ stdlib
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -93,13 +93,13 @@ stdlib
 
 
     <section id="moduledoc">
-<p>An Erlang code preprocessor.</p><p>The Erlang code preprocessor includes functions that are used by the <a href="../../../../lib/compiler-9.0.2/doc/html/compile.html"><code class="inline">compile</code></a>
+<p>An Erlang code preprocessor.</p><p>The Erlang code preprocessor includes functions that are used by the <a href="../../../../lib/compiler-9.0.3/doc/html/compile.html"><code class="inline">compile</code></a>
 module to preprocess macros and include files before the parsing takes place.</p><p>The Erlang source file <em id="encoding">encoding</em> is selected by a comment in one
 of the first two lines of the source file. The first string matching the regular
 expression <code class="inline">coding\s*[:=]\s*([-a-zA-Z0-9])+</code> selects the encoding. If the
 matching string is not a valid encoding, it is ignored. The valid encodings are
 <code class="inline">Latin-1</code> and <code class="inline">UTF-8</code>, where the case of the characters can be chosen freely.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="c1">%% coding: utf-8</span></code></pre><pre><code class="makeup erlang" translate="no"><span class="c1">%% For this file we have chosen encoding = Latin-1</span></code></pre><pre><code class="makeup erlang" translate="no"><span class="c1">%% -*- coding: latin-1 -*-</span></code></pre><h2 id="module-error-information" class="section-heading"><a href="#module-error-information" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Error Information</span></h2><p><code class="inline">ErrorInfo</code> is the standard <code class="inline">ErrorInfo</code> structure that is returned from all I/O
-modules. The format is as follows:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="4265501050-1">{</span><span class="n">ErrorLine</span><span class="p">,</span><span class="w"> </span><span class="n">Module</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorDescriptor</span><span class="p" data-group-id="4265501050-1">}</span></code></pre><p>A string describing the error is obtained with the following call:</p><pre><code class="makeup erlang" translate="no"><span class="n">Module</span><span class="p">:</span><span class="nf">format_error</span><span class="p" data-group-id="8764942860-1">(</span><span class="n">ErrorDescriptor</span><span class="p" data-group-id="8764942860-1">)</span></code></pre><h2 id="module-see-also" class="section-heading"><a href="#module-see-also" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">See Also</span></h2><p><a href="erl_parse.html"><code class="inline">erl_parse</code></a></p>
+modules. The format is as follows:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="0814891395-1">{</span><span class="n">ErrorLine</span><span class="p">,</span><span class="w"> </span><span class="n">Module</span><span class="p">,</span><span class="w"> </span><span class="n">ErrorDescriptor</span><span class="p" data-group-id="0814891395-1">}</span></code></pre><p>A string describing the error is obtained with the following call:</p><pre><code class="makeup erlang" translate="no"><span class="n">Module</span><span class="p">:</span><span class="nf">format_error</span><span class="p" data-group-id="8738709287-1">(</span><span class="n">ErrorDescriptor</span><span class="p" data-group-id="8738709287-1">)</span></code></pre><h2 id="module-see-also" class="section-heading"><a href="#module-see-also" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">See Also</span></h2><p><a href="erl_parse.html"><code class="inline">erl_parse</code></a></p>
     </section>
 
 </div>
@@ -386,7 +386,7 @@ by <code class="inline">Default</code>.</p></div>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L91" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L91" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -397,7 +397,7 @@ by <code class="inline">Default</code>.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> epp_handle() :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:pid/0">pid</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> epp_handle() :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:pid/0">pid</a>().</pre>
 
       </div>
 
@@ -416,7 +416,7 @@ by <code class="inline">Default</code>.</p></div>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L89" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L89" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -427,7 +427,7 @@ by <code class="inline">Default</code>.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> macros() :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>() | {<a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()} | {<a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), redefine}].</pre>
+          <pre translate="no"><span class="attribute">-type</span> macros() :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>() | {<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()} | {<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>(), <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), redefine}].</pre>
 
       </div>
 
@@ -444,7 +444,7 @@ by <code class="inline">Default</code>.</p></div>
       <h1 class="signature" translate="no">source_encoding()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L92" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L92" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -474,7 +474,7 @@ by <code class="inline">Default</code>.</p></div>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L109" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L109" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -485,7 +485,7 @@ by <code class="inline">Default</code>.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> warning_info() :: {<a href="erl_anno.html#t:location/0">erl_anno:location</a>(), <a href="../../../../erts-16.1/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> warning_info() :: {<a href="erl_anno.html#t:location/0">erl_anno:location</a>(), <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:module/0">module</a>(), <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -514,7 +514,7 @@ by <code class="inline">Default</code>.</p></div>
       <h1 class="signature" translate="no">close(Epp)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L237" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L237" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -544,7 +544,7 @@ by <code class="inline">Default</code>.</p></div>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L507" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L507" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -574,7 +574,7 @@ by <code class="inline">Default</code>.</p></div>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L520" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L520" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -585,7 +585,7 @@ by <code class="inline">Default</code>.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> encoding_to_string(Encoding) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>() when Encoding :: <a href="#t:source_encoding/0">source_encoding</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> encoding_to_string(Encoding) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>() when Encoding :: <a href="#t:source_encoding/0">source_encoding</a>().</pre>
 
       </div>
 
@@ -607,7 +607,7 @@ by <code class="inline">Default</code>.</p></div>
         <span class="note">(since OTP R14B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L302" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L302" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -618,7 +618,7 @@ by <code class="inline">Default</code>.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> format_error(ErrorDescriptor) -> <a href="io_lib.html#t:chars/0">io_lib:chars</a>() when ErrorDescriptor :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> format_error(ErrorDescriptor) -> <a href="io_lib.html#t:chars/0">io_lib:chars</a>() when ErrorDescriptor :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -639,7 +639,7 @@ warning. This function is usually called implicitly when processing an
         <span class="note">(since OTP 17.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L213" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L213" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -654,18 +654,18 @@ warning. This function is usually called implicitly when processing an
               when
                   Options ::
                       [{default_encoding, DefEncoding :: <a href="#t:source_encoding/0">source_encoding</a>()} |
-                       {includes, IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()]} |
-                       {source_name, SourceName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()} |
-                       {deterministic, Enabled :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+                       {includes, IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()]} |
+                       {source_name, SourceName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()} |
+                       {deterministic, Enabled :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
                        {macros, PredefMacros :: <a href="#t:macros/0">macros</a>()} |
-                       {name, FileName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()} |
+                       {name, FileName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()} |
                        {location, StartLocation :: <a href="erl_anno.html#t:location/0">erl_anno:location</a>()} |
-                       {fd, FileDescriptor :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:io_device/0">file:io_device</a>()} |
+                       {fd, FileDescriptor :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:io_device/0">file:io_device</a>()} |
                        extra |
-                       {compiler_internal, [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()]}],
+                       {compiler_internal, [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()]}],
                   Epp :: <a href="#t:epp_handle/0">epp_handle</a>(),
                   Extra :: [{encoding, <a href="#t:source_encoding/0">source_encoding</a>() | none}],
-                  ErrorDescriptor :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                  ErrorDescriptor :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -689,7 +689,7 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
       <h1 class="signature" translate="no">open(FileName, IncludePath)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L158" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L158" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -702,10 +702,10 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
 
           <pre translate="no"><span class="attribute">-spec</span> open(FileName, IncludePath) -> {ok, Epp} | {error, ErrorDescriptor}
               when
-                  FileName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>(),
-                  IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()],
+                  FileName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>(),
+                  IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()],
                   Epp :: <a href="#t:epp_handle/0">epp_handle</a>(),
-                  ErrorDescriptor :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                  ErrorDescriptor :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -722,7 +722,7 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
       <h1 class="signature" translate="no">open(FileName, IncludePath, PredefMacros)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L173" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L173" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -735,11 +735,11 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
 
           <pre translate="no"><span class="attribute">-spec</span> open(FileName, IncludePath, PredefMacros) -> {ok, Epp} | {error, ErrorDescriptor}
               when
-                  FileName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>(),
-                  IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()],
+                  FileName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>(),
+                  IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()],
                   PredefMacros :: <a href="#t:macros/0">macros</a>(),
                   Epp :: <a href="#t:epp_handle/0">epp_handle</a>(),
-                  ErrorDescriptor :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                  ErrorDescriptor :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -757,7 +757,7 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
       <h1 class="signature" translate="no">parse_erl_form(Epp)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L278" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L278" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -796,7 +796,7 @@ to an implicit attribute <code class="inline">-file(File,1).</code>, where <code
         <span class="note">(since OTP 17.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L466" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L466" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -809,22 +809,22 @@ to an implicit attribute <code class="inline">-file(File,1).</code>, where <code
 
           <pre translate="no"><span class="attribute">-spec</span> parse_file(FileName, Options) -> {ok, [Form]} | {ok, [Form], Extra} | {error, OpenError}
                     when
-                        FileName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>(),
+                        FileName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>(),
                         Options ::
-                            [{includes, IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()]} |
-                             {source_name, SourceName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()} |
+                            [{includes, IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()]} |
+                             {source_name, SourceName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()} |
                              {macros, PredefMacros :: <a href="#t:macros/0">macros</a>()} |
                              {default_encoding, DefEncoding :: <a href="#t:source_encoding/0">source_encoding</a>()} |
                              {location, StartLocation :: <a href="erl_anno.html#t:location/0">erl_anno:location</a>()} |
-                             {reserved_word_fun, Fun :: fun((<a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>()) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>())} |
-                             {features, [Feature :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>()]} |
+                             {reserved_word_fun, Fun :: fun((<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>()) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>())} |
+                             {features, [Feature :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>()]} |
                              extra |
-                             {compiler_internal, [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()]}],
+                             {compiler_internal, [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()]}],
                         Form :: <a href="erl_parse.html#t:abstract_form/0">erl_parse:abstract_form</a>() | {error, ErrorInfo} | {eof, Location},
                         Location :: <a href="erl_anno.html#t:location/0">erl_anno:location</a>(),
                         ErrorInfo :: <a href="erl_scan.html#t:error_info/0">erl_scan:error_info</a>() | <a href="erl_parse.html#t:error_info/0">erl_parse:error_info</a>(),
                         Extra :: [{encoding, <a href="#t:source_encoding/0">source_encoding</a>() | none}],
-                        OpenError :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:posix/0">file:posix</a>() | badarg | system_limit.</pre>
+                        OpenError :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:posix/0">file:posix</a>() | badarg | system_limit.</pre>
 
       </div>
 
@@ -847,7 +847,7 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
       <h1 class="signature" translate="no">parse_file(FileName, IncludePath, PredefMacros)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L425" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L425" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -860,13 +860,13 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
 
           <pre translate="no"><span class="attribute">-spec</span> parse_file(FileName, IncludePath, PredefMacros) -> {ok, [Form]} | {error, OpenError}
                     when
-                        FileName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>(),
-                        IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()],
+                        FileName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>(),
+                        IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()],
                         Form :: <a href="erl_parse.html#t:abstract_form/0">erl_parse:abstract_form</a>() | {error, ErrorInfo} | {eof, Location},
                         PredefMacros :: <a href="#t:macros/0">macros</a>(),
                         Location :: <a href="erl_anno.html#t:location/0">erl_anno:location</a>(),
                         ErrorInfo :: <a href="erl_scan.html#t:error_info/0">erl_scan:error_info</a>() | <a href="erl_parse.html#t:error_info/0">erl_parse:error_info</a>(),
-                        OpenError :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:posix/0">file:posix</a>() | badarg | system_limit.</pre>
+                        OpenError :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:posix/0">file:posix</a>() | badarg | system_limit.</pre>
 
       </div>
 
@@ -886,7 +886,7 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L528" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L528" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -897,7 +897,7 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> read_encoding(FileName) -> <a href="#t:source_encoding/0">source_encoding</a>() | none when FileName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> read_encoding(FileName) -> <a href="#t:source_encoding/0">source_encoding</a>() | none when FileName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>().</pre>
 
       </div>
 
@@ -916,7 +916,7 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L545" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L545" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -929,9 +929,9 @@ scanner, see <a href="erl_scan.html#compiler_interal"><code class="inline">{comp
 
           <pre translate="no"><span class="attribute">-spec</span> read_encoding(FileName, Options) -> <a href="#t:source_encoding/0">source_encoding</a>() | none
                        when
-                           FileName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>(),
+                           FileName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>(),
                            Options :: [Option],
-                           Option :: {in_comment_only, <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
+                           Option :: {in_comment_only, <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
 
       </div>
 
@@ -953,7 +953,7 @@ to occur in a comment.</p>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L602" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L602" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -964,7 +964,7 @@ to occur in a comment.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> read_encoding_from_binary(Binary) -> <a href="#t:source_encoding/0">source_encoding</a>() | none when Binary :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:binary/0">binary</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> read_encoding_from_binary(Binary) -> <a href="#t:source_encoding/0">source_encoding</a>() | none when Binary :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:binary/0">binary</a>().</pre>
 
       </div>
 
@@ -983,7 +983,7 @@ to occur in a comment.</p>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L620" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L620" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -996,9 +996,9 @@ to occur in a comment.</p>
 
           <pre translate="no"><span class="attribute">-spec</span> read_encoding_from_binary(Binary, Options) -> <a href="#t:source_encoding/0">source_encoding</a>() | none
                                    when
-                                       Binary :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:binary/0">binary</a>(),
+                                       Binary :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:binary/0">binary</a>(),
                                        Options :: [Option],
-                                       Option :: {in_comment_only, <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
+                                       Option :: {in_comment_only, <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>()}.</pre>
 
       </div>
 
@@ -1020,7 +1020,7 @@ to occur in a comment.</p>
         <span class="note">(since OTP R13B03)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L261" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L261" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1059,7 +1059,7 @@ name.</p>
         <span class="note">(since OTP 24.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L388" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L388" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1072,17 +1072,17 @@ name.</p>
 
           <pre translate="no"><span class="attribute">-spec</span> scan_file(FileName, Options) -> {ok, [Form], Extra} | {error, OpenError}
                    when
-                       FileName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>(),
+                       FileName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>(),
                        Options ::
-                           [{includes, IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()]} |
-                            {source_name, SourceName :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name/0">file:name</a>()} |
+                           [{includes, IncludePath :: [DirectoryName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()]} |
+                            {source_name, SourceName :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name/0">file:name</a>()} |
                             {macros, PredefMacros :: <a href="#t:macros/0">macros</a>()} |
                             {default_encoding, DefEncoding :: <a href="#t:source_encoding/0">source_encoding</a>()}],
                        Form :: <a href="erl_scan.html#t:tokens/0">erl_scan:tokens</a>() | {error, ErrorInfo} | {eof, Loc},
                        Loc :: <a href="erl_anno.html#t:location/0">erl_anno:location</a>(),
                        ErrorInfo :: <a href="erl_scan.html#t:error_info/0">erl_scan:error_info</a>(),
                        Extra :: [{encoding, <a href="#t:source_encoding/0">source_encoding</a>() | none}],
-                       OpenError :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:posix/0">file:posix</a>() | badarg | system_limit.</pre>
+                       OpenError :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:posix/0">file:posix</a>() | badarg | system_limit.</pre>
 
       </div>
 
@@ -1104,7 +1104,7 @@ the list as tuples <code class="inline">{error, ErrorInfo}</code>.</p>
         <span class="note">(since OTP R16B)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L568" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L568" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1137,7 +1137,7 @@ encoding of the I/O device is set to the default encoding.</p><p>Returns the rea
         <span class="note">(since OTP 17.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/epp.erl#L585" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/epp.erl#L585" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

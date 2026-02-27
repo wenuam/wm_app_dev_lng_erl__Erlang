@@ -84,7 +84,7 @@ stdlib
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -101,14 +101,14 @@ that has been explicitly set to the same value as the default one (compare
 <a href="#reset/2"><code class="inline">reset/2</code></a>). If you need to differentiate between unset and set entries, ensure
 that the default value cannot be confused with the values of set entries.</p><p>The array never shrinks automatically. If an index <code class="inline">I</code> has been used to set an
 entry successfully, all indices in the range <code class="inline">[0,I]</code> stay accessible unless the
-array size is explicitly changed by calling <a href="#resize/2"><code class="inline">resize/2</code></a>.</p><p><em>Examples:</em></p><p>Create a fixed-size array with entries 0-9 set to <code class="inline">undefined</code>:</p><pre><code class="makeup erlang" translate="no"><span class="n">A0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="5738973402-1">(</span><span class="mi">10</span><span class="p" data-group-id="5738973402-1">)</span><span class="p">.</span><span class="w">
-</span><span class="mi">10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">size</span><span class="p" data-group-id="5738973402-2">(</span><span class="n">A0</span><span class="p" data-group-id="5738973402-2">)</span><span class="p">.</span></code></pre><p>Create an extendible array and set entry 17 to <code class="inline">true</code>, causing the array to grow
-automatically:</p><pre><code class="makeup erlang" translate="no"><span class="n">A1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">set</span><span class="p" data-group-id="7571616362-1">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p">,</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="7571616362-2">(</span><span class="p" data-group-id="7571616362-2">)</span><span class="p" data-group-id="7571616362-1">)</span><span class="p">.</span><span class="w">
-</span><span class="mi">18</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">size</span><span class="p" data-group-id="7571616362-3">(</span><span class="n">A1</span><span class="p" data-group-id="7571616362-3">)</span><span class="p">.</span></code></pre><p>Read back a stored value:</p><pre><code class="makeup erlang" translate="no"><span class="ss">true</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">get</span><span class="p" data-group-id="9013495732-1">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="n">A1</span><span class="p" data-group-id="9013495732-1">)</span><span class="p">.</span></code></pre><p>Accessing an unset entry returns default value:</p><pre><code class="makeup erlang" translate="no"><span class="ss">undefined</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">get</span><span class="p" data-group-id="4807076689-1">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">A1</span><span class="p" data-group-id="4807076689-1">)</span></code></pre><p>Accessing an entry beyond the last set entry also returns the default value, if
-the array does not have fixed size:</p><pre><code class="makeup erlang" translate="no"><span class="ss">undefined</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">get</span><span class="p" data-group-id="7009609091-1">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="n">A1</span><span class="p" data-group-id="7009609091-1">)</span><span class="p">.</span></code></pre><p>&quot;Sparse&quot; functions ignore default-valued entries:</p><pre><code class="makeup erlang" translate="no"><span class="n">A2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">set</span><span class="p" data-group-id="7623532805-1">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p">,</span><span class="w"> </span><span class="n">A1</span><span class="p" data-group-id="7623532805-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="7623532805-2">[</span><span class="p" data-group-id="7623532805-3">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="7623532805-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7623532805-4">{</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p" data-group-id="7623532805-4">}</span><span class="p" data-group-id="7623532805-2">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">sparse_to_orddict</span><span class="p" data-group-id="7623532805-5">(</span><span class="n">A2</span><span class="p" data-group-id="7623532805-5">)</span><span class="p">.</span></code></pre><p>An extendible array can be made fixed-size later:</p><pre><code class="makeup erlang" translate="no"><span class="n">A3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">fix</span><span class="p" data-group-id="1775223675-1">(</span><span class="n">A2</span><span class="p" data-group-id="1775223675-1">)</span><span class="p">.</span></code></pre><p>A fixed-size array does not grow automatically and does not allow accesses
-beyond the last set entry:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="7967686973-1">{</span><span class="ss">&#39;EXIT&#39;</span><span class="p">,</span><span class="p" data-group-id="7967686973-2">{</span><span class="ss">badarg</span><span class="p">,</span><span class="p">_</span><span class="p" data-group-id="7967686973-2">}</span><span class="p" data-group-id="7967686973-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="7967686973-3">(</span><span class="k">catch</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">set</span><span class="p" data-group-id="7967686973-4">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p">,</span><span class="w"> </span><span class="n">A3</span><span class="p" data-group-id="7967686973-4">)</span><span class="p" data-group-id="7967686973-3">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="7967686973-5">{</span><span class="ss">&#39;EXIT&#39;</span><span class="p">,</span><span class="p" data-group-id="7967686973-6">{</span><span class="ss">badarg</span><span class="p">,</span><span class="p">_</span><span class="p" data-group-id="7967686973-6">}</span><span class="p" data-group-id="7967686973-5">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="7967686973-7">(</span><span class="k">catch</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">get</span><span class="p" data-group-id="7967686973-8">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="n">A3</span><span class="p" data-group-id="7967686973-8">)</span><span class="p" data-group-id="7967686973-7">)</span><span class="p">.</span></code></pre>
+array size is explicitly changed by calling <a href="#resize/2"><code class="inline">resize/2</code></a>.</p><p><em>Examples:</em></p><p>Create a fixed-size array with entries 0-9 set to <code class="inline">undefined</code>:</p><pre><code class="makeup erlang" translate="no"><span class="n">A0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="7706457914-1">(</span><span class="mi">10</span><span class="p" data-group-id="7706457914-1">)</span><span class="p">.</span><span class="w">
+</span><span class="mi">10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">size</span><span class="p" data-group-id="7706457914-2">(</span><span class="n">A0</span><span class="p" data-group-id="7706457914-2">)</span><span class="p">.</span></code></pre><p>Create an extendible array and set entry 17 to <code class="inline">true</code>, causing the array to grow
+automatically:</p><pre><code class="makeup erlang" translate="no"><span class="n">A1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">set</span><span class="p" data-group-id="9255473183-1">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p">,</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="9255473183-2">(</span><span class="p" data-group-id="9255473183-2">)</span><span class="p" data-group-id="9255473183-1">)</span><span class="p">.</span><span class="w">
+</span><span class="mi">18</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">size</span><span class="p" data-group-id="9255473183-3">(</span><span class="n">A1</span><span class="p" data-group-id="9255473183-3">)</span><span class="p">.</span></code></pre><p>Read back a stored value:</p><pre><code class="makeup erlang" translate="no"><span class="ss">true</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">get</span><span class="p" data-group-id="6432337029-1">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="n">A1</span><span class="p" data-group-id="6432337029-1">)</span><span class="p">.</span></code></pre><p>Accessing an unset entry returns default value:</p><pre><code class="makeup erlang" translate="no"><span class="ss">undefined</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">get</span><span class="p" data-group-id="7714075170-1">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">A1</span><span class="p" data-group-id="7714075170-1">)</span></code></pre><p>Accessing an entry beyond the last set entry also returns the default value, if
+the array does not have fixed size:</p><pre><code class="makeup erlang" translate="no"><span class="ss">undefined</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">get</span><span class="p" data-group-id="7535377621-1">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="n">A1</span><span class="p" data-group-id="7535377621-1">)</span><span class="p">.</span></code></pre><p>&quot;Sparse&quot; functions ignore default-valued entries:</p><pre><code class="makeup erlang" translate="no"><span class="n">A2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">set</span><span class="p" data-group-id="2306713735-1">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p">,</span><span class="w"> </span><span class="n">A1</span><span class="p" data-group-id="2306713735-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="2306713735-2">[</span><span class="p" data-group-id="2306713735-3">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="2306713735-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2306713735-4">{</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p" data-group-id="2306713735-4">}</span><span class="p" data-group-id="2306713735-2">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">sparse_to_orddict</span><span class="p" data-group-id="2306713735-5">(</span><span class="n">A2</span><span class="p" data-group-id="2306713735-5">)</span><span class="p">.</span></code></pre><p>An extendible array can be made fixed-size later:</p><pre><code class="makeup erlang" translate="no"><span class="n">A3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">fix</span><span class="p" data-group-id="1799190253-1">(</span><span class="n">A2</span><span class="p" data-group-id="1799190253-1">)</span><span class="p">.</span></code></pre><p>A fixed-size array does not grow automatically and does not allow accesses
+beyond the last set entry:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="7971890007-1">{</span><span class="ss">&#39;EXIT&#39;</span><span class="p">,</span><span class="p" data-group-id="7971890007-2">{</span><span class="ss">badarg</span><span class="p">,</span><span class="p">_</span><span class="p" data-group-id="7971890007-2">}</span><span class="p" data-group-id="7971890007-1">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="7971890007-3">(</span><span class="k">catch</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">set</span><span class="p" data-group-id="7971890007-4">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p">,</span><span class="w"> </span><span class="n">A3</span><span class="p" data-group-id="7971890007-4">)</span><span class="p" data-group-id="7971890007-3">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="7971890007-5">{</span><span class="ss">&#39;EXIT&#39;</span><span class="p">,</span><span class="p" data-group-id="7971890007-6">{</span><span class="ss">badarg</span><span class="p">,</span><span class="p">_</span><span class="p" data-group-id="7971890007-6">}</span><span class="p" data-group-id="7971890007-5">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p" data-group-id="7971890007-7">(</span><span class="k">catch</span><span class="w"> </span><span class="nc">array</span><span class="p">:</span><span class="nf">get</span><span class="p" data-group-id="7971890007-8">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="n">A3</span><span class="p" data-group-id="7971890007-8">)</span><span class="p" data-group-id="7971890007-7">)</span><span class="p">.</span></code></pre>
     </section>
 
 </div>
@@ -525,7 +525,7 @@ default-valued entries.</p></div>
       <h1 class="signature" translate="no">array()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L190" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L190" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -536,7 +536,7 @@ default-valued entries.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> array() :: <a href="#t:array/1">array</a>(<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()).</pre>
+          <pre translate="no"><span class="attribute">-type</span> array() :: <a href="#t:array/1">array</a>(<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()).</pre>
 
       </div>
 
@@ -553,7 +553,7 @@ default-valued entries.</p></div>
       <h1 class="signature" translate="no">array(Type)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L197" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L197" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -585,7 +585,7 @@ for equality.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L204" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L204" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -596,7 +596,7 @@ for equality.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> array_indx() :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> array_indx() :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
 
       </div>
 
@@ -615,7 +615,7 @@ for equality.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L206" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L206" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -627,11 +627,11 @@ for equality.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> array_opt() ::
-          {fixed, <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
+          {fixed, <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>()} |
           fixed |
-          {default, Type :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()} |
-          {size, N :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
-          (N :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()).</pre>
+          {default, Type :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()} |
+          {size, N :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()} |
+          (N :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>()).</pre>
 
       </div>
 
@@ -650,7 +650,7 @@ for equality.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L210" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L210" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -680,7 +680,7 @@ for equality.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L212" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L212" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -710,7 +710,7 @@ for equality.</p>
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L213" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L213" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -750,7 +750,7 @@ for equality.</p>
       <h1 class="signature" translate="no">default(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L381" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L381" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -778,7 +778,7 @@ for equality.</p>
       <h1 class="signature" translate="no">fix(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L466" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L466" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -807,7 +807,7 @@ insertion.</p><p>See also <a href="#set/3"><code class="inline">set/3</code></a>
       <h1 class="signature" translate="no">foldl(Function, InitialAcc, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1648" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1648" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -837,7 +837,7 @@ value. The elements are visited in order from the lowest index to the highest.</
       <h1 class="signature" translate="no">foldr(Function, InitialAcc, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1799" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1799" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -868,7 +868,7 @@ the lowest.</p><p>If <code class="inline">Function</code> is not a function, the
       <h1 class="signature" translate="no">from_list(List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L962" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L962" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -896,7 +896,7 @@ the lowest.</p><p>If <code class="inline">Function</code> is not a function, the
       <h1 class="signature" translate="no">from_list(List, Default)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L975" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L975" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -907,7 +907,7 @@ the lowest.</p><p>If <code class="inline">Function</code> is not a function, the
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> from_list(List :: [Value :: Type], Default :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="#t:array/1">array</a>(Type).</pre>
+          <pre translate="no"><span class="attribute">-spec</span> from_list(List :: [Value :: Type], Default :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="#t:array/1">array</a>(Type).</pre>
 
       </div>
 
@@ -925,7 +925,7 @@ uninitialized entries of the array.</p><p>If <code class="inline">List</code> is
       <h1 class="signature" translate="no">from_orddict(Orddict)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1249" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1249" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -953,7 +953,7 @@ uninitialized entries of the array.</p><p>If <code class="inline">List</code> is
       <h1 class="signature" translate="no">from_orddict(Orddict, Default)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1264" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1264" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -983,7 +983,7 @@ non-negative integers, the call fails with reason <code class="inline">badarg</c
       <h1 class="signature" translate="no">get(I, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L693" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L693" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1013,7 +1013,7 @@ greater than <code class="inline">size(Array)-1</code> is returned.</p><p>See al
       <h1 class="signature" translate="no">is_array(X)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L354" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L354" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1024,7 +1024,7 @@ greater than <code class="inline">size(Array)-1</code> is returned.</p><p>See al
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_array(X :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_array(X :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
 
       </div>
 
@@ -1042,7 +1042,7 @@ well-formed array representation even if this function returns <code class="inli
       <h1 class="signature" translate="no">is_fix(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L478" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L478" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1053,7 +1053,7 @@ well-formed array representation even if this function returns <code class="inli
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_fix(Array :: <a href="#t:array/0">array</a>()) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_fix(Array :: <a href="#t:array/0">array</a>()) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>().</pre>
 
       </div>
 
@@ -1071,7 +1071,7 @@ otherwise <code class="inline">false</code>.</p><p>See also <a href="#fix/1"><co
       <h1 class="signature" translate="no">map(Function, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1461" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1461" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1101,7 +1101,7 @@ order from the lowest index to the highest.</p><p>If <code class="inline">Functi
       <h1 class="signature" translate="no">new()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L224" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L224" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1129,7 +1129,7 @@ order from the lowest index to the highest.</p><p>If <code class="inline">Functi
       <h1 class="signature" translate="no">new(Options)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L273" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L273" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1149,7 +1149,7 @@ extendible and has initial size zero. Array indices start at <code class="inline
 array size; this also implies <code class="inline">{fixed, true}</code>. If <code class="inline">N</code> is not a non-negative
 integer, the call fails with reason <code class="inline">badarg</code>.</p></li><li><p><strong><code class="inline">fixed</code> or <code class="inline">{fixed, true}</code></strong> - Creates a fixed-size array. See also <a href="#fix/1"><code class="inline">fix/1</code></a>.</p></li><li><p><strong><code class="inline">{fixed, false}</code></strong> - Creates an extendible (non-fixed-size) array.</p></li><li><p><strong><code class="inline">{default, Value}</code></strong> - Sets the default value for the array to <code class="inline">Value</code>.</p></li></ul><p>Options are processed in the order they occur in the list, that is, later
 options have higher precedence.</p><p>The default value is used as the value of uninitialized entries, and cannot be
-changed once the array has been created.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="0348831859-1">(</span><span class="mi">100</span><span class="p" data-group-id="0348831859-1">)</span></code></pre><p>creates a fixed-size array of size 100.</p><pre><code class="makeup erlang" translate="no"><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="3619150368-1">(</span><span class="p" data-group-id="3619150368-2">{</span><span class="ss">default</span><span class="p">,</span><span class="mi">0</span><span class="p" data-group-id="3619150368-2">}</span><span class="p" data-group-id="3619150368-1">)</span></code></pre><p>creates an empty, extendible array whose default value is <code class="inline">0</code>.</p><pre><code class="makeup erlang" translate="no"><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="0385110687-1">(</span><span class="p" data-group-id="0385110687-2">[</span><span class="p" data-group-id="0385110687-3">{</span><span class="nb">size</span><span class="p">,</span><span class="mi">10</span><span class="p" data-group-id="0385110687-3">}</span><span class="p">,</span><span class="p" data-group-id="0385110687-4">{</span><span class="ss">fixed</span><span class="p">,</span><span class="ss">false</span><span class="p" data-group-id="0385110687-4">}</span><span class="p">,</span><span class="p" data-group-id="0385110687-5">{</span><span class="ss">default</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p" data-group-id="0385110687-5">}</span><span class="p" data-group-id="0385110687-2">]</span><span class="p" data-group-id="0385110687-1">)</span></code></pre><p>creates an extendible array with initial size 10 whose default value is <code class="inline">-1</code>.</p><p>See also <a href="#fix/1"><code class="inline">fix/1</code></a>, <a href="#from_list/2"><code class="inline">from_list/2</code></a>, <a href="#get/2"><code class="inline">get/2</code></a>, <a href="#new/0"><code class="inline">new/0</code></a>, <a href="#new/2"><code class="inline">new/2</code></a>, <a href="#set/3"><code class="inline">set/3</code></a>.</p>
+changed once the array has been created.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="9364338102-1">(</span><span class="mi">100</span><span class="p" data-group-id="9364338102-1">)</span></code></pre><p>creates a fixed-size array of size 100.</p><pre><code class="makeup erlang" translate="no"><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="2730449378-1">(</span><span class="p" data-group-id="2730449378-2">{</span><span class="ss">default</span><span class="p">,</span><span class="mi">0</span><span class="p" data-group-id="2730449378-2">}</span><span class="p" data-group-id="2730449378-1">)</span></code></pre><p>creates an empty, extendible array whose default value is <code class="inline">0</code>.</p><pre><code class="makeup erlang" translate="no"><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="9332460218-1">(</span><span class="p" data-group-id="9332460218-2">[</span><span class="p" data-group-id="9332460218-3">{</span><span class="nb">size</span><span class="p">,</span><span class="mi">10</span><span class="p" data-group-id="9332460218-3">}</span><span class="p">,</span><span class="p" data-group-id="9332460218-4">{</span><span class="ss">fixed</span><span class="p">,</span><span class="ss">false</span><span class="p" data-group-id="9332460218-4">}</span><span class="p">,</span><span class="p" data-group-id="9332460218-5">{</span><span class="ss">default</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p" data-group-id="9332460218-5">}</span><span class="p" data-group-id="9332460218-2">]</span><span class="p" data-group-id="9332460218-1">)</span></code></pre><p>creates an extendible array with initial size 10 whose default value is <code class="inline">-1</code>.</p><p>See also <a href="#fix/1"><code class="inline">fix/1</code></a>, <a href="#from_list/2"><code class="inline">from_list/2</code></a>, <a href="#get/2"><code class="inline">get/2</code></a>, <a href="#new/0"><code class="inline">new/0</code></a>, <a href="#new/2"><code class="inline">new/2</code></a>, <a href="#set/3"><code class="inline">set/3</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="new/2">
@@ -1162,7 +1162,7 @@ changed once the array has been created.</p><p><em>Examples:</em></p><pre><code 
       <h1 class="signature" translate="no">new(Size, Options)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L300" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L300" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1173,7 +1173,7 @@ changed once the array has been created.</p><p><em>Examples:</em></p><pre><code 
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> new(Size :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), Options :: <a href="#t:array_opts/0">array_opts</a>()) -> <a href="#t:array/0">array</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> new(Size :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), Options :: <a href="#t:array_opts/0">array_opts</a>()) -> <a href="#t:array/0">array</a>().</pre>
 
       </div>
 
@@ -1182,7 +1182,7 @@ By default, the array has fixed size. Notice that any size specifications in
 <code class="inline">Options</code> override parameter <code class="inline">Size</code>.</p><p>If <code class="inline">Options</code> is a list, this is equivalent to
 <a href="#new/1"><code class="inline">new([{size, Size} | Options])</code></a>, otherwise it is equivalent to
 <a href="#new/1"><code class="inline">new([{size, Size} | [Options]])</code></a>. However, using this function
-directly is more efficient.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="2298684818-1">(</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2298684818-2">{</span><span class="ss">default</span><span class="p">,</span><span class="mi">0</span><span class="p" data-group-id="2298684818-2">}</span><span class="p" data-group-id="2298684818-1">)</span></code></pre><p>creates a fixed-size array of size 100, whose default value is <code class="inline">0</code>.</p><p>See also <a href="#new/1"><code class="inline">new/1</code></a>.</p>
+directly is more efficient.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="nc">array</span><span class="p">:</span><span class="nf">new</span><span class="p" data-group-id="0490302229-1">(</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0490302229-2">{</span><span class="ss">default</span><span class="p">,</span><span class="mi">0</span><span class="p" data-group-id="0490302229-2">}</span><span class="p" data-group-id="0490302229-1">)</span></code></pre><p>creates a fixed-size array of size 100, whose default value is <code class="inline">0</code>.</p><p>See also <a href="#new/1"><code class="inline">new/1</code></a>.</p>
   </section>
 </section>
 <section class="detail" id="relax/1">
@@ -1195,7 +1195,7 @@ directly is more efficient.</p><p><em>Example:</em></p><pre><code class="makeup 
       <h1 class="signature" translate="no">relax(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L517" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L517" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1223,7 +1223,7 @@ directly is more efficient.</p><p><em>Example:</em></p><pre><code class="makeup 
       <h1 class="signature" translate="no">reset(I, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L734" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L734" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1255,7 +1255,7 @@ larger than the maximum index, the call fails with reason <code class="inline">b
       <h1 class="signature" translate="no">resize(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L577" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L577" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1284,7 +1284,7 @@ array has fixed size, also the resulting array has fixed size.</p><p>See also <a
       <h1 class="signature" translate="no">resize(Size, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L545" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L545" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1295,7 +1295,7 @@ array has fixed size, also the resulting array has fixed size.</p><p>See also <a
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> resize(Size :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), Array :: <a href="#t:array/1">array</a>(Type)) -> <a href="#t:array/1">array</a>(Type).</pre>
+          <pre translate="no"><span class="attribute">-spec</span> resize(Size :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>(), Array :: <a href="#t:array/1">array</a>(Type)) -> <a href="#t:array/1">array</a>(Type).</pre>
 
       </div>
 
@@ -1313,7 +1313,7 @@ the specified array has fixed size, also the resulting array has fixed size.</p>
       <h1 class="signature" translate="no">set(I, Value, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L628" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L628" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1343,7 +1343,7 @@ the array grows to size <code class="inline">I+1</code>.</p><p>See also <a href=
       <h1 class="signature" translate="no">size(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L370" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L370" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1354,7 +1354,7 @@ the array grows to size <code class="inline">I+1</code>.</p><p>See also <a href=
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> size(Array :: <a href="#t:array/0">array</a>()) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> size(Array :: <a href="#t:array/0">array</a>()) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
 
       </div>
 
@@ -1373,7 +1373,7 @@ guaranteed to not have been previously set.</p><p>See also <a href="#set/3"><cod
       <h1 class="signature" translate="no">sparse_foldl(Function, InitialAcc, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1721" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1721" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1404,7 +1404,7 @@ the lowest index to the highest.</p><p>If <code class="inline">Function</code> i
       <h1 class="signature" translate="no">sparse_foldr(Function, InitialAcc, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1877" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1877" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1435,7 +1435,7 @@ order from the highest index to the lowest.</p><p>If <code class="inline">Functi
       <h1 class="signature" translate="no">sparse_map(Function, Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1553" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1553" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1465,7 +1465,7 @@ entries. The elements are visited in order from the lowest index to the highest.
       <h1 class="signature" translate="no">sparse_size(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1927" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1927" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1476,7 +1476,7 @@ entries. The elements are visited in order from the lowest index to the highest.
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> sparse_size(Array :: <a href="#t:array/0">array</a>()) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> sparse_size(Array :: <a href="#t:array/0">array</a>()) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:non_neg_integer/0">non_neg_integer</a>().</pre>
 
       </div>
 
@@ -1495,7 +1495,7 @@ array, or zero if no such entry exists.</p><p>See also <a href="#resize/1"><code
       <h1 class="signature" translate="no">sparse_to_list(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L894" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L894" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1523,7 +1523,7 @@ array, or zero if no such entry exists.</p><p>See also <a href="#resize/1"><code
       <h1 class="signature" translate="no">sparse_to_orddict(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1167" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1167" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1552,7 +1552,7 @@ default-valued entries.</p><p>See also <a href="#to_orddict/1"><code class="inli
       <h1 class="signature" translate="no">to_list(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L820" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L820" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1580,7 +1580,7 @@ default-valued entries.</p><p>See also <a href="#to_orddict/1"><code class="inli
       <h1 class="signature" translate="no">to_orddict(Array)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/array.erl#L1074" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/array.erl#L1074" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 

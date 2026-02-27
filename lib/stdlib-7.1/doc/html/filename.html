@@ -84,7 +84,7 @@ stdlib
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -103,12 +103,12 @@ between.</p><p>In Windows, all functions return filenames with forward slashes o
 the arguments contain backslashes. To normalize a filename by removing redundant
 directory separators, use <a href="#join/1"><code class="inline">join/1</code></a>.</p><p>The module supports <a href="unicode_usage.html#notes-about-raw-filenames">raw filenames</a>
 in the way that if a binary is present, or the filename cannot be interpreted
-according to the return value of <a href="../../../../lib/kernel-10.4/doc/html/file.html#native_name_encoding/0"><code class="inline">file:native_name_encoding/0</code></a>, a raw filename
+according to the return value of <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#native_name_encoding/0"><code class="inline">file:native_name_encoding/0</code></a>, a raw filename
 is also returned. For example, <a href="#join/1"><code class="inline">join/1</code></a> provided with a path
 component that is a binary (and cannot be interpreted under the current native
 filename encoding) results in a raw filename that is returned (the join
 operation is performed of course). For more information about raw filenames, see
-the <a href="../../../../lib/kernel-10.4/doc/html/file.html"><code class="inline">file</code></a> module.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>Functionality in this module generally assumes valid input and does not
+the <a href="../../../../lib/kernel-10.4.2/doc/html/file.html"><code class="inline">file</code></a> module.</p><section role="note" class="admonition info"><h4 class="admonition-title info">Note</h4><p>Functionality in this module generally assumes valid input and does not
 necessarily fail on input that does not use a valid encoding, but may instead
 very likely produce invalid output.</p><p>File operations used to accept filenames containing null characters (integer
 value zero). This caused the name to be truncated and in some cases arguments
@@ -371,7 +371,7 @@ slashes. On all platforms, the name is normalized as done by <a><code class="inl
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L1125" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L1125" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -383,9 +383,9 @@ slashes. On all platforms, the name is normalized as done by <a><code class="inl
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> basedir_opts() ::
-          #{author => <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:binary/0">binary</a>(),
+          #{author => <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:binary/0">binary</a>(),
             os => windows | darwin | linux,
-            version => <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:binary/0">binary</a>()}.</pre>
+            version => <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:binary/0">binary</a>()}.</pre>
 
       </div>
 
@@ -404,7 +404,7 @@ slashes. On all platforms, the name is normalized as done by <a><code class="inl
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L1121" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L1121" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -434,7 +434,7 @@ slashes. On all platforms, the name is normalized as done by <a><code class="inl
         <span class="note">(not exported)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L1123" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L1123" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -474,7 +474,7 @@ slashes. On all platforms, the name is normalized as done by <a><code class="inl
       <h1 class="signature" translate="no">absname(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L181" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L181" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -485,26 +485,26 @@ slashes. On all platforms, the name is normalized as done by <a><code class="inl
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> absname(Filename) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> absname(Filename) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
 <p>Converts a relative <code class="inline">Filename</code> and returns an absolute name. No attempt is made
 to create the shortest absolute name, as this can give incorrect results on file
-systems that allow links.</p><p><em>Unix examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nf">pwd</span><span class="p" data-group-id="9474641099-1">(</span><span class="p" data-group-id="9474641099-1">)</span><span class="p">.</span><span class="w">
+systems that allow links.</p><p><em>Unix examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nf">pwd</span><span class="p" data-group-id="5635972233-1">(</span><span class="p" data-group-id="5635972233-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/local&quot;</span><span class="gp unselectable">
-2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="9474641099-2">(</span><span class="s">&quot;foo&quot;</span><span class="p" data-group-id="9474641099-2">)</span><span class="p">.</span><span class="w">
+2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="5635972233-2">(</span><span class="s">&quot;foo&quot;</span><span class="p" data-group-id="5635972233-2">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/local/foo&quot;</span><span class="gp unselectable">
-3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="9474641099-3">(</span><span class="s">&quot;../x&quot;</span><span class="p" data-group-id="9474641099-3">)</span><span class="p">.</span><span class="w">
+3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="5635972233-3">(</span><span class="s">&quot;../x&quot;</span><span class="p" data-group-id="5635972233-3">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/local/../x&quot;</span><span class="gp unselectable">
-4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="9474641099-4">(</span><span class="s">&quot;/&quot;</span><span class="p" data-group-id="9474641099-4">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/&quot;</span></code></pre><p><em>Windows examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nf">pwd</span><span class="p" data-group-id="1912702106-1">(</span><span class="p" data-group-id="1912702106-1">)</span><span class="p">.</span><span class="w">
+4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="5635972233-4">(</span><span class="s">&quot;/&quot;</span><span class="p" data-group-id="5635972233-4">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/&quot;</span></code></pre><p><em>Windows examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nf">pwd</span><span class="p" data-group-id="5632078528-1">(</span><span class="p" data-group-id="5632078528-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;D:/usr/local&quot;</span><span class="gp unselectable">
-2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="1912702106-2">(</span><span class="s">&quot;foo&quot;</span><span class="p" data-group-id="1912702106-2">)</span><span class="p">.</span><span class="w">
+2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="5632078528-2">(</span><span class="s">&quot;foo&quot;</span><span class="p" data-group-id="5632078528-2">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;D:/usr/local/foo&quot;</span><span class="gp unselectable">
-3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="1912702106-3">(</span><span class="s">&quot;../x&quot;</span><span class="p" data-group-id="1912702106-3">)</span><span class="p">.</span><span class="w">
+3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="5632078528-3">(</span><span class="s">&quot;../x&quot;</span><span class="p" data-group-id="5632078528-3">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;D:/usr/local/../x&quot;</span><span class="gp unselectable">
-4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="1912702106-4">(</span><span class="s">&quot;/&quot;</span><span class="p" data-group-id="1912702106-4">)</span><span class="p">.</span><span class="w">
+4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">absname</span><span class="p" data-group-id="5632078528-4">(</span><span class="s">&quot;/&quot;</span><span class="p" data-group-id="5632078528-4">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;D:/&quot;</span></code></pre>
   </section>
 </section>
@@ -518,7 +518,7 @@ systems that allow links.</p><p><em>Unix examples:</em></p><pre><code class="mak
       <h1 class="signature" translate="no">absname(Filename, Dir)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L192" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L192" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -529,8 +529,8 @@ systems that allow links.</p><p><em>Unix examples:</em></p><pre><code class="mak
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> absname(Filename, Dir) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
-                 when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>(), Dir :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> absname(Filename, Dir) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
+                 when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>(), Dir :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
@@ -548,7 +548,7 @@ made relative is specified in argument <code class="inline">Dir</code>.</p>
       <h1 class="signature" translate="no">absname_join(Dir, Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L255" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L255" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -559,8 +559,8 @@ made relative is specified in argument <code class="inline">Dir</code>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> absname_join(Dir, Filename) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
-                      when Dir :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>(), Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> absname_join(Dir, Filename) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
+                      when Dir :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>(), Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
@@ -582,7 +582,7 @@ result - minimizing its length.</p>
         <span class="note">(since OTP 19.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L1141" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L1141" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -593,10 +593,10 @@ result - minimizing its length.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> basedir(PathType, Application) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
-                 when PathType :: <a href="#t:basedir_path_type/0">basedir_path_type</a>(), Application :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:binary/0">binary</a>();
-             (PathsType, Application) -> [<a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>()]
-                 when PathsType :: <a href="#t:basedir_paths_type/0">basedir_paths_type</a>(), Application :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:binary/0">binary</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> basedir(PathType, Application) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
+                 when PathType :: <a href="#t:basedir_path_type/0">basedir_path_type</a>(), Application :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:binary/0">binary</a>();
+             (PathsType, Application) -> [<a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>()]
+                 when PathsType :: <a href="#t:basedir_paths_type/0">basedir_paths_type</a>(), Application :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:binary/0">binary</a>().</pre>
 
       </div>
 
@@ -616,7 +616,7 @@ or <a href="#basedir/3">basedir(PathsType, Application, #{})</a>.</p>
         <span class="note">(since OTP 19.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L1332" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L1332" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -627,74 +627,74 @@ or <a href="#basedir/3">basedir(PathsType, Application, #{})</a>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> basedir(PathType, Application, Opts) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
+          <pre translate="no"><span class="attribute">-spec</span> basedir(PathType, Application, Opts) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
                  when
                      PathType :: <a href="#t:basedir_path_type/0">basedir_path_type</a>(),
-                     Application :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:binary/0">binary</a>(),
+                     Application :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:binary/0">binary</a>(),
                      Opts :: <a href="#t:basedir_opts/0">basedir_opts</a>();
-             (PathsType, Application, Opts) -> [<a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>()]
+             (PathsType, Application, Opts) -> [<a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>()]
                  when
                      PathsType :: <a href="#t:basedir_paths_type/0">basedir_paths_type</a>(),
-                     Application :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:binary/0">binary</a>(),
+                     Application :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:binary/0">binary</a>(),
                      Opts :: <a href="#t:basedir_opts/0">basedir_opts</a>().</pre>
 
       </div>
 
 <p>Returns a suitable path, or paths, for a given type.</p><p>If <code class="inline">os</code> is not set in <code class="inline">Opts</code> the function will default to the native option, that
-is <code class="inline">'linux'</code>, <code class="inline">'darwin'</code> or <code class="inline">'windows'</code>, as understood by <a href="../../../../lib/kernel-10.4/doc/html/os.html#type/0"><code class="inline">os:type/0</code></a>.
+is <code class="inline">'linux'</code>, <code class="inline">'darwin'</code> or <code class="inline">'windows'</code>, as understood by <a href="../../../../lib/kernel-10.4.2/doc/html/os.html#type/0"><code class="inline">os:type/0</code></a>.
 Anything not recognized as <code class="inline">'darwin'</code> or <code class="inline">'windows'</code> is interpreted as <code class="inline">'linux'</code>.</p><p>The options <code class="inline">'author'</code> and <code class="inline">'version'</code> are only used with <code class="inline">'windows'</code> option
-mode.</p><ul><li><p><code class="inline" id="user_cache">user_cache</code></p><p>The path location is intended for transient data files on a local machine.</p><p>On Linux: Respects the os environment variable <code class="inline">XDG_CACHE_HOME</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="4288898724-1">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4288898724-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="4288898724-2">}</span><span class="p" data-group-id="4288898724-1">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/home/otptest/.cache/my_application&quot;</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="1007546112-1">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="1007546112-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="1007546112-2">}</span><span class="p" data-group-id="1007546112-1">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/home/otptest/Library/Caches/my_application&quot;</span></code></pre><p>On Windows:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="4054387505-1">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="4054387505-1">)</span><span class="p">.</span><span class="w">
+mode.</p><ul><li><p><code class="inline" id="user_cache">user_cache</code></p><p>The path location is intended for transient data files on a local machine.</p><p>On Linux: Respects the os environment variable <code class="inline">XDG_CACHE_HOME</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="8597816901-1">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8597816901-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="8597816901-2">}</span><span class="p" data-group-id="8597816901-1">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/home/otptest/.cache/my_application&quot;</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="3202176785-1">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3202176785-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="3202176785-2">}</span><span class="p" data-group-id="3202176785-1">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/home/otptest/Library/Caches/my_application&quot;</span></code></pre><p>On Windows:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="2511453640-1">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="2511453640-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;c:/Users/otptest/AppData/Local/My App/Cache&quot;</span><span class="gp unselectable">
-2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="4054387505-2">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="4054387505-2">)</span><span class="p">.</span><span class="w">
+2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="2511453640-2">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="2511453640-2">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;c:/Users/otptest/AppData/Local/My App/Cache&quot;</span><span class="gp unselectable">
-3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="4054387505-3">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4054387505-4">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p" data-group-id="4054387505-4">}</span><span class="p" data-group-id="4054387505-3">)</span><span class="p">.</span><span class="w">
+3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="2511453640-3">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2511453640-4">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p" data-group-id="2511453640-4">}</span><span class="p" data-group-id="2511453640-3">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;c:/Users/otptest/AppData/Local/Erlang/My App/Cache&quot;</span><span class="gp unselectable">
-4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="4054387505-5">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4054387505-6">#{</span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="4054387505-6">}</span><span class="p" data-group-id="4054387505-5">)</span><span class="p">.</span><span class="w">
+4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="2511453640-5">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2511453640-6">#{</span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="2511453640-6">}</span><span class="p" data-group-id="2511453640-5">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;c:/Users/otptest/AppData/Local/My App/1.2/Cache&quot;</span><span class="gp unselectable">
-5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="4054387505-7">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4054387505-8">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p">,</span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="4054387505-8">}</span><span class="p" data-group-id="4054387505-7">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;c:/Users/otptest/AppData/Local/Erlang/My App/1.2/Cache&quot;</span></code></pre></li><li><p><code class="inline" id="user_config">user_config</code></p><p>The path location is intended for persistent configuration files.</p><p>On Linux: Respects the os environment variable <code class="inline">XDG_CONFIG_HOME</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="5935351455-1">(</span><span class="ss">user_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5935351455-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="5935351455-2">}</span><span class="p" data-group-id="5935351455-1">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/home/otptest/.config/my_application&quot;</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="6375317077-1">(</span><span class="ss">user_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6375317077-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="6375317077-2">}</span><span class="p" data-group-id="6375317077-1">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/home/otptest/Library/Application Support/my_application&quot;</span></code></pre><p>On Windows:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="4254159542-1">(</span><span class="ss">user_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="4254159542-1">)</span><span class="p">.</span><span class="w">
+5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="2511453640-7">(</span><span class="ss">user_cache</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2511453640-8">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p">,</span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="2511453640-8">}</span><span class="p" data-group-id="2511453640-7">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;c:/Users/otptest/AppData/Local/Erlang/My App/1.2/Cache&quot;</span></code></pre></li><li><p><code class="inline" id="user_config">user_config</code></p><p>The path location is intended for persistent configuration files.</p><p>On Linux: Respects the os environment variable <code class="inline">XDG_CONFIG_HOME</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="8205991352-1">(</span><span class="ss">user_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8205991352-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="8205991352-2">}</span><span class="p" data-group-id="8205991352-1">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/home/otptest/.config/my_application&quot;</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="8732194198-1">(</span><span class="ss">user_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8732194198-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="8732194198-2">}</span><span class="p" data-group-id="8732194198-1">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/home/otptest/Library/Application Support/my_application&quot;</span></code></pre><p>On Windows:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="7089391267-1">(</span><span class="ss">user_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="7089391267-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;c:/Users/otptest/AppData/Roaming/My App&quot;</span><span class="gp unselectable">
-2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="4254159542-2">(</span><span class="ss">user_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="4254159542-3">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="4254159542-3">}</span><span class="p" data-group-id="4254159542-2">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;c:/Users/otptest/AppData/Roaming/Erlang/My App/1.2&quot;</span></code></pre></li><li><p><code class="inline" id="user_data">user_data</code></p><p>The path location is intended for persistent data files.</p><p>On Linux: Respects the os environment variable <code class="inline">XDG_DATA_HOME</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="3429292746-1">(</span><span class="ss">user_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3429292746-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="3429292746-2">}</span><span class="p" data-group-id="3429292746-1">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/home/otptest/.local/my_application&quot;</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="5097330174-1">(</span><span class="ss">user_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5097330174-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="5097330174-2">}</span><span class="p" data-group-id="5097330174-1">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/home/otptest/Library/Application Support/my_application&quot;</span></code></pre><p>On Windows:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">8&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="8066787905-1">(</span><span class="ss">user_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="8066787905-1">)</span><span class="p">.</span><span class="w">
+2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="7089391267-2">(</span><span class="ss">user_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7089391267-3">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p">,</span><span class="w"> </span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="7089391267-3">}</span><span class="p" data-group-id="7089391267-2">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;c:/Users/otptest/AppData/Roaming/Erlang/My App/1.2&quot;</span></code></pre></li><li><p><code class="inline" id="user_data">user_data</code></p><p>The path location is intended for persistent data files.</p><p>On Linux: Respects the os environment variable <code class="inline">XDG_DATA_HOME</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="3342330224-1">(</span><span class="ss">user_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3342330224-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="3342330224-2">}</span><span class="p" data-group-id="3342330224-1">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/home/otptest/.local/my_application&quot;</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">3&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9777748494-1">(</span><span class="ss">user_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9777748494-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="9777748494-2">}</span><span class="p" data-group-id="9777748494-1">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/home/otptest/Library/Application Support/my_application&quot;</span></code></pre><p>On Windows:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">8&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="1827465024-1">(</span><span class="ss">user_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="1827465024-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;c:/Users/otptest/AppData/Local/My App&quot;</span><span class="gp unselectable">
-9&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="8066787905-2">(</span><span class="ss">user_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="p" data-group-id="8066787905-3">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p">,</span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="8066787905-3">}</span><span class="p" data-group-id="8066787905-2">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;c:/Users/otptest/AppData/Local/Erlang/My App/1.2&quot;</span></code></pre></li><li><p><code class="inline" id="user_log">user_log</code></p><p>The path location is intended for transient log files on a local machine.</p><p>On Linux: Respects the os environment variable <code class="inline">XDG_CACHE_HOME</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9005330364-1">(</span><span class="ss">user_log</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9005330364-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9005330364-2">}</span><span class="p" data-group-id="9005330364-1">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/home/otptest/.cache/my_application/log&quot;</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="5433982062-1">(</span><span class="ss">user_log</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5433982062-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="5433982062-2">}</span><span class="p" data-group-id="5433982062-1">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;/home/otptest/Library/Logs/my_application&quot;</span></code></pre><p>On Windows:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">12&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="6770172429-1">(</span><span class="ss">user_log</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="6770172429-1">)</span><span class="p">.</span><span class="w">
+9&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="1827465024-2">(</span><span class="ss">user_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="p" data-group-id="1827465024-3">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p">,</span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="1827465024-3">}</span><span class="p" data-group-id="1827465024-2">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;c:/Users/otptest/AppData/Local/Erlang/My App/1.2&quot;</span></code></pre></li><li><p><code class="inline" id="user_log">user_log</code></p><p>The path location is intended for transient log files on a local machine.</p><p>On Linux: Respects the os environment variable <code class="inline">XDG_CACHE_HOME</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9614910690-1">(</span><span class="ss">user_log</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9614910690-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9614910690-2">}</span><span class="p" data-group-id="9614910690-1">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/home/otptest/.cache/my_application/log&quot;</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">4&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="0054327283-1">(</span><span class="ss">user_log</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0054327283-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="0054327283-2">}</span><span class="p" data-group-id="0054327283-1">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;/home/otptest/Library/Logs/my_application&quot;</span></code></pre><p>On Windows:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">12&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="6061730674-1">(</span><span class="ss">user_log</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p" data-group-id="6061730674-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;c:/Users/otptest/AppData/Local/My App/Logs&quot;</span><span class="gp unselectable">
-13&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="6770172429-2">(</span><span class="ss">user_log</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="p" data-group-id="6770172429-3">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p">,</span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="6770172429-3">}</span><span class="p" data-group-id="6770172429-2">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;c:/Users/otptest/AppData/Local/Erlang/My App/1.2/Logs&quot;</span></code></pre></li><li><p><code class="inline" id="site_config">site_config</code></p><p>On Linux: Respects the os environment variable <code class="inline">XDG_CONFIG_DIRS</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9278306353-1">(</span><span class="ss">site_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9278306353-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9278306353-2">}</span><span class="p" data-group-id="9278306353-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="9278306353-3">[</span><span class="s">&quot;/usr/local/share/my_application&quot;</span><span class="p">,</span><span class="w">
- </span><span class="s">&quot;/usr/share/my_application&quot;</span><span class="p" data-group-id="9278306353-3">]</span><span class="gp unselectable">
-6&gt; </span><span class="nc">os</span><span class="p">:</span><span class="nf">getenv</span><span class="p" data-group-id="9278306353-4">(</span><span class="s">&quot;XDG_CONFIG_DIRS&quot;</span><span class="p" data-group-id="9278306353-4">)</span><span class="p">.</span><span class="w">
+13&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="6061730674-2">(</span><span class="ss">user_log</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;My App&quot;</span><span class="p">,</span><span class="p" data-group-id="6061730674-3">#{</span><span class="ss">author</span><span class="p">=&gt;</span><span class="s">&quot;Erlang&quot;</span><span class="p">,</span><span class="ss">version</span><span class="p">=&gt;</span><span class="s">&quot;1.2&quot;</span><span class="p" data-group-id="6061730674-3">}</span><span class="p" data-group-id="6061730674-2">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;c:/Users/otptest/AppData/Local/Erlang/My App/1.2/Logs&quot;</span></code></pre></li><li><p><code class="inline" id="site_config">site_config</code></p><p>On Linux: Respects the os environment variable <code class="inline">XDG_CONFIG_DIRS</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9340013902-1">(</span><span class="ss">site_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9340013902-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9340013902-2">}</span><span class="p" data-group-id="9340013902-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="9340013902-3">[</span><span class="s">&quot;/usr/local/share/my_application&quot;</span><span class="p">,</span><span class="w">
+ </span><span class="s">&quot;/usr/share/my_application&quot;</span><span class="p" data-group-id="9340013902-3">]</span><span class="gp unselectable">
+6&gt; </span><span class="nc">os</span><span class="p">:</span><span class="nf">getenv</span><span class="p" data-group-id="9340013902-4">(</span><span class="s">&quot;XDG_CONFIG_DIRS&quot;</span><span class="p" data-group-id="9340013902-4">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/etc/xdg/xdg-ubuntu:/usr/share/upstart/xdg:/etc/xdg&quot;</span><span class="gp unselectable">
-7&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9278306353-5">(</span><span class="ss">site_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9278306353-6">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9278306353-6">}</span><span class="p" data-group-id="9278306353-5">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="9278306353-7">[</span><span class="s">&quot;/etc/xdg/xdg-ubuntu/my_application&quot;</span><span class="p">,</span><span class="w">
+7&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9340013902-5">(</span><span class="ss">site_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9340013902-6">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9340013902-6">}</span><span class="p" data-group-id="9340013902-5">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="9340013902-7">[</span><span class="s">&quot;/etc/xdg/xdg-ubuntu/my_application&quot;</span><span class="p">,</span><span class="w">
  </span><span class="s">&quot;/usr/share/upstart/xdg/my_application&quot;</span><span class="p">,</span><span class="w">
- </span><span class="s">&quot;/etc/xdg/my_application&quot;</span><span class="p" data-group-id="9278306353-7">]</span><span class="gp unselectable">
-8&gt; </span><span class="nc">os</span><span class="p">:</span><span class="nf">unsetenv</span><span class="p" data-group-id="9278306353-8">(</span><span class="s">&quot;XDG_CONFIG_DIRS&quot;</span><span class="p" data-group-id="9278306353-8">)</span><span class="p">.</span><span class="w">
+ </span><span class="s">&quot;/etc/xdg/my_application&quot;</span><span class="p" data-group-id="9340013902-7">]</span><span class="gp unselectable">
+8&gt; </span><span class="nc">os</span><span class="p">:</span><span class="nf">unsetenv</span><span class="p" data-group-id="9340013902-8">(</span><span class="s">&quot;XDG_CONFIG_DIRS&quot;</span><span class="p" data-group-id="9340013902-8">)</span><span class="p">.</span><span class="w">
 </span><span class="ss">true</span><span class="gp unselectable">
-9&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9278306353-9">(</span><span class="ss">site_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9278306353-10">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9278306353-10">}</span><span class="p" data-group-id="9278306353-9">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="9278306353-11">[</span><span class="s">&quot;/etc/xdg/my_application&quot;</span><span class="p" data-group-id="9278306353-11">]</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="7606897621-1">(</span><span class="ss">site_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7606897621-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="7606897621-2">}</span><span class="p" data-group-id="7606897621-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="7606897621-3">[</span><span class="s">&quot;/Library/Application Support/my_application&quot;</span><span class="p" data-group-id="7606897621-3">]</span></code></pre></li><li><p><code class="inline" id="site_data">site_data</code></p><p>On Linux: Respects the os environment variable <code class="inline">XDG_DATA_DIRS</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">10&gt; </span><span class="nc">os</span><span class="p">:</span><span class="nf">getenv</span><span class="p" data-group-id="9650760431-1">(</span><span class="s">&quot;XDG_DATA_DIRS&quot;</span><span class="p" data-group-id="9650760431-1">)</span><span class="p">.</span><span class="w">
+9&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9340013902-9">(</span><span class="ss">site_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9340013902-10">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9340013902-10">}</span><span class="p" data-group-id="9340013902-9">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="9340013902-11">[</span><span class="s">&quot;/etc/xdg/my_application&quot;</span><span class="p" data-group-id="9340013902-11">]</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="6534488237-1">(</span><span class="ss">site_config</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6534488237-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="6534488237-2">}</span><span class="p" data-group-id="6534488237-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="6534488237-3">[</span><span class="s">&quot;/Library/Application Support/my_application&quot;</span><span class="p" data-group-id="6534488237-3">]</span></code></pre></li><li><p><code class="inline" id="site_data">site_data</code></p><p>On Linux: Respects the os environment variable <code class="inline">XDG_DATA_DIRS</code>.</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">10&gt; </span><span class="nc">os</span><span class="p">:</span><span class="nf">getenv</span><span class="p" data-group-id="3218808283-1">(</span><span class="s">&quot;XDG_DATA_DIRS&quot;</span><span class="p" data-group-id="3218808283-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/share/ubuntu:/usr/share/gnome:/usr/local/share/:/usr/share/&quot;</span><span class="gp unselectable">
-11&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9650760431-2">(</span><span class="ss">site_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9650760431-3">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9650760431-3">}</span><span class="p" data-group-id="9650760431-2">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="9650760431-4">[</span><span class="s">&quot;/usr/share/ubuntu/my_application&quot;</span><span class="p">,</span><span class="w">
+11&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="3218808283-2">(</span><span class="ss">site_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3218808283-3">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="3218808283-3">}</span><span class="p" data-group-id="3218808283-2">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="3218808283-4">[</span><span class="s">&quot;/usr/share/ubuntu/my_application&quot;</span><span class="p">,</span><span class="w">
  </span><span class="s">&quot;/usr/share/gnome/my_application&quot;</span><span class="p">,</span><span class="w">
  </span><span class="s">&quot;/usr/local/share/my_application&quot;</span><span class="p">,</span><span class="w">
- </span><span class="s">&quot;/usr/share/my_application&quot;</span><span class="p" data-group-id="9650760431-4">]</span><span class="gp unselectable">
-12&gt; </span><span class="nc">os</span><span class="p">:</span><span class="nf">unsetenv</span><span class="p" data-group-id="9650760431-5">(</span><span class="s">&quot;XDG_DATA_DIRS&quot;</span><span class="p" data-group-id="9650760431-5">)</span><span class="p">.</span><span class="w">
+ </span><span class="s">&quot;/usr/share/my_application&quot;</span><span class="p" data-group-id="3218808283-4">]</span><span class="gp unselectable">
+12&gt; </span><span class="nc">os</span><span class="p">:</span><span class="nf">unsetenv</span><span class="p" data-group-id="3218808283-5">(</span><span class="s">&quot;XDG_DATA_DIRS&quot;</span><span class="p" data-group-id="3218808283-5">)</span><span class="p">.</span><span class="w">
 </span><span class="ss">true</span><span class="gp unselectable">
-13&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="9650760431-6">(</span><span class="ss">site_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9650760431-7">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="9650760431-7">}</span><span class="p" data-group-id="9650760431-6">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="9650760431-8">[</span><span class="s">&quot;/usr/local/share/my_application&quot;</span><span class="p">,</span><span class="w">
- </span><span class="s">&quot;/usr/share/my_application&quot;</span><span class="p" data-group-id="9650760431-8">]</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="6655000964-1">(</span><span class="ss">site_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6655000964-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="6655000964-2">}</span><span class="p" data-group-id="6655000964-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="6655000964-3">[</span><span class="s">&quot;/Library/Application Support/my_application&quot;</span><span class="p" data-group-id="6655000964-3">]</span></code></pre></li></ul>
+13&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="3218808283-6">(</span><span class="ss">site_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3218808283-7">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">linux</span><span class="p" data-group-id="3218808283-7">}</span><span class="p" data-group-id="3218808283-6">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="3218808283-8">[</span><span class="s">&quot;/usr/local/share/my_application&quot;</span><span class="p">,</span><span class="w">
+ </span><span class="s">&quot;/usr/share/my_application&quot;</span><span class="p" data-group-id="3218808283-8">]</span></code></pre><p>On Darwin:</p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basedir</span><span class="p" data-group-id="5334205987-1">(</span><span class="ss">site_data</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;my_application&quot;</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5334205987-2">#{</span><span class="ss">os</span><span class="p">=&gt;</span><span class="ss">darwin</span><span class="p" data-group-id="5334205987-2">}</span><span class="p" data-group-id="5334205987-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="5334205987-3">[</span><span class="s">&quot;/Library/Application Support/my_application&quot;</span><span class="p" data-group-id="5334205987-3">]</span></code></pre></li></ul>
   </section>
 </section>
 <section class="detail" id="basename/1">
@@ -707,7 +707,7 @@ mode.</p><ul><li><p><code class="inline" id="user_cache">user_cache</code></p><p
       <h1 class="signature" translate="no">basename(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L284" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L284" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -718,17 +718,17 @@ mode.</p><ul><li><p><code class="inline" id="user_cache">user_cache</code></p><p
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> basename(Filename) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> basename(Filename) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
 <p>Returns the last component of <code class="inline">Filename</code>, or <code class="inline">Filename</code> itself if it does not
-contain any directory separators.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="2236241320-1">(</span><span class="s">&quot;foo&quot;</span><span class="p" data-group-id="2236241320-1">)</span><span class="p">.</span><span class="w">
+contain any directory separators.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="6133834733-1">(</span><span class="s">&quot;foo&quot;</span><span class="p" data-group-id="6133834733-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;foo&quot;</span><span class="gp unselectable">
-6&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="2236241320-2">(</span><span class="s">&quot;/usr/foo&quot;</span><span class="p" data-group-id="2236241320-2">)</span><span class="p">.</span><span class="w">
+6&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="6133834733-2">(</span><span class="s">&quot;/usr/foo&quot;</span><span class="p" data-group-id="6133834733-2">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;foo&quot;</span><span class="gp unselectable">
-7&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="2236241320-3">(</span><span class="s">&quot;/&quot;</span><span class="p" data-group-id="2236241320-3">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="2236241320-4">[</span><span class="p" data-group-id="2236241320-4">]</span></code></pre>
+7&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="6133834733-3">(</span><span class="s">&quot;/&quot;</span><span class="p" data-group-id="6133834733-3">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="6133834733-4">[</span><span class="p" data-group-id="6133834733-4">]</span></code></pre>
   </section>
 </section>
 <section class="detail" id="basename/2">
@@ -741,7 +741,7 @@ contain any directory separators.</p><p><em>Examples:</em></p><pre><code class="
       <h1 class="signature" translate="no">basename(Filename, Ext)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L372" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L372" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -752,22 +752,22 @@ contain any directory separators.</p><p><em>Examples:</em></p><pre><code class="
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> basename(Filename, Ext) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
-                  when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>(), Ext :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> basename(Filename, Ext) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
+                  when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>(), Ext :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
 <p>Returns the last component of <code class="inline">Filename</code> with extension <code class="inline">Ext</code> stripped.</p><p>This function is to be used to remove a (possible) specific extension.
 To remove an existing extension when you are unsure which one it is, use
-<a href="#rootname/1"><code class="inline">rootname(basename(Filename))</code></a>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">8&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="8156539228-1">(</span><span class="s">&quot;~/src/kalle.erl&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="8156539228-1">)</span><span class="p">.</span><span class="w">
+<a href="#rootname/1"><code class="inline">rootname(basename(Filename))</code></a>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">8&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="9591604916-1">(</span><span class="s">&quot;~/src/kalle.erl&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="9591604916-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;kalle&quot;</span><span class="gp unselectable">
-9&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="8156539228-2">(</span><span class="s">&quot;~/src/kalle.beam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="8156539228-2">)</span><span class="p">.</span><span class="w">
+9&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="9591604916-2">(</span><span class="s">&quot;~/src/kalle.beam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="9591604916-2">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;kalle.beam&quot;</span><span class="gp unselectable">
-10&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="8156539228-3">(</span><span class="s">&quot;~/src/kalle.old.erl&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="8156539228-3">)</span><span class="p">.</span><span class="w">
+10&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="9591604916-3">(</span><span class="s">&quot;~/src/kalle.old.erl&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="9591604916-3">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;kalle.old&quot;</span><span class="gp unselectable">
-11&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="8156539228-4">(</span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="8156539228-5">(</span><span class="s">&quot;~/src/kalle.erl&quot;</span><span class="p" data-group-id="8156539228-5">)</span><span class="p" data-group-id="8156539228-4">)</span><span class="p">.</span><span class="w">
+11&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="9591604916-4">(</span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="9591604916-5">(</span><span class="s">&quot;~/src/kalle.erl&quot;</span><span class="p" data-group-id="9591604916-5">)</span><span class="p" data-group-id="9591604916-4">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;kalle&quot;</span><span class="gp unselectable">
-12&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="8156539228-6">(</span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="8156539228-7">(</span><span class="s">&quot;~/src/kalle.beam&quot;</span><span class="p" data-group-id="8156539228-7">)</span><span class="p" data-group-id="8156539228-6">)</span><span class="p">.</span><span class="w">
+12&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="9591604916-6">(</span><span class="nc">filename</span><span class="p">:</span><span class="nf">basename</span><span class="p" data-group-id="9591604916-7">(</span><span class="s">&quot;~/src/kalle.beam&quot;</span><span class="p" data-group-id="9591604916-7">)</span><span class="p" data-group-id="9591604916-6">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;kalle&quot;</span></code></pre>
   </section>
 </section>
@@ -781,7 +781,7 @@ To remove an existing extension when you are unsure which one it is, use
       <h1 class="signature" translate="no">dirname(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L438" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L438" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -792,14 +792,14 @@ To remove an existing extension when you are unsure which one it is, use
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> dirname(Filename) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> dirname(Filename) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
-<p>Returns the directory part of <code class="inline">Filename</code>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">13&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">dirname</span><span class="p" data-group-id="7868474323-1">(</span><span class="s">&quot;/usr/src/kalle.erl&quot;</span><span class="p" data-group-id="7868474323-1">)</span><span class="p">.</span><span class="w">
+<p>Returns the directory part of <code class="inline">Filename</code>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">13&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">dirname</span><span class="p" data-group-id="9977702583-1">(</span><span class="s">&quot;/usr/src/kalle.erl&quot;</span><span class="p" data-group-id="9977702583-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/src&quot;</span><span class="gp unselectable">
-14&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">dirname</span><span class="p" data-group-id="7868474323-2">(</span><span class="s">&quot;kalle.erl&quot;</span><span class="p" data-group-id="7868474323-2">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;.&quot;</span></code></pre><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">dirname</span><span class="p" data-group-id="8096461646-1">(</span><span class="s">&quot;\\usr\\src/kalle.erl&quot;</span><span class="p" data-group-id="8096461646-1">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Windows</span><span class="w">
+14&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">dirname</span><span class="p" data-group-id="9977702583-2">(</span><span class="s">&quot;kalle.erl&quot;</span><span class="p" data-group-id="9977702583-2">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;.&quot;</span></code></pre><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">5&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">dirname</span><span class="p" data-group-id="0759938431-1">(</span><span class="s">&quot;\\usr\\src/kalle.erl&quot;</span><span class="p" data-group-id="0759938431-1">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Windows</span><span class="w">
 </span><span class="s">&quot;/usr/src&quot;</span></code></pre>
   </section>
 </section>
@@ -813,7 +813,7 @@ To remove an existing extension when you are unsure which one it is, use
       <h1 class="signature" translate="no">extension(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L543" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L543" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -824,15 +824,15 @@ To remove an existing extension when you are unsure which one it is, use
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> extension(Filename) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> extension(Filename) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
 <p>Returns the file extension of <code class="inline">Filename</code>, including the period. Returns an empty
-string if no extension exists.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">15&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">extension</span><span class="p" data-group-id="6641154069-1">(</span><span class="s">&quot;foo.erl&quot;</span><span class="p" data-group-id="6641154069-1">)</span><span class="p">.</span><span class="w">
+string if no extension exists.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">15&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">extension</span><span class="p" data-group-id="1658143624-1">(</span><span class="s">&quot;foo.erl&quot;</span><span class="p" data-group-id="1658143624-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;.erl&quot;</span><span class="gp unselectable">
-16&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">extension</span><span class="p" data-group-id="6641154069-2">(</span><span class="s">&quot;beam.src/kalle&quot;</span><span class="p" data-group-id="6641154069-2">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="6641154069-3">[</span><span class="p" data-group-id="6641154069-3">]</span></code></pre>
+16&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">extension</span><span class="p" data-group-id="1658143624-2">(</span><span class="s">&quot;beam.src/kalle&quot;</span><span class="p" data-group-id="1658143624-2">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="1658143624-3">[</span><span class="p" data-group-id="1658143624-3">]</span></code></pre>
   </section>
 </section>
 <section class="detail" id="flatten/1">
@@ -845,7 +845,7 @@ string if no extension exists.</p><p><em>Examples:</em></p><pre><code class="mak
       <h1 class="signature" translate="no">flatten(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L1093" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L1093" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -856,7 +856,7 @@ string if no extension exists.</p><p><em>Examples:</em></p><pre><code class="mak
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> flatten(Filename) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> flatten(Filename) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
@@ -874,7 +874,7 @@ the corresponding flat string filename.</p>
       <h1 class="signature" translate="no">join(Components)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L620" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L620" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -885,17 +885,17 @@ the corresponding flat string filename.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> join(Components) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Components :: [<a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> join(Components) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Components :: [<a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>()].</pre>
 
       </div>
 
 <p>Joins a list of filename <code class="inline">Components</code> with directory separators. If one of the
 elements of <code class="inline">Components</code> includes an absolute path, such as <code class="inline">&quot;/xxx&quot;</code>, the
 preceding elements, if any, are removed from the result.</p><p>The result is &quot;normalized&quot;:</p><ul><li>Redundant directory separators are removed.</li><li>In Windows, all directory separators are forward slashes and the drive letter
-is in lower case.</li></ul><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">17&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">join</span><span class="p" data-group-id="0972119609-1">(</span><span class="p" data-group-id="0972119609-2">[</span><span class="s">&quot;/usr&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bin&quot;</span><span class="p" data-group-id="0972119609-2">]</span><span class="p" data-group-id="0972119609-1">)</span><span class="p">.</span><span class="w">
+is in lower case.</li></ul><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">17&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">join</span><span class="p" data-group-id="6852083095-1">(</span><span class="p" data-group-id="6852083095-2">[</span><span class="s">&quot;/usr&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bin&quot;</span><span class="p" data-group-id="6852083095-2">]</span><span class="p" data-group-id="6852083095-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/usr/local/bin&quot;</span><span class="gp unselectable">
-18&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">join</span><span class="p" data-group-id="0972119609-3">(</span><span class="p" data-group-id="0972119609-4">[</span><span class="s">&quot;a/b///c/&quot;</span><span class="p" data-group-id="0972119609-4">]</span><span class="p" data-group-id="0972119609-3">)</span><span class="p">.</span><span class="w">
-</span><span class="s">&quot;a/b/c&quot;</span></code></pre><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">6&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">join</span><span class="p" data-group-id="0925958824-1">(</span><span class="p" data-group-id="0925958824-2">[</span><span class="s">&quot;B:a\\b///c/&quot;</span><span class="p" data-group-id="0925958824-2">]</span><span class="p" data-group-id="0925958824-1">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Windows</span><span class="w">
+18&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">join</span><span class="p" data-group-id="6852083095-3">(</span><span class="p" data-group-id="6852083095-4">[</span><span class="s">&quot;a/b///c/&quot;</span><span class="p" data-group-id="6852083095-4">]</span><span class="p" data-group-id="6852083095-3">)</span><span class="p">.</span><span class="w">
+</span><span class="s">&quot;a/b/c&quot;</span></code></pre><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">6&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">join</span><span class="p" data-group-id="9783937663-1">(</span><span class="p" data-group-id="9783937663-2">[</span><span class="s">&quot;B:a\\b///c/&quot;</span><span class="p" data-group-id="9783937663-2">]</span><span class="p" data-group-id="9783937663-1">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Windows</span><span class="w">
 </span><span class="s">&quot;b:a/b/c&quot;</span></code></pre>
   </section>
 </section>
@@ -909,7 +909,7 @@ is in lower case.</li></ul><p><em>Examples:</em></p><pre><code class="makeup erl
       <h1 class="signature" translate="no">join(Name1, Name2)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L638" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L638" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -920,7 +920,7 @@ is in lower case.</li></ul><p><em>Examples:</em></p><pre><code class="makeup erl
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> join(Name1, Name2) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Name1 :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>(), Name2 :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> join(Name1, Name2) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Name1 :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>(), Name2 :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
@@ -938,7 +938,7 @@ is in lower case.</li></ul><p><em>Examples:</em></p><pre><code class="makeup erl
       <h1 class="signature" translate="no">nativename(Path)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L1058" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L1058" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -949,14 +949,14 @@ is in lower case.</li></ul><p><em>Examples:</em></p><pre><code class="makeup erl
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> nativename(Path) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Path :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> nativename(Path) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Path :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
 <p>Converts <code class="inline">Path</code> to a form accepted by the command shell and native applications
 on the current platform. On Windows, forward slashes are converted to backward
-slashes. On all platforms, the name is normalized as done by <a href="#join/1"><code class="inline">join/1</code></a>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">19&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">nativename</span><span class="p" data-group-id="2753670220-1">(</span><span class="s">&quot;/usr/local/bin/&quot;</span><span class="p" data-group-id="2753670220-1">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Unix</span><span class="w">
-</span><span class="s">&quot;/usr/local/bin&quot;</span></code></pre><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">7&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">nativename</span><span class="p" data-group-id="8102571563-1">(</span><span class="s">&quot;/usr/local/bin/&quot;</span><span class="p" data-group-id="8102571563-1">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Windows</span><span class="w">
+slashes. On all platforms, the name is normalized as done by <a href="#join/1"><code class="inline">join/1</code></a>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">19&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">nativename</span><span class="p" data-group-id="0059243200-1">(</span><span class="s">&quot;/usr/local/bin/&quot;</span><span class="p" data-group-id="0059243200-1">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Unix</span><span class="w">
+</span><span class="s">&quot;/usr/local/bin&quot;</span></code></pre><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">7&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">nativename</span><span class="p" data-group-id="5312291578-1">(</span><span class="s">&quot;/usr/local/bin/&quot;</span><span class="p" data-group-id="5312291578-1">)</span><span class="p">.</span><span class="w"> </span><span class="c1">% Windows</span><span class="w">
 </span><span class="s">&quot;\\usr\\local\\bin&quot;</span></code></pre>
   </section>
 </section>
@@ -970,7 +970,7 @@ slashes. On all platforms, the name is normalized as done by <a href="#join/1"><
       <h1 class="signature" translate="no">pathtype(Path)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L784" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L784" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -981,7 +981,7 @@ slashes. On all platforms, the name is normalized as done by <a href="#join/1"><
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> pathtype(Path) -> absolute | relative | volumerelative when Path :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> pathtype(Path) -> absolute | relative | volumerelative when Path :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
@@ -1001,7 +1001,7 @@ working volume.</p><p>Windows example: <code class="inline">D:bar.erl, /bar/foo.
       <h1 class="signature" translate="no">rootname(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L852" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L852" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1012,13 +1012,13 @@ working volume.</p><p>Windows example: <code class="inline">D:bar.erl, /bar/foo.
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> rootname(Filename) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> rootname(Filename) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>() when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
-<p>Removes the filename extension.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="9961385629-1">(</span><span class="s">&quot;/beam.src/kalle&quot;</span><span class="p" data-group-id="9961385629-1">)</span><span class="p">.</span><span class="w">
+<p>Removes the filename extension.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="1083216306-1">(</span><span class="s">&quot;/beam.src/kalle&quot;</span><span class="p" data-group-id="1083216306-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/beam.src/kalle&quot;</span><span class="gp unselectable">
-2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="9961385629-2">(</span><span class="s">&quot;/beam.src/foo.erl&quot;</span><span class="p" data-group-id="9961385629-2">)</span><span class="p">.</span><span class="w">
+2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="1083216306-2">(</span><span class="s">&quot;/beam.src/foo.erl&quot;</span><span class="p" data-group-id="1083216306-2">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/beam.src/foo&quot;</span></code></pre>
   </section>
 </section>
@@ -1032,7 +1032,7 @@ working volume.</p><p>Windows example: <code class="inline">D:bar.erl, /bar/foo.
       <h1 class="signature" translate="no">rootname(Filename, Ext)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L895" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L895" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1043,14 +1043,14 @@ working volume.</p><p>Windows example: <code class="inline">D:bar.erl, /bar/foo.
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> rootname(Filename, Ext) -> <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
-                  when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>(), Ext :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> rootname(Filename, Ext) -> <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:filename_all/0">file:filename_all</a>()
+                  when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>(), Ext :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>().</pre>
 
       </div>
 
-<p>Removes the filename extension <code class="inline">Ext</code> from <code class="inline">Filename</code>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="5986735758-1">(</span><span class="s">&quot;/beam.src/foo.erl&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="5986735758-1">)</span><span class="p">.</span><span class="w">
+<p>Removes the filename extension <code class="inline">Ext</code> from <code class="inline">Filename</code>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">1&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="4629537528-1">(</span><span class="s">&quot;/beam.src/foo.erl&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="4629537528-1">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/beam.src/foo&quot;</span><span class="gp unselectable">
-2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="5986735758-2">(</span><span class="s">&quot;/beam.src/foo.beam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="5986735758-2">)</span><span class="p">.</span><span class="w">
+2&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">rootname</span><span class="p" data-group-id="4629537528-2">(</span><span class="s">&quot;/beam.src/foo.beam&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;.erl&quot;</span><span class="p" data-group-id="4629537528-2">)</span><span class="p">.</span><span class="w">
 </span><span class="s">&quot;/beam.src/foo.beam&quot;</span></code></pre>
   </section>
 </section>
@@ -1064,7 +1064,7 @@ working volume.</p><p>Windows example: <code class="inline">D:bar.erl, /bar/foo.
       <h1 class="signature" translate="no">split(Filename)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/filename.erl#L941" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/filename.erl#L941" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1075,16 +1075,16 @@ working volume.</p><p>Windows example: <code class="inline">D:bar.erl, /bar/foo.
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> split(Filename) -> Components when Filename :: <a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>(), Components :: [<a href="../../../../lib/kernel-10.4/doc/html/file.html#t:name_all/0">file:name_all</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> split(Filename) -> Components when Filename :: <a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>(), Components :: [<a href="../../../../lib/kernel-10.4.2/doc/html/file.html#t:name_all/0">file:name_all</a>()].</pre>
 
       </div>
 
-<p>Returns a list whose elements are the path components of <code class="inline">Filename</code>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">24&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">split</span><span class="p" data-group-id="9323913813-1">(</span><span class="s">&quot;/usr/local/bin&quot;</span><span class="p" data-group-id="9323913813-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="9323913813-2">[</span><span class="s">&quot;/&quot;</span><span class="p">,</span><span class="s">&quot;usr&quot;</span><span class="p">,</span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="s">&quot;bin&quot;</span><span class="p" data-group-id="9323913813-2">]</span><span class="gp unselectable">
-25&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">split</span><span class="p" data-group-id="9323913813-3">(</span><span class="s">&quot;foo/bar&quot;</span><span class="p" data-group-id="9323913813-3">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="9323913813-4">[</span><span class="s">&quot;foo&quot;</span><span class="p">,</span><span class="s">&quot;bar&quot;</span><span class="p" data-group-id="9323913813-4">]</span><span class="gp unselectable">
-26&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">split</span><span class="p" data-group-id="9323913813-5">(</span><span class="s">&quot;a:\\msdev\\include&quot;</span><span class="p" data-group-id="9323913813-5">)</span><span class="p">.</span><span class="w">
-</span><span class="p" data-group-id="9323913813-6">[</span><span class="s">&quot;a:/&quot;</span><span class="p">,</span><span class="s">&quot;msdev&quot;</span><span class="p">,</span><span class="s">&quot;include&quot;</span><span class="p" data-group-id="9323913813-6">]</span></code></pre>
+<p>Returns a list whose elements are the path components of <code class="inline">Filename</code>.</p><p><em>Examples:</em></p><pre><code class="makeup erlang" translate="no"><span class="gp unselectable">24&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">split</span><span class="p" data-group-id="1863921733-1">(</span><span class="s">&quot;/usr/local/bin&quot;</span><span class="p" data-group-id="1863921733-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="1863921733-2">[</span><span class="s">&quot;/&quot;</span><span class="p">,</span><span class="s">&quot;usr&quot;</span><span class="p">,</span><span class="s">&quot;local&quot;</span><span class="p">,</span><span class="s">&quot;bin&quot;</span><span class="p" data-group-id="1863921733-2">]</span><span class="gp unselectable">
+25&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">split</span><span class="p" data-group-id="1863921733-3">(</span><span class="s">&quot;foo/bar&quot;</span><span class="p" data-group-id="1863921733-3">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="1863921733-4">[</span><span class="s">&quot;foo&quot;</span><span class="p">,</span><span class="s">&quot;bar&quot;</span><span class="p" data-group-id="1863921733-4">]</span><span class="gp unselectable">
+26&gt; </span><span class="nc">filename</span><span class="p">:</span><span class="nf">split</span><span class="p" data-group-id="1863921733-5">(</span><span class="s">&quot;a:\\msdev\\include&quot;</span><span class="p" data-group-id="1863921733-5">)</span><span class="p">.</span><span class="w">
+</span><span class="p" data-group-id="1863921733-6">[</span><span class="s">&quot;a:/&quot;</span><span class="p">,</span><span class="s">&quot;msdev&quot;</span><span class="p">,</span><span class="s">&quot;include&quot;</span><span class="p" data-group-id="1863921733-6">]</span></code></pre>
   </section>
 </section>
 

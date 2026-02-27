@@ -84,7 +84,7 @@ snmp
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -99,8 +99,8 @@ protocol data units (PDUs). In short, this module converts a list of bytes to
 Erlang record representations and vice versa. The record definitions can be
 found in the file <code class="inline">snmp/include/snmp_types.hrl</code>. If snmpv3 is used, the module
 that includes <code class="inline">snmp_types.hrl</code> must define the constant <code class="inline">SNMP_USE_V3</code> before the
-header file is included. Example:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">define</span><span class="p" data-group-id="7502327570-1">(</span><span class="n">SNMP_USE_V3</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p" data-group-id="7502327570-1">)</span><span class="p">.</span><span class="w">
-</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="7502327570-2">(</span><span class="s">&quot;snmp/include/snmp_types.hrl&quot;</span><span class="p" data-group-id="7502327570-2">)</span><span class="p">.</span></code></pre><p>Encoding and decoding must be done explicitly when writing your own Net if
+header file is included. Example:</p><pre><code class="makeup erlang" translate="no"><span class="p">-</span><span class="na">define</span><span class="p" data-group-id="4739843943-1">(</span><span class="n">SNMP_USE_V3</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p" data-group-id="4739843943-1">)</span><span class="p">.</span><span class="w">
+</span><span class="p">-</span><span class="na">include_lib</span><span class="p" data-group-id="4739843943-2">(</span><span class="s">&quot;snmp/include/snmp_types.hrl&quot;</span><span class="p" data-group-id="4739843943-2">)</span><span class="p">.</span></code></pre><p>Encoding and decoding must be done explicitly when writing your own Net if
 process.</p>
     </section>
 
@@ -355,7 +355,7 @@ with <a><code class="inline">enc_message_only/1</code></a>.</p></div>
       <h1 class="signature" translate="no">message()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L90" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L90" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -366,7 +366,7 @@ with <a><code class="inline">enc_message_only/1</code></a>.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> message() :: #message{version :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), vsn_hdr :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), data :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> message() :: #message{version :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), vsn_hdr :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), data :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -385,7 +385,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">msg_id()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L103" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L103" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -413,7 +413,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">msg_security_model()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L104" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L104" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -441,7 +441,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">pdu()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L92" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L92" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -453,11 +453,11 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> pdu() ::
-          #pdu{type :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-               request_id :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-               error_status :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-               error_index :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-               varbinds :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          #pdu{type :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+               request_id :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+               error_status :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+               error_index :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+               varbinds :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -474,7 +474,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">pdu_type()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L95" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L95" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -504,7 +504,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">scoped_pdu()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L93" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L93" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -515,7 +515,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> scoped_pdu() :: #scopedPdu{contextEngineID :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), contextName :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), data :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          <pre translate="no"><span class="attribute">-type</span> scoped_pdu() :: #scopedPdu{contextEngineID :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), contextName :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), data :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -532,7 +532,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">trappdu()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L91" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L91" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -544,12 +544,12 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> trappdu() ::
-          #trappdu{enterprise :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                   agent_addr :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                   generic_trap :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                   specific_trap :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                   time_stamp :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                   varbinds :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          #trappdu{enterprise :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                   agent_addr :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                   generic_trap :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                   specific_trap :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                   time_stamp :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                   varbinds :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -566,7 +566,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">usm_security_parameters()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L105" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L105" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -578,12 +578,12 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> usm_security_parameters() ::
-          #usmSecurityParameters{msgAuthoritativeEngineID :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                                 msgAuthoritativeEngineBoots :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                                 msgAuthoritativeEngineTime :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                                 msgUserName :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                                 msgAuthenticationParameters :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                                 msgPrivacyParameters :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          #usmSecurityParameters{msgAuthoritativeEngineID :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                 msgAuthoritativeEngineBoots :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                 msgAuthoritativeEngineTime :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                 msgUserName :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                 msgAuthenticationParameters :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                 msgPrivacyParameters :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -600,7 +600,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">v3_hdr()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L94" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L94" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -612,12 +612,12 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-type</span> v3_hdr() ::
-          #v3_hdr{msgID :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                  msgMaxSize :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                  msgFlags :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                  msgSecurityModel :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                  msgSecurityParameters :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                  hdr_size :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+          #v3_hdr{msgID :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                  msgMaxSize :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                  msgFlags :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                  msgSecurityModel :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                  msgSecurityParameters :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                  hdr_size :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -634,7 +634,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">version()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L84" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L84" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -674,7 +674,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
       <h1 class="signature" translate="no">dec_message(Bytes)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L128" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L128" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -685,7 +685,7 @@ v2) or a 'v3_hdr' record (v3). 'data' is either a PDU (v1 and v2c) or a
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> dec_message(Bytes) -> Message when Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()], Message :: <a href="#t:message/0">message</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> dec_message(Bytes) -> Message when Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()], Message :: <a href="#t:message/0">message</a>().</pre>
 
       </div>
 
@@ -707,7 +707,7 @@ present in the <code class="inline">data</code> field.</p>
       <h1 class="signature" translate="no">dec_message_only(Bytes)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L147" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L147" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -718,7 +718,7 @@ present in the <code class="inline">data</code> field.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> dec_message_only(Bytes) -> Message when Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()], Message :: <a href="#t:message/0">message</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> dec_message_only(Bytes) -> Message when Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()], Message :: <a href="#t:message/0">message</a>().</pre>
 
       </div>
 
@@ -737,7 +737,7 @@ of the Message. That means, data is still a list of bytes, normally an encoded
       <h1 class="signature" translate="no">dec_pdu(Bytes)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L282" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L282" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -748,7 +748,7 @@ of the Message. That means, data is still a list of bytes, normally an encoded
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> dec_pdu(Bytes) -> Pdu when Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()], Pdu :: <a href="#t:trappdu/0">trappdu</a>() | <a href="#t:pdu/0">pdu</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> dec_pdu(Bytes) -> Pdu when Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()], Pdu :: <a href="#t:trappdu/0">trappdu</a>() | <a href="#t:pdu/0">pdu</a>().</pre>
 
       </div>
 
@@ -765,7 +765,7 @@ of the Message. That means, data is still a list of bytes, normally an encoded
       <h1 class="signature" translate="no">dec_scoped_pdu(Bytes)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L246" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L246" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -776,7 +776,7 @@ of the Message. That means, data is still a list of bytes, normally an encoded
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> dec_scoped_pdu(Bytes) -> ScopedPDU when Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()], ScopedPDU :: <a href="#t:scoped_pdu/0">scoped_pdu</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> dec_scoped_pdu(Bytes) -> ScopedPDU when Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()], ScopedPDU :: <a href="#t:scoped_pdu/0">scoped_pdu</a>().</pre>
 
       </div>
 
@@ -793,7 +793,7 @@ of the Message. That means, data is still a list of bytes, normally an encoded
       <h1 class="signature" translate="no">dec_scoped_pdu_data(Bytes)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L233" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L233" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -806,9 +806,9 @@ of the Message. That means, data is still a list of bytes, normally an encoded
 
           <pre translate="no"><span class="attribute">-spec</span> dec_scoped_pdu_data(Bytes) -> ScopedPduData
                              when
-                                 Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()],
+                                 Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()],
                                  ScopedPduData :: <a href="#t:scoped_pdu/0">scoped_pdu</a>() | EncryptedPDU,
-                                 EncryptedPDU :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
+                                 EncryptedPDU :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
 
       </div>
 
@@ -826,7 +826,7 @@ was encrypted - to a list of bytes.</p>
       <h1 class="signature" translate="no">dec_usm_security_parameters(Bytes)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L344" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L344" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -838,7 +838,7 @@ was encrypted - to a list of bytes.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> dec_usm_security_parameters(Bytes) -> UsmSecParams
-                                     when Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()], UsmSecParams :: <a href="#t:usm_security_parameters/0">usm_security_parameters</a>().</pre>
+                                     when Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()], UsmSecParams :: <a href="#t:usm_security_parameters/0">usm_security_parameters</a>().</pre>
 
       </div>
 
@@ -855,7 +855,7 @@ was encrypted - to a list of bytes.</p>
       <h1 class="signature" translate="no">enc_message(Message)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L743" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L743" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -866,7 +866,7 @@ was encrypted - to a list of bytes.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enc_message(Message) -> Bytes when Message :: <a href="#t:message/0">message</a>(), Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> enc_message(Message) -> Bytes when Message :: <a href="#t:message/0">message</a>(), Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
 
       </div>
 
@@ -883,7 +883,7 @@ was encrypted - to a list of bytes.</p>
       <h1 class="signature" translate="no">enc_message_only(Message)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L771" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L771" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -894,7 +894,7 @@ was encrypted - to a list of bytes.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enc_message_only(Message) -> Bytes when Message :: <a href="#t:message/0">message</a>(), Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> enc_message_only(Message) -> Bytes when Message :: <a href="#t:message/0">message</a>(), Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
 
       </div>
 
@@ -914,7 +914,7 @@ and if there is a v3 message, <code class="inline">data</code> is an encoded and
       <h1 class="signature" translate="no">enc_pdu(Pdu)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L834" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L834" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -925,7 +925,7 @@ and if there is a v3 message, <code class="inline">data</code> is an encoded and
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enc_pdu(Pdu) -> Bytes when Pdu :: <a href="#t:pdu/0">pdu</a>(), Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> enc_pdu(Pdu) -> Bytes when Pdu :: <a href="#t:pdu/0">pdu</a>(), Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
 
       </div>
 
@@ -942,7 +942,7 @@ and if there is a v3 message, <code class="inline">data</code> is an encoded and
       <h1 class="signature" translate="no">enc_scoped_pdu(ScopedPdu)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L819" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L819" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -953,7 +953,7 @@ and if there is a v3 message, <code class="inline">data</code> is an encoded and
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> enc_scoped_pdu(ScopedPdu) -> Bytes when ScopedPdu :: <a href="#t:scoped_pdu/0">scoped_pdu</a>(), Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> enc_scoped_pdu(ScopedPdu) -> Bytes when ScopedPdu :: <a href="#t:scoped_pdu/0">scoped_pdu</a>(), Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
 
       </div>
 
@@ -973,7 +973,7 @@ with <a href="#enc_message_only/1"><code class="inline">enc_message_only/1</code
       <h1 class="signature" translate="no">enc_usm_security_parameters(UsmSecParams)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/misc/snmp_pdus.erl#L874" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/misc/snmp_pdus.erl#L874" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -985,7 +985,7 @@ with <a href="#enc_message_only/1"><code class="inline">enc_message_only/1</code
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> enc_usm_security_parameters(UsmSecParams) -> Bytes
-                                     when UsmSecParams :: <a href="#t:usm_security_parameters/0">usm_security_parameters</a>(), Bytes :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
+                                     when UsmSecParams :: <a href="#t:usm_security_parameters/0">usm_security_parameters</a>(), Bytes :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:byte/0">byte</a>()].</pre>
 
       </div>
 

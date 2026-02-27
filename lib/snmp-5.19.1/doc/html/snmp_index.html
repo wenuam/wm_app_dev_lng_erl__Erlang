@@ -84,7 +84,7 @@ snmp
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L22" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L22" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -100,13 +100,13 @@ is an ASN.1 OBJECT IDENTIFIER.</p><p>This index is used to separate the implemen
 actual implementation of the table. The SNMP ordering, that is implementation of
 GET NEXT, is implemented in this module.</p><p>For example, suppose there is an SNMP table, which is best implemented in Erlang
 as one process per SNMP table row. Suppose further that the INDEX in the SNMP
-table is an OCTET STRING. The index structure would be created as follows:</p><pre><code class="text">snmp_index:new(string)</code></pre><p>For each new process we create, we insert an item in an <code class="inline">snmp_index</code> structure:</p><pre><code class="makeup erlang" translate="no"><span class="nf">new_process</span><span class="p" data-group-id="1995503740-1">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">SnmpIndex</span><span class="p" data-group-id="1995503740-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-  </span><span class="n">Pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">start_process</span><span class="p" data-group-id="1995503740-2">(</span><span class="p" data-group-id="1995503740-2">)</span><span class="p">,</span><span class="w">
+table is an OCTET STRING. The index structure would be created as follows:</p><pre><code class="text">snmp_index:new(string)</code></pre><p>For each new process we create, we insert an item in an <code class="inline">snmp_index</code> structure:</p><pre><code class="makeup erlang" translate="no"><span class="nf">new_process</span><span class="p" data-group-id="7295621871-1">(</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">SnmpIndex</span><span class="p" data-group-id="7295621871-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+  </span><span class="n">Pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">start_process</span><span class="p" data-group-id="7295621871-2">(</span><span class="p" data-group-id="7295621871-2">)</span><span class="p">,</span><span class="w">
   </span><span class="n">NewSnmpIndex</span><span class="w"> </span><span class="o">=</span><span class="w">
-    </span><span class="nc">snmp_index</span><span class="p">:</span><span class="nf">insert</span><span class="p" data-group-id="1995503740-3">(</span><span class="n">SnmpIndex</span><span class="p">,</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Pid</span><span class="p" data-group-id="1995503740-3">)</span><span class="p">,</span><span class="w">
+    </span><span class="nc">snmp_index</span><span class="p">:</span><span class="nf">insert</span><span class="p" data-group-id="7295621871-3">(</span><span class="n">SnmpIndex</span><span class="p">,</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Pid</span><span class="p" data-group-id="7295621871-3">)</span><span class="p">,</span><span class="w">
   </span><span class="o">&lt;</span><span class="p">.</span><span class="p">.</span><span class="p">.</span><span class="o">&gt;</span></code></pre><p>With this structure, we can now map an OBJECT IDENTIFIER in e.g. a GET NEXT
-request, to the correct process:</p><pre><code class="makeup erlang" translate="no"><span class="nf">get_next_pid</span><span class="p" data-group-id="8907984743-1">(</span><span class="n">Oid</span><span class="p">,</span><span class="w"> </span><span class="n">SnmpIndex</span><span class="p" data-group-id="8907984743-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
-  </span><span class="p" data-group-id="8907984743-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8907984743-3">{</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="n">Pid</span><span class="p" data-group-id="8907984743-3">}</span><span class="p" data-group-id="8907984743-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">snmp_index</span><span class="p">:</span><span class="nf">get_next</span><span class="p" data-group-id="8907984743-4">(</span><span class="n">SnmpIndex</span><span class="p">,</span><span class="w"> </span><span class="n">Oid</span><span class="p" data-group-id="8907984743-4">)</span><span class="p">,</span><span class="w">
+request, to the correct process:</p><pre><code class="makeup erlang" translate="no"><span class="nf">get_next_pid</span><span class="p" data-group-id="6951185367-1">(</span><span class="n">Oid</span><span class="p">,</span><span class="w"> </span><span class="n">SnmpIndex</span><span class="p" data-group-id="6951185367-1">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w">
+  </span><span class="p" data-group-id="6951185367-2">{</span><span class="ss">ok</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6951185367-3">{</span><span class="p">_</span><span class="p">,</span><span class="w"> </span><span class="n">Pid</span><span class="p" data-group-id="6951185367-3">}</span><span class="p" data-group-id="6951185367-2">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nc">snmp_index</span><span class="p">:</span><span class="nf">get_next</span><span class="p" data-group-id="6951185367-4">(</span><span class="n">SnmpIndex</span><span class="p">,</span><span class="w"> </span><span class="n">Oid</span><span class="p" data-group-id="6951185367-4">)</span><span class="p">,</span><span class="w">
   </span><span class="n">Pid</span><span class="p">.</span></code></pre><h2 id="module-warnings" class="section-heading"><a href="#module-warnings" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Warnings</span></h2><section role="note" class="admonition warning"><h4 class="admonition-title warning">Warning</h4><p><a href="" id="1"></a> All API functions that update the index return a <code class="inline">NewIndex</code> term.
 This is for backward compatibility with a previous implementation that used a
 B+ tree written purely in Erlang for the index. The <code class="inline">NewIndex</code> return value
@@ -311,7 +311,7 @@ key already exists, the new <code class="inline">Value</code> overwrites the old
       <h1 class="signature" translate="no">index()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L114" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L114" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -339,7 +339,7 @@ key already exists, the new <code class="inline">Value</code> overwrites the old
       <h1 class="signature" translate="no">key()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L145" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L145" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -350,7 +350,7 @@ key already exists, the new <code class="inline">Value</code> overwrites the old
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> key() :: <a href="#t:key_spec/0">key_spec</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0">tuple</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> key() :: <a href="#t:key_spec/0">key_spec</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:tuple/0">tuple</a>().</pre>
 
       </div>
 
@@ -359,7 +359,7 @@ single atom, the corresponding <a href="#t:key/0"><code class="inline">key/0</co
 <a href="#t:key_types/0"><code class="inline">key_types/0</code></a> is a tuple, <a href="#t:key/0"><code class="inline">key/0</code></a> must be a tuple of the same size.</p><p>In the example above, valid <code class="inline">keys</code> could be <code class="inline">{&quot;hi&quot;, &quot;mom&quot;}</code> and
 <code class="inline">{&quot;no&quot;, &quot;thanks&quot;}</code>, whereas <code class="inline">&quot;hi&quot;</code>, <code class="inline">{&quot;hi&quot;, 42}</code> and <code class="inline">{&quot;hello&quot;, &quot;there&quot;}</code> would
 be invalid.</p><p>There is no way to propely describe this type in the erlang type language, which
-is why <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0"><code class="inline">tuple/0</code></a> was used above. The proper definition looks like:</p><p><code class="inline">key() = key_spec() | {key_spec(), key_spec(), ...}</code></p>
+is why <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:tuple/0"><code class="inline">tuple/0</code></a> was used above. The proper definition looks like:</p><p><code class="inline">key() = key_spec() | {key_spec(), key_spec(), ...}</code></p>
   </section>
 </section>
 <section class="detail" id="t:key_spec/0">
@@ -372,7 +372,7 @@ is why <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0"><code clas
       <h1 class="signature" translate="no">key_spec()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L146" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L146" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -383,7 +383,7 @@ is why <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0"><code clas
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> key_spec() :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> key_spec() :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:integer/0">integer</a>().</pre>
 
       </div>
 
@@ -400,7 +400,7 @@ is why <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0"><code clas
       <h1 class="signature" translate="no">key_types()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L130" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L130" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -411,7 +411,7 @@ is why <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0"><code clas
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> key_types() :: <a href="#t:type_spec/0">type_spec</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0">tuple</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> key_types() :: <a href="#t:type_spec/0">type_spec</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:tuple/0">tuple</a>().</pre>
 
       </div>
 
@@ -421,7 +421,7 @@ corresponding type should be <code class="inline">integer</code>. If it is a var
 OBJECT IDENTIFIER, OCTET STRING), the corresponding type should be <code class="inline">string</code>.
 Finally, if the type is of variable length, but with a fixed size restriction
 (e.g. IpAddress), the corresponding type should be <code class="inline">fix_string</code>.</p><p>There is no way to propely describe this type in the erlang type language, which
-is why <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0"><code class="inline">tuple/0</code></a> was used above. The proper definition looks like:</p><p><code class="inline">key_types = type_spec() | {type_spec(), type_spec(), ...}</code></p>
+is why <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:tuple/0"><code class="inline">tuple/0</code></a> was used above. The proper definition looks like:</p><p><code class="inline">key_types = type_spec() | {type_spec(), type_spec(), ...}</code></p>
   </section>
 </section>
 <section class="detail" id="t:type_spec/0">
@@ -434,7 +434,7 @@ is why <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0"><code clas
       <h1 class="signature" translate="no">type_spec()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L147" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L147" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -474,7 +474,7 @@ is why <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0"><code clas
       <h1 class="signature" translate="no">delete(Index)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L294" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L294" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -504,7 +504,7 @@ index can no longer be referenced after this call. See the
       <h1 class="signature" translate="no">delete(Index, Key)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L304" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L304" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -532,7 +532,7 @@ index can no longer be referenced after this call. See the
       <h1 class="signature" translate="no">get(Index, KeyOid)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L218" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L218" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -544,7 +544,7 @@ index can no longer be referenced after this call. See the
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> get(Index, KeyOid) -> {ok, {KeyOid, Value}} | undefined
-             when Index :: <a href="#t:index/0">index</a>(), KeyOid :: <a href="snmp.html#t:oid/0">snmp:oid</a>(), Value :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+             when Index :: <a href="#t:index/0">index</a>(), KeyOid :: <a href="snmp.html#t:oid/0">snmp:oid</a>(), Value :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -562,7 +562,7 @@ instrumentation function.</p>
       <h1 class="signature" translate="no">get_last(Index)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L237" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L237" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -574,7 +574,7 @@ instrumentation function.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> get_last(Index) -> {ok, {KeyOid, Value}} | undefined
-                  when Index :: <a href="#t:index/0">index</a>(), KeyOid :: <a href="snmp.html#t:oid/0">snmp:oid</a>(), Value :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                  when Index :: <a href="#t:index/0">index</a>(), KeyOid :: <a href="snmp.html#t:oid/0">snmp:oid</a>(), Value :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -591,7 +591,7 @@ instrumentation function.</p>
       <h1 class="signature" translate="no">get_next(Index, KeyOid)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L259" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L259" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -603,7 +603,7 @@ instrumentation function.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> get_next(Index, KeyOid) -> {ok, {NextKeyOid, Value}} | undefined
-                  when Index :: <a href="#t:index/0">index</a>(), KeyOid :: <a href="snmp.html#t:oid/0">snmp:oid</a>(), NextKeyOid :: <a href="snmp.html#t:oid/0">snmp:oid</a>(), Value :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                  when Index :: <a href="#t:index/0">index</a>(), KeyOid :: <a href="snmp.html#t:oid/0">snmp:oid</a>(), NextKeyOid :: <a href="snmp.html#t:oid/0">snmp:oid</a>(), Value :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -622,7 +622,7 @@ index.</p>
       <h1 class="signature" translate="no">insert(Index, Key, Value)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L281" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L281" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -634,7 +634,7 @@ index.</p>
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> insert(Index, Key, Value) -> NewIndex
-                when Index :: <a href="#t:index/0">index</a>(), Key :: <a href="#t:key/0">key</a>(), Value :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), NewIndex :: <a href="#t:index/0">index</a>().</pre>
+                when Index :: <a href="#t:index/0">index</a>(), Key :: <a href="#t:key/0">key</a>(), Value :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), NewIndex :: <a href="#t:index/0">index</a>().</pre>
 
       </div>
 
@@ -652,7 +652,7 @@ key already exists, the new <code class="inline">Value</code> overwrites the old
       <h1 class="signature" translate="no">key_to_oid(Index, Key)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L315" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L315" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -680,7 +680,7 @@ key already exists, the new <code class="inline">Value</code> overwrites the old
       <h1 class="signature" translate="no">new(KeyTypes)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L169" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L169" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -710,7 +710,7 @@ key already exists, the new <code class="inline">Value</code> overwrites the old
         <span class="note">(since OTP 27.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/src/agent/snmp_index.erl#L182" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/src/agent/snmp_index.erl#L182" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -721,7 +721,7 @@ key already exists, the new <code class="inline">Value</code> overwrites the old
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> new(KeyTypes, Name) -> Index when KeyTypes :: <a href="#t:key_types/0">key_types</a>(), Name :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>(), Index :: <a href="#t:index/0">index</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> new(KeyTypes, Name) -> Index when KeyTypes :: <a href="#t:key_types/0">key_types</a>(), Name :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>(), Index :: <a href="#t:index/0">index</a>().</pre>
 
       </div>
 

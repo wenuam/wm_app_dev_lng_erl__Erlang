@@ -84,7 +84,7 @@ inets
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/inets/src/http_server/mod_alias.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/inets/src/http_server/mod_alias.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -199,7 +199,7 @@ returned. If it is a script, the resulting script path is in two parts,
       <h1 class="signature" translate="no">default_index(ConfigDB, Path)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/inets/src/http_server/mod_alias.erl#L224" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/inets/src/http_server/mod_alias.erl#L224" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -211,7 +211,7 @@ returned. If it is a script, the resulting script path is in two parts,
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> default_index(ConfigDB, Path) -> NewPath
-                       when ConfigDB :: <a href="../../../../lib/stdlib-7.1/doc/html/ets.html#t:tid/0">ets:tid</a>(), Path :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(), NewPath :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
+                       when ConfigDB :: <a href="../../../../lib/stdlib-7.1/doc/html/ets.html#t:tid/0">ets:tid</a>(), Path :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(), NewPath :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -234,7 +234,7 @@ server config file in ETS table format as described in
       <h1 class="signature" translate="no">path(Data, ConfigDB, RequestURI)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/inets/src/http_server/mod_alias.erl#L259" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/inets/src/http_server/mod_alias.erl#L259" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -249,9 +249,9 @@ server config file in ETS table format as described in
               when
                   Data :: [{real_name, {Path, AfterPath}}],
                   ConfigDB :: <a href="../../../../lib/stdlib-7.1/doc/html/ets.html#t:tid/0">ets:tid</a>(),
-                  RequestURI :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                  AfterPath :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                  Path :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
+                  RequestURI :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                  AfterPath :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                  Path :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -273,7 +273,7 @@ generate a file <code class="inline">Path</code>. <code class="inline">config_db
       <h1 class="signature" translate="no">real_name(ConfigDB, RequestURI, Aliases)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/inets/src/http_server/mod_alias.erl#L115" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/inets/src/http_server/mod_alias.erl#L115" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -287,14 +287,14 @@ generate a file <code class="inline">Path</code>. <code class="inline">config_db
           <pre translate="no"><span class="attribute">-spec</span> real_name(ConfigDB, RequestURI, Aliases) -> ReturnPath
                    when
                        ConfigDB :: <a href="../../../../lib/stdlib-7.1/doc/html/ets.html#t:tid/0">ets:tid</a>(),
-                       RequestURI :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
+                       RequestURI :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
                        Aliases :: [{FakeName, RealName}],
                        ReturnPath :: {ShortPath, Path, AfterPath},
-                       FakeName :: <a href="../../../../lib/stdlib-7.1/doc/html/re.html#t:mp/0">re:mp</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:iodata/0">iodata</a>() | <a href="../../../../lib/stdlib-7.1/doc/html/unicode.html#t:charlist/0">unicode:charlist</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                       RealName :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                       ShortPath :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                       Path :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                       AfterPath :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>().</pre>
+                       FakeName :: <a href="../../../../lib/stdlib-7.1/doc/html/re.html#t:mp/0">re:mp</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:iodata/0">iodata</a>() | <a href="../../../../lib/stdlib-7.1/doc/html/unicode.html#t:charlist/0">unicode:charlist</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                       RealName :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                       ShortPath :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                       Path :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                       AfterPath :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>().</pre>
 
       </div>
 
@@ -318,7 +318,7 @@ described in <a href="http_server.html">Inets User's Guide</a>.</p>
       <h1 class="signature" translate="no">real_script_name(ConfigDB, RequestURI, ScriptAliases)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/inets/src/http_server/mod_alias.erl#L188" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/inets/src/http_server/mod_alias.erl#L188" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -332,13 +332,13 @@ described in <a href="http_server.html">Inets User's Guide</a>.</p>
           <pre translate="no"><span class="attribute">-spec</span> real_script_name(ConfigDB, RequestURI, ScriptAliases) -> ReturnPath | not_a_script
                           when
                               ConfigDB :: <a href="../../../../lib/stdlib-7.1/doc/html/ets.html#t:tid/0">ets:tid</a>(),
-                              RequestURI :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                              ScriptAliases :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:list/0">list</a>() | [{FakeName, RealName}],
+                              RequestURI :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                              ScriptAliases :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:list/0">list</a>() | [{FakeName, RealName}],
                               ReturnPath :: {ShortPath, AfterPath},
-                              FakeName :: <a href="../../../../lib/stdlib-7.1/doc/html/re.html#t:mp/0">re:mp</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:iodata/0">iodata</a>() | <a href="../../../../lib/stdlib-7.1/doc/html/unicode.html#t:charlist/0">unicode:charlist</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                              RealName :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                              ShortPath :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:string/0">string</a>(),
-                              AfterPath :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                              FakeName :: <a href="../../../../lib/stdlib-7.1/doc/html/re.html#t:mp/0">re:mp</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:iodata/0">iodata</a>() | <a href="../../../../lib/stdlib-7.1/doc/html/unicode.html#t:charlist/0">unicode:charlist</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                              RealName :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                              ShortPath :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:string/0">string</a>(),
+                              AfterPath :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 

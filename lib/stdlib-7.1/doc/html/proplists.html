@@ -84,7 +84,7 @@ stdlib
 
     </h1>
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L23" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L23" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -412,7 +412,7 @@ given in <code class="inline">Stages</code>.</p></div>
       <h1 class="signature" translate="no">property()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L56" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L56" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -423,7 +423,7 @@ given in <code class="inline">Stages</code>.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-type</span> property() :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0">tuple</a>().</pre>
+          <pre translate="no"><span class="attribute">-type</span> property() :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>() | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:tuple/0">tuple</a>().</pre>
 
       </div>
 
@@ -440,7 +440,7 @@ given in <code class="inline">Stages</code>.</p></div>
       <h1 class="signature" translate="no">proplist()</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L58" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L58" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -480,7 +480,7 @@ given in <code class="inline">Stages</code>.</p></div>
       <h1 class="signature" translate="no">append_values(Key, ListIn)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L285" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L285" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -491,13 +491,13 @@ given in <code class="inline">Stages</code>.</p></div>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> append_values(Key, ListIn) -> ListOut when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), ListIn :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()], ListOut :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> append_values(Key, ListIn) -> ListOut when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), ListIn :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()], ListOut :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
 <p>Similar to <a href="#get_all_values/2"><code class="inline">get_all_values/2</code></a>, but each value is wrapped in a list unless it is
 already itself a list. The resulting list of lists is concatenated. This is
-often useful for &quot;incremental&quot; options.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="nf">append_values</span><span class="p" data-group-id="8563355331-1">(</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8563355331-2">[</span><span class="p" data-group-id="8563355331-3">{</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8563355331-4">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="8563355331-4">]</span><span class="p" data-group-id="8563355331-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8563355331-5">{</span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="8563355331-5">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8563355331-6">{</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="8563355331-6">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8563355331-7">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p" data-group-id="8563355331-7">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8563355331-8">{</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8563355331-9">[</span><span class="mi">4</span><span class="p" data-group-id="8563355331-9">]</span><span class="p" data-group-id="8563355331-8">}</span><span class="p" data-group-id="8563355331-2">]</span><span class="p" data-group-id="8563355331-1">)</span></code></pre><p>returns:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="7337312109-1">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p" data-group-id="7337312109-1">]</span></code></pre>
+often useful for &quot;incremental&quot; options.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="nf">append_values</span><span class="p" data-group-id="9871267424-1">(</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9871267424-2">[</span><span class="p" data-group-id="9871267424-3">{</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9871267424-4">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p" data-group-id="9871267424-4">]</span><span class="p" data-group-id="9871267424-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9871267424-5">{</span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p" data-group-id="9871267424-5">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9871267424-6">{</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="9871267424-6">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9871267424-7">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p" data-group-id="9871267424-7">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9871267424-8">{</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9871267424-9">[</span><span class="mi">4</span><span class="p" data-group-id="9871267424-9">]</span><span class="p" data-group-id="9871267424-8">}</span><span class="p" data-group-id="9871267424-2">]</span><span class="p" data-group-id="9871267424-1">)</span></code></pre><p>returns:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="9282254920-1">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p" data-group-id="9282254920-1">]</span></code></pre>
   </section>
 </section>
 <section class="detail" id="compact/1">
@@ -510,7 +510,7 @@ often useful for &quot;incremental&quot; options.</p><p><em>Example:</em></p><pr
       <h1 class="signature" translate="no">compact(ListIn)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L127" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L127" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -539,7 +539,7 @@ often useful for &quot;incremental&quot; options.</p><p><em>Example:</em></p><pr
       <h1 class="signature" translate="no">delete(Key, List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L363" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L363" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -550,7 +550,7 @@ often useful for &quot;incremental&quot; options.</p><p><em>Example:</em></p><pr
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> delete(Key, List) -> List when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> delete(Key, List) -> List when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -567,7 +567,7 @@ often useful for &quot;incremental&quot; options.</p><p><em>Example:</em></p><pr
       <h1 class="signature" translate="no">expand(Expansions, ListIn)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L502" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L502" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -580,9 +580,9 @@ often useful for &quot;incremental&quot; options.</p><p><em>Example:</em></p><pr
 
           <pre translate="no"><span class="attribute">-spec</span> expand(Expansions, ListIn) -> ListOut
                 when
-                    Expansions :: [{Property :: <a href="#t:property/0">property</a>(), Expansion :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()]}],
-                    ListIn :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()],
-                    ListOut :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+                    Expansions :: [{Property :: <a href="#t:property/0">property</a>(), Expansion :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()]}],
+                    ListIn :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()],
+                    ListOut :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -591,10 +591,10 @@ terms).</p><p>For each pair <code class="inline">{Property, Expansion}</code> in
 first entry in <code class="inline">ListIn</code> with the same key as <code class="inline">Property</code>, and <code class="inline">E</code> and <code class="inline">Property</code>
 have equivalent normal forms, then <code class="inline">E</code> is replaced with the terms in
 <code class="inline">Expansion</code>, and any following entries with the same key are deleted from
-<code class="inline">ListIn</code>.</p><p>For example, the following expressions all return <code class="inline">[fie, bar, baz, fum]</code>:</p><pre><code class="makeup erlang" translate="no"><span class="nf">expand</span><span class="p" data-group-id="7887096396-1">(</span><span class="p" data-group-id="7887096396-2">[</span><span class="p" data-group-id="7887096396-3">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7887096396-4">[</span><span class="ss">bar</span><span class="p">,</span><span class="w"> </span><span class="ss">baz</span><span class="p" data-group-id="7887096396-4">]</span><span class="p" data-group-id="7887096396-3">}</span><span class="p" data-group-id="7887096396-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7887096396-5">[</span><span class="ss">fie</span><span class="p">,</span><span class="w"> </span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">fum</span><span class="p" data-group-id="7887096396-5">]</span><span class="p" data-group-id="7887096396-1">)</span><span class="w">
-</span><span class="nf">expand</span><span class="p" data-group-id="7887096396-6">(</span><span class="p" data-group-id="7887096396-7">[</span><span class="p" data-group-id="7887096396-8">{</span><span class="p" data-group-id="7887096396-9">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p" data-group-id="7887096396-9">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7887096396-10">[</span><span class="ss">bar</span><span class="p">,</span><span class="w"> </span><span class="ss">baz</span><span class="p" data-group-id="7887096396-10">]</span><span class="p" data-group-id="7887096396-8">}</span><span class="p" data-group-id="7887096396-7">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7887096396-11">[</span><span class="ss">fie</span><span class="p">,</span><span class="w"> </span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">fum</span><span class="p" data-group-id="7887096396-11">]</span><span class="p" data-group-id="7887096396-6">)</span><span class="w">
-</span><span class="nf">expand</span><span class="p" data-group-id="7887096396-12">(</span><span class="p" data-group-id="7887096396-13">[</span><span class="p" data-group-id="7887096396-14">{</span><span class="p" data-group-id="7887096396-15">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="7887096396-15">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7887096396-16">[</span><span class="ss">bar</span><span class="p">,</span><span class="w"> </span><span class="ss">baz</span><span class="p" data-group-id="7887096396-16">]</span><span class="p" data-group-id="7887096396-14">}</span><span class="p" data-group-id="7887096396-13">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7887096396-17">[</span><span class="ss">fie</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="7887096396-18">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="7887096396-18">}</span><span class="p">,</span><span class="w"> </span><span class="ss">fum</span><span class="p" data-group-id="7887096396-17">]</span><span class="p" data-group-id="7887096396-12">)</span></code></pre><p>However, no expansion is done in the following call because <code class="inline">{foo, false}</code>
-shadows <code class="inline">foo</code>:</p><pre><code class="makeup erlang" translate="no"><span class="nf">expand</span><span class="p" data-group-id="2034896220-1">(</span><span class="p" data-group-id="2034896220-2">[</span><span class="p" data-group-id="2034896220-3">{</span><span class="p" data-group-id="2034896220-4">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p" data-group-id="2034896220-4">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2034896220-5">[</span><span class="ss">bar</span><span class="p">,</span><span class="w"> </span><span class="ss">baz</span><span class="p" data-group-id="2034896220-5">]</span><span class="p" data-group-id="2034896220-3">}</span><span class="p" data-group-id="2034896220-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="2034896220-6">[</span><span class="p" data-group-id="2034896220-7">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="2034896220-7">}</span><span class="p">,</span><span class="w"> </span><span class="ss">fie</span><span class="p">,</span><span class="w"> </span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">fum</span><span class="p" data-group-id="2034896220-6">]</span><span class="p" data-group-id="2034896220-1">)</span></code></pre><p>Notice that if the original property term is to be preserved in the result when
+<code class="inline">ListIn</code>.</p><p>For example, the following expressions all return <code class="inline">[fie, bar, baz, fum]</code>:</p><pre><code class="makeup erlang" translate="no"><span class="nf">expand</span><span class="p" data-group-id="9481153088-1">(</span><span class="p" data-group-id="9481153088-2">[</span><span class="p" data-group-id="9481153088-3">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9481153088-4">[</span><span class="ss">bar</span><span class="p">,</span><span class="w"> </span><span class="ss">baz</span><span class="p" data-group-id="9481153088-4">]</span><span class="p" data-group-id="9481153088-3">}</span><span class="p" data-group-id="9481153088-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9481153088-5">[</span><span class="ss">fie</span><span class="p">,</span><span class="w"> </span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">fum</span><span class="p" data-group-id="9481153088-5">]</span><span class="p" data-group-id="9481153088-1">)</span><span class="w">
+</span><span class="nf">expand</span><span class="p" data-group-id="9481153088-6">(</span><span class="p" data-group-id="9481153088-7">[</span><span class="p" data-group-id="9481153088-8">{</span><span class="p" data-group-id="9481153088-9">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p" data-group-id="9481153088-9">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9481153088-10">[</span><span class="ss">bar</span><span class="p">,</span><span class="w"> </span><span class="ss">baz</span><span class="p" data-group-id="9481153088-10">]</span><span class="p" data-group-id="9481153088-8">}</span><span class="p" data-group-id="9481153088-7">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9481153088-11">[</span><span class="ss">fie</span><span class="p">,</span><span class="w"> </span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">fum</span><span class="p" data-group-id="9481153088-11">]</span><span class="p" data-group-id="9481153088-6">)</span><span class="w">
+</span><span class="nf">expand</span><span class="p" data-group-id="9481153088-12">(</span><span class="p" data-group-id="9481153088-13">[</span><span class="p" data-group-id="9481153088-14">{</span><span class="p" data-group-id="9481153088-15">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="9481153088-15">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9481153088-16">[</span><span class="ss">bar</span><span class="p">,</span><span class="w"> </span><span class="ss">baz</span><span class="p" data-group-id="9481153088-16">]</span><span class="p" data-group-id="9481153088-14">}</span><span class="p" data-group-id="9481153088-13">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9481153088-17">[</span><span class="ss">fie</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="9481153088-18">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="9481153088-18">}</span><span class="p">,</span><span class="w"> </span><span class="ss">fum</span><span class="p" data-group-id="9481153088-17">]</span><span class="p" data-group-id="9481153088-12">)</span></code></pre><p>However, no expansion is done in the following call because <code class="inline">{foo, false}</code>
+shadows <code class="inline">foo</code>:</p><pre><code class="makeup erlang" translate="no"><span class="nf">expand</span><span class="p" data-group-id="8351519784-1">(</span><span class="p" data-group-id="8351519784-2">[</span><span class="p" data-group-id="8351519784-3">{</span><span class="p" data-group-id="8351519784-4">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">true</span><span class="p" data-group-id="8351519784-4">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8351519784-5">[</span><span class="ss">bar</span><span class="p">,</span><span class="w"> </span><span class="ss">baz</span><span class="p" data-group-id="8351519784-5">]</span><span class="p" data-group-id="8351519784-3">}</span><span class="p" data-group-id="8351519784-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8351519784-6">[</span><span class="p" data-group-id="8351519784-7">{</span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">false</span><span class="p" data-group-id="8351519784-7">}</span><span class="p">,</span><span class="w"> </span><span class="ss">fie</span><span class="p">,</span><span class="w"> </span><span class="ss">foo</span><span class="p">,</span><span class="w"> </span><span class="ss">fum</span><span class="p" data-group-id="8351519784-6">]</span><span class="p" data-group-id="8351519784-1">)</span></code></pre><p>Notice that if the original property term is to be preserved in the result when
 expanded, it must be included in the expansion list. The inserted terms are not
 expanded recursively. If <code class="inline">Expansions</code> contains more than one property with the
 same key, only the first occurrence is used.</p><p>See also <a href="#normalize/2"><code class="inline">normalize/2</code></a>.</p>
@@ -612,7 +612,7 @@ same key, only the first occurrence is used.</p><p>See also <a href="#normalize/
         <span class="note">(since OTP 24.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L763" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L763" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -624,7 +624,7 @@ same key, only the first occurrence is used.</p><p>See also <a href="#normalize/
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> from_map(Map) -> List
-                  when Map :: #{Key => Value}, List :: [{Key, Value}], Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), Value :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                  when Map :: #{Key => Value}, List :: [{Key, Value}], Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), Value :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -641,7 +641,7 @@ same key, only the first occurrence is used.</p><p>See also <a href="#normalize/
       <h1 class="signature" translate="no">get_all_values(Key, List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L247" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L247" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -652,7 +652,7 @@ same key, only the first occurrence is used.</p><p>See also <a href="#normalize/
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_all_values(Key, List) -> [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()] when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_all_values(Key, List) -> [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()] when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -670,7 +670,7 @@ same key, only the first occurrence is used.</p><p>See also <a href="#normalize/
       <h1 class="signature" translate="no">get_bool(Key, List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L317" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L317" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -681,7 +681,7 @@ same key, only the first occurrence is used.</p><p>See also <a href="#normalize/
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_bool(Key, List) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_bool(Key, List) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -700,7 +700,7 @@ returns <code class="inline">true</code>, otherwise <code class="inline">false</
       <h1 class="signature" translate="no">get_keys(List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L341" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L341" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -711,7 +711,7 @@ returns <code class="inline">true</code>, otherwise <code class="inline">false</
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_keys(List) -> [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()] when List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_keys(List) -> [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()] when List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -728,7 +728,7 @@ returns <code class="inline">true</code>, otherwise <code class="inline">false</
       <h1 class="signature" translate="no">get_value(Key, List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L207" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L207" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -739,7 +739,7 @@ returns <code class="inline">true</code>, otherwise <code class="inline">false</
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_value(Key, List) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>() when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_value(Key, List) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>() when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -756,7 +756,7 @@ returns <code class="inline">true</code>, otherwise <code class="inline">false</
       <h1 class="signature" translate="no">get_value(Key, List, Default)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L222" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L222" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -767,7 +767,7 @@ returns <code class="inline">true</code>, otherwise <code class="inline">false</
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> get_value(Key, List, Default) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>() when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()], Default :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+          <pre translate="no"><span class="attribute">-spec</span> get_value(Key, List, Default) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>() when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()], Default :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -786,7 +786,7 @@ returns the corresponding <code class="inline">Value</code>, otherwise <code cla
       <h1 class="signature" translate="no">is_defined(Key, List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L188" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L188" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -797,7 +797,7 @@ returns the corresponding <code class="inline">Value</code>, otherwise <code cla
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> is_defined(Key, List) -> <a href="../../../../erts-16.1/doc/html/erlang.html#t:boolean/0">boolean</a>() when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> is_defined(Key, List) -> <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:boolean/0">boolean</a>() when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -815,7 +815,7 @@ otherwise <code class="inline">false</code>.</p>
       <h1 class="signature" translate="no">lookup(Key, List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L144" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L144" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -826,7 +826,7 @@ otherwise <code class="inline">false</code>.</p>
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> lookup(Key, List) -> none | <a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0">tuple</a>() when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> lookup(Key, List) -> none | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:tuple/0">tuple</a>() when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -845,7 +845,7 @@ the entry associated with <code class="inline">A</code>.</p><p>See also <a href=
       <h1 class="signature" translate="no">lookup_all(Key, List)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L166" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L166" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -856,7 +856,7 @@ the entry associated with <code class="inline">A</code>.</p><p>See also <a href=
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> lookup_all(Key, List) -> [<a href="../../../../erts-16.1/doc/html/erlang.html#t:tuple/0">tuple</a>()] when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> lookup_all(Key, List) -> [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:tuple/0">tuple</a>()] when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -874,7 +874,7 @@ entry exists, the result is the empty list.</p><p>See also <a href="#lookup/2"><
       <h1 class="signature" translate="no">normalize(ListIn, Stages)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L611" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L611" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -887,13 +887,13 @@ entry exists, the result is the empty list.</p><p>See also <a href="#lookup/2"><
 
           <pre translate="no"><span class="attribute">-spec</span> normalize(ListIn, Stages) -> ListOut
                    when
-                       ListIn :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()],
+                       ListIn :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()],
                        Stages :: [Operation],
                        Operation :: {aliases, Aliases} | {negations, Negations} | {expand, Expansions},
                        Aliases :: [{Key, Key}],
                        Negations :: [{Key, Key}],
-                       Expansions :: [{Property :: <a href="#t:property/0">property</a>(), Expansion :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()]}],
-                       ListOut :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+                       Expansions :: [{Property :: <a href="#t:property/0">property</a>(), Expansion :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()]}],
+                       ListOut :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -919,7 +919,7 @@ lists.</p><p>See also <a href="#substitute_negations/2"><code class="inline">sub
       <h1 class="signature" translate="no">property(PropertyIn)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L73" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L73" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -949,7 +949,7 @@ term <code class="inline">PropertyIn</code> is returned.</p><p>See also <a href=
       <h1 class="signature" translate="no">property(Key, Value)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L91" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L91" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -961,7 +961,7 @@ term <code class="inline">PropertyIn</code> is returned.</p><p>See also <a href=
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> property(Key, Value) -> Property
-                  when Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), Value :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), Property :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>() | {<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(), <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+                  when Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), Value :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), Property :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>() | {<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(), <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -980,7 +980,7 @@ Returns <code class="inline">Key</code> if <code class="inline">Value</code> is 
       <h1 class="signature" translate="no">split(List, Keys)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L651" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L651" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -992,14 +992,14 @@ Returns <code class="inline">Key</code> if <code class="inline">Value</code> is 
       <div class="specs">
 
           <pre translate="no"><span class="attribute">-spec</span> split(List, Keys) -> {Lists, Rest}
-               when List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()], Keys :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()], Lists :: [[<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()]], Rest :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+               when List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()], Keys :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()], Lists :: [[<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()]], Rest :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
 <p>Partitions <code class="inline">List</code> into a list of sublists and a remainder.</p><p><code class="inline">Lists</code> contains one sublist for each key in <code class="inline">Keys</code>, in the corresponding order.
 The relative order of the elements in each sublist is preserved from the original <code class="inline">List</code>.
 <code class="inline">Rest</code> contains the elements in <code class="inline">List</code> that are not associated with any of the
-specified keys, also with their original relative order preserved.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="nf">split</span><span class="p" data-group-id="0175191707-1">(</span><span class="p" data-group-id="0175191707-2">[</span><span class="p" data-group-id="0175191707-3">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="0175191707-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0175191707-4">{</span><span class="ss">e</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="0175191707-4">}</span><span class="p">,</span><span class="w"> </span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0175191707-5">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p" data-group-id="0175191707-5">}</span><span class="p">,</span><span class="w"> </span><span class="ss">d</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0175191707-6">{</span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="0175191707-6">}</span><span class="p">,</span><span class="w"> </span><span class="ss">b</span><span class="p" data-group-id="0175191707-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0175191707-7">[</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="ss">c</span><span class="p" data-group-id="0175191707-7">]</span><span class="p" data-group-id="0175191707-1">)</span></code></pre><p>returns:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="3017977797-1">{</span><span class="p" data-group-id="3017977797-2">[</span><span class="p" data-group-id="3017977797-3">[</span><span class="ss">a</span><span class="p" data-group-id="3017977797-3">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3017977797-4">[</span><span class="p" data-group-id="3017977797-5">{</span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="3017977797-5">}</span><span class="p">,</span><span class="w"> </span><span class="ss">b</span><span class="p" data-group-id="3017977797-4">]</span><span class="p">,</span><span class="p" data-group-id="3017977797-6">[</span><span class="p" data-group-id="3017977797-7">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="3017977797-7">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3017977797-8">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p" data-group-id="3017977797-8">}</span><span class="p" data-group-id="3017977797-6">]</span><span class="p" data-group-id="3017977797-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="3017977797-9">[</span><span class="p" data-group-id="3017977797-10">{</span><span class="ss">e</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="3017977797-10">}</span><span class="p">,</span><span class="w"> </span><span class="ss">d</span><span class="p" data-group-id="3017977797-9">]</span><span class="p" data-group-id="3017977797-1">}</span></code></pre>
+specified keys, also with their original relative order preserved.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="nf">split</span><span class="p" data-group-id="5400260603-1">(</span><span class="p" data-group-id="5400260603-2">[</span><span class="p" data-group-id="5400260603-3">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="5400260603-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5400260603-4">{</span><span class="ss">e</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="5400260603-4">}</span><span class="p">,</span><span class="w"> </span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5400260603-5">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p" data-group-id="5400260603-5">}</span><span class="p">,</span><span class="w"> </span><span class="ss">d</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5400260603-6">{</span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="5400260603-6">}</span><span class="p">,</span><span class="w"> </span><span class="ss">b</span><span class="p" data-group-id="5400260603-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="5400260603-7">[</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="ss">c</span><span class="p" data-group-id="5400260603-7">]</span><span class="p" data-group-id="5400260603-1">)</span></code></pre><p>returns:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="8640617101-1">{</span><span class="p" data-group-id="8640617101-2">[</span><span class="p" data-group-id="8640617101-3">[</span><span class="ss">a</span><span class="p" data-group-id="8640617101-3">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8640617101-4">[</span><span class="p" data-group-id="8640617101-5">{</span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p" data-group-id="8640617101-5">}</span><span class="p">,</span><span class="w"> </span><span class="ss">b</span><span class="p" data-group-id="8640617101-4">]</span><span class="p">,</span><span class="p" data-group-id="8640617101-6">[</span><span class="p" data-group-id="8640617101-7">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="8640617101-7">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8640617101-8">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p" data-group-id="8640617101-8">}</span><span class="p" data-group-id="8640617101-6">]</span><span class="p" data-group-id="8640617101-2">]</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="8640617101-9">[</span><span class="p" data-group-id="8640617101-10">{</span><span class="ss">e</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="8640617101-10">}</span><span class="p">,</span><span class="w"> </span><span class="ss">d</span><span class="p" data-group-id="8640617101-9">]</span><span class="p" data-group-id="8640617101-1">}</span></code></pre>
   </section>
 </section>
 <section class="detail" id="substitute_aliases/2">
@@ -1012,7 +1012,7 @@ specified keys, also with their original relative order preserved.</p><p><em>Exa
       <h1 class="signature" translate="no">substitute_aliases(Aliases, ListIn)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L396" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L396" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1026,9 +1026,9 @@ specified keys, also with their original relative order preserved.</p><p><em>Exa
           <pre translate="no"><span class="attribute">-spec</span> substitute_aliases(Aliases, ListIn) -> ListOut
                             when
                                 Aliases :: [{Key, Key}],
-                                Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                                ListIn :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()],
-                                ListOut :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+                                Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                ListIn :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()],
+                                ListOut :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -1051,7 +1051,7 @@ with <code class="inline">colour</code>.</p><p>See also <a href="#normalize/2"><
       <h1 class="signature" translate="no">substitute_negations(Negations, ListIn)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L438" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L438" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1065,10 +1065,10 @@ with <code class="inline">colour</code>.</p><p>See also <a href="#normalize/2"><
           <pre translate="no"><span class="attribute">-spec</span> substitute_negations(Negations, ListIn) -> ListOut
                               when
                                   Negations :: [{Key1, Key2}],
-                                  Key1 :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                                  Key2 :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                                  ListIn :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()],
-                                  ListOut :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+                                  Key1 :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                  Key2 :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                                  ListIn :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()],
+                                  ListOut :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 
@@ -1096,7 +1096,7 @@ other tuple <code class="inline">{no_foo, ...}</code> with <code class="inline">
         <span class="note">(since OTP 24.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L716" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L716" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1109,11 +1109,11 @@ other tuple <code class="inline">{no_foo, ...}</code> with <code class="inline">
 
           <pre translate="no"><span class="attribute">-spec</span> to_map(List) -> Map
                 when
-                    List :: [Shorthand | {Key, Value} | <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()],
+                    List :: [Shorthand | {Key, Value} | <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()],
                     Map :: #{Shorthand => true, Key => Value},
-                    Shorthand :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:atom/0">atom</a>(),
-                    Key :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>(),
-                    Value :: <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>().</pre>
+                    Shorthand :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:atom/0">atom</a>(),
+                    Key :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>(),
+                    Value :: <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>().</pre>
 
       </div>
 
@@ -1122,7 +1122,7 @@ other tuple <code class="inline">{no_foo, ...}</code> with <code class="inline">
 an association of the form <code class="inline">Key =&gt; Value</code>. Anything else will be silently
 ignored.</p><p>If the same key appears in <code class="inline">List</code> multiple times, the value of the one appearing
 nearest to the head of <code class="inline">List</code> will be in the result map, that is the value that
-would be returned by a call to <a href="#get_value/2"><code class="inline">get_value(Key, List)</code></a>.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="nf">to_map</span><span class="p" data-group-id="0538861453-1">(</span><span class="p" data-group-id="0538861453-2">[</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0538861453-3">{</span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="0538861453-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0538861453-4">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="0538861453-4">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="0538861453-5">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="0538861453-5">}</span><span class="p" data-group-id="0538861453-2">]</span><span class="p" data-group-id="0538861453-1">)</span></code></pre><p>returns:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="9019316382-1">#{</span><span class="ss">a</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">true</span><span class="p">,</span><span class="w"> </span><span class="ss">b</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="9019316382-1">}</span></code></pre>
+would be returned by a call to <a href="#get_value/2"><code class="inline">get_value(Key, List)</code></a>.</p><p><em>Example:</em></p><pre><code class="makeup erlang" translate="no"><span class="nf">to_map</span><span class="p" data-group-id="6793716985-1">(</span><span class="p" data-group-id="6793716985-2">[</span><span class="ss">a</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6793716985-3">{</span><span class="ss">b</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p" data-group-id="6793716985-3">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6793716985-4">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="6793716985-4">}</span><span class="p">,</span><span class="w"> </span><span class="p" data-group-id="6793716985-5">{</span><span class="ss">c</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p" data-group-id="6793716985-5">}</span><span class="p" data-group-id="6793716985-2">]</span><span class="p" data-group-id="6793716985-1">)</span></code></pre><p>returns:</p><pre><code class="makeup erlang" translate="no"><span class="p" data-group-id="7257739344-1">#{</span><span class="ss">a</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ss">true</span><span class="p">,</span><span class="w"> </span><span class="ss">b</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="ss">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p" data-group-id="7257739344-1">}</span></code></pre>
   </section>
 </section>
 <section class="detail" id="to_map/2">
@@ -1137,7 +1137,7 @@ would be returned by a call to <a href="#get_value/2"><code class="inline">get_v
         <span class="note">(since OTP 24.0)</span>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L752" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L752" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1150,13 +1150,13 @@ would be returned by a call to <a href="#get_value/2"><code class="inline">get_v
 
           <pre translate="no"><span class="attribute">-spec</span> to_map(List, Stages) -> Map
                 when
-                    List :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()],
+                    List :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()],
                     Stages :: [Operation],
                     Operation :: {aliases, Aliases} | {negations, Negations} | {expand, Expansions},
                     Aliases :: [{Key, Key}],
                     Negations :: [{Key, Key}],
-                    Expansions :: [{Property :: <a href="#t:property/0">property</a>(), Expansion :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()]}],
-                    Map :: #{<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>() => <a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
+                    Expansions :: [{Property :: <a href="#t:property/0">property</a>(), Expansion :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()]}],
+                    Map :: #{<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>() => <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()}.</pre>
 
       </div>
 
@@ -1174,7 +1174,7 @@ given in <code class="inline">Stages</code>.</p><p>See also <a href="#normalize/
       <h1 class="signature" translate="no">unfold(ListIn)</h1>
 
 
-        <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/stdlib/src/proplists.erl#L108" class="icon-action" rel="help" aria-label="View Source">
+        <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/stdlib/src/proplists.erl#L108" class="icon-action" rel="help" aria-label="View Source">
           <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         </a>
 
@@ -1185,7 +1185,7 @@ given in <code class="inline">Stages</code>.</p><p>See also <a href="#normalize/
 
       <div class="specs">
 
-          <pre translate="no"><span class="attribute">-spec</span> unfold(ListIn) -> ListOut when ListIn :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()], ListOut :: [<a href="../../../../erts-16.1/doc/html/erlang.html#t:term/0">term</a>()].</pre>
+          <pre translate="no"><span class="attribute">-spec</span> unfold(ListIn) -> ListOut when ListIn :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()], ListOut :: [<a href="../../../../erts-16.1.2/doc/html/erlang.html#t:term/0">term</a>()].</pre>
 
       </div>
 

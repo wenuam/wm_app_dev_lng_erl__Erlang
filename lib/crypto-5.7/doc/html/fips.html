@@ -81,7 +81,7 @@ crypto
     <h1>FIPS mode</h1>
 
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/crypto/doc/guides/fips.md#L1" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/crypto/doc/guides/fips.md#L1" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -129,7 +129,7 @@ with secure key sizes. The Security Policy requires the following minimum
 values:</p><ul><li><p><strong>RSA</strong> - 1024 bit</p></li><li><p><strong>DSS</strong> - 1024 bit</p></li><li><p><strong>EC algorithms</strong> - 160 bit</p></li></ul><h3 id="restrictions-on-elliptic-curves" class="section-heading"><a href="#restrictions-on-elliptic-curves" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Restrictions on elliptic curves</span></h3><p>The Erlang API allows using arbitrary curve parameters, but in FIPS mode only
 those allowed by the Security Policy shall be used.</p><h3 id="avoid-md5-for-hashing" class="section-heading"><a href="#avoid-md5-for-hashing" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Avoid md5 for hashing</span></h3><p>Md5 is a popular choice as a hash function, but it is not secure enough to be
 validated. Try to use sha instead wherever possible.</p><p>For exceptional, non-cryptographic use cases one may consider switching to
-<a href="../../../../erts-16.1/doc/html/erlang.html#md5/1"><code class="inline">erlang:md5/1</code></a> as well.</p><h3 id="certificates-and-encrypted-keys" class="section-heading"><a href="#certificates-and-encrypted-keys" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Certificates and encrypted keys</span></h3><p>As md5 is not available in FIPS mode it is only possible to use certificates
+<a href="../../../../erts-16.1.2/doc/html/erlang.html#md5/1"><code class="inline">erlang:md5/1</code></a> as well.</p><h3 id="certificates-and-encrypted-keys" class="section-heading"><a href="#certificates-and-encrypted-keys" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Certificates and encrypted keys</span></h3><p>As md5 is not available in FIPS mode it is only possible to use certificates
 that were signed using sha hashing. When validating an entire certificate chain
 all certificates (including the root CA's) must comply with this rule.</p><p>For similar dependency on the md5 and des algorithms most encrypted private keys
 in PEM format do not work either. However, the PBES2 encryption scheme allows

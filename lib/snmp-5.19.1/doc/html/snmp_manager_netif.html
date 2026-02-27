@@ -81,7 +81,7 @@ snmp
     <h1>Definition of Manager Net if</h1>
 
 
-      <a href="https://github.com/erlang/otp/blob/OTP-28.1/lib/snmp/doc/guides/snmp_manager_netif.md#L1" title="View Source" class="icon-action" rel="help">
+      <a href="https://github.com/erlang/otp/blob/OTP-28.2/lib/snmp/doc/guides/snmp_manager_netif.md#L1" title="View Source" class="icon-action" rel="help">
         <i class="ri-code-s-slash-line" aria-hidden="true"></i>
         <span class="sr-only">View Source</span>
       </a>
@@ -115,7 +115,7 @@ how to do that.</p><p><a href="" id="mandatory_functions"></a></p><h2 id="mandat
 <a href="snmpm_network_interface.html">network interface behaviour</a>.</p><h2 id="messages" class="section-heading"><a href="#messages" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Messages</span></h2><p>The section <em>Messages</em> describes mandatory (with exception for the ping/pong
 messages) messages, which Net If must send to the manager server process.</p><p>In this section a <code class="inline">Domain</code> field is the transport domain i.e one of
 <code class="inline">transportDomainUdpIpv4</code> or <code class="inline">transportDomainUdpIpv6</code>, and an <code class="inline">Addr</code> field is an
-<code class="inline">{</code><a href="../../../../lib/kernel-10.4/doc/html/inet.html#t:ip_address/0"><code class="inline">IpAddr</code></a><code class="inline">,IpPort}</code> tuple.</p><p><a href="" id="outgoing_messages"></a></p><h3 id="outgoing-messages" class="section-heading"><a href="#outgoing-messages" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Outgoing Messages</span></h3><p>Net if must send the following message when it receives an SNMP PDU from the
+<code class="inline">{</code><a href="../../../../lib/kernel-10.4.2/doc/html/inet.html#t:ip_address/0"><code class="inline">IpAddr</code></a><code class="inline">,IpPort}</code> tuple.</p><p><a href="" id="outgoing_messages"></a></p><h3 id="outgoing-messages" class="section-heading"><a href="#outgoing-messages" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Outgoing Messages</span></h3><p>Net if must send the following message when it receives an SNMP PDU from the
 network that is aimed for the MasterAgent:</p><pre><code class="text">Server ! {snmp_pdu, Pdu, Domain, Addr}</code></pre><ul><li><code class="inline">Pdu</code> is an SNMP PDU record, as defined in <code class="inline">snmp_types.hrl</code>, with the SNMP
 request.</li><li><code class="inline">Domain</code> is the source transport domain.</li><li><code class="inline">Addr</code> is the source address.</li></ul><pre><code class="text">Server ! {snmp_trap, Trap, Domain, Addr}</code></pre><ul><li><code class="inline">Trap</code> is either an SNMP pdu record or an trappdu record, as defined in
 <code class="inline">snmp_types.hrl</code>, with the SNMP request.</li><li><code class="inline">Domain</code> is the source transport domain.</li><li><code class="inline">Addr</code> is the source address.</li></ul><pre><code class="text">Server ! {snmp_inform, Ref, Pdu, PduMS, Domain, Addr}</code></pre><ul><li><code class="inline">Ref</code> is either the atom <code class="inline">ignore</code> or something that can be used to identify
@@ -134,7 +134,7 @@ request.</li><li><code class="inline">ReqId</code> is an integer.</li><li><code 
 to respond to.</p><ul><li><a href="" id="im_ping"></a> <code class="inline">{ping, Supervisor}</code>This message is sent to the Net If process by a process that has been
 configured to perform &quot;active supervision&quot; of the Net If process. The Net If
 process should respond immediately with a
-<a href="snmp_manager_netif.html#om_pong">pong</a> message.<ul><li><code class="inline">Supervisor</code> is a <a href="../../../../erts-16.1/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a>.</li></ul></li></ul><h2 id="notes" class="section-heading"><a href="#notes" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Notes</span></h2><p>Since the Net if process is responsible for encoding and decoding of SNMP
+<a href="snmp_manager_netif.html#om_pong">pong</a> message.<ul><li><code class="inline">Supervisor</code> is a <a href="../../../../erts-16.1.2/doc/html/erlang.html#t:pid/0"><code class="inline">pid/0</code></a>.</li></ul></li></ul><h2 id="notes" class="section-heading"><a href="#notes" class="hover-link"><i class="ri-link-m" aria-hidden="true"></i></a><span class="text">Notes</span></h2><p>Since the Net if process is responsible for encoding and decoding of SNMP
 messages, it must also update the relevant counters in the SNMP group in MIB-II.
 It can use the functions in the module <code class="inline">snmpm_mpd</code> for this purpose (refer to
 the Reference Manual, section <code class="inline">snmp</code>, module <code class="inline">snmpm_mpd</code> for more details).</p><p>There are also some useful functions for encoding and decoding of SNMP messages
