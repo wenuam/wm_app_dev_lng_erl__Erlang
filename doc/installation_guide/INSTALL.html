@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Installation Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 14.1</p>
+<p class="section-version">Version 14.1.1</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-14.1.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.1.1.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -123,7 +123,7 @@
 <p>
 This document describes how to build and install Erlang/OTP-26.
 Erlang/OTP should be possible to build from source on any Unix/Linux system,
-including OS X. You are advised to read the whole document
+including macOS. You are advised to read the whole document
 before attempting to build and install Erlang/OTP.
 </p>
 
@@ -217,13 +217,13 @@ Build the same way as when building the unpacked tar file.
 
 
 <h5>
-<a name="Required-Utilities_Building_Building-on-OS-X"></a>Building on OS X</h5>
+<a name="Required-Utilities_Building_Building-on-macOS"></a>Building on macOS</h5>
 
 
 
 <ul><li>
 Xcode -- Download and install via the Mac App Store.
-Read about <span class="bold_code bc-17"><a href="#Advanced-configuration-and-build-of-ErlangOTP_Building_OS-X-Darwin">Building on a Mac</a></span> before proceeding.
+Read about <span class="bold_code bc-17"><a href="#Advanced-configuration-and-build-of-ErlangOTP_Building_macOS-Darwin">Building on a Mac</a></span> before proceeding.
 
 </li></ul>
 
@@ -350,7 +350,7 @@ from <span class="bold_code bc-20"><a href="http://xmlgraphics.apache.org/fop">h
 
 
 <p>
-The following instructions are for building <span class="bold_code bc-20"><a href="https://github.com/erlang/otp/releases/download/OTP-26.1/otp_src_26.1.tar.gz">the released source tar ball</a></span>.
+The following instructions are for building <span class="bold_code bc-20"><a href="https://github.com/erlang/otp/releases/download/OTP-26.1.2/otp_src_26.1.2.tar.gz">the released source tar ball</a></span>.
 </p>
 
 <p>
@@ -371,12 +371,12 @@ Start by unpacking the Erlang/OTP distribution file with your GNU
 compatible TAR program.
 </p>
 
-<div class="example example-none"><pre>$ tar -zxf otp_src_26.1.tar.gz    # Assuming bash/sh</pre></div>
+<div class="example example-none"><pre>$ tar -zxf otp_src_26.1.2.tar.gz    # Assuming bash/sh</pre></div>
 <p>
 Now change directory into the base directory and set the <span class="code">$ERL_TOP</span> variable.
 </p>
 
-<div class="example example-none"><pre>$ cd otp_src_26.1
+<div class="example example-none"><pre>$ cd otp_src_26.1.2
 $ export ERL_TOP=`pwd`    # Assuming bash/sh</pre></div>
 
 
@@ -396,7 +396,7 @@ Run the following commands to configure the build:
 By default, Erlang/OTP release will be installed in <span class="code">/usr/local/{bin,lib/erlang}</span>.
 If you for instance don't have the permission to install in the standard location,
  you can install Erlang/OTP somewhere else. For example, to install in
-<span class="code">/opt/erlang/26.1/{bin,lib/erlang}</span>, use the <span class="code">--prefix=/opt/erlang/26.1</span> option.
+<span class="code">/opt/erlang/26.1.2/{bin,lib/erlang}</span>, use the <span class="code">--prefix=/opt/erlang/26.1.2</span> option.
 </p>
 
 <p>
@@ -509,7 +509,7 @@ already ran <span class="code">configure</span> and do not need to do this again
 
 <div class="example example-none"><pre>$ ./configure [Configure Args]</pre></div>
 <p>
-When building the documentation you need a full Erlang/OTP-26.1 system in
+When building the documentation you need a full Erlang/OTP-26.1.2 system in
 the <span class="code">$PATH</span>.
 </p>
 
@@ -645,7 +645,7 @@ or <span class="code">&lt;BaseDir&gt;/lib/erlang/doc/erlang/index.html</span> if
 
 
 <p>
-Pre-formatted <span class="bold_code bc-20"><a href="https://github.com/erlang/otp/releases/download/OTP-26.1/otp_doc_html_26.1.tar.gz">html documentation</a></span> and <span class="bold_code bc-20"><a href="https://github.com/erlang/otp/releases/download/OTP-26.1/otp_doc_man_26.1.tar.gz">man pages</a></span> can be downloaded from
+Pre-formatted <span class="bold_code bc-20"><a href="https://github.com/erlang/otp/releases/download/OTP-26.1.2/otp_doc_html_26.1.2.tar.gz">html documentation</a></span> and <span class="bold_code bc-20"><a href="https://github.com/erlang/otp/releases/download/OTP-26.1.2/otp_doc_man_26.1.2.tar.gz">man pages</a></span> can be downloaded from
 </p>
 <ul><li>
 <span class="bold_code bc-20"><a href="http://www.erlang.org/download.html">http://www.erlang.org/download.html</a></span>.
@@ -656,14 +656,14 @@ Extract the html archive in the installation directory.
 </p>
 
 <div class="example example-none"><pre>$ cd &lt;ReleaseDir&gt;
-$ tar -zxf otp_html_26.1.tar.gz</pre></div>
+$ tar -zxf otp_html_26.1.2.tar.gz</pre></div>
 <p>
 For <span class="code">erl -man &lt;page&gt;</span> to work the Unix manual pages have to be
 installed in the same way, i.e.
 </p>
 
 <div class="example example-none"><pre>$ cd &lt;ReleaseDir&gt;
-$ tar -zxf otp_man_26.1.tar.gz</pre></div>
+$ tar -zxf otp_man_26.1.2.tar.gz</pre></div>
 <p>
 Where <span class="code">&lt;ReleaseDir&gt;</span> is
 </p>
@@ -1236,7 +1236,7 @@ Build the same way as when building the unpacked tar file.
 
 
 <h5>
-<a name="Advanced-configuration-and-build-of-ErlangOTP_Building_OS-X-Darwin"></a>OS X (Darwin)</h5>
+<a name="Advanced-configuration-and-build-of-ErlangOTP_Building_macOS-Darwin"></a>macOS (Darwin)</h5>
 
 
 
@@ -1266,25 +1266,29 @@ If you have Xcode 4.3, or later, you will also need to download
 
 
 <p>
-If you want to build the <span class="code">wx</span> application, you will need to get wxWidgets-3.0
-(<span class="code">wxWidgets-3.0.3.tar.bz2</span> from <span class="bold_code bc-20"><a href="https://github.com/wxWidgets/wxWidgets/releases/download/v3.0.3/wxWidgets-3.0.3.tar.bz2">https://github.com/wxWidgets/wxWidgets/releases/download/v3.0.3/wxWidgets-3.0.3.tar.bz2</a></span>) or get it from github with bug fixes:
-</p>
-
-<div class="example example-none"><pre>$ git clone --branch WX_3_0_BRANCH git@github.com:wxWidgets/wxWidgets.git</pre></div>
-<p>
-The wxWidgets-3.1 version should also work if 2.8 compatibility is enabled,
-add <span class="code">--enable-compat28</span> to configure commands below.
+wxWidgets-3.2.x is recommended for building the <span class="code">wx</span> application
+(wxWidgets-3.0.x will also work). Download it from
+<span class="bold_code bc-20"><a href="https://www.wxwidgets.org/downloads">https://www.wxwidgets.org/downloads</a></span> or from
+<span class="bold_code bc-20"><a href="https://github.com/wxWidgets/wxWidgets">https://github.com/wxWidgets/wxWidgets</a></span>. It is recommended to use the
+latest release in the 3.2 series, which at the time of writing
+is 3.2.2.1.
 </p>
 
 <p>
-Configure and build wxWidgets (shared library on linux):
+Note that the wxWidgets-3.3 versions are experimental, but they should
+also work if 3.0 compatibility is enabled by adding
+<span class="code">--enable-compat30</span> to the <span class="code">configure</span> commands below.
+</p>
+
+<p>
+On all other platforms, a shared library is built as follows:
 </p>
 
 <div class="example example-none"><pre>$ ./configure --prefix=/usr/local
 $ make &amp;&amp; sudo make install
 $ export PATH=/usr/local/bin:$PATH</pre></div>
 <p>
-Configure and build wxWidgets (static library on linux):
+On Linux, a static library is built as follows:
 </p>
 
 <div class="example example-none"><pre>$ export CFLAGS=-fPIC
@@ -1293,29 +1297,32 @@ $ ./configure --prefix=/usr/local --disable-shared
 $ make &amp;&amp; sudo make install
 $ export PATH=/usr/local/bin:$PATH</pre></div>
 <p>
-Configure and build wxWidgets (on Mavericks - 10.9):
+On macOs, a static library compatible with macOS 13 (Ventura) and later is built
+as follows:
 </p>
 
-<div class="example example-none"><pre>$ ./configure --with-cocoa --prefix=/usr/local
-or without support for old versions and with static libs
-$ ./configure --with-cocoa --prefix=/usr/local --with-macosx-version-min=10.9 --disable-shared
+<div class="example example-none"><pre>$ ./configure --prefix=/usr/local --with-macosx-version-min=13.0 --disable-shared
 $ make
 $ sudo make install
 $ export PATH=/usr/local/bin:$PATH</pre></div>
 <p>
-Check that you got the correct wx-config
+Verify that the build and installation succeeded:
 </p>
 
 <div class="example example-none"><pre>$ which wx-config &amp;&amp; wx-config --version-full</pre></div>
 <p>
-Build Erlang/OTP
+Expected output is <span class="code">/usr/local/bin/wx-config</span> on one line, followed by the full
+version number. For example, if you built version 3.2.2.1, the expected output is:
 </p>
 
-<div class="example example-none"><pre>$ export PATH=/usr/local/bin:$PATH
-$ cd $ERL_TOP
-$ ./configure
-$ make
-$ sudo make install</pre></div>
+<div class="example example-none"><pre>/usr/local/bin/wx-config
+3.2.2.1</pre></div>
+<p>
+Build Erlang/OTP in the usual way. To verify that <span class="code">wx</span> application is
+working run the following command:
+</p>
+
+<div class="example example-none"><pre>$ erl -run wx demo</pre></div>
 
 
 <h5>
@@ -1403,9 +1410,9 @@ purposes.
 
 
 
-<a name="Advanced-configuration-and-build-of-ErlangOTP_Installing"></a><h4 id="installing" class="title-link" onMouseOver="document.getElementById('ghlink-installing-idm714').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-installing-idm714').style.visibility = 'hidden';">
+<a name="Advanced-configuration-and-build-of-ErlangOTP_Installing"></a><h4 id="installing" class="title-link" onMouseOver="document.getElementById('ghlink-installing-idm718').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-installing-idm718').style.visibility = 'hidden';">
 <div class="title-name">Installing</div>
-<div class="title-anchors"><span id="ghlink-installing-idm714" class="ghlink-after"><a href="#installing" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-installing-idm718" class="ghlink-after"><a href="#installing" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -1539,10 +1546,10 @@ be satisfied.
 
 
 
-<a name="ErlangOTP-test-architectures"></a><h3 id="erlang-otp-test-architectures" class="title-link" onMouseOver="document.getElementById('ghlink-erlang-otp-test-architectures-idm799').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-otp-test-architectures-idm799').style.visibility = 'hidden';">
+<a name="ErlangOTP-test-architectures"></a><h3 id="erlang-otp-test-architectures" class="title-link" onMouseOver="document.getElementById('ghlink-erlang-otp-test-architectures-idm803').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-otp-test-architectures-idm803').style.visibility = 'hidden';">
 <div class="title-name">2.6 
         Erlang/OTP test architectures</div>
-<div class="title-anchors"><span id="ghlink-erlang-otp-test-architectures-idm799" class="ghlink-after"><a href="#erlang-otp-test-architectures" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-erlang-otp-test-architectures-idm803" class="ghlink-after"><a href="#erlang-otp-test-architectures" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
