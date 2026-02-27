@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Installation Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -170,7 +170,7 @@ These instructions apply for both 32-bit and 64-bit Windows. Note that
 even if you build a 64-bit version of Erlang, most of the directories
 and files involved are still named win32. Some occurrences of the name
 win64 are however present. The installation file for a 64-bit Windows
-version of Erlang, for example, is <span class="code">otp_win64_25.exe</span>.
+version of Erlang, for example, is <span class="code">otp_win64_26.exe</span>.
 </p>
 
 <p>
@@ -250,7 +250,7 @@ to the windows disk for example to: /mnt/c/src/
 
 </li>
 <li>
-<p>Install mingw-gcc, and make: <span class="code">sudo apt install g++-mingw-w64 gcc-mingw-w64 make</span>
+<p>Install mingw-gcc, and make: <span class="code">sudo apt update &amp;&amp; sudo apt install g++-mingw-w64 gcc-mingw-w64 make</span>
 </p>
 
 </li>
@@ -263,7 +263,7 @@ to the windows disk for example to: /mnt/c/src/
 <p>Modify PATH and other environment variables so that all these tools
 are runnable from a bash shell. Still standing in <span class="code">$ERL_TOP</span>, issue
 the following commands (for 32-bit Windows, remove the x64 from the
-first row and change <span class="code">otp_win64_25</span> to <span class="code">otp_win32_25</span> on
+first row and change <span class="code">otp_win64_26</span> to <span class="code">otp_win32_26</span> on
 the last row):
 </p>
 
@@ -272,10 +272,10 @@ $ ./otp_build configure
 $ ./otp_build boot -a
 $ ./otp_build release -a
 $ ./otp_build installer_win32
-$ release/win32/otp_win64_25 /S</pre></div>
+$ release/win32/otp_win64_26 /S</pre></div>
 </li>
 </ul>
-<p>Voila! <span class="code">Start-&gt;Programs-&gt;Erlang OTP 25-&gt;Erlang</span> starts the Erlang
+<p>Voila! <span class="code">Start-&gt;Programs-&gt;Erlang OTP 26-&gt;Erlang</span> starts the Erlang
 Windows shell.
 </p>
 </li></ul>
@@ -374,7 +374,7 @@ URL: <span class="bold_code bc-20"><a href="http://wiki.openssl.org/index.php/Bi
 </li>
 <li>
 <p>wxWidgets (optional)
-You need this to build wx and use gui's in debugger and observer.
+You need this to build wx to use gui's in debugger and observer.
 </p>
 
 <p>We recommend v3.1.4 or later.
@@ -414,7 +414,7 @@ C:\...\&gt; nmake TARGET_CPU=amd64 BUILD=release SHARED=0 DIR_SUFFIX_CPU= -f mak
 <li>
 <p>Get the Erlang source distribution (from <span class="bold_code bc-20"><a href="http://www.erlang.org/download.html">http://www.erlang.org/download.html</a></span>).
 The same as for Unix platforms. Preferably use tar to
-unpack the source tar.gz (<span class="code">tar zxf otp_src_25.tar.gz</span>) to somewhere
+unpack the source tar.gz (<span class="code">tar zxf otp_src_26.tar.gz</span>) to somewhere
 on the windows disk, <span class="code">/mnt/c/path/to/otp_src</span>
 </p>
 
@@ -423,10 +423,10 @@ on the windows disk, <span class="code">/mnt/c/path/to/otp_src</span>
 
 <p>Set the environment <span class="code">ERL_TOP</span> to point to the root directory of the
 source distribution. Let's say I stood in <span class="code">/mnt/c/src</span> and unpacked
-<span class="code">otp_src_25.tar.gz</span>, I then add the following to <span class="code">.profile</span>:
+<span class="code">otp_src_26.tar.gz</span>, I then add the following to <span class="code">.profile</span>:
 </p>
 
-<div class="example example-none"><pre>ERL_TOP=/mnt/c/src/otp_src_25
+<div class="example example-none"><pre>ERL_TOP=/mnt/c/src/otp_src_26
 export ERL_TOP</pre></div>
 </li>
 </ul>
@@ -501,7 +501,7 @@ $ ./otp_build boot -a
 $ ./otp_build release -a &lt;installation directory&gt;
 $ ./otp_build installer_win32 &lt;installation directory&gt; # optional</pre></div>
 <p>
-Now you will have a file called <span class="code">otp_win32_25.exe</span> or <span class="code">otp_win64_25.exe</span>
+Now you will have a file called <span class="code">otp_win32_26.exe</span> or <span class="code">otp_win64_26.exe</span>
 in the <span class="code">&lt;installation directory&gt;</span>, i.e. <span class="code">$ERL_TOP/release/win32</span>.
 </p>
 
@@ -540,7 +540,7 @@ matter if you're going to build a self extracting installer too.
 </li>
 <li>
 <p><span class="code">$ ./otp_build installer_win32</span> - Creates the self extracting installer executable.
-The executable <span class="code">otp_win32_25.exe</span> or <span class="code">otp_win64_25.exe</span> will be placed
+The executable <span class="code">otp_win32_26.exe</span> or <span class="code">otp_win64_26.exe</span> will be placed
 in the top directory of the release created in the previous step. If
 no release directory is specified, the release is expected to have
 been built to <span class="code">$ERL_TOP/release/win32</span>, which also will be the place
@@ -557,16 +557,16 @@ with the parameter <span class="code">/S</span> (capital S) like in:
 </p>
 
 <div class="example example-none"><pre>$ cd $ERL_TOP
-$ release/win32/otp_win32_25 /S
+$ release/win32/otp_win32_26 /S
 ...</pre></div>
 <p>or
 </p>
 
 <div class="example example-none"><pre>$ cd $ERL_TOP
-$ release/win32/otp_win64_25 /S
+$ release/win32/otp_win64_26 /S
 ...</pre></div>
-<p>and after a while Erlang/OTP-25 will have been installed in
-<span class="code">C:\Program Files\erl13.2.2\</span>, with shortcuts in the menu etc.
+<p>and after a while Erlang/OTP-26 will have been installed in
+<span class="code">C:\Program Files\erl14.0\</span>, with shortcuts in the menu etc.
 </p>
 </li>
 </ol>
@@ -650,7 +650,7 @@ or even in the source directory...
 $ make opt</pre></div>
 <p>
 Note that you're expected to have a fresh Erlang in your path when
-doing this, preferably the plain 25 you have built in the previous
+doing this, preferably the plain 26 you have built in the previous
 steps. You could also add <span class="code">$ERL_TOP/bootstrap/bin</span> to your <span class="code">PATH</span> before
 rebuilding specific libraries. That would give you a good enough
 Erlang system to compile any OTP erlang code.  Setting up the path
@@ -818,7 +818,7 @@ the Erlang source under WSL.
 </p>
 
 <p>A:  We use WSL 1 with Ubuntu 18.04.
-The GCC we used for 25 was version 7.3-win32.
+The GCC we used for 26 was version 7.3-win32.
 We used Visual studio 2019, Sun's JDK 1.8.0_241,
 NSIS 3.05, Win32 OpenSSL 1.1.1d and wxWidgets-3.1.3.
 </p>

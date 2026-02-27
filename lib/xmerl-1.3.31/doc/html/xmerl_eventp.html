@@ -190,7 +190,7 @@
 <a name="types"></a>
 
 <dl>
-<dt><strong><a name="type-option_list"></a>option_list()</strong></dt>
+<dt class="title-link"><strong><a name="type-option_list"></a>option_list()</strong></dt>
 <dd>
 <p></p>
 <p>Options allow to customize the behaviour of the
@@ -202,81 +202,81 @@
   Possible options are:
   </p>
   <dl>
-   <dt><strong><span class="code">{acc_fun, Fun}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{acc_fun, Fun}</span></strong></dt>
      <dd><p>Call back function to accumulate contents of entity.</p></dd>
-   <dt><strong><span class="code">{continuation_fun, Fun} |
+   <dt class="title-link"><strong><span class="code">{continuation_fun, Fun} |
              {continuation_fun, Fun, ContinuationState}</span></strong></dt>
      <dd><p>Call back function to decide what to do if the scanner runs into EOF
       before the document is complete.</p></dd>
-   <dt><strong><span class="code">{event_fun, Fun} |
+   <dt class="title-link"><strong><span class="code">{event_fun, Fun} |
              {event_fun, Fun, EventState}</span></strong></dt>
      <dd><p>Call back function to handle scanner events.</p></dd>
-   <dt><strong><span class="code">{fetch_fun, Fun} |
+   <dt class="title-link"><strong><span class="code">{fetch_fun, Fun} |
              {fetch_fun, Fun, FetchState}</span></strong></dt>
      <dd><p>Call back function to fetch an external resource.</p></dd>
-   <dt><strong><span class="code">{hook_fun, Fun} |
+   <dt class="title-link"><strong><span class="code">{hook_fun, Fun} |
              {hook_fun, Fun, HookState}</span></strong></dt>
      <dd><p>Call back function to process the document entities once
       identified.</p></dd>
-   <dt><strong><span class="code">{close_fun, Fun}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{close_fun, Fun}</span></strong></dt>
      <dd><p>Called when document has been completely parsed.</p></dd>
-   <dt><strong><span class="code">{rules, ReadFun, WriteFun, RulesState} |
+   <dt class="title-link"><strong><span class="code">{rules, ReadFun, WriteFun, RulesState} |
              {rules, Rules}</span></strong></dt>
      <dd><p>Handles storing of scanner information when parsing.</p></dd>
-   <dt><strong><span class="code">{user_state, UserState}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{user_state, UserState}</span></strong></dt>
      <dd><p>Global state variable accessible from all customization functions</p></dd>
  
-   <dt><strong><span class="code">{fetch_path, PathList}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{fetch_path, PathList}</span></strong></dt>
      <dd><p>PathList is a list of
       directories to search when fetching files. If the file in question
       is not in the fetch_path, the URI will be used as a file
       name.</p></dd>
-   <dt><strong><span class="code">{space, Flag}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{space, Flag}</span></strong></dt>
      <dd><p>'preserve' (default) to preserve spaces, 'normalize' to
      accumulate consecutive whitespace and replace it with one space.</p></dd>
-   <dt><strong><span class="code">{line, Line}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{line, Line}</span></strong></dt>
      <dd><p>To specify starting line for scanning in document which contains
      fragments of XML.</p></dd>
-   <dt><strong><span class="code">{namespace_conformant, Flag}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{namespace_conformant, Flag}</span></strong></dt>
      <dd><p>Controls whether to behave as a namespace conformant XML parser,
      'false' (default) to not otherwise 'true'.</p></dd>
-   <dt><strong><span class="code">{validation, Flag}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{validation, Flag}</span></strong></dt>
      <dd><p>Controls whether to process as a validating XML parser:
      'off' (default) no validation, or validation 'dtd' by DTD or 'schema'
      by XML Schema. 'false' and 'true' options are obsolete
      (i.e. they may be removed in a future release), if used 'false'
      equals 'off' and 'true' equals 'dtd'.</p></dd>
-   <dt><strong><span class="code">{schemaLocation, [{Namespace,Link}|...]}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{schemaLocation, [{Namespace,Link}|...]}</span></strong></dt>
      <dd><p>Tells explicitly which XML Schema documents to use to validate
      the XML document. Used together with the
      <span class="code">{validation,schema}</span> option.</p></dd>
-   <dt><strong><span class="code">{quiet, Flag}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{quiet, Flag}</span></strong></dt>
      <dd><p>Set to 'true' if xmerl should behave quietly and not output any
      information to standard output (default 'false').</p></dd>
-   <dt><strong><span class="code">{doctype_DTD, DTD}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{doctype_DTD, DTD}</span></strong></dt>
      <dd><p>Allows to specify DTD name when it isn't available in the XML
      document. This option has effect only together with
      <span class="code">{validation,'dtd'</span> option.</p></dd>
-   <dt><strong><span class="code">{xmlbase, Dir}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{xmlbase, Dir}</span></strong></dt>
      <dd><p>XML Base directory. If using string/1 default is current directory.
      If using file/1 default is directory of given file.</p></dd>
-   <dt><strong><span class="code">{encoding, Enc}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{encoding, Enc}</span></strong></dt>
      <dd><p>Set default character set used (default UTF-8).
      This character set is used only if not explicitly given by the XML
      declaration. </p></dd>
-   <dt><strong><span class="code">{document, Flag}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{document, Flag}</span></strong></dt>
      <dd><p>Set to 'true' if xmerl should return a complete XML document
      as an xmlDocument record (default 'false').</p></dd>
-   <dt><strong><span class="code">{comments, Flag}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{comments, Flag}</span></strong></dt>
      <dd><p>Set to 'false' if xmerl should skip comments otherwise they will
      be returned as xmlComment records (default 'true').</p></dd>
-   <dt><strong><span class="code">{default_attrs, Flag}</span></strong></dt>
+   <dt class="title-link"><strong><span class="code">{default_attrs, Flag}</span></strong></dt>
      <dd><p>Set to 'true' if xmerl should add to elements missing attributes
      with a defined default value (default 'false').</p></dd>
   </dl>
  
 </dd>
-<dt><strong><a name="type-xmlElement"></a>xmlElement() = #xmlElement{}</strong></dt>
+<dt class="title-link"><strong><a name="type-xmlElement"></a>xmlElement() = #xmlElement{}</strong></dt>
 <dd>
 <p></p> </dd>
 </dl>

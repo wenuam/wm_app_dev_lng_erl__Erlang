@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -153,7 +153,8 @@
 <li title="Terms"><a href="expressions.html#terms">Terms</a></li>
 <li title="Variables"><a href="expressions.html#variables">Variables</a></li>
 <li title="Patterns"><a href="expressions.html#patterns">Patterns</a></li>
-<li title="Match"><a href="expressions.html#match">Match</a></li>
+<li title="The Match Operator"><a href="expressions.html#the-match-operator">The Match Operator</a></li>
+<li title="The Match Operator and the Compound Pattern Operator"><a href="expressions.html#the-match-operator-and-the-compound-pattern-operator">The Match Operator and the Compound Pattern Operator</a></li>
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
@@ -172,8 +173,7 @@
 <li title="Try"><a href="expressions.html#try">Try</a></li>
 <li title="Parenthesized Expressions"><a href="expressions.html#parenthesized-expressions">Parenthesized Expressions</a></li>
 <li title="Block Expressions"><a href="expressions.html#block-expressions">Block Expressions</a></li>
-<li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
-<li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
+<li title="Comprehensions"><a href="expressions.html#comprehensions">Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
 <li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
@@ -289,10 +289,10 @@
 <h1 id="Processes">14 Processes</h1>
   
 
-  <h3 id="processes" class="title-link" onMouseOver="document.getElementById('ghlink-processes-idm3455').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-processes-idm3455').style.visibility = 'hidden';">
+  <h3 id="processes" class="title-link" onMouseOver="document.getElementById('ghlink-processes-idm3817').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-processes-idm3817').style.visibility = 'hidden';">
 <div class="title-name">14.1 
         Processes</div>
-<div class="title-anchors"><span id="ghlink-processes-idm3455" class="ghlink-after"><a href="#processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-processes-idm3817" class="ghlink-after"><a href="#processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Erlang is designed for massive concurrency. Erlang processes are
@@ -301,10 +301,10 @@
       overhead is low.</p>
   
 
-  <h3 id="process-creation" class="title-link" onMouseOver="document.getElementById('ghlink-process-creation-idm3458').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-creation-idm3458').style.visibility = 'hidden';">
+  <h3 id="process-creation" class="title-link" onMouseOver="document.getElementById('ghlink-process-creation-idm3820').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-creation-idm3820').style.visibility = 'hidden';">
 <div class="title-name">14.2 
         Process Creation</div>
-<div class="title-anchors"><span id="ghlink-process-creation-idm3458" class="ghlink-after"><a href="#process-creation" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L41" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-process-creation-idm3820" class="ghlink-after"><a href="#process-creation" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L41" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A process is created by calling <span class="code">spawn()</span>:</p>
@@ -327,10 +327,10 @@ spawn(Module, Name, Args) -&gt; pid()
     </ul>
   
 
-  <h3 id="registered-processes" class="title-link" onMouseOver="document.getElementById('ghlink-registered-processes-idm3486').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-registered-processes-idm3486').style.visibility = 'hidden';">
+  <h3 id="registered-processes" class="title-link" onMouseOver="document.getElementById('ghlink-registered-processes-idm3848').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-registered-processes-idm3848').style.visibility = 'hidden';">
 <div class="title-name">14.3 
         Registered Processes</div>
-<div class="title-anchors"><span id="ghlink-registered-processes-idm3486" class="ghlink-after"><a href="#registered-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L63" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-registered-processes-idm3848" class="ghlink-after"><a href="#registered-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L63" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Besides addressing a process by using its pid, there are also
@@ -365,10 +365,10 @@ spawn(Module, Name, Args) -&gt; pid()
 </div>
   
 
-  <h3 id="process-aliases" class="title-link" onMouseOver="document.getElementById('ghlink-process-aliases-idm3513').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-aliases-idm3513').style.visibility = 'hidden';">
+  <h3 id="process-aliases" class="title-link" onMouseOver="document.getElementById('ghlink-process-aliases-idm3875').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-aliases-idm3875').style.visibility = 'hidden';">
 <div class="title-name">14.4 
         Process Aliases</div>
-<div class="title-anchors"><span id="ghlink-process-aliases-idm3513" class="ghlink-after"><a href="#process-aliases" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L92" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-process-aliases-idm3875" class="ghlink-after"><a href="#process-aliases" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L92" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -439,10 +439,10 @@ spawn(Module, Name, Args) -&gt; pid()
     </p>
   
 
-  <a name="term"></a><h3 id="process-termination" class="title-link" onMouseOver="document.getElementById('ghlink-process-termination-idm3555').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-termination-idm3555').style.visibility = 'hidden';">
+  <a name="term"></a><h3 id="process-termination" class="title-link" onMouseOver="document.getElementById('ghlink-process-termination-idm3917').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-termination-idm3917').style.visibility = 'hidden';">
 <div class="title-name">14.5 
         Process Termination</div>
-<div class="title-anchors"><span id="ghlink-process-termination-idm3555" class="ghlink-after"><a href="#process-termination" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L162" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-process-termination-idm3917" class="ghlink-after"><a href="#process-termination" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L162" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -468,10 +468,10 @@ spawn(Module, Name, Args) -&gt; pid()
       <span class="bold_code bc-17"><a href="#errors">Error Handling</a></span>.</p>
   
 
-  <h3 id="signals" class="title-link" onMouseOver="document.getElementById('ghlink-signals-idm3581').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-signals-idm3581').style.visibility = 'hidden';">
+  <h3 id="signals" class="title-link" onMouseOver="document.getElementById('ghlink-signals-idm3943').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-signals-idm3943').style.visibility = 'hidden';">
 <div class="title-name">14.6 
         Signals</div>
-<div class="title-anchors"><span id="ghlink-signals-idm3581" class="ghlink-after"><a href="#signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L187" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-signals-idm3943" class="ghlink-after"><a href="#signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L187" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -499,9 +499,9 @@ spawn(Module, Name, Args) -&gt; pid()
       information.
     </p>
 
-    <h4 id="sending-signals" class="title-link" onMouseOver="document.getElementById('ghlink-sending-signals-idm3593').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sending-signals-idm3593').style.visibility = 'hidden';">
+    <h4 id="sending-signals" class="title-link" onMouseOver="document.getElementById('ghlink-sending-signals-idm3955').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sending-signals-idm3955').style.visibility = 'hidden';">
 <div class="title-name">Sending Signals</div>
-<div class="title-anchors"><span id="ghlink-sending-signals-idm3593" class="ghlink-after"><a href="#sending-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L214" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-sending-signals-idm3955" class="ghlink-after"><a href="#sending-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L214" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
 
@@ -513,7 +513,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	back to it when the requested operation has been performed.
       </p>
       <dl>
-	<dt><strong><span class="code">message</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">message</span></strong></dt>
 	<dd>
 	  Sent when using the
 	  <span class="bold_code bc-15"><a href="expressions.html#send">send operator <span class="code">!</span></a></span>,
@@ -524,19 +524,19 @@ spawn(Module, Name, Args) -&gt; pid()
 	  BIFs.
 	</dd>
 
-	<dt><strong><span class="code">link</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">link</span></strong></dt>
 	<dd>
 	  Sent when calling the
 	  <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#link-1');">link/1</a></span> BIF.
 	</dd>
 
-	<dt><strong><span class="code">unlink</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">unlink</span></strong></dt>
 	<dd>
 	  Sent when calling the
 	  <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#unlink-1');">unlink/1</a></span> BIF.
 	</dd>
 
-	<dt><strong><span class="code">exit</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">exit</span></strong></dt>
 	<dd>
 	  Sent either when explicitly sending an <span class="code">exit</span> signal by
 	  calling the
@@ -548,20 +548,20 @@ spawn(Module, Name, Args) -&gt; pid()
 	  process have been released.
 	</dd>
 
-	<dt><strong><span class="code">monitor</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">monitor</span></strong></dt>
 	<dd>
 	  Sent when calling one of the
 	  <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#monitor-3');">monitor/2,3</a></span> BIFs.
 	</dd>
 
-	<dt><strong><span class="code">demonitor</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">demonitor</span></strong></dt>
 	<dd>
 	  Sent when calling one of the
 	  <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#demonitor-1');">demonitor/1,2</a></span>
 	  BIFs, or when a process monitoring another process terminates.
 	</dd>
 
-	<dt><strong><span class="code">down</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">down</span></strong></dt>
 	<dd>
 	  Sent by a <span class="bold_code bc-17"><a href="#monitors">monitored process or
 	  port that terminates</a></span>. The signal is sent after
@@ -570,7 +570,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  have been released.
 	</dd>
 
-	<dt><strong><span class="code">change</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">change</span></strong></dt>
 	<dd>
 	  Sent by the <span class="bold_code bc-17"><a href="#runtime-service">clock
 	  service</a></span>  on the local runtime system, when the
@@ -580,14 +580,14 @@ spawn(Module, Name, Args) -&gt; pid()
 	  <span class="code">time_offset</span></a></span>.
 	</dd>
 
-	<dt><strong><span class="code">group_leader</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">group_leader</span></strong></dt>
 	<dd>
 	  Sent when calling the
 	  <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#group_leader-2');">group_leader/2</a></span>
 	  BIF.
 	</dd>
 
-	<dt><strong>
+	<dt class="title-link"><strong>
 	  <span class="code">spawn_request</span>/<span class="code">spawn_reply</span>,
 	  <span class="code">open_port_request</span>/<span class="code">open_port_reply</span>
 	</strong></dt>
@@ -604,14 +604,14 @@ spawn(Module, Name, Args) -&gt; pid()
 	  responds with the reply signal.
 	</dd>
 
-	<dt><strong><span class="code">alive_request</span>/<span class="code">alive_reply</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">alive_request</span>/<span class="code">alive_reply</span></strong></dt>
 	<dd>
 	  Sent due to a call to the
 	  <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#is_process_alive-1');">is_process_alive/1</a></span>
 	  BIF.
 	</dd>
 
-	<dt><strong>
+	<dt class="title-link"><strong>
 	  <span class="code">garbage_collect_request</span>/<span class="code">garbage_collect_reply</span>,
 	  <span class="code">check_process_code_request</span>/<span class="code">check_process_code_reply</span>,
 	  <span class="code">process_info_request</span>/<span class="code">process_info_reply</span>
@@ -627,7 +627,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  returning from the BIF.
 	</dd>
 
-	<dt><strong><span class="code">port_command</span>, <span class="code">port_connect</span>, <span class="code">port_close</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">port_command</span>, <span class="code">port_connect</span>, <span class="code">port_close</span></strong></dt>
 	<dd>
 	  Sent by a process to a port on the local node using the
 	  <span class="bold_code bc-15"><a href="expressions.html#send">send operator <span class="code">!</span></a></span>,
@@ -638,7 +638,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  or <span class="code">{Owner, close}</span> as message.
 	</dd>
 
-	<dt><strong>
+	<dt class="title-link"><strong>
 	  <span class="code">port_command_request</span>/<span class="code">port_command_reply</span>,
 	  <span class="code">port_connect_request</span>/<span class="code">port_connect_reply</span>,
 	  <span class="code">port_close_request</span>/<span class="code">port_close_reply</span>,
@@ -658,7 +658,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  responds with the reply signal.
 	</dd>
 
-        <dt><strong>
+        <dt class="title-link"><strong>
           <span class="code">register_name_request</span>/<span class="code">register_name_reply</span>,
 	  <span class="code">unregister_name_request</span>/<span class="code">unregister_name_reply</span>,
 	  <span class="code">whereis_name_request</span>/<span class="code">whereis_name_reply</span>
@@ -674,7 +674,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  responds with the reply signal.
 	</dd>
 
-	<dt><strong>
+	<dt class="title-link"><strong>
 	  <span class="code">timer_start_request</span>/<span class="code">timer_start_reply</span>,
 	  <span class="code">timer_cancel_request</span>/<span class="code">timer_cancel_reply</span>
 	</strong></dt>
@@ -721,9 +721,9 @@ spawn(Module, Name, Args) -&gt; pid()
 
     
 
-    <h4 id="receiving-signals" class="title-link" onMouseOver="document.getElementById('ghlink-receiving-signals-idm3756').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-signals-idm3756').style.visibility = 'hidden';">
+    <h4 id="receiving-signals" class="title-link" onMouseOver="document.getElementById('ghlink-receiving-signals-idm4118').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-signals-idm4118').style.visibility = 'hidden';">
 <div class="title-name">Receiving Signals</div>
-<div class="title-anchors"><span id="ghlink-receiving-signals-idm3756" class="ghlink-after"><a href="#receiving-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L433" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-receiving-signals-idm4118" class="ghlink-after"><a href="#receiving-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L433" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p>
@@ -741,7 +741,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	Actions taken for the most common signals:
       </p>
       <dl>
-	<dt><strong><span class="code">message</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">message</span></strong></dt>
 	<dd>
 	  If the message signal was sent using a
 	  <span class="bold_code bc-17"><a href="#process-aliases">process alias</a></span>
@@ -755,7 +755,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  expression.
 	</dd>
 
-	<dt><strong><span class="code">link</span>, <span class="code">unlink</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">link</span>, <span class="code">unlink</span></strong></dt>
 	<dd>
 	  Very simplified it can be viewed as updating process local
 	  information about the link. A detailed description of the
@@ -764,7 +764,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  chapter of the <i>ERTS User's Guide</i>.
 	</dd>
 
-	<dt><strong><span class="code">exit</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">exit</span></strong></dt>
 	<dd>
 	  Set the receiver in an exiting state, drop the signal, or convert
 	  the signal into a message and add it to the end of the message
@@ -775,12 +775,12 @@ spawn(Module, Name, Args) -&gt; pid()
 	  action taken when an <span class="code">exit</span> signal is received.
 	</dd>
 
-	<dt><strong><span class="code">monitor</span>, <span class="code">demonitor</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">monitor</span>, <span class="code">demonitor</span></strong></dt>
 	<dd>
 	  Update process local information about the monitor.
 	</dd>
 
-	<dt><strong><span class="code">down</span>, <span class="code">change</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">down</span>, <span class="code">change</span></strong></dt>
 	<dd>
 	  Convert into a message if the corresponding monitor is still
 	  active; otherwise, drop the signal. If the signal is converted
@@ -788,12 +788,12 @@ spawn(Module, Name, Args) -&gt; pid()
 	  queue.
 	</dd>
 
-	<dt><strong><span class="code">group_leader</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">group_leader</span></strong></dt>
 	<dd>
 	  Change the group leader of the process.
 	</dd>
 
-	<dt><strong><span class="code">spawn_reply</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">spawn_reply</span></strong></dt>
 	<dd>
 	  Convert into a message, or drop the signal depending on the reply
 	  and how the <span class="code">spawn_request</span> signal was configured. If the
@@ -803,7 +803,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  BIF.
 	</dd>
 
-	<dt><strong><span class="code">alive_request</span></strong></dt>
+	<dt class="title-link"><strong><span class="code">alive_request</span></strong></dt>
 	<dd>
 	  Schedule execution of the <i>is alive</i> test. If the process
 	  is in an exiting state, the <i>is alive</i> test will not be
@@ -814,7 +814,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  test has executed.
 	</dd>
 	
-	<dt><strong>
+	<dt class="title-link"><strong>
 	  <span class="code">process_info_request</span>,
 	  <span class="code">garbage_collect_request</span>,
 	  <span class="code">check_process_code_request</span>
@@ -849,9 +849,9 @@ spawn(Module, Name, Args) -&gt; pid()
 
     
     
-    <a name="visible-resources"></a><h4 id="directly-visible-erlang-resources" class="title-link" onMouseOver="document.getElementById('ghlink-directly-visible-erlang-resources-idm3822').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directly-visible-erlang-resources-idm3822').style.visibility = 'hidden';">
+    <a name="visible-resources"></a><h4 id="directly-visible-erlang-resources" class="title-link" onMouseOver="document.getElementById('ghlink-directly-visible-erlang-resources-idm4184').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directly-visible-erlang-resources-idm4184').style.visibility = 'hidden';">
 <div class="title-name">Directly Visible Erlang Resources</div>
-<div class="title-anchors"><span id="ghlink-directly-visible-erlang-resources-idm3822" class="ghlink-after"><a href="#directly-visible-erlang-resources" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L558" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-directly-visible-erlang-resources-idm4184" class="ghlink-after"><a href="#directly-visible-erlang-resources" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L558" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -901,9 +901,9 @@ spawn(Module, Name, Args) -&gt; pid()
       
     
 
-    <a name="signal-delivery"></a><h4 id="delivery-of-signals" class="title-link" onMouseOver="document.getElementById('ghlink-delivery-of-signals-idm3844').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-delivery-of-signals-idm3844').style.visibility = 'hidden';">
+    <a name="signal-delivery"></a><h4 id="delivery-of-signals" class="title-link" onMouseOver="document.getElementById('ghlink-delivery-of-signals-idm4206').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-delivery-of-signals-idm4206').style.visibility = 'hidden';">
 <div class="title-name">Delivery of Signals</div>
-<div class="title-anchors"><span id="ghlink-delivery-of-signals-idm3844" class="ghlink-after"><a href="#delivery-of-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L607" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-delivery-of-signals-idm4206" class="ghlink-after"><a href="#delivery-of-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L607" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -928,14 +928,14 @@ spawn(Module, Name, Args) -&gt; pid()
       </p>
     
 
-    <a name="signal-irregularities"></a><h4 id="irregularities" class="title-link" onMouseOver="document.getElementById('ghlink-irregularities-idm3860').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-irregularities-idm3860').style.visibility = 'hidden';">
+    <a name="signal-irregularities"></a><h4 id="irregularities" class="title-link" onMouseOver="document.getElementById('ghlink-irregularities-idm4222').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-irregularities-idm4222').style.visibility = 'hidden';">
 <div class="title-name">Irregularities</div>
-<div class="title-anchors"><span id="ghlink-irregularities-idm3860" class="ghlink-after"><a href="#irregularities" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L631" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-irregularities-idm4222" class="ghlink-after"><a href="#irregularities" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L631" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
       <dl>
-	<dt><strong>Synchronous Error Checking</strong></dt>
+	<dt class="title-link"><strong>Synchronous Error Checking</strong></dt>
 	<dd>
 	  <p>
 	    Some functionality that send signals have synchronous error
@@ -961,7 +961,7 @@ spawn(Module, Name, Args) -&gt; pid()
 	  </ul>
 	  <p></p>
 	</dd>
-	<dt><strong>Unexpected Behaviours of Exit Signals</strong></dt>
+	<dt class="title-link"><strong>Unexpected Behaviours of Exit Signals</strong></dt>
 	<dd>
 	  <p>
 	    When a process sends an exit signal with exit reason <span class="code">normal</span>
@@ -983,7 +983,10 @@ spawn(Module, Name, Args) -&gt; pid()
 	    while it can be trapped if the signal was sent due to a link.
 	  </p>
 	</dd>
-	<dt><strong>Blocking Signaling Over Distribution</strong></dt>
+	<dt class="title-link"><strong>
+          Blocking Signaling Over Distribution
+          <a name="blocking-signaling-over-distribution"></a>
+        </strong></dt>
 	<dd>
 	  <p>
 	    When sending a signal over a distribution channel, the sending
@@ -993,23 +996,34 @@ spawn(Module, Name, Args) -&gt; pid()
 	    size of the output buffer for the channel reach the <i>distribution
 	    buffer busy limit</i>, processes sending on the channel will be
 	    suspended until the size of the buffer shrinks below the limit.
-	    The size of the limit can be inspected by calling
+          </p>
+          <p>
+            Depending on the reason for why the buffer got full, the time it
+            takes before suspended processes are resumed can vary <strong>very
+            much</strong>. A consequence of this can, for example, be that a
+            timeout in a call to
+            <span class="bold_code bc-13"><a href="javascript:erlhref('../../','kernel','erpc.html#call-5');">erpc:call()</a></span>
+            is significantly delayed.
+          </p>
+          <p>
+            Since this functionality has been present for so long, it is not
+	    possible to remove it, but it is possible to enable <i>fully
+            asynchronous distributed signaling</i> on a per process level
+            using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#process_flag_async_dist');">
+              <span class="code">process_flag(async_dist, Bool)</span></a></span> which can be
+            used to solve problems occuring due to blocking signaling.
+            However, note that you need to make sure that flow control for
+            data sent using <i>fully asynchronous distributed signaling</i>
+            is implemented, or that the amount of such data is known to
+            always be limited; otherwise, you may get into a situation with
+            excessive memory usage.
+          </p>
+          <p>
+	    The size of the <i>distribution buffer busy limit</i> can be
+            inspected by calling
 	    <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#system_info_dist_buf_busy_limit');">
 	      <span class="code">erlang:system_info(dist_buf_busy_limit)</span></a></span>.
-	    Since this functionality has been present for so long, it is not
-	    possible to remove it, but it is possible to increase the limit
-	    to a point where it more or less never is reached using the
-	    <span class="code">erl</span> command line argument
-	    <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erl.html#+zdbbl');"><span class="code">+zdbbl</span></a></span>. Note
-	    that if you do raise the limit like this, you need to take care
-	    of flow control yourself to ensure that you do not get into a
-	    situation with excessive memory usage. As of OTP 25.3 it is
-            also possible to enable <i>fully asynchronous distributed
-            signaling</i> on a per process level using
-            <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#process_flag_async_dist');">
-              <span class="code">process_flag(async_dist, Bool)</span></a></span>. Also in this case
-            you need to take care of flow control yourself.
-	  </p>
+          </p>
 	</dd>
       </dl>
       <p>
@@ -1020,10 +1034,10 @@ spawn(Module, Name, Args) -&gt; pid()
 
   
 
-  <h3 id="links" class="title-link" onMouseOver="document.getElementById('ghlink-links-idm3912').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-links-idm3912').style.visibility = 'hidden';">
+  <h3 id="links" class="title-link" onMouseOver="document.getElementById('ghlink-links-idm4279').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-links-idm4279').style.visibility = 'hidden';">
 <div class="title-name">14.7 
         Links</div>
-<div class="title-anchors"><span id="ghlink-links-idm3912" class="ghlink-after"><a href="#links" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L720" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-links-idm4279" class="ghlink-after"><a href="#links" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L734" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -1063,10 +1077,10 @@ spawn(Module, Name, Args) -&gt; pid()
       <span class="bold_code bc-17"><a href="#errors">Error Handling</a></span>.</p>
   
 
-  <a name="errors"></a><h3 id="error-handling" class="title-link" onMouseOver="document.getElementById('ghlink-error-handling-idm3934').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-idm3934').style.visibility = 'hidden';">
+  <a name="errors"></a><h3 id="error-handling" class="title-link" onMouseOver="document.getElementById('ghlink-error-handling-idm4301').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-idm4301').style.visibility = 'hidden';">
 <div class="title-name">14.8 
         Error Handling</div>
-<div class="title-anchors"><span id="ghlink-error-handling-idm3934" class="ghlink-after"><a href="#error-handling" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L759" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-error-handling-idm4301" class="ghlink-after"><a href="#error-handling" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L773" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -1081,9 +1095,9 @@ spawn(Module, Name, Args) -&gt; pid()
       OTP Design Principles</a></span> for more information about
       OTP supervision trees, which use this feature.</p>
 
-    <a name="sending_exit_signals"></a><h4 id="sending-exit-signals" class="title-link" onMouseOver="document.getElementById('ghlink-sending-exit-signals-idm3940').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sending-exit-signals-idm3940').style.visibility = 'hidden';">
+    <a name="sending_exit_signals"></a><h4 id="sending-exit-signals" class="title-link" onMouseOver="document.getElementById('ghlink-sending-exit-signals-idm4307').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sending-exit-signals-idm4307').style.visibility = 'hidden';">
 <div class="title-name">Sending Exit Signals</div>
-<div class="title-anchors"><span id="ghlink-sending-exit-signals-idm3940" class="ghlink-after"><a href="#sending-exit-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L773" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-sending-exit-signals-idm4307" class="ghlink-after"><a href="#sending-exit-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L787" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -1095,22 +1109,22 @@ spawn(Module, Name, Args) -&gt; pid()
 	The exit signal will contain the following information:
       </p>
       <dl>
-	<dt><strong>Sender identifier</strong></dt>
+	<dt class="title-link"><strong>Sender identifier</strong></dt>
 	<dd><p>
 	  The process or port identifier of the process or port
 	  that terminated.
 	</p></dd>
-	<dt><strong>Receiver identifier</strong></dt>
+	<dt class="title-link"><strong>Receiver identifier</strong></dt>
 	<dd><p>
 	  The process or port identifier of the process or port
 	  which the exit signal is sent to.
 	</p></dd>
-	<dt><strong>The <span class="code">link</span> flag</strong></dt>
+	<dt class="title-link"><strong>The <span class="code">link</span> flag</strong></dt>
 	<dd><p>
 	  This flag will be set indicating that the exit signal
 	  was sent due to a link.
 	</p></dd>
-	<dt><strong><a name="link_exit_signal_reason"></a>Exit reason</strong></dt>
+	<dt class="title-link"><strong><a name="link_exit_signal_reason"></a>Exit reason</strong></dt>
 	<dd>
 <p>
 	  The exit reason of the process or port that
@@ -1145,22 +1159,22 @@ spawn(Module, Name, Args) -&gt; pid()
 	The exit signal sent will contain the following information:
       </p>
       <dl>
-	<dt><strong>Sender identifier</strong></dt>
+	<dt class="title-link"><strong>Sender identifier</strong></dt>
 	<dd><p>
 	  The process identifier of the process that called
 	  <span class="code">exit/2</span>.
 	</p></dd>
-	<dt><strong>Receiver identifier</strong></dt>
+	<dt class="title-link"><strong>Receiver identifier</strong></dt>
 	<dd><p>
 	  The process or port identifier of the process or port
 	  which the exit signal is sent to.
 	</p></dd>
-	<dt><strong>The <span class="code">link</span> flag</strong></dt>
+	<dt class="title-link"><strong>The <span class="code">link</span> flag</strong></dt>
 	<dd><p>
 	  This flag will not be set, indicating that this exit
 	  signal was not sent due to a link.
 	</p></dd>
-	<dt><strong>Exit reason</strong></dt>
+	<dt class="title-link"><strong>Exit reason</strong></dt>
 	<dd><p>
 	  The term passed as <span class="code">Reason</span> in the call to
 	  <span class="code">exit/2</span>. If <span class="code">Reason</span> is the atom <span class="code">kill</span>,
@@ -1172,9 +1186,9 @@ spawn(Module, Name, Args) -&gt; pid()
       </dl>
     
 
-    <a name="receiving_exit_signals"></a><h4 id="receiving-exit-signals" class="title-link" onMouseOver="document.getElementById('ghlink-receiving-exit-signals-idm3996').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-exit-signals-idm3996').style.visibility = 'hidden';">
+    <a name="receiving_exit_signals"></a><h4 id="receiving-exit-signals" class="title-link" onMouseOver="document.getElementById('ghlink-receiving-exit-signals-idm4363').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-exit-signals-idm4363').style.visibility = 'hidden';">
 <div class="title-name">Receiving Exit Signals</div>
-<div class="title-anchors"><span id="ghlink-receiving-exit-signals-idm3996" class="ghlink-after"><a href="#receiving-exit-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L860" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-receiving-exit-signals-idm4363" class="ghlink-after"><a href="#receiving-exit-signals" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L874" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -1284,10 +1298,10 @@ spawn(Module, Name, Args) -&gt; pid()
     
   
 
-  <h3 id="monitors" class="title-link" onMouseOver="document.getElementById('ghlink-monitors-idm4066').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-monitors-idm4066').style.visibility = 'hidden';">
+  <h3 id="monitors" class="title-link" onMouseOver="document.getElementById('ghlink-monitors-idm4433').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-monitors-idm4433').style.visibility = 'hidden';">
 <div class="title-name">14.9 
         Monitors</div>
-<div class="title-anchors"><span id="ghlink-monitors-idm4066" class="ghlink-after"><a href="#monitors" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L969" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-monitors-idm4433" class="ghlink-after"><a href="#monitors" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L983" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>An alternative to links are <strong>monitors</strong>. A process
@@ -1309,10 +1323,10 @@ spawn(Module, Name, Args) -&gt; pid()
       names, also at other nodes.</p>
   
 
-  <h3 id="process-dictionary" class="title-link" onMouseOver="document.getElementById('ghlink-process-dictionary-idm4089').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-dictionary-idm4089').style.visibility = 'hidden';">
+  <h3 id="process-dictionary" class="title-link" onMouseOver="document.getElementById('ghlink-process-dictionary-idm4456').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-dictionary-idm4456').style.visibility = 'hidden';">
 <div class="title-name">14.10 
         Process Dictionary</div>
-<div class="title-anchors"><span id="ghlink-process-dictionary-idm4089" class="ghlink-after"><a href="#process-dictionary" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L991" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-process-dictionary-idm4456" class="ghlink-after"><a href="#process-dictionary" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/processes.xml#L1005" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Each process has its own process dictionary, accessed by calling

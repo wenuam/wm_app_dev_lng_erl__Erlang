@@ -437,47 +437,47 @@ c_break(Bindings) -&gt;
 </h4>
       
       <dl>
-	<dt><strong><strong>Pid</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Pid</strong></strong></dt>
 	<dd><p>The process identifier.</p></dd>
 
-	<dt><strong><strong>Initial Call</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Initial Call</strong></strong></dt>
 	<dd><p>The first call to an interpreted function by this
           process. (<span class="code">Module:Function/Arity</span>)</p></dd>
 
-	<dt><strong><strong>Name</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Name</strong></strong></dt>
 	<dd><p>The registered name, if any. If a registered name is not
           displayed, it can be that Debugger received information about
           the process before the name was registered. Try selecting
           <strong>Edit &gt; Refresh</strong>.</p></dd>
 
-	<dt><strong><strong>Status</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Status</strong></strong></dt>
 	<dd>
 <p>The current status, one of the following:</p>
 	  <dl>
-	    <dt><strong><strong>idle</strong></strong></dt>
+	    <dt class="title-link"><strong><strong>idle</strong></strong></dt>
 	    <dd><p>The interpreted function call has returned a value, and
 	      the process is no longer executing interpreted code.</p></dd>
 
-	    <dt><strong><strong>running</strong></strong></dt>
+	    <dt class="title-link"><strong><strong>running</strong></strong></dt>
 	    <dd><p>The process is running.</p></dd>
 
-	    <dt><strong><strong>waiting</strong></strong></dt>
+	    <dt class="title-link"><strong><strong>waiting</strong></strong></dt>
 	    <dd><p>The process is waiting in a <span class="code">receive</span>
 	      statement.</p></dd>
 
-	    <dt><strong><strong>break</strong></strong></dt>
+	    <dt class="title-link"><strong><strong>break</strong></strong></dt>
 	    <dd><p>The process is stopped at a breakpoint.</p></dd>
 
-	    <dt><strong><strong>exit</strong></strong></dt>
+	    <dt class="title-link"><strong><strong>exit</strong></strong></dt>
 	    <dd><p>The process has terminated.</p></dd>
 
-	    <dt><strong><strong>no_conn</strong></strong></dt>
+	    <dt class="title-link"><strong><strong>no_conn</strong></strong></dt>
 	    <dd><p>There is no connection to the node where
 	      the process is located.</p></dd>
 	  </dl>
 	</dd>
 
-	<dt><strong><strong>Information</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Information</strong></strong></dt>
 	<dd><p>More information, if any. If the process is
 	  stopped at a breakpoint, the field contains information
 	  about the location <span class="code">{Module,Line}</span>. If the process has
@@ -492,7 +492,7 @@ c_break(Bindings) -&gt;
       
 
       <dl>
-	<dt><strong><strong>Load Settings...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Load Settings...</strong></strong></dt>
 	<dd>
 <p>Tries to load and restore Debugger settings from a file
 	  previously saved using <strong>Save Settings...</strong> (see below).
@@ -501,7 +501,7 @@ c_break(Bindings) -&gt;
 	  cannot be read by Erlang/OTP R16B or earlier.</p>
 	</dd>
 
-	<dt><strong><strong>Save Settings...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Save Settings...</strong></strong></dt>
 	<dd>
 <p>Saves Debugger settings to a file. The settings include
 	  the set of interpreted files, breakpoints, and the selected
@@ -510,7 +510,7 @@ c_break(Bindings) -&gt;
 	  Any errors are silently ignored.</p>
 	</dd>
 
-	<dt><strong><strong>Exit</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Exit</strong></strong></dt>
 	<dd><p>Stops Debugger.</p></dd>
       </dl>
     
@@ -521,12 +521,12 @@ c_break(Bindings) -&gt;
 </h4>
       
       <dl>
-	<dt><strong><strong>Refresh</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Refresh</strong></strong></dt>
 	<dd><p>Updates information about debugged processes. Information
 	  about all terminated processes are removed from the window. All
 	  Attach Process windows for terminated processes are closed.</p></dd>
 
-	<dt><strong><strong>Kill All</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Kill All</strong></strong></dt>
 	<dd><p>Terminates all processes listed in the window using
 	  <span class="code">exit(Pid,kill)</span>.</p></dd>
       </dl>
@@ -538,12 +538,12 @@ c_break(Bindings) -&gt;
 </h4>
       
       <dl>
-	<dt><strong><strong>Interpret...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Interpret...</strong></strong></dt>
 	<dd><p>Opens the
 	  <span class="bold_code bc-17"><a href="#interpret">Interpret Modules window</a></span>,
 	  where new modules to be interpreted can be specified.</p></dd>
 
-	<dt><strong><strong>Delete All</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Delete All</strong></strong></dt>
 	<dd><p>Stops interpreting all modules. Processes executing in
 	  interpreted modules terminate.</p></dd>
       </dl>
@@ -551,11 +551,11 @@ c_break(Bindings) -&gt;
       <p>For each interpreted module, a corresponding entry is added to
         the <strong>Module</strong> menu, with the following submenu:</p>
       <dl>
-	<dt><strong><strong>Delete</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Delete</strong></strong></dt>
 	<dd><p>Stops interpreting the selected module. Processes
 	  executing in this module terminate.</p></dd>
 
-	<dt><strong><strong>View</strong></strong></dt>
+	<dt class="title-link"><strong><strong>View</strong></strong></dt>
 	<dd><p>Opens a
 	  <span class="bold_code bc-17"><a href="#view">View Module window</a></span>, displaying the
 	  contents of the selected module.</p></dd>
@@ -572,24 +572,24 @@ c_break(Bindings) -&gt;
 	section 
 	<span class="bold_code bc-17"><a href="#attach">Attach Process window</a></span>):</p>
       <dl>
-	<dt><strong><strong>Step</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Step</strong></strong></dt>
 <dd></dd>
-	<dt><strong><strong>Next</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Next</strong></strong></dt>
 <dd></dd>
-	<dt><strong><strong>Continue</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Continue</strong></strong></dt>
 <dd></dd>
-	<dt><strong><strong>Finish</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Finish</strong></strong></dt>
 <dd></dd>
       </dl>
 
       <p>The following menu items apply to the currently selected
         process:</p>
       <dl>
-	<dt><strong><strong>Attach</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Attach</strong></strong></dt>
 	<dd><p>Attaches to the process and open an
 	  <span class="bold_code bc-17"><a href="#attach">Attach Process window</a></span>.</p></dd>
 
-	<dt><strong><strong>Kill</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Kill</strong></strong></dt>
 	<dd><p>Terminates the process using <span class="code">exit(Pid,kill)</span>.</p></dd>
       </dl>
     
@@ -604,22 +604,22 @@ c_break(Bindings) -&gt;
 	<span class="bold_code bc-17"><a href="#breakpoints">Breakpoints</a></span>.</p>
 
       <dl>
-	<dt><strong><strong>Line Break...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Line Break...</strong></strong></dt>
 	<dd><p>Sets a line breakpoint.</p></dd>
 
-	<dt><strong><strong>Conditional Break...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Conditional Break...</strong></strong></dt>
 	<dd><p>Sets a conditional breakpoint.</p></dd>
 
-	<dt><strong><strong>Function Break...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Function Break...</strong></strong></dt>
 	<dd><p>Sets a function breakpoint.</p></dd>
 
-	<dt><strong><strong>Enable All</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Enable All</strong></strong></dt>
 	<dd><p>Enables all breakpoints.</p></dd>
 
-	<dt><strong><strong>Disable All</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Disable All</strong></strong></dt>
 	<dd><p>Disables all breakpoints.</p></dd>
 
-	<dt><strong><strong>Delete All</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Delete All</strong></strong></dt>
 	<dd><p>Removes all breakpoints.</p></dd>
       </dl>
 
@@ -636,14 +636,14 @@ c_break(Bindings) -&gt;
       
 
       <dl>
-	<dt><strong><strong>Trace Window</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Trace Window</strong></strong></dt>
 	<dd>
 <p>Sets the areas to be visible in an
 	  <span class="bold_code bc-17"><a href="#attach">Attach Process window</a></span>.
 	  Does not affect existing Attach Process windows.</p>
 	</dd>
 
-	<dt><strong><strong>Auto Attach</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Auto Attach</strong></strong></dt>
 	<dd>
 <p>Sets the events a debugged process is to be attached
 	  to automatically. Affects existing debugged processes.</p>
@@ -656,7 +656,7 @@ c_break(Bindings) -&gt;
 	  </ul>
 	</dd>
 
-	<dt><strong><strong>Stack Trace</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Stack Trace</strong></strong></dt>
 	<dd>
 <p>Sets the stack trace option, see section
 	  <span class="bold_code bc-17"><a href="#stack_trace">Stack Trace</a></span>. Does not
@@ -672,7 +672,7 @@ c_break(Bindings) -&gt;
 	  </ul>
 	</dd>
 
-	<dt><strong><strong>Strings</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Strings</strong></strong></dt>
 	<dd>
 <p>Sets the integer lists to be printed as strings.
 	  Does not affect existing debugged processes.</p>
@@ -685,7 +685,7 @@ c_break(Bindings) -&gt;
 	  </ul>
 	</dd>
 
-	<dt><strong><strong>Back Trace Size...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Back Trace Size...</strong></strong></dt>
 	<dd>
 <p>Sets how many call frames to be fetched when
 	  inspecting the call stack from the Attach Process window.
@@ -709,7 +709,7 @@ c_break(Bindings) -&gt;
 </h4>
       
       <dl>
-	<dt><strong><strong>Help</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Help</strong></strong></dt>
 	<dd><p>Shows the Debugger documentation. This function requires a
 	  web browser.</p></dd>
       </dl>
@@ -838,25 +838,25 @@ c_break(Bindings) -&gt;
 <p>The Trace area, which displays a trace output for the
         process.</p>
 	<dl>
-          <dt><strong><span class="code">++ (N) &lt;L&gt;</span></strong></dt>
+          <dt class="title-link"><strong><span class="code">++ (N) &lt;L&gt;</span></strong></dt>
           <dd><p>Function call, where <span class="code">N</span> is the call level and
             <span class="code">L</span> the line number.</p></dd>
 
-          <dt><strong><span class="code">-- (N)</span></strong></dt>
+          <dt class="title-link"><strong><span class="code">-- (N)</span></strong></dt>
           <dd>
 <p>Function return value</p>.</dd>
 
-          <dt><strong><span class="code">==&gt; Pid : Msg</span></strong></dt>
+          <dt class="title-link"><strong><span class="code">==&gt; Pid : Msg</span></strong></dt>
           <dd><p>The message <span class="code">Msg</span> is sent to process
             <span class="code">Pid</span>.</p></dd>
 
-          <dt><strong><span class="code">&lt;== Msg</span></strong></dt>
+          <dt class="title-link"><strong><span class="code">&lt;== Msg</span></strong></dt>
           <dd><p>The message <span class="code">Msg</span> is received.</p></dd>
 
-          <dt><strong><span class="code">++ (N) receive</span></strong></dt>
+          <dt class="title-link"><strong><span class="code">++ (N) receive</span></strong></dt>
           <dd><p>Waiting in a <span class="code">receive</span>.</p></dd>
 
-          <dt><strong><span class="code">++ (N) receive with timeout</span></strong></dt>
+          <dt class="title-link"><strong><span class="code">++ (N) receive with timeout</span></strong></dt>
           <dd><p>Waiting in a <span class="code">receive...after</span>.</p></dd>
         </dl>
 
@@ -875,7 +875,7 @@ c_break(Bindings) -&gt;
       
 
       <dl>
-	<dt><strong><strong>Close</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Close</strong></strong></dt>
 	<dd>
 <p>Closes this window and detach from the process.</p>
 	</dd>
@@ -889,10 +889,10 @@ c_break(Bindings) -&gt;
       
 
       <dl>
-	<dt><strong><strong>Go to line...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Go to line...</strong></strong></dt>
 	<dd><p>Goes to a specified line number.</p></dd>
 
-	<dt><strong><strong>Search...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Search...</strong></strong></dt>
 	<dd><p>Searches for a specified string.</p></dd>
       </dl>
     
@@ -904,50 +904,50 @@ c_break(Bindings) -&gt;
       
 
       <dl>
-	<dt><strong><strong>Step</strong></strong></dt> 
+	<dt class="title-link"><strong><strong>Step</strong></strong></dt> 
 	<dd><p>Executes the current code line, stepping into any
 	    (interpreted) function calls.</p></dd>
 
-	<dt><strong><strong>Next</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Next</strong></strong></dt>
 	<dd><p>Executes the current code line and stop at the next
 	    line.</p></dd>
 
-	<dt><strong><strong>Continue</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Continue</strong></strong></dt>
 	<dd><p>Continues the execution.</p></dd>
 
-	<dt><strong><strong>Finish</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Finish</strong></strong></dt>
 	<dd><p>Continues the execution until the current function
 	    returns.</p></dd>
 
-	<dt><strong><strong>Skip</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Skip</strong></strong></dt>
 	<dd><p>Skips the current code line and stop at the next
 	    line. If used on the last line in a function body,
 	    the function returns <span class="code">skipped</span>.</p></dd>
 
-	<dt><strong><strong>Time Out</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Time Out</strong></strong></dt>
 	<dd><p>Simulates a time-out when executing a
 	    <span class="code">receive...after</span> statement.</p></dd>
 
-	<dt><strong><strong>Stop</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Stop</strong></strong></dt>
 	<dd><p>Stops the execution of a running process, that is, make
 	    the process stop at a breakpoint. The command takes
 	    effect (visibly) the next time the process receives a
 	    message.</p></dd>
 
-	<dt><strong><strong>Where</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Where</strong></strong></dt>
 	<dd><p>Verifies that the current location of the execution is
 	    visible in the code area.</p></dd>
 
-	<dt><strong><strong>Kill</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Kill</strong></strong></dt>
 	<dd>
 <p>Terminates the process using <span class="code">exit(Pid,kill)</span>.</p>
 	</dd>
 
-	<dt><strong><strong>Messages</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Messages</strong></strong></dt>
 	<dd><p>Inspects the message queue of the process. The queue is
 	    displayed in the Evaluator area.</p></dd>
 
-	<dt><strong><strong>Back Trace</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Back Trace</strong></strong></dt>
 	<dd>
 <p>Displays the back trace of the process, a summary of
 	    the current function calls on the stack, in the Trace area.
@@ -956,11 +956,11 @@ c_break(Bindings) -&gt;
 	    <strong>Stack On, No Tail</strong>.</p>
 	</dd>
 
-	<dt><strong><strong>Up</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Up</strong></strong></dt>
 	<dd><p>Inspects the previous function call on the stack,
 	    showing the location and variable bindings.</p></dd>
 
-	<dt><strong><strong>Down</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Down</strong></strong></dt>
 	<dd><p>Inspects the next function call on the stack, showing
 	    the location and variable bindings.</p></dd>
       </dl>
@@ -973,21 +973,21 @@ c_break(Bindings) -&gt;
       
 
       <dl>
-	<dt><strong><strong>Trace Window</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Trace Window</strong></strong></dt>
 	<dd><p>Sets which areas are to be visible. Does not affect
 	    other Attach Process windows.</p></dd>
 
-	<dt><strong><strong>Stack Trace</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Stack Trace</strong></strong></dt>
 	<dd><p>Same as in the <span class="bold_code bc-17"><a href="#monitor">Monitor
 	    window</a></span>, but only affects the debugged
 	    process the window is attached to.</p></dd>
 
-	<dt><strong><strong>Strings</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Strings</strong></strong></dt>
 	<dd><p>Same as in the <span class="bold_code bc-17"><a href="#monitor">Monitor
 	    window</a></span>, but only affects the debugged
 	    process the window is attached to.</p></dd>
 
-	<dt><strong><strong>Back Trace Size...</strong></strong></dt>
+	<dt class="title-link"><strong><strong>Back Trace Size...</strong></strong></dt>
 	<dd><p>Sets how many call frames are to be fetched when
 	    inspecting the call stack. Does not affect other Attach
 	    Process windows.</p></dd>

@@ -194,7 +194,7 @@
     
 
     <dl>
-      <dt><strong><span class="code">option()</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">option()</span></strong></dt>
        <dd>
        <p>
          Options used to customize the behaviour of the parser.
@@ -202,31 +202,31 @@
        </p>
 <p></p>
        <dl>
-         <dt><strong><span class="code">{continuation_fun, ContinuationFun}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{continuation_fun, ContinuationFun}</span></strong></dt>
          <dd>
            <span class="bold_code bc-17"><a href="#Module:ContinuationFun-1">ContinuationFun</a></span> is a call back function to decide what to do if
            the parser runs into EOF before the document is complete. 
          </dd>
-         <dt><strong><span class="code">{continuation_state, term()}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{continuation_state, term()}</span></strong></dt>
          <dd>
            State that is accessible in the continuation call back function. 
          </dd>
-         <dt><strong><span class="code">{event_fun, EventFun}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{event_fun, EventFun}</span></strong></dt>
          <dd>
            <span class="bold_code bc-17"><a href="#Module:EventFun-3">EventFun</a></span> is the call back function for parser events.
          </dd>
-         <dt><strong><span class="code">{event_state, term()}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{event_state, term()}</span></strong></dt>
          <dd>
            State that is accessible in the event call back function. 
          </dd>
-         <dt><strong><span class="code">{file_type, FileType}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{file_type, FileType}</span></strong></dt>
          <dd>
            Flag that tells the parser if it's parsing a DTD or a normal XML file (default normal).
            <ul>
              <li><span class="code">FileType = normal | dtd</span></li>
            </ul>
          </dd>
-         <dt><strong><span class="code">{encoding, Encoding}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{encoding, Encoding}</span></strong></dt>
          <dd>
            Set default character set used (default UTF-8). This character set is used only if not explicitly 
            given by the XML document.
@@ -234,17 +234,17 @@
              <li><span class="code">Encoding = utf8 | {utf16,big} | {utf16,little} | latin1 | list</span></li>
            </ul>
          </dd>
-         <dt><strong><span class="code">skip_external_dtd</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">skip_external_dtd</span></strong></dt>
          <dd>
            Skips the external DTD during parsing.
          </dd>
        </dl>
        </dd>
-      <dt><strong></strong></dt>
+      <dt class="title-link"><strong></strong></dt>
  <dd>
 <p></p>
        </dd>
-      <dt><strong><span class="code">event()</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">event()</span></strong></dt>
        <dd>
        <p>
          The SAX events that are sent to the user via the callback.
@@ -252,19 +252,19 @@
 <p></p>
        <dl>
 
-         <dt><strong><span class="code">startDocument</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">startDocument</span></strong></dt>
          <dd>
            Receive notification of the beginning of a document. The SAX parser will send this event only once 
            before any other event callbacks.
          </dd>
 
-         <dt><strong><span class="code">endDocument</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">endDocument</span></strong></dt>
          <dd>
             Receive notification of the end of a document. The SAX parser will send this event only once, and it will 
             be the last event during the parse. 
          </dd>
 
-         <dt><strong><span class="code">{startPrefixMapping, Prefix, Uri}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{startPrefixMapping, Prefix, Uri}</span></strong></dt>
          <dd>
            Begin the scope of a prefix-URI Namespace mapping.
            Note that start/endPrefixMapping events are not guaranteed to be properly nested relative to each other: 
@@ -278,7 +278,7 @@
            </ul>
          </dd>
 
-         <dt><strong><span class="code">{endPrefixMapping, Prefix}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{endPrefixMapping, Prefix}</span></strong></dt>
          <dd>
            End the scope of a prefix-URI mapping.
            <ul>
@@ -286,7 +286,7 @@
            </ul>
          </dd>
 
-         <dt><strong><span class="code">{startElement, Uri, LocalName, QualifiedName, Attributes}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{startElement, Uri, LocalName, QualifiedName, Attributes}</span></strong></dt>
          <dd>
           Receive notification of the beginning of an element.
 
@@ -304,7 +304,7 @@
            </ul>
         </dd>
 
-         <dt><strong><span class="code">{endElement, Uri, LocalName, QualifiedName}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{endElement, Uri, LocalName, QualifiedName}</span></strong></dt>
          <dd>
           Receive notification of the end of an element.
 
@@ -318,17 +318,17 @@
             </ul>
          </dd>
 
-         <dt><strong><span class="code">{characters, string()}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{characters, string()}</span></strong></dt>
          <dd>
           Receive notification of character data. 
          </dd>
 
-         <dt><strong><span class="code">{ignorableWhitespace, string()}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{ignorableWhitespace, string()}</span></strong></dt>
          <dd>
            Receive notification of ignorable whitespace in element content.
          </dd>
 
-         <dt><strong><span class="code">{processingInstruction, Target, Data}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{processingInstruction, Target, Data}</span></strong></dt>
          <dd>
            Receive notification of a processing instruction.
 
@@ -340,23 +340,23 @@
             </ul>
          </dd>
 
-         <dt><strong><span class="code">{comment, string()}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{comment, string()}</span></strong></dt>
          <dd>
            Report an XML comment anywhere in the document (both inside and outside of the document element).
          </dd>
 
-         <dt><strong><span class="code">startCDATA</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">startCDATA</span></strong></dt>
          <dd>
            Report the start of a CDATA section. The contents of the CDATA section will be reported 
            through the regular characters event.
          </dd>
 
-         <dt><strong><span class="code">endCDATA</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">endCDATA</span></strong></dt>
          <dd>
            Report the end of a CDATA section.
          </dd>
 
-         <dt><strong><span class="code">{startDTD, Name, PublicId, SystemId}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{startDTD, Name, PublicId, SystemId}</span></strong></dt>
          <dd>
            Report the start of DTD declarations, it's reporting the start of the DOCTYPE declaration.
            If the document has no DOCTYPE declaration, this event will not be sent.
@@ -367,22 +367,22 @@
             </ul>
          </dd>
 
-         <dt><strong><span class="code">endDTD</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">endDTD</span></strong></dt>
          <dd>
           Report the end of DTD declarations, it's reporting the end of the DOCTYPE declaration.
          </dd>
 
-         <dt><strong><span class="code">{startEntity, SysId}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{startEntity, SysId}</span></strong></dt>
          <dd> 
            Report the beginning of some internal and external XML entities. ???
          </dd>
 
-         <dt><strong><span class="code">{endEntity, SysId}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{endEntity, SysId}</span></strong></dt>
          <dd>
            Report the end of an entity. ???
          </dd>
 
-         <dt><strong><span class="code">{elementDecl, Name, Model}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{elementDecl, Name, Model}</span></strong></dt>
          <dd>
            Report an element type declaration.   
            The content model will consist of the string "EMPTY", the string "ANY", or a parenthesised group, 
@@ -396,7 +396,7 @@
             </ul>
          </dd>
 
-         <dt><strong><span class="code">{attributeDecl, ElementName, AttributeName, Type, Mode, Value}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{attributeDecl, ElementName, AttributeName, Type, Mode, Value}</span></strong></dt>
          <dd>
            Report an attribute type declaration.
             <ul>
@@ -408,7 +408,7 @@
             </ul>
          </dd>
 
-         <dt><strong><span class="code">{internalEntityDecl, Name, Value}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{internalEntityDecl, Name, Value}</span></strong></dt>
          <dd>
           Report an internal entity declaration.
             <ul>
@@ -417,7 +417,7 @@
             </ul>
          </dd>
 
-         <dt><strong><span class="code">{externalEntityDecl, Name, PublicId, SystemId}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{externalEntityDecl, Name, PublicId, SystemId}</span></strong></dt>
          <dd>
           Report a parsed external entity declaration.
             <ul>
@@ -427,7 +427,7 @@
             </ul>
          </dd>
 
-         <dt><strong><span class="code">{unparsedEntityDecl, Name, PublicId, SystemId, Ndata}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{unparsedEntityDecl, Name, PublicId, SystemId, Ndata}</span></strong></dt>
          <dd>
            Receive notification of an unparsed entity declaration event.
             <ul>
@@ -438,7 +438,7 @@
             </ul>
          </dd>
 
-         <dt><strong><span class="code">{notationDecl, Name, PublicId, SystemId}</span></strong></dt>
+         <dt class="title-link"><strong><span class="code">{notationDecl, Name, PublicId, SystemId}</span></strong></dt>
          <dd>
            Receive notification of a notation declaration event.
             <ul>
@@ -451,17 +451,17 @@
        </dl>
        </dd>
 
-       <dt><strong><span class="code">unicode_char()</span></strong></dt>
+       <dt class="title-link"><strong><span class="code">unicode_char()</span></strong></dt>
        <dd>
          Integer representing valid unicode codepoint.
        </dd>
 
-       <dt><strong><span class="code">unicode_binary()</span></strong></dt>
+       <dt class="title-link"><strong><span class="code">unicode_binary()</span></strong></dt>
        <dd>
          Binary with characters encoded in UTF-8 or UTF-16.
        </dd>
 
-       <dt><strong><span class="code">latin1_binary()</span></strong></dt>
+       <dt class="title-link"><strong><span class="code">latin1_binary()</span></strong></dt>
        <dd>
          Binary with characters encoded in iso-latin-1.
        </dd>

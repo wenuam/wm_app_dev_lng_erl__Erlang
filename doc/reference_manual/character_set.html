@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -153,7 +153,8 @@
 <li title="Terms"><a href="expressions.html#terms">Terms</a></li>
 <li title="Variables"><a href="expressions.html#variables">Variables</a></li>
 <li title="Patterns"><a href="expressions.html#patterns">Patterns</a></li>
-<li title="Match"><a href="expressions.html#match">Match</a></li>
+<li title="The Match Operator"><a href="expressions.html#the-match-operator">The Match Operator</a></li>
+<li title="The Match Operator and the Compound Pattern Operator"><a href="expressions.html#the-match-operator-and-the-compound-pattern-operator">The Match Operator and the Compound Pattern Operator</a></li>
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
@@ -172,8 +173,7 @@
 <li title="Try"><a href="expressions.html#try">Try</a></li>
 <li title="Parenthesized Expressions"><a href="expressions.html#parenthesized-expressions">Parenthesized Expressions</a></li>
 <li title="Block Expressions"><a href="expressions.html#block-expressions">Block Expressions</a></li>
-<li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
-<li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
+<li title="Comprehensions"><a href="expressions.html#comprehensions">Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
 <li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
@@ -289,10 +289,10 @@
 <h1 id="Character Set and Source File Encoding">2 Character Set and Source File Encoding</h1>
   
 
-  <h3 id="character-set" class="title-link" onMouseOver="document.getElementById('ghlink-character-set-idm104').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-character-set-idm104').style.visibility = 'hidden';">
+  <h3 id="character-set" class="title-link" onMouseOver="document.getElementById('ghlink-character-set-idm110').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-character-set-idm110').style.visibility = 'hidden';">
 <div class="title-name">2.1 
         Character Set</div>
-<div class="title-anchors"><span id="ghlink-character-set-idm104" class="ghlink-after"><a href="#character-set" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/character_set.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-character-set-idm110" class="ghlink-after"><a href="#character-set" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/character_set.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>The syntax of Erlang tokens allow the use of the full
@@ -304,7 +304,7 @@
           shown without the escape backslash convention.</p>
       </li>
       <li>
-        <p>Atoms and variables can use all Latin-1 letters.</p>
+        <p>Unquoted atoms and variables can use all Latin-1 letters.</p>
       </li>
     </ul>
     <div class="doc-table-wrapper">
@@ -369,21 +369,43 @@
          
         Character Classes</p>
 </div>
-    <p>In Erlang/OTP R16B the syntax of Erlang tokens was extended to
-       handle Unicode. The support was limited to
-       string literals and comments.
-       More about the usage of Unicode in Erlang source files
-       can be found in <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','unicode_usage.html#unicode_in_erlang');">STDLIB's User's
-       Guide</a></span>.</p>
-       <p>From Erlang/OTP 20, atoms and function names are also allowed
-       to contain Unicode characters outside the ISO-Latin-1 range.
-       Module names, application names, and node names are still
-       restricted to the ISO-Latin-1 range.</p>
+
+    <p>The following tokens are allowed to also use Unicode characters
+    outside of the Latin-1 range:</p>
+
+    <ul>
+      <li>
+        <p>String literals. Example: <span class="code">"√π"</span></p>
+      </li>
+      <li>
+        <p>Character literals. Example: <span class="code">$∑</span></p>
+      </li>
+      <li>
+        <p>Comments in code.</p>
+      </li>
+      <li>
+        <p>Quoted atoms. Example: <span class="code">'μs'</span></p>
+      </li>
+      <li>
+        <p>Function names. Example: <span class="code">'s_to_μs'(S) -&gt; S * 1_000_000.</span></p>
+      </li>
+    </ul>
+
+    <p>Atoms used as module names, application names, and node names are
+    restricted to the Latin-1 range.</p>
+
+    <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>Support for Unicode in string literals, character literals,
+    and comments was introduced in Erlang/OTP R16B. Support for Unicode in
+    atom and function names was introduced in Erlang/OTP 20.</p>
+    </p></div>
+</div>
   
-  <h3 id="source-file-encoding" class="title-link" onMouseOver="document.getElementById('ghlink-source-file-encoding-idm165').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-source-file-encoding-idm165').style.visibility = 'hidden';">
+  <h3 id="source-file-encoding" class="title-link" onMouseOver="document.getElementById('ghlink-source-file-encoding-idm187').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-source-file-encoding-idm187').style.visibility = 'hidden';">
 <div class="title-name">2.2 
         Source File Encoding</div>
-<div class="title-anchors"><span id="ghlink-source-file-encoding-idm165" class="ghlink-after"><a href="#source-file-encoding" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/character_set.xml#L116" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-source-file-encoding-idm187" class="ghlink-after"><a href="#source-file-encoding" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/character_set.xml#L134" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <a name="encoding"></a>
@@ -394,16 +416,21 @@
       the matching string is an invalid encoding, it is ignored. The
       valid encodings are <span class="code">Latin-1</span> and <span class="code">UTF-8</span>, where the
       case of the characters can be chosen freely.</p>
-    <p>The following example selects UTF-8 as default encoding:</p>
-      <div class="example"><pre>
-%% coding: utf-8</pre></div>
-    <p>Two more examples, both selecting Latin-1 as default encoding:</p>
+
+      <p>The default Erlang source file encoding if no valid
+      <span class="code">coding</span> comment is present is UTF-8.</p>
+
+    <p>Two examples, both selecting Latin-1 as the source file encoding:</p>
       <div class="example"><pre>
 %% For this file we have chosen encoding = Latin-1</pre></div>
       <div class="example"><pre>
 %% -*- coding: latin-1 -*-</pre></div>
-    <p>The default encoding for Erlang source files is changed from
-      Latin-1 to UTF-8 since Erlang/OTP 17.0.</p>
+
+     <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>The default encoding for Erlang source files was changed from
+     Latin-1 to UTF-8 in Erlang/OTP 17.0.</p></p></div>
+</div>
   
 </div>
 <div class="footer">

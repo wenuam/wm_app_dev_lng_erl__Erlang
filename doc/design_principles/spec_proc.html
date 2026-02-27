@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -489,13 +489,16 @@ ok
     ...
     proc_lib:init_ack(Parent, {ok, self()}),
     loop(...).</pre></div>
-      <p><span class="code">proc_lib:start_link</span> is synchronous and does not return
-        until <span class="code">proc_lib:init_ack</span> has been called.</p>
+      <p>
+        <span class="code">proc_lib:start_link</span> is synchronous and does not return
+        until <span class="code">proc_lib:init_ack</span> or <span class="code">proc_lib:init_fail</span>
+        has been called, or when the process exits.
+      </p>
     
 
-    <a name="debug"></a><h4 id="debugging" class="title-link" onMouseOver="document.getElementById('ghlink-debugging-idm2033').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debugging-idm2033').style.visibility = 'hidden';">
+    <a name="debug"></a><h4 id="debugging" class="title-link" onMouseOver="document.getElementById('ghlink-debugging-idm2034').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debugging-idm2034').style.visibility = 'hidden';">
 <div class="title-name">Debugging</div>
-<div class="title-anchors"><span id="ghlink-debugging-idm2033" class="ghlink-after"><a href="#debugging" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L274" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-debugging-idm2034" class="ghlink-after"><a href="#debugging" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L277" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -572,9 +575,9 @@ write_debug(Dev, Event, Name) -&gt;
     io:format(Dev, "~p event = ~p~n", [Name, Event]).</pre></div>
     
 
-    <a name="msg"></a><h4 id="handling-system-messages" class="title-link" onMouseOver="document.getElementById('ghlink-handling-system-messages-idm2079').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-system-messages-idm2079').style.visibility = 'hidden';">
+    <a name="msg"></a><h4 id="handling-system-messages" class="title-link" onMouseOver="document.getElementById('ghlink-handling-system-messages-idm2080').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-system-messages-idm2080').style.visibility = 'hidden';">
 <div class="title-name">Handling System Messages</div>
-<div class="title-anchors"><span id="ghlink-handling-system-messages-idm2079" class="ghlink-after"><a href="#handling-system-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L347" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-handling-system-messages-idm2080" class="ghlink-after"><a href="#handling-system-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -656,10 +659,10 @@ loop(...) -&gt;
     
   
 
-  <h3 id="user-defined-behaviours" class="title-link" onMouseOver="document.getElementById('ghlink-user-defined-behaviours-idm2120').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-defined-behaviours-idm2120').style.visibility = 'hidden';">
+  <h3 id="user-defined-behaviours" class="title-link" onMouseOver="document.getElementById('ghlink-user-defined-behaviours-idm2121').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-defined-behaviours-idm2121').style.visibility = 'hidden';">
 <div class="title-name">6.3 
         User-Defined Behaviours</div>
-<div class="title-anchors"><span id="ghlink-user-defined-behaviours-idm2120" class="ghlink-after"><a href="#user-defined-behaviours" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L432" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-user-defined-behaviours-idm2121" class="ghlink-after"><a href="#user-defined-behaviours" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L435" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p><a name="behaviours"></a>To implement a user-defined behaviour,

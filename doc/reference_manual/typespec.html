@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -153,7 +153,8 @@
 <li title="Terms"><a href="expressions.html#terms">Terms</a></li>
 <li title="Variables"><a href="expressions.html#variables">Variables</a></li>
 <li title="Patterns"><a href="expressions.html#patterns">Patterns</a></li>
-<li title="Match"><a href="expressions.html#match">Match</a></li>
+<li title="The Match Operator"><a href="expressions.html#the-match-operator">The Match Operator</a></li>
+<li title="The Match Operator and the Compound Pattern Operator"><a href="expressions.html#the-match-operator-and-the-compound-pattern-operator">The Match Operator and the Compound Pattern Operator</a></li>
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
@@ -172,8 +173,7 @@
 <li title="Try"><a href="expressions.html#try">Try</a></li>
 <li title="Parenthesized Expressions"><a href="expressions.html#parenthesized-expressions">Parenthesized Expressions</a></li>
 <li title="Block Expressions"><a href="expressions.html#block-expressions">Block Expressions</a></li>
-<li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
-<li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
+<li title="Comprehensions"><a href="expressions.html#comprehensions">Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
 <li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
@@ -289,10 +289,10 @@
 <h1 id="Types and Function Specifications">7 Types and Function Specifications</h1>
   
 
-  <h3 id="the-erlang-type-language" class="title-link" onMouseOver="document.getElementById('ghlink-the-erlang-type-language-idm936').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-type-language-idm936').style.visibility = 'hidden';">
+  <h3 id="the-erlang-type-language" class="title-link" onMouseOver="document.getElementById('ghlink-the-erlang-type-language-idm1015').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-type-language-idm1015').style.visibility = 'hidden';">
 <div class="title-name">7.1 
         The Erlang Type Language</div>
-<div class="title-anchors"><span id="ghlink-the-erlang-type-language-idm936" class="ghlink-after"><a href="#the-erlang-type-language" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-the-erlang-type-language-idm1015" class="ghlink-after"><a href="#the-erlang-type-language" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -318,10 +318,10 @@
       supersedes and replaces the purely comment-based <span class="code">@type</span> and
       <span class="code">@spec</span> declarations used by EDoc.</p>
   
-  <a name="syntax"></a><h3 id="types-and-their-syntax" class="title-link" onMouseOver="document.getElementById('ghlink-types-and-their-syntax-idm948').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-types-and-their-syntax-idm948').style.visibility = 'hidden';">
+  <a name="syntax"></a><h3 id="types-and-their-syntax" class="title-link" onMouseOver="document.getElementById('ghlink-types-and-their-syntax-idm1027').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-types-and-their-syntax-idm1027').style.visibility = 'hidden';">
 <div class="title-name">7.2 
         Types and their Syntax</div>
-<div class="title-anchors"><span id="ghlink-types-and-their-syntax-idm948" class="ghlink-after"><a href="#types-and-their-syntax" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-types-and-their-syntax-idm1027" class="ghlink-after"><a href="#types-and-their-syntax" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -350,10 +350,24 @@
     </p>
     <div class="example"><pre>  atom() | integer()</pre></div>
     <p>
-      Because of subtype relations that exist between types, types
+      Because of subtype relations that exist between types, all types,
+      except <span class="code">dynamic()</span>,
       form a lattice where the top-most element, <span class="code">any()</span>, denotes
       the set of all Erlang terms and the bottom-most element, <span class="code">none()</span>,
       denotes the empty set of terms.
+    </p>
+    <p>
+      To facilitate <span class="bold_code bc-20"><a href="https://en.wikipedia.org/wiki/Gradual_typing">
+      gradual typing</a></span> of Erlang, the type `dynamic()` is provided.
+      It is similar to
+      <span class="bold_code bc-20"><a href="https://docs.python.org/3/library/typing.html#the-any-type">Any</a></span>
+      in Python,
+      <span class="bold_code bc-20"><a href="https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#any">any</a></span>
+      in TypeScript and
+      <span class="bold_code bc-20"><a href="https://docs.hhvm.com/hack/built-in-types/dynamic">dynamic</a></span>
+      in Hack. `any()` and `dynamic()` interact with
+      <span class="bold_code bc-20"><a href="https://learnyousomeerlang.com/dialyzer#success-typing">success typing</a></span>
+      the same way, so Dialyzer doesn't distinguish between them.
     </p>
     <p>
       The set of predefined types and the syntax for types follows:
@@ -361,6 +375,7 @@
     <div class="example"><pre>
   Type :: any()                 %% The top type, the set of all Erlang terms
         | none()                %% The bottom type, contains no terms
+        | dynamic()
         | pid()
         | port()
         | reference()
@@ -622,11 +637,6 @@
         Additional built-in types</p>
 </div>
 
-  <p>
-    Users are not allowed to define types with the same names as the
-    predefined or built-in ones. This is checked by the compiler and
-    its violation results in a compilation error.
-  </p>
   <div class="note">
 <div class="label">Note</div>
 <div class="content"><p>
@@ -656,12 +666,46 @@
     This is described in <span class="bold_code bc-17"><a href="#typeinrecords">
     Type Information in Record Declarations</a></span>.
   </p>
+
+  <h4 id="redefining-built-in-types" class="title-link" onMouseOver="document.getElementById('ghlink-redefining-built-in-types-idm1263').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-redefining-built-in-types-idm1263').style.visibility = 'hidden';">
+<div class="title-name">Redefining built-in types</div>
+<div class="title-anchors"><span id="ghlink-redefining-built-in-types-idm1263" class="ghlink-after"><a href="#redefining-built-in-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L359" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
+    
+    <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>
+      Starting from Erlang/OTP 26, is is permitted to define a type
+      having the same name as a built-in type.</p></p></div>
+</div>
+      <p>It is recommended to
+      avoid deliberately reusing built-in names because it can be
+      confusing. However, when an Erlang/OTP release introduces a new
+      type, code that happened to define its own type having the same
+      name will continue to work.
+    </p>
+
+    <p>As an example, imagine that the Erlang/OTP 42 release introduces
+    a new type <span class="code">gadget()</span> defined like this:</p>
+
+    <div class="example"><pre>
+  -type gadget() :: {'gadget', reference()}.</pre></div>
+
+    <p>Further imagine that some code has its own (different)
+    definition of <span class="code">gadget()</span>, for example:</p>
+
+    <div class="example"><pre>
+  -type gadget() :: #{}.</pre></div>
+
+    <p>Since redefinitions are allowed, the code will still compile (but
+    with a warning), and Dialyzer will not emit any additional warnings.</p>
   
 
-  <h3 id="type-declarations-of-user-defined-types" class="title-link" onMouseOver="document.getElementById('ghlink-type-declarations-of-user-defined-types-idm1178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-declarations-of-user-defined-types-idm1178').style.visibility = 'hidden';">
+
+  <h3 id="type-declarations-of-user-defined-types" class="title-link" onMouseOver="document.getElementById('ghlink-type-declarations-of-user-defined-types-idm1275').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-declarations-of-user-defined-types-idm1275').style.visibility = 'hidden';">
 <div class="title-name">7.3 
         Type Declarations of User-Defined Types</div>
-<div class="title-anchors"><span id="ghlink-type-declarations-of-user-defined-types-idm1178" class="ghlink-after"><a href="#type-declarations-of-user-defined-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-type-declarations-of-user-defined-types-idm1275" class="ghlink-after"><a href="#type-declarations-of-user-defined-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L388" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -729,10 +773,10 @@
     <p>Read more on <span class="bold_code bc-19"><a href="opaques.html">Opaques</a></span></p>
   
 
-  <a name="typeinrecords"></a><h3 id="type-information-in-record-declarations" class="title-link" onMouseOver="document.getElementById('ghlink-type-information-in-record-declarations-idm1209').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-information-in-record-declarations-idm1209').style.visibility = 'hidden';">
+  <a name="typeinrecords"></a><h3 id="type-information-in-record-declarations" class="title-link" onMouseOver="document.getElementById('ghlink-type-information-in-record-declarations-idm1306').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-information-in-record-declarations-idm1306').style.visibility = 'hidden';">
 <div class="title-name">7.4 
         Type Information in Record Declarations</div>
-<div class="title-anchors"><span id="ghlink-type-information-in-record-declarations-idm1209" class="ghlink-after"><a href="#type-information-in-record-declarations" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L417" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-type-information-in-record-declarations-idm1306" class="ghlink-after"><a href="#type-information-in-record-declarations" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L455" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -760,8 +804,8 @@
       This is checked by the compiler and results in a compilation error
       if a violation is detected.
     </p>
-    <div class="note">
-<div class="label">Note</div>
+    <div class="change">
+<div class="label">Change</div>
 <div class="content"><p>
       <p>Before Erlang/OTP 19, for fields without initial values,
       the singleton type <span class="code">'undefined'</span> was added to all declared types.
@@ -828,10 +872,10 @@
 </div>
   
 
-  <h3 id="specifications-for-functions" class="title-link" onMouseOver="document.getElementById('ghlink-specifications-for-functions-idm1241').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifications-for-functions-idm1241').style.visibility = 'hidden';">
+  <h3 id="specifications-for-functions" class="title-link" onMouseOver="document.getElementById('ghlink-specifications-for-functions-idm1338').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifications-for-functions-idm1338').style.visibility = 'hidden';">
 <div class="title-name">7.5 
         Specifications for Functions</div>
-<div class="title-anchors"><span id="ghlink-specifications-for-functions-idm1241" class="ghlink-after"><a href="#specifications-for-functions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L506" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-specifications-for-functions-idm1338" class="ghlink-after"><a href="#specifications-for-functions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L544" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>

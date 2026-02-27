@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -153,7 +153,8 @@
 <li title="Terms"><a href="expressions.html#terms">Terms</a></li>
 <li title="Variables"><a href="expressions.html#variables">Variables</a></li>
 <li title="Patterns"><a href="expressions.html#patterns">Patterns</a></li>
-<li title="Match"><a href="expressions.html#match">Match</a></li>
+<li title="The Match Operator"><a href="expressions.html#the-match-operator">The Match Operator</a></li>
+<li title="The Match Operator and the Compound Pattern Operator"><a href="expressions.html#the-match-operator-and-the-compound-pattern-operator">The Match Operator and the Compound Pattern Operator</a></li>
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
@@ -172,8 +173,7 @@
 <li title="Try"><a href="expressions.html#try">Try</a></li>
 <li title="Parenthesized Expressions"><a href="expressions.html#parenthesized-expressions">Parenthesized Expressions</a></li>
 <li title="Block Expressions"><a href="expressions.html#block-expressions">Block Expressions</a></li>
-<li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
-<li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
+<li title="Comprehensions"><a href="expressions.html#comprehensions">Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
 <li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
@@ -289,10 +289,10 @@
 <h1 id="Preprocessor">10 Preprocessor</h1>
   
 
-    <h3 id="file-inclusion" class="title-link" onMouseOver="document.getElementById('ghlink-file-inclusion-idm2749').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-inclusion-idm2749').style.visibility = 'hidden';">
+    <h3 id="file-inclusion" class="title-link" onMouseOver="document.getElementById('ghlink-file-inclusion-idm3099').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-inclusion-idm3099').style.visibility = 'hidden';">
 <div class="title-name">10.1 
         File Inclusion</div>
-<div class="title-anchors"><span id="ghlink-file-inclusion-idm2749" class="ghlink-after"><a href="#file-inclusion" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-file-inclusion-idm3099" class="ghlink-after"><a href="#file-inclusion" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
       
       <p>A file can be included as follows:</p>
@@ -344,10 +344,10 @@
         <span class="code">file.hrl</span>.</p>
     
 
-  <h3 id="defining-and-using-macros" class="title-link" onMouseOver="document.getElementById('ghlink-defining-and-using-macros-idm2790').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defining-and-using-macros-idm2790').style.visibility = 'hidden';">
+  <h3 id="defining-and-using-macros" class="title-link" onMouseOver="document.getElementById('ghlink-defining-and-using-macros-idm3140').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defining-and-using-macros-idm3140').style.visibility = 'hidden';">
 <div class="title-name">10.2 
         Defining and Using Macros</div>
-<div class="title-anchors"><span id="ghlink-defining-and-using-macros-idm2790" class="ghlink-after"><a href="#defining-and-using-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L84" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-defining-and-using-macros-idm3140" class="ghlink-after"><a href="#defining-and-using-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L84" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A macro is defined as follows:</p>
@@ -393,56 +393,72 @@ bar(X) -&gt;
       and parse transforms, in the file <span class="code">File.P</span>.</p>
   
 
-  <h3 id="predefined-macros" class="title-link" onMouseOver="document.getElementById('ghlink-predefined-macros-idm2821').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-predefined-macros-idm2821').style.visibility = 'hidden';">
+  <h3 id="predefined-macros" class="title-link" onMouseOver="document.getElementById('ghlink-predefined-macros-idm3171').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-predefined-macros-idm3171').style.visibility = 'hidden';">
 <div class="title-name">10.3 
         Predefined Macros</div>
-<div class="title-anchors"><span id="ghlink-predefined-macros-idm2821" class="ghlink-after"><a href="#predefined-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L135" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-predefined-macros-idm3171" class="ghlink-after"><a href="#predefined-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L135" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
        The following macros are predefined:</p>
     <dl>
-      <dt><strong><span class="code">?MODULE</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">?MODULE</span></strong></dt>
       <dd>The name of the current module.</dd>
-      <dt><strong><span class="code">?MODULE_STRING</span>.</strong></dt>
+      <dt class="title-link"><strong><span class="code">?MODULE_STRING</span>.</strong></dt>
       <dd>The name of the current module, as a string.</dd>
-      <dt><strong><span class="code">?FILE</span>.</strong></dt>
+      <dt class="title-link"><strong><span class="code">?FILE</span>.</strong></dt>
       <dd>The file name of the current module.</dd>
-      <dt><strong><span class="code">?LINE</span>.</strong></dt>
+      <dt class="title-link"><strong><span class="code">?LINE</span>.</strong></dt>
       <dd>The current line number.</dd>
-      <dt><strong><span class="code">?MACHINE</span>.</strong></dt>
+      <dt class="title-link"><strong><span class="code">?MACHINE</span>.</strong></dt>
       <dd>The machine name, <span class="code">'BEAM'</span>.</dd>
-      <dt><strong><span class="code">?FUNCTION_NAME</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">?FUNCTION_NAME</span></strong></dt>
       <dd>The name of the current function.</dd>
-      <dt><strong><span class="code">?FUNCTION_ARITY</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">?FUNCTION_ARITY</span></strong></dt>
       <dd>The arity (number of arguments) for the current function.</dd>
-      <dt><strong><span class="code">?OTP_RELEASE</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">?OTP_RELEASE</span></strong></dt>
       <dd>The OTP release that the currently executing ERTS
         application is part of, as an integer. For details, see
         <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#system_info-1');"><span class="code">erlang:system_info(otp_release)</span></a></span>.
-        This macro was introduced in OTP release 21.</dd>
-        <dt><strong><span class="code">?FEATURE_AVAILABLE(Feature)</span></strong></dt>
+        <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>The <span class="code">?OTP_RELEASE</span> macro was introduced in Erlang/OTP 21.</p></p></div>
+</div>
+</dd>
+        <dt class="title-link"><strong><span class="code">?FEATURE_AVAILABLE(Feature)</span></strong></dt>
         <dd>Expands to <span class="code">true</span> if the <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/reference_manual','features.html#features');">feature</a></span>
         <span class="code">Feature</span> is available.  The feature might or might not
-        be enabled.  This macro was introduced with OTP release
-        25.</dd>
-        <dt><strong><span class="code">?FEATURE_ENABLED(Feature)</span></strong></dt>
+        be enabled.
+        <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>The <span class="code">?FEATURE_AVAILABLE()</span> macro was introduced in Erlang/OTP 25.</p></p></div>
+</div>
+        </dd>
+        <dt class="title-link"><strong><span class="code">?FEATURE_ENABLED(Feature)</span></strong></dt>
         <dd>Expands to <span class="code">true</span> if the <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/reference_manual','features.html#features');">feature</a></span>
-        <span class="code">Feature</span> is enabled.  This macro was introduced with OTP
-        release 25.</dd>
+        <span class="code">Feature</span> is enabled.
+        <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>The <span class="code">?FEATURE_ENABLED()</span> macro was introduced in Erlang/OTP 25.</p></p></div>
+</div>
+        </dd>
     </dl>
   
 
-  <h3 id="macros-overloading" class="title-link" onMouseOver="document.getElementById('ghlink-macros-overloading-idm2864').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-overloading-idm2864').style.visibility = 'hidden';">
+  <h3 id="macros-overloading" class="title-link" onMouseOver="document.getElementById('ghlink-macros-overloading-idm3223').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-overloading-idm3223').style.visibility = 'hidden';">
 <div class="title-name">10.4 
         Macros Overloading</div>
-<div class="title-anchors"><span id="ghlink-macros-overloading-idm2864" class="ghlink-after"><a href="#macros-overloading" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L173" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-macros-overloading-idm3223" class="ghlink-after"><a href="#macros-overloading" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L175" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>It is possible to overload macros, except for predefined
       macros. An overloaded macro has more than one definition,
       each with a different number of arguments.</p>
-    <p>The feature was added in Erlang 5.7.5/OTP R13B04.</p>
+      <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>Support for overloading of macros was added in Erlang
+      5.7.5/OTP R13B04.</p></p></div>
+</div>
     <p>A macro <span class="code">?Func(Arg1,...,ArgN)</span> with a (possibly empty)
       list of arguments results in an error message if there is at
       least one definition of <span class="code">Func</span> with arguments, but none
@@ -465,33 +481,33 @@ f1(A) -&gt;
     m:f().</pre></div>
   
 
-  <h3 id="flow-control-in-macros" class="title-link" onMouseOver="document.getElementById('ghlink-flow-control-in-macros-idm2879').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-flow-control-in-macros-idm2879').style.visibility = 'hidden';">
+  <h3 id="flow-control-in-macros" class="title-link" onMouseOver="document.getElementById('ghlink-flow-control-in-macros-idm3239').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-flow-control-in-macros-idm3239').style.visibility = 'hidden';">
 <div class="title-name">10.5 
         Flow Control in Macros</div>
-<div class="title-anchors"><span id="ghlink-flow-control-in-macros-idm2879" class="ghlink-after"><a href="#flow-control-in-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L205" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-flow-control-in-macros-idm3239" class="ghlink-after"><a href="#flow-control-in-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L208" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>The following macro directives are supplied:</p>
     <dl>
-      <dt><strong><span class="code">-undef(Macro).</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">-undef(Macro).</span></strong></dt>
       <dd>Causes the macro to behave as if it had never been defined.</dd>
-      <dt><strong><span class="code">-ifdef(Macro).</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">-ifdef(Macro).</span></strong></dt>
       <dd>Evaluate the following lines only if <span class="code">Macro</span> is
        defined.</dd>
-      <dt><strong><span class="code">-ifndef(Macro).</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">-ifndef(Macro).</span></strong></dt>
       <dd>Evaluate the following lines only if <span class="code">Macro</span> is not
        defined.</dd>
-      <dt><strong><span class="code">-else.</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">-else.</span></strong></dt>
       <dd>Only allowed after an <span class="code">ifdef</span> or <span class="code">ifndef</span>
        directive. If that condition is false, the lines following
       <span class="code">else</span> are evaluated instead.</dd>
-      <dt><strong><span class="code">-endif.</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">-endif.</span></strong></dt>
       <dd>Specifies the end of an <span class="code">ifdef</span>, an <span class="code">ifndef</span>
        directive, or the end of an <span class="code">if</span> or <span class="code">elif</span> directive.</dd>
-      <dt><strong><span class="code">-if(Condition).</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">-if(Condition).</span></strong></dt>
       <dd>Evaluates the following lines only if <span class="code">Condition</span>
        evaluates to true.</dd>
-      <dt><strong><span class="code">-elif(Condition).</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">-elif(Condition).</span></strong></dt>
       <dd>Only allowed after an <span class="code">if</span> or another <span class="code">elif</span> directive.
        If the preceding <span class="code">if</span> or <span class="code">elif</span> directives do not
        evaluate to true, and the <span class="code">Condition</span> evaluates to true,
@@ -544,12 +560,12 @@ or
     select code depending on release.</p>
   
 
-  <h3 id="-------the--feature---directive-----" class="title-link" onMouseOver="document.getElementById('ghlink--------the--feature---directive------idm2939').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--------the--feature---directive------idm2939').style.visibility = 'hidden';">
+  <h3 id="-------the--feature---directive-----" class="title-link" onMouseOver="document.getElementById('ghlink--------the--feature---directive------idm3299').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--------the--feature---directive------idm3299').style.visibility = 'hidden';">
 <div class="title-name">10.6 
         
       The -feature() directive
     </div>
-<div class="title-anchors"><span id="ghlink--------the--feature---directive------idm2939" class="ghlink-after"><a href="#-------the--feature---directive-----" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L279" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink--------the--feature---directive------idm3299" class="ghlink-after"><a href="#-------the--feature---directive-----" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L282" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <a name="feature-directive"></a>
@@ -568,10 +584,10 @@ or
     </p>
   
 
-  <h3 id="-error---and--warning---directives" class="title-link" onMouseOver="document.getElementById('ghlink--error---and--warning---directives-idm2949').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--error---and--warning---directives-idm2949').style.visibility = 'hidden';">
+  <h3 id="-error---and--warning---directives" class="title-link" onMouseOver="document.getElementById('ghlink--error---and--warning---directives-idm3309').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--error---and--warning---directives-idm3309').style.visibility = 'hidden';">
 <div class="title-name">10.7 
         -error() and -warning() directives</div>
-<div class="title-anchors"><span id="ghlink--error---and--warning---directives-idm2949" class="ghlink-after"><a href="#-error---and--warning---directives" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L300" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink--error---and--warning---directives-idm3309" class="ghlink-after"><a href="#-error---and--warning---directives" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L303" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
 
@@ -612,15 +628,18 @@ version() -&gt; ?VERSION.</pre></div>
 % <span class="bold_code bc-12">erlc t.erl</span>
 t.erl:5: Warning: -warning("Macro VERSION not defined -- using default version.").</pre></div>
 
-  <p>The <span class="code">-error()</span> and <span class="code">-warning()</span> directives were added
-  in OTP 19.</p>
+  <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>The <span class="code">-error()</span> and <span class="code">-warning()</span> directives were added
+  in Erlang/OTP 19.</p></p></div>
+</div>
 
   
 
-  <h3 id="stringifying-macro-arguments" class="title-link" onMouseOver="document.getElementById('ghlink-stringifying-macro-arguments-idm2970').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stringifying-macro-arguments-idm2970').style.visibility = 'hidden';">
+  <h3 id="stringifying-macro-arguments" class="title-link" onMouseOver="document.getElementById('ghlink-stringifying-macro-arguments-idm3331').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stringifying-macro-arguments-idm3331').style.visibility = 'hidden';">
 <div class="title-name">10.8 
         Stringifying Macro Arguments</div>
-<div class="title-anchors"><span id="ghlink-stringifying-macro-arguments-idm2970" class="ghlink-after"><a href="#stringifying-macro-arguments" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L347" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-stringifying-macro-arguments-idm3331" class="ghlink-after"><a href="#stringifying-macro-arguments" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>The construction <span class="code">??Arg</span>, where <span class="code">Arg</span> is a macro

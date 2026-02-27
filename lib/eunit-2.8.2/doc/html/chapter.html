@@ -125,7 +125,7 @@ them, and easy to see which tests failed (so you can fix the bugs).</p>
 
 
 <dl>
-  <dt><strong>Reduces the risks of changing the program</strong></dt>
+  <dt class="title-link"><strong>Reduces the risks of changing the program</strong></dt>
   <dd><p>Most programs will be modified during their lifetime: bugs will be
   fixed, features will be added, optimizations may become necessary, or
   the code will need to be refactored or cleaned up in other ways to
@@ -136,24 +136,24 @@ them, and easy to see which tests failed (so you can fix the bugs).</p>
   works as it should (this use is called <strong>regression testing</strong>;
   see <span class="bold_code bc-17"><a href="#Terminology">Terminology</a></span>). This goes a long way to reduce the
   resistance to changing and refactoring code.</p></dd>
-  <dt><strong>Helps guide and speed up the development process</strong></dt>
+  <dt class="title-link"><strong>Helps guide and speed up the development process</strong></dt>
   <dd><p>By focusing on getting the code to pass the tests, the programmer
   can become more productive, not overspecify or get lost in premature
   optimizations, and create code that is correct from the very beginning
   (so-called <strong>test-driven development</strong>; see <span class="bold_code bc-17"><a href="#Terminology">Terminology</a></span>).</p></dd>
-  <dt><strong>Helps separate interface from implementation</strong></dt>
+  <dt class="title-link"><strong>Helps separate interface from implementation</strong></dt>
   <dd><p>When writing tests, the programmer may discover dependencies
   (in order to get the tests to run) that ought not to be there, and
   which need to be abstracted away to get a cleaner design. This helps
   eliminate bad dependencies before they spread throughout the
   code.</p></dd>
-  <dt><strong>Makes component integration easier</strong></dt>
+  <dt class="title-link"><strong>Makes component integration easier</strong></dt>
   <dd><p>By testing in a bottom-up fashion, beginning with the smallest
   program units and creating a confidence in that they work as they
   should, it becomes easier to test that a higher-level component,
   consisting of several such units, also behaves according to
   specification (known as <strong>integration testing</strong>; see <span class="bold_code bc-17"><a href="#Terminology">Terminology</a></span>).</p></dd>
-  <dt><strong>Is self-documenting</strong></dt>
+  <dt class="title-link"><strong>Is self-documenting</strong></dt>
   <dd><p>The tests can be read as documentation, typically showing both
   examples of correct and incorrect usage, along with the expected
   consequences.</p></dd>
@@ -166,13 +166,13 @@ them, and easy to see which tests failed (so you can fix the bugs).</p>
 
 
 <dl>
-  <dt><strong>Unit testing</strong></dt>
+  <dt class="title-link"><strong>Unit testing</strong></dt>
   <dd><p>Testing that a program unit behaves as it is supposed to do (in
   itself), according to its specifications. Unit tests have an important
   function as regression tests, when the program later is modified for
   some reason, since they check that the program still behaves according
   to specification.</p></dd>
-  <dt><strong>Regression testing</strong></dt>
+  <dt class="title-link"><strong>Regression testing</strong></dt>
   <dd><p>Running a set of tests after making changes to a program, to check
   that the program behaves as it did before the changes (except, of
   course, for any intentional changes in behaviour). Unit tests are
@@ -180,27 +180,27 @@ them, and easy to see which tests failed (so you can fix the bugs).</p>
   than just unit testing, and may also test behaviour that might not be
   part of the normal specification (such as bug-for-bug-compatibility).
   </p></dd>
-  <dt><strong>Integration testing</strong></dt>
+  <dt class="title-link"><strong>Integration testing</strong></dt>
   <dd><p>Testing that a number of individually developed program units
   (assumed to already have been separately unit tested) work together as
   expected. Depending on the system being developed, integration testing
   may be as simple as "just another level of unit testing", but might
   also involve other kinds of tests (compare <strong>system testing</strong>).
 </p></dd>
-  <dt><strong>System testing</strong></dt>
+  <dt class="title-link"><strong>System testing</strong></dt>
   <dd><p>Testing that a complete system behaves according to its
   specification. Specifically, system testing should not require knowing
   any details about the implementation. It typically involves testing
   many different aspects of the system behaviour apart from the basic
   functionality, such as performance, usability, and reliability.</p></dd>
-  <dt><strong>Test-driven development</strong></dt>
+  <dt class="title-link"><strong>Test-driven development</strong></dt>
   <dd><p>A program development technique where you continuously write tests
   <strong>before</strong> you implement the code that is supposed to pass those
   tests. This can help you focus on solving the right problems, and not
   make a more complicated implementation than necessary, by letting the
   unit tests determine when a program is "done": if it fulfils its
   specifications, there is no need to keep adding functionality.</p></dd>
-  <dt><strong>Mock object</strong></dt>
+  <dt class="title-link"><strong>Mock object</strong></dt>
   <dd><p>Sometimes, testing some unit <span class="code">A</span> (e.g., a function) requires that
   it collaborates somehow with some other unit <span class="code">B</span> (perhaps being passed
   as an argument, or by reference) - but <span class="code">B</span> has not been implemented
@@ -208,12 +208,12 @@ them, and easy to see which tests failed (so you can fix the bugs).</p>
   <span class="code">A</span>, looks and behaves like a real <span class="code">B</span> - might then be used instead.
   (This is of course only useful if it would be significantly more work
   to implement a real <span class="code">B</span> than to create a mock object.)</p></dd>
-  <dt><strong>Test case</strong></dt>
+  <dt class="title-link"><strong>Test case</strong></dt>
   <dd><p>A single, well-defined test, that somehow can be uniquely
   identified. When executed, the test case either <strong>passes</strong> or
   <strong>fails</strong>; the test report should identify exactly which test
   cases failed.</p></dd>
-  <dt><strong>Test suite</strong></dt>
+  <dt class="title-link"><strong>Test suite</strong></dt>
   <dd><p>A collection of test cases, generally with a specific, common
   target for testing, such as a single function, module, or subsystem. A
   test suite may also be recursively composed by smaller test
@@ -578,7 +578,7 @@ your code is compiled with testing enabled or disabled.</p>
 
 
 <dl>
-<dt><strong><span class="code">_test(Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">_test(Expr)</span></strong></dt>
 <dd><p>Turns <span class="code">Expr</span> into a "test object", by wrapping it in a
 fun-expression and a source line number. Technically, this is the same
 as <span class="code">{?LINE, fun () -&gt; (Expr) end}</span>.
@@ -591,7 +591,7 @@ as <span class="code">{?LINE, fun () -&gt; (Expr) end}</span>.
 
 
 <dl>
-<dt><strong><span class="code">EUNIT</span></strong></dt>
+<dt class="title-link"><strong><span class="code">EUNIT</span></strong></dt>
 <dd>
 <p>This macro is always defined to <span class="code">true</span> whenever EUnit is enabled at
 compile time. This is typically used to place testing code within
@@ -608,12 +608,12 @@ and <span class="code">NOTEST</span>.
 </p>
 </dd>
 
-<dt><strong><span class="code">EUNIT_NOAUTO</span></strong></dt>
+<dt class="title-link"><strong><span class="code">EUNIT_NOAUTO</span></strong></dt>
 <dd><p>If this macro is defined, the automatic exporting or stripping of
 test functions will be disabled.
 </p></dd>
 
-<dt><strong><span class="code">TEST</span></strong></dt>
+<dt class="title-link"><strong><span class="code">TEST</span></strong></dt>
 <dd>
 <p>This macro is always defined (to <span class="code">true</span>, unless previously defined
 by the user to have another value) whenever EUnit is enabled at compile
@@ -632,7 +632,7 @@ compiled with EUnit enabled.
 </p>
 </dd>
 
-<dt><strong><span class="code">NOTEST</span></strong></dt>
+<dt class="title-link"><strong><span class="code">NOTEST</span></strong></dt>
 <dd>
 <p>This macro is always defined (to <span class="code">true</span>, unless previously defined
 by the user to have another value) whenever EUnit is <strong>disabled</strong>
@@ -646,25 +646,25 @@ disabled. See also <span class="bold_code bc-17"><a href="#Disabling_testing">Di
 </p>
 </dd>
 
-<dt><strong><span class="code">NOASSERT</span></strong></dt>
+<dt class="title-link"><strong><span class="code">NOASSERT</span></strong></dt>
 <dd><p>If this macro is defined, the assert macros will have no effect,
 when testing is also disabled. See <span class="bold_code bc-17"><a href="#Assert_macros">Assert macros</a></span>. When
 testing is enabled, the assert macros are always enabled automatically
 and cannot be disabled.
 </p></dd>
 
-<dt><strong><span class="code">ASSERT</span></strong></dt>
+<dt class="title-link"><strong><span class="code">ASSERT</span></strong></dt>
 <dd><p>If this macro is defined, it overrides the NOASSERT macro, forcing
 the assert macros to always be enabled regardless of other settings.
 </p></dd>
 
-<dt><strong><span class="code">NODEBUG</span></strong></dt>
+<dt class="title-link"><strong><span class="code">NODEBUG</span></strong></dt>
 <dd><p>If this macro is defined, the debugging macros will have no effect.
 See <span class="bold_code bc-17"><a href="#Debugging_macros">Debugging macros</a></span>. <span class="code">NODEBUG</span> also implies <span class="code">NOASSERT</span>,
 unless testing is enabled.
 </p></dd>
 
-<dt><strong><span class="code">DEBUG</span></strong></dt>
+<dt class="title-link"><strong><span class="code">DEBUG</span></strong></dt>
 <dd><p>If this macro is defined, it overrides the NODEBUG macro, forcing
 the debugging macros to be enabled.
 </p></dd>
@@ -678,13 +678,13 @@ the debugging macros to be enabled.
 <p>The following macros can make tests more compact and readable:</p>
 
 <dl>
-<dt><strong><span class="code">LET(Var,Arg,Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">LET(Var,Arg,Expr)</span></strong></dt>
 <dd><p>Creates a local binding <span class="code">Var = Arg</span> in <span class="code">Expr</span>. (This is the same as
 <span class="code">(fun(Var)-&gt;(Expr)end)(Arg)</span>.) Note that the binding is not exported
 outside of <span class="code">Expr</span>, and that within <span class="code">Expr</span>, this binding of <span class="code">Var</span> will
 shadow any binding of <span class="code">Var</span> in the surrounding scope.
 </p></dd>
-<dt><strong><span class="code">IF(Cond,TrueCase,FalseCase)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">IF(Cond,TrueCase,FalseCase)</span></strong></dt>
 <dd><p>Evaluates <span class="code">TrueCase</span> if <span class="code">Cond</span> evaluates to <span class="code">true</span>, or otherwise
 evaluates <span class="code">FalseCase</span> if <span class="code">Cond</span> evaluates to <span class="code">false</span>. (This is the same
 as <span class="code">(case (Cond) of true-&gt;(TrueCase); false-&gt;(FalseCase) end)</span>.) Note
@@ -707,7 +707,7 @@ included, these macros have no effect when testing is also disabled; see
 <span class="bold_code bc-17"><a href="#Compilation_control_macros">Compilation control macros</a></span> for details.</p>
 
 <dl>
-<dt><strong><span class="code">assert(BoolExpr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assert(BoolExpr)</span></strong></dt>
 <dd>
 <p>Evaluates the expression <span class="code">BoolExpr</span>, if testing is enabled. Unless
 the result is <span class="code">true</span>, an informative exception will be generated. If
@@ -730,10 +730,10 @@ tests, to check pre/postconditions and invariants. For example:
 <p>
 </p>
 </dd>
-<dt><strong><span class="code">assertNot(BoolExpr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertNot(BoolExpr)</span></strong></dt>
 <dd><p>Equivalent to <span class="code">assert(not (BoolExpr))</span>.
 </p></dd>
-<dt><strong><span class="code">assertMatch(GuardedPattern, Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertMatch(GuardedPattern, Expr)</span></strong></dt>
 <dd>
 <p>Evaluates <span class="code">Expr</span> and matches the result against <span class="code">GuardedPattern</span>, if
 testing is enabled. If the match fails, an informative exception will be
@@ -752,10 +752,10 @@ of matching with <span class="code">=</span>, is that it produces more detailed 
 <p>
 </p>
 </dd>
-<dt><strong><span class="code">assertNotMatch(GuardedPattern, Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertNotMatch(GuardedPattern, Expr)</span></strong></dt>
 <dd><p>The inverse case of assertMatch, for convenience.
 </p></dd>
-<dt><strong><span class="code">assertEqual(Expect, Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertEqual(Expect, Expr)</span></strong></dt>
 <dd>
 <p>Evaluates the expressions <span class="code">Expect</span> and <span class="code">Expr</span> and compares the
 results for equality, if testing is enabled. If the values are not
@@ -773,16 +773,16 @@ gives more details than <span class="code">?assert(Expect =:= Expr)</span>.</p>
 <p>
 </p>
 </dd>
-<dt><strong><span class="code">assertNotEqual(Unexpected, Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertNotEqual(Unexpected, Expr)</span></strong></dt>
 <dd><p>The inverse case of assertEqual, for convenience.
 </p></dd>
-<dt><strong><span class="code">assertException(ClassPattern, TermPattern, Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertException(ClassPattern, TermPattern, Expr)</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">assertError(TermPattern, Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertError(TermPattern, Expr)</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">assertExit(TermPattern, Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertExit(TermPattern, Expr)</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">assertThrow(TermPattern, Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertThrow(TermPattern, Expr)</span></strong></dt>
 <dd>
 <p>Evaluates <span class="code">Expr</span>, catching any exception and testing that it matches
 the expected <span class="code">ClassPattern:TermPattern</span>. If the match fails, or if no
@@ -811,7 +811,7 @@ using <span class="code">assertException</span> with a <span class="code">ClassP
 output written to standard output.</p>
 
 <dl>
-<dt><strong><span class="code">capturedOutput</span></strong></dt>
+<dt class="title-link"><strong><span class="code">capturedOutput</span></strong></dt>
 <dd>
 <p>The output captured by EUnit in the current test case, as a string.</p>
 
@@ -838,7 +838,7 @@ depending on the current operating system.</p>
 code, if compiled with testing enabled.</p>
 
 <dl>
-<dt><strong><span class="code">assertCmd(CommandString)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertCmd(CommandString)</span></strong></dt>
 <dd>
 <p>Runs <span class="code">CommandString</span> as an external command, if testing is enabled.
 Unless the returned status value is 0, an informative exception will be
@@ -852,11 +852,11 @@ any code except the atom <span class="code">ok</span>, and the command will not 
 <p>
 </p>
 </dd>
-<dt><strong><span class="code">assertCmdStatus(N, CommandString)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertCmdStatus(N, CommandString)</span></strong></dt>
 <dd><p>Like the <span class="code">assertCmd(CommandString)</span> macro, but generates an
 exception unless the returned status value is <span class="code">N</span>.
 </p></dd>
-<dt><strong><span class="code">assertCmdOutput(Text, CommandString)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">assertCmdOutput(Text, CommandString)</span></strong></dt>
 <dd><p>Runs <span class="code">CommandString</span> as an external command, if testing is enabled.
 Unless the output produced by the command exactly matches the specified
 string <span class="code">Text</span>, an informative exception will be generated. (Note that
@@ -866,7 +866,7 @@ expression is the atom <span class="code">ok</span>. If testing is disabled, the
 generate any code except the atom <span class="code">ok</span>, and the command will not be
 executed.
 </p></dd>
-<dt><strong><span class="code">cmd(CommandString)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">cmd(CommandString)</span></strong></dt>
 <dd>
 <p>Runs <span class="code">CommandString</span> as an external command. Unless the returned
 status value is 0 (indicating success), an informative exception will be
@@ -908,25 +908,25 @@ included, these macros have no effect; see
 <span class="bold_code bc-17"><a href="#Compilation_control_macros">Compilation control macros</a></span> for details.</p>
 
 <dl>
-<dt><strong><span class="code">debugHere</span></strong></dt>
+<dt class="title-link"><strong><span class="code">debugHere</span></strong></dt>
 <dd><p>Just prints a marker showing the current file and line number. Note
 that this is an argument-less macro. The result is always <span class="code">ok</span>.</p></dd>
-<dt><strong><span class="code">debugMsg(Text)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">debugMsg(Text)</span></strong></dt>
 <dd><p>Outputs the message <span class="code">Text</span> (which can be a plain string, an IO-list,
 or just an atom). The result is always <span class="code">ok</span>.</p></dd>
-<dt><strong><span class="code">debugFmt(FmtString, Args)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">debugFmt(FmtString, Args)</span></strong></dt>
 <dd><p>This formats the text like <span class="code">io:format(FmtString, Args)</span> and outputs
 it like <span class="code">debugMsg</span>. The result is always <span class="code">ok</span>.</p></dd>
-<dt><strong><span class="code">debugVal(Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">debugVal(Expr)</span></strong></dt>
 <dd><p>Prints both the source code for <span class="code">Expr</span> and its current value. E.g.,
 <span class="code">?debugVal(f(X))</span> might be displayed as "<span class="code">f(X) = 42</span>". (Large terms are
 truncated to the depth given by the macro <span class="code">EUNIT_DEBUG_VAL_DEPTH</span>, which
 defaults to 15 but can be overridden by the user.) The result is always the
 value of <span class="code">Expr</span>, so this macro can be wrapped around any expression to
 display its value when the code is compiled with debugging enabled.</p></dd>
-<dt><strong><span class="code">debugVal(Expr, Depth)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">debugVal(Expr, Depth)</span></strong></dt>
 <dd><p>Like <span class="code">debugVal(Expr)</span>, but prints terms truncated to the given depth.</p></dd>
-<dt><strong><span class="code">debugTime(Text,Expr)</span></strong></dt>
+<dt class="title-link"><strong><span class="code">debugTime(Text,Expr)</span></strong></dt>
 <dd><p>Prints <span class="code">Text</span> and the wall clock time for evaluation of <span class="code">Expr</span>. The
 result is always the value of <span class="code">Expr</span>, so this macro can be wrapped
 around any expression to show its run time when the code is compiled
@@ -1044,13 +1044,13 @@ The following are primitives, which do not contain other test sets as
 arguments:
 </p>
 <dl>
-<dt><strong><span class="code">ModuleName::atom()</span>
+<dt class="title-link"><strong><span class="code">ModuleName::atom()</span>
 </strong></dt>
 <dd><p>A single atom represents a module name, and is equivalent to
 <span class="code">{module, ModuleName}</span>. This is often used as in the call
 <span class="code">eunit:test(some_module)</span>.
 </p></dd>
-<dt><strong><span class="code">{module, ModuleName::atom()}</span>
+<dt class="title-link"><strong><span class="code">{module, ModuleName::atom()}</span>
 </strong></dt>
 <dd>
 <p>This composes a test set from the exported test functions of the
@@ -1068,13 +1068,13 @@ test cases that use the public interface of the main module (and no
 other code).
 </p>
 </dd>
-<dt><strong><span class="code">{application, AppName::atom(), Info::list()}</span>
+<dt class="title-link"><strong><span class="code">{application, AppName::atom(), Info::list()}</span>
 </strong></dt>
 <dd><p>This is a normal Erlang/OTP application descriptor, as found in an
  <span class="code">.app</span> file. The resulting test set consists of the modules listed in
  the <span class="code">modules</span> entry in <span class="code">Info</span>.
 </p></dd>
-<dt><strong><span class="code">{application, AppName::atom()}</span>
+<dt class="title-link"><strong><span class="code">{application, AppName::atom()}</span>
 </strong></dt>
 <dd><p>This creates a test set from all the modules belonging to the
 specified application, by consulting the application's <span class="code">.app</span> file
@@ -1083,13 +1083,13 @@ object files in the application's <span class="code">ebin</span>-directory (see 
 Path}</span>); if that does not exist, the <span class="code">code:lib_dir(AppName)</span> directory
 is used.
 </p></dd>
-<dt><strong><span class="code">Path::string()</span>
+<dt class="title-link"><strong><span class="code">Path::string()</span>
 </strong></dt>
 <dd><p>A single string represents the path of a file or directory, and is
 equivalent to <span class="code">{file, Path}</span>, or <span class="code">{dir, Path}</span>, respectively, depending
 on what <span class="code">Path</span> refers to in the file system.
 </p></dd>
-<dt><strong><span class="code">{file, FileName::string()}</span>
+<dt class="title-link"><strong><span class="code">{file, FileName::string()}</span>
 </strong></dt>
 <dd>
 <p>If <span class="code">FileName</span> has a suffix that indicates an object file (<span class="code">.beam</span>),
@@ -1104,22 +1104,22 @@ relative to the current directory, and then using the normal search path
 can be used directly, without a path, e.g., <span class="code">"mnesia.app"</span>.
 </p>
 </dd>
-<dt><strong><span class="code">{dir, Path::string()}</span>
+<dt class="title-link"><strong><span class="code">{dir, Path::string()}</span>
 </strong></dt>
 <dd><p>This tests all object files in the specified directory, as if they
 had been individually specified using <span class="code">{file, FileName}</span>.
 </p></dd>
-<dt><strong><span class="code">{generator, GenFun::(() -&gt; Tests)}</span>
+<dt class="title-link"><strong><span class="code">{generator, GenFun::(() -&gt; Tests)}</span>
 </strong></dt>
 <dd><p>The generator function <span class="code">GenFun</span> is called to produce a test
 set.
 </p></dd>
-<dt><strong><span class="code">{generator, ModuleName::atom(), FunctionName::atom()}</span>
+<dt class="title-link"><strong><span class="code">{generator, ModuleName::atom(), FunctionName::atom()}</span>
 </strong></dt>
 <dd><p>The function <span class="code">ModuleName:FunctionName()</span> is called to produce a test
 set.
 </p></dd>
-<dt><strong><span class="code">{with, X::any(), [AbstractTestFun::((any()) -&gt; any())]}</span>
+<dt class="title-link"><strong><span class="code">{with, X::any(), [AbstractTestFun::((any()) -&gt; any())]}</span>
 </strong></dt>
 <dd><p>Distributes the value <span class="code">X</span> over the unary functions in the list,
 turning them into nullary test functions. An <span class="code">AbstractTestFun</span> is like
@@ -1145,16 +1145,16 @@ compact. See also <span class="bold_code bc-17"><a href="#Fixtures">Fixtures</a>
 The following representations control how and where tests are executed:
 </p>
 <dl>
-<dt><strong><span class="code">{spawn, Tests}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{spawn, Tests}</span></strong></dt>
 <dd><p>Runs the specified tests in a separate subprocess, while the current
 test process waits for it to finish. This is useful for tests that need
 a fresh, isolated process state. (Note that EUnit always starts at least
 one such a subprocess automatically; tests are never executed by the
 caller's own process.)</p></dd>
-<dt><strong><span class="code">{spawn, Node::atom(), Tests}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{spawn, Node::atom(), Tests}</span></strong></dt>
 <dd><p>Like <span class="code">{spawn, Tests}</span>, but runs the specified tests on the given
 Erlang node.</p></dd>
-<dt><strong><span class="code">{timeout, Time::number(), Tests}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{timeout, Time::number(), Tests}</span></strong></dt>
 <dd><p>Runs the specified tests under the given timeout. Time is in
 seconds; e.g., 60 means one minute and 0.1 means 1/10th of a second. If
 the timeout is exceeded, the unfinished tests will be forced to
@@ -1162,14 +1162,14 @@ terminate. Note that if a timeout is set around a fixture, it includes
 the time for setup and cleanup, and if the timeout is triggered, the
 entire fixture is abruptly terminated (without running the
 cleanup). The default timeout for an individual test is 5 seconds.</p></dd>
-<dt><strong><span class="code">{inorder, Tests}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{inorder, Tests}</span></strong></dt>
 <dd><p>Runs the specified tests in strict order. Also see <span class="code">{inparallel,
 Tests}</span>. By default, tests are neither marked as <span class="code">inorder</span> or
 <span class="code">inparallel</span>, but may be executed as the test framework chooses.</p></dd>
-<dt><strong><span class="code">{inparallel, Tests}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{inparallel, Tests}</span></strong></dt>
 <dd><p>Runs the specified tests in parallel (if possible). Also see
 <span class="code">{inorder, Tests}</span>.</p></dd>
-<dt><strong><span class="code">{inparallel, N::integer(), Tests}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{inparallel, N::integer(), Tests}</span></strong></dt>
 <dd><p>Like <span class="code">{inparallel, Tests}</span>, but running no more than <span class="code">N</span> subtests
 simultaneously.</p></dd>
 </dl>
@@ -1225,43 +1225,43 @@ timeouts, etc.).</p>
 <p>The following representations specify fixture handling for test sets:
 </p>
 <dl>
-<dt><strong><span class="code">{setup, Setup, Tests | Instantiator}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{setup, Setup, Tests | Instantiator}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{setup, Setup, Cleanup, Tests | Instantiator}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{setup, Setup, Cleanup, Tests | Instantiator}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{setup, Where, Setup, Tests | Instantiator}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{setup, Where, Setup, Tests | Instantiator}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{setup, Where, Setup, Cleanup, Tests | Instantiator}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{setup, Where, Setup, Cleanup, Tests | Instantiator}</span></strong></dt>
 <dd><p><span class="code">setup</span> sets up a single fixture for running all of the specified
 tests, with optional teardown afterwards. The arguments are described in
 detail below.
 </p></dd>
-<dt><strong><span class="code">{node, Node::atom(), Tests | Instantiator}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{node, Node::atom(), Tests | Instantiator}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{node, Node::atom(), Args::string(), Tests | Instantiator}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{node, Node::atom(), Args::string(), Tests | Instantiator}</span></strong></dt>
 <dd><p><span class="code">node</span> is like <span class="code">setup</span>, but with a built-in behaviour: it starts a
 slave node for the duration of the tests. The atom <span class="code">Node</span> should have
 the format <span class="code">nodename@full.machine.name</span>, and <span class="code">Args</span> are the optional
 arguments to the new node; see <span class="code">slave:start_link/3</span> for details.
 </p></dd>
-<dt><strong><span class="code">{foreach, Where, Setup, Cleanup, [Tests | Instantiator]}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{foreach, Where, Setup, Cleanup, [Tests | Instantiator]}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{foreach, Setup, Cleanup, [Tests | Instantiator]}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{foreach, Setup, Cleanup, [Tests | Instantiator]}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{foreach, Where, Setup, [Tests | Instantiator]}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{foreach, Where, Setup, [Tests | Instantiator]}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{foreach, Setup, [Tests | Instantiator]}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{foreach, Setup, [Tests | Instantiator]}</span></strong></dt>
 <dd><p><span class="code">foreach</span> is used to set up a fixture and optionally tear it down
 afterwards, repeated for each single one of the specified test sets.
 </p></dd>
-<dt><strong><span class="code">{foreachx, Where, SetupX, CleanupX,
+<dt class="title-link"><strong><span class="code">{foreachx, Where, SetupX, CleanupX,
       Pairs::[{X::any(), ((X::any(), R::any()) -&gt; Tests)}]}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{foreachx, SetupX, CleanupX, Pairs}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{foreachx, SetupX, CleanupX, Pairs}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{foreachx, Where, SetupX, Pairs}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{foreachx, Where, SetupX, Pairs}</span></strong></dt>
 <dd></dd>
-<dt><strong><span class="code">{foreachx, SetupX, Pairs}</span></strong></dt>
+<dt class="title-link"><strong><span class="code">{foreachx, SetupX, Pairs}</span></strong></dt>
 <dd><p><span class="code">foreachx</span> is like <span class="code">foreach</span>, but uses a list of pairs, each
 containing an extra argument <span class="code">X</span> and an extended instantiator function.
 </p></dd>

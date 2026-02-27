@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">General Information</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -59,6 +59,7 @@
               Top of chapter
             </a></li>
 <li title="Introduction"><a href="deprecations.html#introduction">Introduction</a></li>
+<li title="OTP 26"><a href="deprecations.html#otp-26">OTP 26</a></li>
 <li title="OTP 25"><a href="deprecations.html#otp-25">OTP 25</a></li>
 <li title="OTP 24"><a href="deprecations.html#otp-24">OTP 24</a></li>
 <li title="OTP 23"><a href="deprecations.html#otp-23">OTP 23</a></li>
@@ -75,6 +76,7 @@
               Top of chapter
             </a></li>
 <li title="Introduction"><a href="removed.html#introduction">Introduction</a></li>
+<li title="OTP 26"><a href="removed.html#otp-26">OTP 26</a></li>
 <li title="OTP 25"><a href="removed.html#otp-25">OTP 25</a></li>
 <li title="OTP 24"><a href="removed.html#otp-24">OTP 24</a></li>
 <li title="OTP 23"><a href="removed.html#otp-23">OTP 23</a></li>
@@ -88,8 +90,8 @@
               Top of chapter
             </a></li>
 <li title="Introduction"><a href="scheduled_for_removal.html#introduction">Introduction</a></li>
+<li title="OTP 28"><a href="scheduled_for_removal.html#otp-28">OTP 28</a></li>
 <li title="OTP 27"><a href="scheduled_for_removal.html#otp-27">OTP 27</a></li>
-<li title="OTP 26"><a href="scheduled_for_removal.html#otp-26">OTP 26</a></li>
 </ul>
 </li>
 <li id="no" title="Upcoming Potential Incompatibilities" expanded="false">Upcoming Potential Incompatibilities<ul>
@@ -97,8 +99,9 @@
               Top of chapter
             </a></li>
 <li title="Introduction"><a href="upcoming_incompatibilities.html#introduction">Introduction</a></li>
-<li title="OTP 25"><a href="upcoming_incompatibilities.html#otp-25">OTP 25</a></li>
-<li title="OTP 26"><a href="upcoming_incompatibilities.html#otp-26">OTP 26</a></li>
+<li title="OTP 27"><a href="upcoming_incompatibilities.html#otp-27">OTP 27</a></li>
+<li title="OTP 28"><a href="upcoming_incompatibilities.html#otp-28">OTP 28</a></li>
+<li title="OTP 29"><a href="upcoming_incompatibilities.html#otp-29">OTP 29</a></li>
 </ul>
 </li>
 </ul></nav></aside><div id="content">
@@ -116,16 +119,38 @@
     deprecations see the documentation of <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/system_principles','misc.html#deprecation');">Support,
     Compatibility, Deprecations, and Removal</a></span>.</p>
   
-<a name="otp-25"></a><h3 id="otp-25" class="title-link" onMouseOver="document.getElementById('ghlink-otp-25-idm47').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-25-idm47').style.visibility = 'hidden';">
+<a name="otp-26"></a><h3 id="otp-26" class="title-link" onMouseOver="document.getElementById('ghlink-otp-26-idm47').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-26-idm47').style.visibility = 'hidden';">
 <div class="title-name">1.2 
-        OTP 25</div>
-<div class="title-anchors"><span id="ghlink-otp-25-idm47" class="ghlink-after"><a href="#otp-25" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+        OTP 26</div>
+<div class="title-anchors"><span id="ghlink-otp-26-idm47" class="ghlink-after"><a href="#otp-26" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-<h4 id="functions-deprecated-in-otp-25" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-25-idm50').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-25-idm50').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-26" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-26-idm50').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-26-idm50').style.visibility = 'hidden';">
+<div class="title-name">Functions Deprecated in OTP 26</div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-26-idm50" class="ghlink-after"><a href="#functions-deprecated-in-otp-26" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h4>
+
+<ul>
+<li>
+<span class="code">dbg:stop_clear/0</span> (use dbg:stop/0 instead)</li>
+<li>
+<span class="code">disk_log:inc_wrap_file/1</span> (use disk_log:next_file/1 instead)</li>
+<li>
+<span class="code">file:pid2name/1</span> (this functionality is no longer supported)</li>
+</ul>
+
+
+<a name="otp-25"></a><h3 id="otp-25" class="title-link" onMouseOver="document.getElementById('ghlink-otp-25-idm59').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-25-idm59').style.visibility = 'hidden';">
+<div class="title-name">1.3 
+        OTP 25</div>
+<div class="title-anchors"><span id="ghlink-otp-25-idm59" class="ghlink-after"><a href="#otp-25" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
+
+
+<h4 id="functions-deprecated-in-otp-25" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-25-idm62').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-25-idm62').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 25</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-25-idm50" class="ghlink-after"><a href="#functions-deprecated-in-otp-25" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-25-idm62" class="ghlink-after"><a href="#functions-deprecated-in-otp-25" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>
@@ -136,49 +161,40 @@
 <li>
 <span class="code">ct_slave:_/_</span> (use ?CT_PEER(), or the 'peer' module instead)</li>
 <li>
-<span class="code">erts_alloc_config:_/_</span> (this module will be removed in OTP 26.0. See the documentation for details)</li>
-<li>
-<span class="code">httpd_util:decode_hex/1</span> (use uri_string:unquote function instead)</li>
-<li>
-<span class="code">httpd_util:encode_hex/1</span> (use uri_string:quote function instead)</li>
-<li>
 <span class="code">slave:_/_</span> (use the 'peer' module instead)</li>
 </ul>
 
 
-<a name="otp-24"></a><h3 id="otp-24" class="title-link" onMouseOver="document.getElementById('ghlink-otp-24-idm67').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-24-idm67').style.visibility = 'hidden';">
-<div class="title-name">1.3 
+<a name="otp-24"></a><h3 id="otp-24" class="title-link" onMouseOver="document.getElementById('ghlink-otp-24-idm73').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-24-idm73').style.visibility = 'hidden';">
+<div class="title-name">1.4 
         OTP 24</div>
-<div class="title-anchors"><span id="ghlink-otp-24-idm67" class="ghlink-after"><a href="#otp-24" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-24-idm73" class="ghlink-after"><a href="#otp-24" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-    <h4 id="erlang-distribution-without-large-node-container-support" class="title-link" onMouseOver="document.getElementById('ghlink-erlang-distribution-without-large-node-container-support-idm70').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-distribution-without-large-node-container-support-idm70').style.visibility = 'hidden';">
+    <h4 id="erlang-distribution-without-large-node-container-support" class="title-link" onMouseOver="document.getElementById('ghlink-erlang-distribution-without-large-node-container-support-idm76').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-distribution-without-large-node-container-support-idm76').style.visibility = 'hidden';">
 <div class="title-name">Erlang Distribution Without Large Node Container Support</div>
-<div class="title-anchors"><span id="ghlink-erlang-distribution-without-large-node-container-support-idm70" class="ghlink-after"><a href="#erlang-distribution-without-large-node-container-support" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-erlang-distribution-without-large-node-container-support-idm76" class="ghlink-after"><a href="#erlang-distribution-without-large-node-container-support" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>
 	Communication over the Erlang distribution without support for large
 	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erl_dist_protocol.html#DFLAG_V4_NC');">node container
 	data types (version 4)</a></span> is as of OTP 24 deprecated and is
-	<span class="bold_code bc-15"><a href="scheduled_for_removal.html#otp-26">scheduled for removal
-	in OTP 26</a></span>. That is, as of OTP 26, support for large
-	node container data types will become mandatory.
+	scheduled for removal in OTP 26. That is, as of OTP 26, support for
+        large node container data types will become mandatory.
       </p>
     
 
-    <h4 id="old-link-protocol" class="title-link" onMouseOver="document.getElementById('ghlink-old-link-protocol-idm75').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-old-link-protocol-idm75').style.visibility = 'hidden';">
+    <h4 id="old-link-protocol" class="title-link" onMouseOver="document.getElementById('ghlink-old-link-protocol-idm80').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-old-link-protocol-idm80').style.visibility = 'hidden';">
 <div class="title-name">Old Link Protocol</div>
-<div class="title-anchors"><span id="ghlink-old-link-protocol-idm75" class="ghlink-after"><a href="#old-link-protocol" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-old-link-protocol-idm80" class="ghlink-after"><a href="#old-link-protocol" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>
-	The <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erl_dist_protocol.html#old_link_protocol');">old
-	link protocol</a></span> used when communicating over the Erlang
+	The old link protocol used when communicating over the Erlang
 	distribution is as of OTP 24 deprecated and support for it is
-	<span class="bold_code bc-15"><a href="scheduled_for_removal.html#otp-26">scheduled for removal
-	in OTP 26</a></span>. As of OTP 26, the
+	scheduled for removal in OTP 26. As of OTP 26, the
 	<span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erl_dist_protocol.html#new_link_protocol');">new
 	link protocol</a></span> will become mandatory. That is, Erlang nodes
 	will then refuse to connect to nodes not implementing the new
@@ -189,9 +205,9 @@
       </p>
     
  
-    <h4 id="-no_app-macro" class="title-link" onMouseOver="document.getElementById('ghlink--no_app-macro-idm81').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--no_app-macro-idm81').style.visibility = 'hidden';">
+    <h4 id="-no_app-macro" class="title-link" onMouseOver="document.getElementById('ghlink--no_app-macro-idm84').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--no_app-macro-idm84').style.visibility = 'hidden';">
 <div class="title-name">?NO_APP macro</div>
-<div class="title-anchors"><span id="ghlink--no_app-macro-idm81" class="ghlink-after"><a href="#-no_app-macro" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink--no_app-macro-idm84" class="ghlink-after"><a href="#-no_app-macro" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>
@@ -199,36 +215,14 @@
         been deprecated.
       </p>
     
-<h4 id="functions-deprecated-in-otp-24" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-24-idm85').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-24-idm85').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-24" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-24-idm88').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-24-idm88').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 24</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-24-idm85" class="ghlink-after"><a href="#functions-deprecated-in-otp-24" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-24-idm88" class="ghlink-after"><a href="#functions-deprecated-in-otp-24" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>
 <li>
-<span class="code">code:is_module_native/1</span> (HiPE has been removed)</li>
-<li>
-<span class="code">disk_log:accessible_logs/0</span> (use disk_log:all/0 instead)</li>
-<li>
-<span class="code">disk_log:lclose/1</span> (use disk_log:close/1 instead)</li>
-<li>
-<span class="code">disk_log:lclose/2</span> (use disk_log:close/1 instead)</li>
-<li>
 <span class="code">erlang:phash/2</span> (use erlang:phash2/2 instead)</li>
-<li>
-<span class="code">ftp:start_service/1</span> (use ftp:open/2 instead)</li>
-<li>
-<span class="code">ftp:stop_service/1</span> (use ftp:close/1 instead)</li>
-<li>
-<span class="code">httpd_util:flatlength/1</span> (use erlang:iolist_size/1 instead)</li>
-<li>
-<span class="code">httpd_util:hexlist_to_integer/1</span> (use erlang:list_to_integer/2 with base 16 instead)</li>
-<li>
-<span class="code">httpd_util:integer_to_hexlist/1</span> (use erlang:integer_to_list/2 with base 16 instead)</li>
-<li>
-<span class="code">httpd_util:strip/1</span> (use string:trim/1 instead)</li>
-<li>
-<span class="code">httpd_util:suffix/1</span> (use filename:extension/1 and string:trim/2 instead)</li>
 <li>
 <span class="code">zlib:adler32/2</span> (use erlang:adler32/1 instead)</li>
 <li>
@@ -254,16 +248,16 @@
 </ul>
 
 
-<a name="otp-23"></a><h3 id="otp-23" class="title-link" onMouseOver="document.getElementById('ghlink-otp-23-idm134').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-23-idm134').style.visibility = 'hidden';">
-<div class="title-name">1.4 
+<a name="otp-23"></a><h3 id="otp-23" class="title-link" onMouseOver="document.getElementById('ghlink-otp-23-idm115').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-23-idm115').style.visibility = 'hidden';">
+<div class="title-name">1.5 
         OTP 23</div>
-<div class="title-anchors"><span id="ghlink-otp-23-idm134" class="ghlink-after"><a href="#otp-23" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-23-idm115" class="ghlink-after"><a href="#otp-23" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-    <h4 id="crypto-old-api" class="title-link" onMouseOver="document.getElementById('ghlink-crypto-old-api-idm137').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-crypto-old-api-idm137').style.visibility = 'hidden';">
+    <h4 id="crypto-old-api" class="title-link" onMouseOver="document.getElementById('ghlink-crypto-old-api-idm118').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-crypto-old-api-idm118').style.visibility = 'hidden';">
 <div class="title-name">Crypto Old API</div>
-<div class="title-anchors"><span id="ghlink-crypto-old-api-idm137" class="ghlink-after"><a href="#crypto-old-api" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-crypto-old-api-idm118" class="ghlink-after"><a href="#crypto-old-api" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>The <span class="bold_code bc-13"><a href="javascript:erlhref('../../','crypto','new_api.html#the-old-api');">Old API</a></span> is deprecated
@@ -272,9 +266,9 @@
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','crypto','new_api.html#the-new-api');">New API</a></span>.</p>
     
 
-    <h4 id="http_uri" class="title-link" onMouseOver="document.getElementById('ghlink-http_uri-idm144').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-http_uri-idm144').style.visibility = 'hidden';">
+    <h4 id="http_uri" class="title-link" onMouseOver="document.getElementById('ghlink-http_uri-idm125').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-http_uri-idm125').style.visibility = 'hidden';">
 <div class="title-name">http_uri</div>
-<div class="title-anchors"><span id="ghlink-http_uri-idm144" class="ghlink-after"><a href="#http_uri" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-http_uri-idm125" class="ghlink-after"><a href="#http_uri" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>Since OTP 21 the recommended module to handle URIs is
@@ -284,9 +278,9 @@
       </p>
     
 
-    <h4 id="ssh" class="title-link" onMouseOver="document.getElementById('ghlink-ssh-idm148').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ssh-idm148').style.visibility = 'hidden';">
+    <h4 id="ssh" class="title-link" onMouseOver="document.getElementById('ghlink-ssh-idm129').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ssh-idm129').style.visibility = 'hidden';">
 <div class="title-name">ssh</div>
-<div class="title-anchors"><span id="ghlink-ssh-idm148" class="ghlink-after"><a href="#ssh" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-ssh-idm129" class="ghlink-after"><a href="#ssh" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 	
 	<p>The public key algorithm <span class="code">'ssh-rsa</span> is regarded as insecure due
@@ -300,9 +294,9 @@
 	</p>
     
 
-    <h4 id="distributed-disk-logs" class="title-link" onMouseOver="document.getElementById('ghlink-distributed-disk-logs-idm154').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distributed-disk-logs-idm154').style.visibility = 'hidden';">
+    <h4 id="distributed-disk-logs" class="title-link" onMouseOver="document.getElementById('ghlink-distributed-disk-logs-idm135').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distributed-disk-logs-idm135').style.visibility = 'hidden';">
 <div class="title-name">Distributed Disk Logs</div>
-<div class="title-anchors"><span id="ghlink-distributed-disk-logs-idm154" class="ghlink-after"><a href="#distributed-disk-logs" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-distributed-disk-logs-idm135" class="ghlink-after"><a href="#distributed-disk-logs" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>
@@ -313,9 +307,9 @@
       </p>
     
 
-    <h4 id="erl_interface-registry" class="title-link" onMouseOver="document.getElementById('ghlink-erl_interface-registry-idm160').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erl_interface-registry-idm160').style.visibility = 'hidden';">
+    <h4 id="erl_interface-registry" class="title-link" onMouseOver="document.getElementById('ghlink-erl_interface-registry-idm141').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erl_interface-registry-idm141').style.visibility = 'hidden';">
 <div class="title-name">erl_interface registry</div>
-<div class="title-anchors"><span id="ghlink-erl_interface-registry-idm160" class="ghlink-after"><a href="#erl_interface-registry" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-erl_interface-registry-idm141" class="ghlink-after"><a href="#erl_interface-registry" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>
@@ -324,9 +318,9 @@
 	<span class="bold_code bc-15"><a href="removed.html#otp-24">removed in OTP 24</a></span>.
       </p>
     
-<h4 id="functions-deprecated-in-otp-23" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-23-idm166').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-23-idm166').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-23" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-23-idm147').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-23-idm147').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 23</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-23-idm166" class="ghlink-after"><a href="#functions-deprecated-in-otp-23" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-23-idm147" class="ghlink-after"><a href="#functions-deprecated-in-otp-23" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>
@@ -339,16 +333,16 @@
 </ul>
 
 
-<a name="otp-22"></a><h3 id="otp-22" class="title-link" onMouseOver="document.getElementById('ghlink-otp-22-idm175').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-22-idm175').style.visibility = 'hidden';">
-<div class="title-name">1.5 
+<a name="otp-22"></a><h3 id="otp-22" class="title-link" onMouseOver="document.getElementById('ghlink-otp-22-idm156').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-22-idm156').style.visibility = 'hidden';">
+<div class="title-name">1.6 
         OTP 22</div>
-<div class="title-anchors"><span id="ghlink-otp-22-idm175" class="ghlink-after"><a href="#otp-22" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-22-idm156" class="ghlink-after"><a href="#otp-22" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-    <h4 id="vxworks-support" class="title-link" onMouseOver="document.getElementById('ghlink-vxworks-support-idm178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-vxworks-support-idm178').style.visibility = 'hidden';">
+    <h4 id="vxworks-support" class="title-link" onMouseOver="document.getElementById('ghlink-vxworks-support-idm159').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-vxworks-support-idm159').style.visibility = 'hidden';">
 <div class="title-name">VxWorks Support</div>
-<div class="title-anchors"><span id="ghlink-vxworks-support-idm178" class="ghlink-after"><a href="#vxworks-support" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-vxworks-support-idm159" class="ghlink-after"><a href="#vxworks-support" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>Some parts of OTP has had limited VxWorks support, such as for
@@ -356,9 +350,9 @@
       This support is as of OTP 22 formally deprecated and has also been
       <span class="bold_code bc-15"><a href="removed.html#otp-23">removed in OTP 23</a></span>.</p>
     
-    <h4 id="legacy-parts-of-erl_interface" class="title-link" onMouseOver="document.getElementById('ghlink-legacy-parts-of-erl_interface-idm184').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-legacy-parts-of-erl_interface-idm184').style.visibility = 'hidden';">
+    <h4 id="legacy-parts-of-erl_interface" class="title-link" onMouseOver="document.getElementById('ghlink-legacy-parts-of-erl_interface-idm165').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-legacy-parts-of-erl_interface-idm165').style.visibility = 'hidden';">
 <div class="title-name">Legacy parts of erl_interface</div>
-<div class="title-anchors"><span id="ghlink-legacy-parts-of-erl_interface-idm184" class="ghlink-after"><a href="#legacy-parts-of-erl_interface" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-legacy-parts-of-erl_interface-idm165" class="ghlink-after"><a href="#legacy-parts-of-erl_interface" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>The old legacy <span class="bold_code bc-18"><a href="javascript:erlhref('../../','erl_interface','index.html');"><span class="code">erl_interface</span></a></span>
@@ -371,9 +365,9 @@
       library has also been
       <span class="bold_code bc-15"><a href="removed.html#otp-23">removed in OTP 23</a></span>.</p>
     
-    <h4 id="system-events" class="title-link" onMouseOver="document.getElementById('ghlink-system-events-idm197').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-events-idm197').style.visibility = 'hidden';">
+    <h4 id="system-events" class="title-link" onMouseOver="document.getElementById('ghlink-system-events-idm178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-events-idm178').style.visibility = 'hidden';">
 <div class="title-name">System Events</div>
-<div class="title-anchors"><span id="ghlink-system-events-idm197" class="ghlink-after"><a href="#system-events" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-system-events-idm178" class="ghlink-after"><a href="#system-events" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>
@@ -395,9 +389,9 @@
 	that hopefully does what the deprecated function was intended for.
       </p>
     
-<h4 id="functions-deprecated-in-otp-22" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-22-idm204').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-22-idm204').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-22" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-22-idm185').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-22-idm185').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 22</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-22-idm204" class="ghlink-after"><a href="#functions-deprecated-in-otp-22" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-22-idm185" class="ghlink-after"><a href="#functions-deprecated-in-otp-22" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>
@@ -416,16 +410,16 @@
 </ul>
 
 
-<a name="otp-20"></a><h3 id="otp-20" class="title-link" onMouseOver="document.getElementById('ghlink-otp-20-idm219').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-20-idm219').style.visibility = 'hidden';">
-<div class="title-name">1.6 
+<a name="otp-20"></a><h3 id="otp-20" class="title-link" onMouseOver="document.getElementById('ghlink-otp-20-idm200').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-20-idm200').style.visibility = 'hidden';">
+<div class="title-name">1.7 
         OTP 20</div>
-<div class="title-anchors"><span id="ghlink-otp-20-idm219" class="ghlink-after"><a href="#otp-20" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-20-idm200" class="ghlink-after"><a href="#otp-20" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-<h4 id="functions-deprecated-in-otp-20" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-20-idm222').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-20-idm222').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-20" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-20-idm203').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-20-idm203').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 20</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-20-idm222" class="ghlink-after"><a href="#functions-deprecated-in-otp-20" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-20-idm203" class="ghlink-after"><a href="#functions-deprecated-in-otp-20" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>
@@ -436,28 +430,26 @@
 </ul>
 
 
-<a name="otp-19"></a><h3 id="otp-19" class="title-link" onMouseOver="document.getElementById('ghlink-otp-19-idm229').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-19-idm229').style.visibility = 'hidden';">
-<div class="title-name">1.7 
+<a name="otp-19"></a><h3 id="otp-19" class="title-link" onMouseOver="document.getElementById('ghlink-otp-19-idm210').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-19-idm210').style.visibility = 'hidden';">
+<div class="title-name">1.8 
         OTP 19</div>
-<div class="title-anchors"><span id="ghlink-otp-19-idm229" class="ghlink-after"><a href="#otp-19" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-19-idm210" class="ghlink-after"><a href="#otp-19" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-    <h4 id="ssl-tls" class="title-link" onMouseOver="document.getElementById('ghlink-ssl-tls-idm232').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ssl-tls-idm232').style.visibility = 'hidden';">
+    <h4 id="ssl-tls" class="title-link" onMouseOver="document.getElementById('ghlink-ssl-tls-idm213').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ssl-tls-idm213').style.visibility = 'hidden';">
 <div class="title-name">SSL/TLS</div>
-<div class="title-anchors"><span id="ghlink-ssl-tls-idm232" class="ghlink-after"><a href="#ssl-tls" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-ssl-tls-idm213" class="ghlink-after"><a href="#ssl-tls" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>For security reasons SSL-3.0 is no longer supported by default, but can be configured.</p>
     
-<h4 id="functions-deprecated-in-otp-19" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-19-idm235').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-19-idm235').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-19" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-19-idm216').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-19-idm216').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 19</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-19-idm235" class="ghlink-after"><a href="#functions-deprecated-in-otp-19" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-19-idm216" class="ghlink-after"><a href="#functions-deprecated-in-otp-19" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>
-<li>
-<span class="code">code:rehash/0</span> (the code path cache feature has been removed)</li>
 <li>
 <span class="code">queue:lait/1</span> (use queue:liat/1 instead)</li>
 <li>
@@ -465,16 +457,16 @@
 </ul>
 
 
-<a name="otp-18"></a><h3 id="otp-18" class="title-link" onMouseOver="document.getElementById('ghlink-otp-18-idm244').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-18-idm244').style.visibility = 'hidden';">
-<div class="title-name">1.8 
+<a name="otp-18"></a><h3 id="otp-18" class="title-link" onMouseOver="document.getElementById('ghlink-otp-18-idm223').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-18-idm223').style.visibility = 'hidden';">
+<div class="title-name">1.9 
         OTP 18</div>
-<div class="title-anchors"><span id="ghlink-otp-18-idm244" class="ghlink-after"><a href="#otp-18" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-18-idm223" class="ghlink-after"><a href="#otp-18" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-    <h4 id="erlang-now-0" class="title-link" onMouseOver="document.getElementById('ghlink-erlang-now-0-idm247').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-now-0-idm247').style.visibility = 'hidden';">
+    <h4 id="erlang-now-0" class="title-link" onMouseOver="document.getElementById('ghlink-erlang-now-0-idm226').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-now-0-idm226').style.visibility = 'hidden';">
 <div class="title-name">erlang:now/0</div>
-<div class="title-anchors"><span id="ghlink-erlang-now-0-idm247" class="ghlink-after"><a href="#erlang-now-0" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-erlang-now-0-idm226" class="ghlink-after"><a href="#erlang-now-0" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>New time functionality and a new time API was introduced. For more information
@@ -484,9 +476,9 @@
       section on how to replace usage of <span class="code">erlang:now/0</span>.</p>
     
 
-    <h4 id="httpd_conf-module" class="title-link" onMouseOver="document.getElementById('ghlink-httpd_conf-module-idm253').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-httpd_conf-module-idm253').style.visibility = 'hidden';">
+    <h4 id="httpd_conf-module" class="title-link" onMouseOver="document.getElementById('ghlink-httpd_conf-module-idm232').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-httpd_conf-module-idm232').style.visibility = 'hidden';">
 <div class="title-name">httpd_conf module</div>
-<div class="title-anchors"><span id="ghlink-httpd_conf-module-idm253" class="ghlink-after"><a href="#httpd_conf-module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-httpd_conf-module-idm232" class="ghlink-after"><a href="#httpd_conf-module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>
@@ -495,9 +487,9 @@
 	<span class="code">filelib</span>, and <span class="code">erlang</span>.
       </p>
     
-<h4 id="functions-deprecated-in-otp-18" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-18-idm261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-18-idm261').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-18" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-18-idm240').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-18-idm240').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 18</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-18-idm261" class="ghlink-after"><a href="#functions-deprecated-in-otp-18" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-18-idm240" class="ghlink-after"><a href="#functions-deprecated-in-otp-18" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>
@@ -506,16 +498,16 @@
 </ul>
 
 
-<a name="otp-16"></a><h3 id="otp-16" class="title-link" onMouseOver="document.getElementById('ghlink-otp-16-idm266').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-16-idm266').style.visibility = 'hidden';">
-<div class="title-name">1.9 
+<a name="otp-16"></a><h3 id="otp-16" class="title-link" onMouseOver="document.getElementById('ghlink-otp-16-idm245').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-16-idm245').style.visibility = 'hidden';">
+<div class="title-name">1.10 
         OTP 16</div>
-<div class="title-anchors"><span id="ghlink-otp-16-idm266" class="ghlink-after"><a href="#otp-16" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-16-idm245" class="ghlink-after"><a href="#otp-16" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-<h4 id="functions-deprecated-in-otp-16" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-16-idm269').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-16-idm269').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-16" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-16-idm248').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-16-idm248').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 16</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-16-idm269" class="ghlink-after"><a href="#functions-deprecated-in-otp-16" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-16-idm248" class="ghlink-after"><a href="#functions-deprecated-in-otp-16" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>
@@ -526,25 +518,25 @@
 </ul>
 
 
-<a name="otp-12"></a><h3 id="otp-12" class="title-link" onMouseOver="document.getElementById('ghlink-otp-12-idm276').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-12-idm276').style.visibility = 'hidden';">
-<div class="title-name">1.10 
+<a name="otp-12"></a><h3 id="otp-12" class="title-link" onMouseOver="document.getElementById('ghlink-otp-12-idm255').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-otp-12-idm255').style.visibility = 'hidden';">
+<div class="title-name">1.11 
         OTP 12</div>
-<div class="title-anchors"><span id="ghlink-otp-12-idm276" class="ghlink-after"><a href="#otp-12" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-otp-12-idm255" class="ghlink-after"><a href="#otp-12" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
-    <h4 id="inets---httpd-apache-config-files" class="title-link" onMouseOver="document.getElementById('ghlink-inets---httpd-apache-config-files-idm279').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-inets---httpd-apache-config-files-idm279').style.visibility = 'hidden';">
+    <h4 id="inets---httpd-apache-config-files" class="title-link" onMouseOver="document.getElementById('ghlink-inets---httpd-apache-config-files-idm258').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-inets---httpd-apache-config-files-idm258').style.visibility = 'hidden';">
 <div class="title-name">inets - httpd Apache config files</div>
-<div class="title-anchors"><span id="ghlink-inets---httpd-apache-config-files-idm279" class="ghlink-after"><a href="#inets---httpd-apache-config-files" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-inets---httpd-apache-config-files-idm258" class="ghlink-after"><a href="#inets---httpd-apache-config-files" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
       
       <p>
 	A new config file format was introduced.
       </p>
     
-<h4 id="functions-deprecated-in-otp-12" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-12-idm282').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-12-idm282').style.visibility = 'hidden';">
+<h4 id="functions-deprecated-in-otp-12" class="title-link" onMouseOver="document.getElementById('ghlink-functions-deprecated-in-otp-12-idm261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-functions-deprecated-in-otp-12-idm261').style.visibility = 'hidden';">
 <div class="title-name">Functions Deprecated in OTP 12</div>
-<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-12-idm282" class="ghlink-after"><a href="#functions-deprecated-in-otp-12" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-functions-deprecated-in-otp-12-idm261" class="ghlink-after"><a href="#functions-deprecated-in-otp-12" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 <ul>

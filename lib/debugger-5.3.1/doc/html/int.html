@@ -411,30 +411,30 @@
 	<p>The function returns <span class="code">{error,Reason}</span> if the module cannot
 	  be interpreted. <span class="code">Reason</span> can have the following values:</p>
 	<dl>
-	  <dt><strong><span class="code">no_src</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">no_src</span></strong></dt>
 	  <dd><p>No source code is found.
 	    It is assumed that the source code and object code are located
 	    either in the same directory, or in <span class="code">src</span> and <span class="code">ebin</span>
 	    directories next to each other.</p></dd>
 
-	  <dt><strong><span class="code">no_beam</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">no_beam</span></strong></dt>
 	  <dd><p>No object code is found.
 	    It is assumed that the source code and object code are located
 	    either in the same directory, or in <span class="code">src</span> and <span class="code">ebin</span>
 	    directories next to each other.</p></dd>
 
-	  <dt><strong><span class="code">no_debug_info</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">no_debug_info</span></strong></dt>
 	  <dd><p>The module has not been compiled with option
 	    <span class="code">debug_info</span> set.</p></dd>
 
-	  <dt><strong><span class="code">badarg</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">badarg</span></strong></dt>
 	  <dd><p><span class="code">AbsModule</span> is not found. This could be because
 	    the specified file does not exist, or because
 	    <span class="code">code:which/1</span> does not return a BEAM filename,
 	    which is the case not only for non-existing modules but also
 	    for modules that are preloaded or cover-compiled.</p></dd>
 
-	  <dt><strong><span class="code">{app,App}</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">{app,App}</span></strong></dt>
 	  <dd><p><span class="code">App</span> is <span class="code">kernel</span>, <span class="code">stdlib</span>, <span class="code">gs</span>,
 	  or <span class="code">debugger</span> if <span class="code">AbsModule</span> belongs to one of these
 	  applications.</p></dd>
@@ -521,20 +521,20 @@ spawn(Module, Name, [Pid | Args])</pre></div>
 	  error (an exception of class error) occurs. The following
 	  flags can be specified:</p>
 	<dl>
-	  <dt><strong><span class="code">all</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">all</span></strong></dt>
 	  <dd>
 <p>Save information about all current calls,
 	    that is, function calls that have not yet returned a value.</p>
 	  </dd>
 
-	  <dt><strong><span class="code">no_tail</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">no_tail</span></strong></dt>
 	  <dd><p>Save information about current calls,
 	    but discard previous information when a tail recursive call
 	    is made. This option consumes less memory and can be
 	    necessary to use for processes with long lifetimes and many
 	    tail recursive calls. This is the default.</p></dd>
 
-	  <dt><strong><span class="code">false</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">false</span></strong></dt>
 	  <dd><p>Save no information about current calls.</p></dd>
 	</dl>
       </div>

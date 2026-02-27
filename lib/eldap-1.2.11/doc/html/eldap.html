@@ -149,27 +149,27 @@
     <p>Type definitions that are used more than once in this module:
     </p>
     <dl>
-      <dt><strong><span class="code">handle()</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">handle()</span></strong></dt>
       <dd><p>Connection handle</p></dd>
 
-      <dt><strong><span class="code">attribute() =</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">attribute() =</span></strong></dt>
       <dd><p><span class="code">{Type = string(), Values=[string()]}</span></p></dd>
 
-      <dt><strong><span class="code">modify_op()</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">modify_op()</span></strong></dt>
       <dd><p>See 
         <span class="bold_code bc-17"><a href="#mod_add-2">mod_add/2</a></span>, 
         <span class="bold_code bc-17"><a href="#mod_delete-2">mod_delete/2</a></span>,
         <span class="bold_code bc-17"><a href="#mod_replace-2">mod_replace/2</a></span>
       </p></dd>
 
-      <dt><strong><span class="code">scope()</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">scope()</span></strong></dt>
       <dd><p>See 
         <span class="bold_code bc-17"><a href="#baseObject-0">baseObject/0</a></span>, 
         <span class="bold_code bc-17"><a href="#singleLevel-0">singleLevel/0</a></span>, 
         <span class="bold_code bc-17"><a href="#wholeSubtree-0">wholeSubtree/0</a></span>
       </p></dd>
 
-      <dt><strong><span class="code">dereference()</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">dereference()</span></strong></dt>
       <dd><p>See 
         <span class="bold_code bc-17"><a href="#neverDerefAliases-0">neverDerefAliases/0</a></span>, 
         <span class="bold_code bc-17"><a href="#derefInSearching-0">derefInSearching/0</a></span>, 
@@ -177,7 +177,7 @@
         <span class="bold_code bc-17"><a href="#derefAlways-0">derefAlways/0</a></span>
       </p></dd>
 
-      <dt><strong><span class="code">filter()</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">filter()</span></strong></dt>
       <dd><p>See 
         <span class="bold_code bc-17"><a href="#present-1">present/1</a></span>, 
         <span class="bold_code bc-17"><a href="#substrings-2">substrings/2</a></span>, 
@@ -191,11 +191,11 @@
         <span class="bold_code bc-17"><a href="#'not'-1">'not'/1</a></span>
       </p></dd>
 
-      <dt><strong><span class="code">return_value() = </span></strong></dt>
+      <dt class="title-link"><strong><span class="code">return_value() = </span></strong></dt>
       <dd><p><span class="code">ok | {ok, {referral,referrals()}} | {error,Error}</span>
       </p></dd>
 
-      <dt><strong><span class="code">referrals() =</span></strong></dt>
+      <dt class="title-link"><strong><span class="code">referrals() =</span></strong></dt>
       <dd><p><span class="code">[Address = string()]</span> The contents of <span class="code">Address</span> is server dependent.
       </p></dd>
 
@@ -292,14 +292,14 @@
 	<p>The upgrade is done in two phases: first the server is asked for permission to upgrade. Second, if the request is acknowledged, the upgrade to tls is performed.</p>
 	<p>Error responses from phase one will not affect the current encryption state of the connection. Those responses are:</p>
 	<dl>
-	  <dt><strong><span class="code">tls_already_started</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">tls_already_started</span></strong></dt>
 	  <dd>The connection is already encrypted.  The connection is not affected.</dd>
-	  <dt><strong><span class="code">{response,ResponseFromServer}</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">{response,ResponseFromServer}</span></strong></dt>
 	  <dd>The upgrade was refused by the LDAP server.  The <span class="code">ResponseFromServer</span> is an atom delivered byt the LDAP server explained in section 2.3 of rfc 2830. The connection is not affected, so it is still un-encrypted.</dd>
 	</dl>
 	<p>Errors in the second phase will however end the connection:</p>
 	<dl>
-	  <dt><strong><span class="code">Error</span></strong></dt>
+	  <dt class="title-link"><strong><span class="code">Error</span></strong></dt>
 	  <dd>Any error responded from ssl:connect/3</dd>
 	</dl>
 	<p>The <span class="code">Timeout</span> parameter is for the actual tls upgrade (phase 2) while the timeout in

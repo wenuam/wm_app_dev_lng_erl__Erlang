@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -153,7 +153,8 @@
 <li title="Terms"><a href="expressions.html#terms">Terms</a></li>
 <li title="Variables"><a href="expressions.html#variables">Variables</a></li>
 <li title="Patterns"><a href="expressions.html#patterns">Patterns</a></li>
-<li title="Match"><a href="expressions.html#match">Match</a></li>
+<li title="The Match Operator"><a href="expressions.html#the-match-operator">The Match Operator</a></li>
+<li title="The Match Operator and the Compound Pattern Operator"><a href="expressions.html#the-match-operator-and-the-compound-pattern-operator">The Match Operator and the Compound Pattern Operator</a></li>
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
@@ -172,8 +173,7 @@
 <li title="Try"><a href="expressions.html#try">Try</a></li>
 <li title="Parenthesized Expressions"><a href="expressions.html#parenthesized-expressions">Parenthesized Expressions</a></li>
 <li title="Block Expressions"><a href="expressions.html#block-expressions">Block Expressions</a></li>
-<li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
-<li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
+<li title="Comprehensions"><a href="expressions.html#comprehensions">Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
 <li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
@@ -315,25 +315,25 @@
     selectable.
   </p>
 
-  <h3 id="life-cycle-of-features" class="title-link" onMouseOver="document.getElementById('ghlink-life-cycle-of-features-idm3337').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-life-cycle-of-features-idm3337').style.visibility = 'hidden';">
+  <h3 id="life-cycle-of-features" class="title-link" onMouseOver="document.getElementById('ghlink-life-cycle-of-features-idm3700').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-life-cycle-of-features-idm3700').style.visibility = 'hidden';">
 <div class="title-name">13.1 
         Life cycle of features</div>
-<div class="title-anchors"><span id="ghlink-life-cycle-of-features-idm3337" class="ghlink-after"><a href="#life-cycle-of-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L59" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-life-cycle-of-features-idm3700" class="ghlink-after"><a href="#life-cycle-of-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L59" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A feature is in one of four possible states:</p>
     <dl>
-      <dt><strong>Experimental</strong></dt>
+      <dt class="title-link"><strong>Experimental</strong></dt>
       <dd>The initial state, is meant for trying out and collecting
       feedback.  The feature can be enabled but is disabled by
       default.</dd>
-      <dt><strong>Approved</strong></dt>
+      <dt class="title-link"><strong>Approved</strong></dt>
       <dd>The feature has been finalised and is now part of OTP.  By
       default it is enabled, but can be disabled.</dd>
-      <dt><strong>Permanent</strong></dt>
+      <dt class="title-link"><strong>Permanent</strong></dt>
       <dd>The feature is now a permanent part of OTP.  It can no
       longer be disabled.</dd>
-      <dt><strong>Rejected</strong></dt>
+      <dt class="title-link"><strong>Rejected</strong></dt>
       <dd>The feature never reached the approved state and will not
       be part of OTP.  It cannot be enabled.</dd>
     </dl>
@@ -393,10 +393,10 @@
     </ul>
   
 
-  <h3 id="enabling-and-disabling-features" class="title-link" onMouseOver="document.getElementById('ghlink-enabling-and-disabling-features-idm3382').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-enabling-and-disabling-features-idm3382').style.visibility = 'hidden';">
+  <h3 id="enabling-and-disabling-features" class="title-link" onMouseOver="document.getElementById('ghlink-enabling-and-disabling-features-idm3745').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-enabling-and-disabling-features-idm3745').style.visibility = 'hidden';">
 <div class="title-name">13.2 
         Enabling and Disabling Features</div>
-<div class="title-anchors"><span id="ghlink-enabling-and-disabling-features-idm3382" class="ghlink-after"><a href="#enabling-and-disabling-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L128" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-enabling-and-disabling-features-idm3745" class="ghlink-after"><a href="#enabling-and-disabling-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L128" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>To use a feature that is in the experimental state, it has to
@@ -404,37 +404,35 @@
     different ways:
     </p>
     <dl>
-      <dt><strong>Options to <span class="code">erlc</span></strong></dt>
+      <dt class="title-link"><strong>Options to <span class="code">erlc</span></strong></dt>
       <dd>Options <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlc.html#enable-feature');"><span class="code">-enable-feature</span></a></span>
       and <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlc.html#disable-feature');"><span class="code">-disable-feature</span></a></span>
       can be used to enable or disable individal features.</dd>
-      <dt><strong>Compiler options</strong></dt>
+      <dt class="title-link"><strong>Compiler options</strong></dt>
       <dd>The compiler option <span class="bold_code bc-13"><a href="javascript:erlhref('../../','compiler','compile.html#feature-option');"><span class="code">{feature,
       &lt;feature&gt;, enable|disable}</span></a></span> can be used either
       as a <span class="code">+&lt;term&gt;</span> option to <span class="code">erlc</span> or in the options
       argument to functions in the <span class="code">compile</span> module.</dd>
-      <dt><strong>The feature directive</strong></dt>
+      <dt class="title-link"><strong>The feature directive</strong></dt>
       <dd>Inside a prefix of a module, one can use a <span class="bold_code bc-15"><a href="macros.html#feature-directive"><span class="code">-feature(&lt;feature&gt;,
       enable|disable)</span></a></span> directive.  This is the preferred
       method of enabling and disabling features.</dd>
     </dl>
-    <p>
-      Note that to load a module compiled with features enabled, the
-      corresponding features must be enabled in the runtime.  This
-      is done using options <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erl.html#enable-feature');"><span class="code">-enable-feature</span></a></span>
-      and <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erl.html#disable-feature');"><span class="code">-disable-feature</span></a></span>
-      to <span class="code">erl</span>.  This is to allow the possibility to prevent
-      the use of experimental features in, e.g., production.  This
-      will catch experimental features used in both own and third
-      party components.  An active choice to use experimental
-      features must be done.
-    </p>
+    <div class="change">
+<div class="label">Change</div>
+<div class="content"><p>
+      <p>In Erlang/OTP 25, in order to load a module with a feature
+      enabled, it was necessary to also enable the feature in the runtime.
+      This was done using option <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erl.html#enable-feature');"><span class="code">-enable-feature</span></a></span> to
+      <span class="code">erl</span>. This requirement was removed in Erlang/OTP 26.</p>
+    </p></div>
+</div>
   
 
-  <h3 id="preprocessor-additions" class="title-link" onMouseOver="document.getElementById('ghlink-preprocessor-additions-idm3410').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-preprocessor-additions-idm3410').style.visibility = 'hidden';">
+  <h3 id="preprocessor-additions" class="title-link" onMouseOver="document.getElementById('ghlink-preprocessor-additions-idm3772').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-preprocessor-additions-idm3772').style.visibility = 'hidden';">
 <div class="title-name">13.3 
         Preprocessor Additions</div>
-<div class="title-anchors"><span id="ghlink-preprocessor-additions-idm3410" class="ghlink-after"><a href="#preprocessor-additions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L168" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-preprocessor-additions-idm3772" class="ghlink-after"><a href="#preprocessor-additions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L162" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -445,10 +443,10 @@
     </p>
   
 
-  <h3 id="information-about-existing-features" class="title-link" onMouseOver="document.getElementById('ghlink-information-about-existing-features-idm3417').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-information-about-existing-features-idm3417').style.visibility = 'hidden';">
+  <h3 id="information-about-existing-features" class="title-link" onMouseOver="document.getElementById('ghlink-information-about-existing-features-idm3779').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-information-about-existing-features-idm3779').style.visibility = 'hidden';">
 <div class="title-name">13.4 
         Information about Existing Features</div>
-<div class="title-anchors"><span id="ghlink-information-about-existing-features-idm3417" class="ghlink-after"><a href="#information-about-existing-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L179" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-information-about-existing-features-idm3779" class="ghlink-after"><a href="#information-about-existing-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L173" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -470,17 +468,17 @@
     </p>
   
 
-  <h3 id="existing-features" class="title-link" onMouseOver="document.getElementById('ghlink-existing-features-idm3432').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-existing-features-idm3432').style.visibility = 'hidden';">
+  <h3 id="existing-features" class="title-link" onMouseOver="document.getElementById('ghlink-existing-features-idm3794').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-existing-features-idm3794').style.visibility = 'hidden';">
 <div class="title-name">13.5 
         Existing Features</div>
-<div class="title-anchors"><span id="ghlink-existing-features-idm3432" class="ghlink-after"><a href="#existing-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L204" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-existing-features-idm3794" class="ghlink-after"><a href="#existing-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/features.xml#L198" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
       The following configurable features exist:
     </p>
     <dl>
-      <dt><strong><span class="code">maybe_expr</span> (experimental)</strong></dt>
+      <dt class="title-link"><strong><span class="code">maybe_expr</span> (experimental)</strong></dt>
       <dd>
         Implementation of the <span class="bold_code bc-15"><a href="expressions.html#maybe"><span class="code">maybe</span></a></span> expression
         proposed in <span class="bold_code bc-20"><a href="https://www.erlang.org/eeps/eep-0049">EEP 49</a></span>.</dd>

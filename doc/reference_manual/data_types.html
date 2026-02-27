@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 13.2.2</p>
+<p class="section-version">Version 14.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-13.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -153,7 +153,8 @@
 <li title="Terms"><a href="expressions.html#terms">Terms</a></li>
 <li title="Variables"><a href="expressions.html#variables">Variables</a></li>
 <li title="Patterns"><a href="expressions.html#patterns">Patterns</a></li>
-<li title="Match"><a href="expressions.html#match">Match</a></li>
+<li title="The Match Operator"><a href="expressions.html#the-match-operator">The Match Operator</a></li>
+<li title="The Match Operator and the Compound Pattern Operator"><a href="expressions.html#the-match-operator-and-the-compound-pattern-operator">The Match Operator and the Compound Pattern Operator</a></li>
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
@@ -172,8 +173,7 @@
 <li title="Try"><a href="expressions.html#try">Try</a></li>
 <li title="Parenthesized Expressions"><a href="expressions.html#parenthesized-expressions">Parenthesized Expressions</a></li>
 <li title="Block Expressions"><a href="expressions.html#block-expressions">Block Expressions</a></li>
-<li title="List Comprehensions"><a href="expressions.html#list-comprehensions">List Comprehensions</a></li>
-<li title="Bit String Comprehensions"><a href="expressions.html#bit-string-comprehensions">Bit String Comprehensions</a></li>
+<li title="Comprehensions"><a href="expressions.html#comprehensions">Comprehensions</a></li>
 <li title="Guard Sequences"><a href="expressions.html#guard-sequences">Guard Sequences</a></li>
 <li title="Guard Expressions"><a href="expressions.html#guard-expressions">Guard Expressions</a></li>
 <li title="Operator Precedence"><a href="expressions.html#operator-precedence">Operator Precedence</a></li>
@@ -299,19 +299,19 @@
     that coincides with the chosen representation.  The corresponding
     functions for built in types do not suffer from this.</p>
 
-  <h3 id="terms" class="title-link" onMouseOver="document.getElementById('ghlink-terms-idm197').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terms-idm197').style.visibility = 'hidden';">
+  <h3 id="terms" class="title-link" onMouseOver="document.getElementById('ghlink-terms-idm220').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terms-idm220').style.visibility = 'hidden';">
 <div class="title-name">3.1 
         Terms</div>
-<div class="title-anchors"><span id="ghlink-terms-idm197" class="ghlink-after"><a href="#terms" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-terms-idm220" class="ghlink-after"><a href="#terms" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A piece of data of any data type is called a <strong>term</strong>.</p>
   
 
-  <h3 id="number" class="title-link" onMouseOver="document.getElementById('ghlink-number-idm201').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-number-idm201').style.visibility = 'hidden';">
+  <h3 id="number" class="title-link" onMouseOver="document.getElementById('ghlink-number-idm224').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-number-idm224').style.visibility = 'hidden';">
 <div class="title-name">3.2 
         Number</div>
-<div class="title-anchors"><span id="ghlink-number-idm201" class="ghlink-after"><a href="#number" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-number-idm224" class="ghlink-after"><a href="#number" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>There are two types of numeric literals, <strong>integers</strong> and
@@ -357,9 +357,9 @@
 1234.333333
 </pre></div>
 <a name="float_representation_problem"></a>
-    <h4 id="representation-of-floating-point-numbers" class="title-link" onMouseOver="document.getElementById('ghlink-representation-of-floating-point-numbers-idm240').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-representation-of-floating-point-numbers-idm240').style.visibility = 'hidden';">
+    <h4 id="representation-of-floating-point-numbers" class="title-link" onMouseOver="document.getElementById('ghlink-representation-of-floating-point-numbers-idm263').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-representation-of-floating-point-numbers-idm263').style.visibility = 'hidden';">
 <div class="title-name">Representation of Floating Point Numbers</div>
-<div class="title-anchors"><span id="ghlink-representation-of-floating-point-numbers-idm240" class="ghlink-after"><a href="#representation-of-floating-point-numbers" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-representation-of-floating-point-numbers-idm263" class="ghlink-after"><a href="#representation-of-floating-point-numbers" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p>When working with floats you may not see what you expect when printing or
@@ -408,10 +408,10 @@ exactly as floats.</p>
     
   
 
-  <h3 id="atom" class="title-link" onMouseOver="document.getElementById('ghlink-atom-idm266').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-atom-idm266').style.visibility = 'hidden';">
+  <h3 id="atom" class="title-link" onMouseOver="document.getElementById('ghlink-atom-idm289').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-atom-idm289').style.visibility = 'hidden';">
 <div class="title-name">3.3 
         Atom</div>
-<div class="title-anchors"><span id="ghlink-atom-idm266" class="ghlink-after"><a href="#atom" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L138" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-atom-idm289" class="ghlink-after"><a href="#atom" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L138" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>An atom is a literal, a constant with name. An atom is to be
@@ -426,10 +426,10 @@ phone_number
 'phone number'</pre></div>
   
 
-  <h3 id="bit-strings-and-binaries" class="title-link" onMouseOver="document.getElementById('ghlink-bit-strings-and-binaries-idm272').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-bit-strings-and-binaries-idm272').style.visibility = 'hidden';">
+  <h3 id="bit-strings-and-binaries" class="title-link" onMouseOver="document.getElementById('ghlink-bit-strings-and-binaries-idm295').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-bit-strings-and-binaries-idm295').style.visibility = 'hidden';">
 <div class="title-name">3.4 
         Bit Strings and Binaries</div>
-<div class="title-anchors"><span id="ghlink-bit-strings-and-binaries-idm272" class="ghlink-after"><a href="#bit-strings-and-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L152" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-bit-strings-and-binaries-idm295" class="ghlink-after"><a href="#bit-strings-and-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L152" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A bit string is used to store an area of untyped memory.</p>
@@ -450,10 +450,10 @@ phone_number
       Programming Examples</a></span>.</p>
   
 
-  <h3 id="reference" class="title-link" onMouseOver="document.getElementById('ghlink-reference-idm287').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reference-idm287').style.visibility = 'hidden';">
+  <h3 id="reference" class="title-link" onMouseOver="document.getElementById('ghlink-reference-idm310').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reference-idm310').style.visibility = 'hidden';">
 <div class="title-name">3.5 
         Reference</div>
-<div class="title-anchors"><span id="ghlink-reference-idm287" class="ghlink-after"><a href="#reference" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-reference-idm310" class="ghlink-after"><a href="#reference" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -467,10 +467,10 @@ phone_number
     </p>
   
 
-  <h3 id="fun" class="title-link" onMouseOver="document.getElementById('ghlink-fun-idm295').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun-idm295').style.visibility = 'hidden';">
+  <h3 id="fun" class="title-link" onMouseOver="document.getElementById('ghlink-fun-idm318').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun-idm318').style.visibility = 'hidden';">
 <div class="title-name">3.6 
         Fun</div>
-<div class="title-anchors"><span id="ghlink-fun-idm295" class="ghlink-after"><a href="#fun" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-fun-idm318" class="ghlink-after"><a href="#fun" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A fun is a functional object. Funs make it possible to create
@@ -488,10 +488,10 @@ phone_number
       Programming Examples</a></span>.</p>
   
 
-  <h3 id="port-identifier" class="title-link" onMouseOver="document.getElementById('ghlink-port-identifier-idm306').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-port-identifier-idm306').style.visibility = 'hidden';">
+  <h3 id="port-identifier" class="title-link" onMouseOver="document.getElementById('ghlink-port-identifier-idm329').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-port-identifier-idm329').style.visibility = 'hidden';">
 <div class="title-name">3.7 
         Port Identifier</div>
-<div class="title-anchors"><span id="ghlink-port-identifier-idm306" class="ghlink-after"><a href="#port-identifier" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L202" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-port-identifier-idm329" class="ghlink-after"><a href="#port-identifier" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L202" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A port identifier identifies an Erlang port.</p>
@@ -500,10 +500,10 @@ phone_number
     <p>Read more about ports in <span class="bold_code bc-19"><a href="ports.html">Ports and Port Drivers</a></span>.</p>
   
 
-  <h3 id="pid" class="title-link" onMouseOver="document.getElementById('ghlink-pid-idm313').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pid-idm313').style.visibility = 'hidden';">
+  <h3 id="pid" class="title-link" onMouseOver="document.getElementById('ghlink-pid-idm336').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pid-idm336').style.visibility = 'hidden';">
 <div class="title-name">3.8 
         PID</div>
-<div class="title-anchors"><span id="ghlink-pid-idm313" class="ghlink-after"><a href="#pid" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L210" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-pid-idm336" class="ghlink-after"><a href="#pid" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L210" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>
@@ -547,10 +547,10 @@ who_are_you</pre></div>
       <span class="bold_code bc-19"><a href="processes.html">Processes</a></span>.</p>
   
 
-  <h3 id="tuple" class="title-link" onMouseOver="document.getElementById('ghlink-tuple-idm334').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tuple-idm334').style.visibility = 'hidden';">
+  <h3 id="tuple" class="title-link" onMouseOver="document.getElementById('ghlink-tuple-idm357').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tuple-idm357').style.visibility = 'hidden';">
 <div class="title-name">3.9 
         Tuple</div>
-<div class="title-anchors"><span id="ghlink-tuple-idm334" class="ghlink-after"><a href="#tuple" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L253" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-tuple-idm357" class="ghlink-after"><a href="#tuple" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L253" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A tuple is a compound data type with a fixed number of terms:</p>
@@ -576,10 +576,10 @@ adam
 0</pre></div>
   
 
-  <h3 id="map" class="title-link" onMouseOver="document.getElementById('ghlink-map-idm352').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-idm352').style.visibility = 'hidden';">
+  <h3 id="map" class="title-link" onMouseOver="document.getElementById('ghlink-map-idm375').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-map-idm375').style.visibility = 'hidden';">
 <div class="title-name">3.10 
         Map</div>
-<div class="title-anchors"><span id="ghlink-map-idm352" class="ghlink-after"><a href="#map" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L278" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-map-idm375" class="ghlink-after"><a href="#map" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L278" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A map is a compound data type with a variable number of
@@ -610,18 +610,19 @@ adam
       in STDLIB.</p>
     <p>Read more about maps in <span class="bold_code bc-15"><a href="expressions.html#map_expressions">
       Map Expressions</a></span>.</p>
-  <div class="note">
-<div class="label">Note</div>
+  <div class="change">
+<div class="label">Change</div>
 <div class="content"><p>
-    <p>Maps are considered to be experimental during Erlang/OTP R17.</p>
+    <p>Maps were introduced as an experimental feature in Erlang/OTP R17. Their
+    functionality was extended and became fully supported in Erlang/OTP 18.</p>
   </p></div>
 </div>
   
 
-  <h3 id="list" class="title-link" onMouseOver="document.getElementById('ghlink-list-idm377').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-idm377').style.visibility = 'hidden';">
+  <h3 id="list" class="title-link" onMouseOver="document.getElementById('ghlink-list-idm400').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list-idm400').style.visibility = 'hidden';">
 <div class="title-name">3.11 
         List</div>
-<div class="title-anchors"><span id="ghlink-list-idm377" class="ghlink-after"><a href="#list" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L313" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-list-idm400" class="ghlink-after"><a href="#list" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L314" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A list is a compound data type with a variable number of terms.</p>
@@ -667,10 +668,10 @@ a
       page in STDLIB.</p>
   
 
-  <h3 id="string" class="title-link" onMouseOver="document.getElementById('ghlink-string-idm419').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-string-idm419').style.visibility = 'hidden';">
+  <h3 id="string" class="title-link" onMouseOver="document.getElementById('ghlink-string-idm442').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-string-idm442').style.visibility = 'hidden';">
 <div class="title-name">3.12 
         String</div>
-<div class="title-anchors"><span id="ghlink-string-idm419" class="ghlink-after"><a href="#string" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L358" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-string-idm442" class="ghlink-after"><a href="#string" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L359" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Strings are enclosed in double quotes ("), but is not a
@@ -687,10 +688,10 @@ a
 "string42"</pre></div>
   
 
-  <h3 id="record" class="title-link" onMouseOver="document.getElementById('ghlink-record-idm431').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-record-idm431').style.visibility = 'hidden';">
+  <h3 id="record" class="title-link" onMouseOver="document.getElementById('ghlink-record-idm454').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-record-idm454').style.visibility = 'hidden';">
 <div class="title-name">3.13 
         Record</div>
-<div class="title-anchors"><span id="ghlink-record-idm431" class="ghlink-after"><a href="#record" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L374" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-record-idm454" class="ghlink-after"><a href="#record" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L375" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A record is a data structure for storing a fixed number of
@@ -719,10 +720,10 @@ new(Name, Age) -&gt;
       Programming Examples</a></span>.</p>
   
 
-  <h3 id="boolean" class="title-link" onMouseOver="document.getElementById('ghlink-boolean-idm442').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boolean-idm442').style.visibility = 'hidden';">
+  <h3 id="boolean" class="title-link" onMouseOver="document.getElementById('ghlink-boolean-idm465').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boolean-idm465').style.visibility = 'hidden';">
 <div class="title-name">3.14 
         Boolean</div>
-<div class="title-anchors"><span id="ghlink-boolean-idm442" class="ghlink-after"><a href="#boolean" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L402" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-boolean-idm465" class="ghlink-after"><a href="#boolean" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L403" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>There is no Boolean data type in Erlang. Instead the atoms
@@ -735,10 +736,10 @@ true
 true</pre></div>
   
 
-  <h3 id="escape-sequences" class="title-link" onMouseOver="document.getElementById('ghlink-escape-sequences-idm452').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-escape-sequences-idm452').style.visibility = 'hidden';">
+  <h3 id="escape-sequences" class="title-link" onMouseOver="document.getElementById('ghlink-escape-sequences-idm475').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-escape-sequences-idm475').style.visibility = 'hidden';">
 <div class="title-name">3.15 
         Escape Sequences</div>
-<div class="title-anchors"><span id="ghlink-escape-sequences-idm452" class="ghlink-after"><a href="#escape-sequences" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L414" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-escape-sequences-idm475" class="ghlink-after"><a href="#escape-sequences" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L415" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Within strings and quoted atoms, the following escape sequences
@@ -750,71 +751,104 @@ true</pre></div>
         <td align="left" valign="middle"><strong>Description</strong></td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\b</td>
-        <td align="left" valign="middle">Backspace</td>
+        <td align="left" valign="middle"><span class="code">\b</span></td>
+        <td align="left" valign="middle">Backspace (ASCII code 8)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\d</td>
-        <td align="left" valign="middle">Delete</td>
+        <td align="left" valign="middle"><span class="code">\d</span></td>
+        <td align="left" valign="middle">Delete (ASCII code 127)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\e</td>
-        <td align="left" valign="middle">Escape</td>
+        <td align="left" valign="middle"><span class="code">\e</span></td>
+        <td align="left" valign="middle">Escape (ASCII code 27)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\f</td>
-        <td align="left" valign="middle">Form feed</td>
+        <td align="left" valign="middle"><span class="code">\f</span></td>
+        <td align="left" valign="middle">Form Feed (ASCII code 12)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\n</td>
-        <td align="left" valign="middle">Newline</td>
+        <td align="left" valign="middle"><span class="code">\n</span></td>
+        <td align="left" valign="middle">Line Feed/Newline (ASCII code 10)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\r</td>
-        <td align="left" valign="middle">Carriage return</td>
+        <td align="left" valign="middle"><span class="code">\r</span></td>
+        <td align="left" valign="middle">Carriage Return (ASCII code 13)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\s</td>
-        <td align="left" valign="middle">Space</td>
+        <td align="left" valign="middle"><span class="code">\s</span></td>
+        <td align="left" valign="middle">Space (ASCII code 32)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\t</td>
-        <td align="left" valign="middle">Tab</td>
+        <td align="left" valign="middle"><span class="code">\t</span></td>
+        <td align="left" valign="middle">(Horizontal) Tab (ASCII code 9)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\v</td>
-        <td align="left" valign="middle">Vertical tab</td>
+        <td align="left" valign="middle"><span class="code">\v</span></td>
+        <td align="left" valign="middle">Vertical Tab (ASCII code 11)</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\XYZ, \YZ, \Z</td>
+        <td align="left" valign="middle">
+<span class="code">\</span>XYZ, <span class="code">\</span>YZ, <span class="code">\</span>Z</td>
         <td align="left" valign="middle">Character with octal
         representation XYZ, YZ or Z</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\xXY</td>
+        <td align="left" valign="middle"><span class="code">\xXY</span></td>
         <td align="left" valign="middle">Character with hexadecimal
         representation XY</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\x{X...}</td>
+        <td align="left" valign="middle">
+<span class="code">\x{</span>X...<span class="code">}</span>
+</td>
         <td align="left" valign="middle">Character with hexadecimal
         representation; X... is one or more hexadecimal characters</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\^a...\^z        <br>
-\^A...\^Z</td>
+        <td align="left" valign="middle">
+<span class="code">\^a</span>...<span class="code">\^z</span>        <br>
+<span class="code">\^A</span>...<span class="code">\^Z</span>
+</td>
         <td align="left" valign="middle">Control A to control Z</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\'</td>
+        <td align="left" valign="middle"><span class="code">\^@</span></td>
+        <td align="left" valign="middle">NUL (ASCII code 0)</td>
+      </tr>
+<tr>
+        <td align="left" valign="middle"><span class="code">\^[</span></td>
+        <td align="left" valign="middle">Escape (ASCII code 27)</td>
+      </tr>
+<tr>
+        <td align="left" valign="middle"><span class="code">\^\</span></td>
+        <td align="left" valign="middle">File Separator (ASCII code 28)</td>
+      </tr>
+<tr>
+        <td align="left" valign="middle"><span class="code">\^]</span></td>
+        <td align="left" valign="middle">Group Separator (ASCII code 29)</td>
+      </tr>
+<tr>
+        <td align="left" valign="middle"><span class="code">\^^</span></td>
+        <td align="left" valign="middle">Record Separator (ASCII code 30)</td>
+      </tr>
+<tr>
+        <td align="left" valign="middle"><span class="code">\^_</span></td>
+        <td align="left" valign="middle">Unit Separator (ASCII code 31)</td>
+      </tr>
+<tr>
+        <td align="left" valign="middle"><span class="code">\^?</span></td>
+        <td align="left" valign="middle">Delete (ASCII code 127)</td>
+      </tr>
+<tr>
+        <td align="left" valign="middle"><span class="code">\'</span></td>
         <td align="left" valign="middle">Single quote</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\"</td>
+        <td align="left" valign="middle"><span class="code">\"</span></td>
         <td align="left" valign="middle">Double quote</td>
       </tr>
 <tr>
-        <td align="left" valign="middle">\\</td>
+        <td align="left" valign="middle"><span class="code">\\</span></td>
         <td align="left" valign="middle">Backslash</td>
       </tr>
 </table>
@@ -823,12 +857,21 @@ true</pre></div>
          
         Recognized Escape Sequences</p>
 </div>
+
+
+    <div class="change">
+<div class="label">Change</div>
+<div class="content"><p><p>As of Erlang/OTP 26, the value of <span class="code">$\^?</span> has been
+    changed to be 127 (Delete), instead of 31. Previous releases
+    would allow any character following <span class="code">$\^</span>; as of Erlang/OTP
+    26, only the documented characters are allowed.</p></p></div>
+</div>
   
 
-  <h3 id="type-conversions" class="title-link" onMouseOver="document.getElementById('ghlink-type-conversions-idm511').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-conversions-idm511').style.visibility = 'hidden';">
+  <h3 id="type-conversions" class="title-link" onMouseOver="document.getElementById('ghlink-type-conversions-idm588').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-conversions-idm588').style.visibility = 'hidden';">
 <div class="title-name">3.16 
         Type Conversions</div>
-<div class="title-anchors"><span id="ghlink-type-conversions-idm511" class="ghlink-after"><a href="#type-conversions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L495" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-type-conversions-idm588" class="ghlink-after"><a href="#type-conversions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/data_types.xml#L530" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>There are a number of BIFs for type conversions.</p>
