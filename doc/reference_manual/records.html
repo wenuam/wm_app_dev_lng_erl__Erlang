@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.1.8</p>
+<p class="section-version">Version 11.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.1.8.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -276,8 +276,8 @@
     <span class="bold_code bc-18"><a href="javascript:erlhref('../../','doc/programming_examples','records.html');">
     Programming Examples</a></span>.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-defining-records-idm2726').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defining-records-idm2726').style.visibility = 'hidden';"><a class="title_link" name="defining-records">10.1 
-          Defining Records</a><span id="ghlink-defining-records-idm2726" class="ghlink-after"><a href="#defining-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-defining-records-idm2727').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defining-records-idm2727').style.visibility = 'hidden';"><a class="title_link" name="defining-records">10.1 
+          Defining Records</a><span id="ghlink-defining-records-idm2727" class="ghlink-after"><a href="#defining-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>A record definition consists of the name of the record,
       followed by the field names of the record. Record and field names
@@ -294,8 +294,8 @@
       the record definition is placed in an include file.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-creating-records-idm2733').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-records-idm2733').style.visibility = 'hidden';"><a class="title_link" name="creating-records">10.2 
-          Creating Records</a><span id="ghlink-creating-records-idm2733" class="ghlink-after"><a href="#creating-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L60" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-creating-records-idm2734').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-records-idm2734').style.visibility = 'hidden';"><a class="title_link" name="creating-records">10.2 
+          Creating Records</a><span id="ghlink-creating-records-idm2734" class="ghlink-after"><a href="#creating-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L60" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>The following expression creates a new <span class="code">Name</span> record where
       the value of each field <span class="code">FieldI</span> is the value of evaluating
@@ -323,8 +323,8 @@ lookup(Name, Tab) -&gt;
     ets:match_object(Tab, #person{name=Name, _='_'}).</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-accessing-record-fields-idm2748').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-accessing-record-fields-idm2748').style.visibility = 'hidden';"><a class="title_link" name="accessing-record-fields">10.3 
-          Accessing Record Fields</a><span id="ghlink-accessing-record-fields-idm2748" class="ghlink-after"><a href="#accessing-record-fields" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L88" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-accessing-record-fields-idm2749').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-accessing-record-fields-idm2749').style.visibility = 'hidden';"><a class="title_link" name="accessing-record-fields">10.3 
+          Accessing Record Fields</a><span id="ghlink-accessing-record-fields-idm2749" class="ghlink-after"><a href="#accessing-record-fields" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L88" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 Expr#Name.Field</pre></div>
@@ -344,8 +344,8 @@ lookup(Name, List) -&gt;
     lists:keysearch(Name, #person.name, List).</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-updating-records-idm2759').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-records-idm2759').style.visibility = 'hidden';"><a class="title_link" name="updating-records">10.4 
-          Updating Records</a><span id="ghlink-updating-records-idm2759" class="ghlink-after"><a href="#updating-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L108" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-updating-records-idm2760').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-records-idm2760').style.visibility = 'hidden';"><a class="title_link" name="updating-records">10.4 
+          Updating Records</a><span id="ghlink-updating-records-idm2760" class="ghlink-after"><a href="#updating-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L108" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <div class="example"><pre>
 Expr#Name{Field1=Expr1,...,FieldK=ExprK}</pre></div>
@@ -357,8 +357,8 @@ Expr#Name{Field1=Expr1,...,FieldK=ExprK}</pre></div>
     <p></p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-records-in-guards-idm2768').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-records-in-guards-idm2768').style.visibility = 'hidden';"><a class="title_link" name="records-in-guards">10.5 
-          Records in Guards</a><span id="ghlink-records-in-guards-idm2768" class="ghlink-after"><a href="#records-in-guards" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L120" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-records-in-guards-idm2769').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-records-in-guards-idm2769').style.visibility = 'hidden';"><a class="title_link" name="records-in-guards">10.5 
+          Records in Guards</a><span id="ghlink-records-in-guards-idm2769" class="ghlink-after"><a href="#records-in-guards" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L120" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>Since record expressions are expanded to tuple expressions,
       creating records and accessing record fields are allowed in
@@ -379,8 +379,8 @@ is_person(_P) -&gt;
     false.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-records-in-patterns-idm2779').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-records-in-patterns-idm2779').style.visibility = 'hidden';"><a class="title_link" name="records-in-patterns">10.6 
-          Records in Patterns</a><span id="ghlink-records-in-patterns-idm2779" class="ghlink-after"><a href="#records-in-patterns" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L142" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-records-in-patterns-idm2780').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-records-in-patterns-idm2780').style.visibility = 'hidden';"><a class="title_link" name="records-in-patterns">10.6 
+          Records in Patterns</a><span id="ghlink-records-in-patterns-idm2780" class="ghlink-after"><a href="#records-in-patterns" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L142" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>A pattern that matches a certain record is created in the same
       way as a record is created:</p>
@@ -390,8 +390,8 @@ is_person(_P) -&gt;
       unbound variables.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-nested-records-idm2786').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nested-records-idm2786').style.visibility = 'hidden';"><a class="title_link" name="nested-records">10.7 
-          Nested Records</a><span id="ghlink-nested-records-idm2786" class="ghlink-after"><a href="#nested-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L152" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-nested-records-idm2787').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nested-records-idm2787').style.visibility = 'hidden';"><a class="title_link" name="nested-records">10.7 
+          Nested Records</a><span id="ghlink-nested-records-idm2787" class="ghlink-after"><a href="#nested-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L152" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>Beginning with Erlang/OTP R14, parentheses when accessing or updating nested
       records can be omitted. Assume the following record
@@ -414,8 +414,8 @@ N0n = ((N2#nrec2.nrec1)#nrec1.nrec0)#nrec0{name = "nested0a"},
 N0n = N2#nrec2.nrec1#nrec1.nrec0#nrec0{name = "nested0a"},</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-internal-representation-of-records-idm2794').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-internal-representation-of-records-idm2794').style.visibility = 'hidden';"><a class="title_link" name="internal-representation-of-records">10.8 
-          Internal Representation of Records</a><span id="ghlink-internal-representation-of-records-idm2794" class="ghlink-after"><a href="#internal-representation-of-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L175" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-internal-representation-of-records-idm2795').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-internal-representation-of-records-idm2795').style.visibility = 'hidden';"><a class="title_link" name="internal-representation-of-records">10.8 
+          Internal Representation of Records</a><span id="ghlink-internal-representation-of-records-idm2795" class="ghlink-after"><a href="#internal-representation-of-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/records.xml#L175" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>Record expressions are translated to tuple expressions during
       compilation. A record defined as:</p>

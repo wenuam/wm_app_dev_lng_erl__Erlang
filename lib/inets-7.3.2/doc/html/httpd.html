@@ -389,7 +389,7 @@
 	be more that one server that has the same bind_address and port.
 	If this property is not explicitly set, it is assumed that the
 	<span class="bold_code bc-17"><a href="#prop_bind_address"><span class="code">bind_address</span></a></span> and
-	<span class="bold_code bc-17"><a href="#prop_port"><span class="code">port</span></a></span>uniquely identifies the HTTP server.
+	<span class="bold_code bc-17"><a href="#prop_port"><span class="code">port</span></a></span> uniquely identifies the HTTP server.
 	</p>
       </dd>
 
@@ -508,9 +508,9 @@
       
       <dt><strong><a name="max_client_body_chunk"></a>{max_client_body_chunk, integer()}</strong></dt>
       <dd>
-	<p>Enforces chunking of a HTTP PUT or POST body data to be deliverd
+	<p>Enforces chunking of a HTTP PUT or POST body data to be delivered
 	to the mod_esi callback. Note this is not supported for mod_cgi. 
-	Default is no limit e.i the whole body is deliverd as one entity, which could
+	Default is no limit e.i the whole body is delivered as one entity, which could
 	be very memory consuming. <span class="bold_code bc-19"><a href="mod_esi.html">mod_esi(3)</a></span>.
 	</p>
       </dd>
@@ -527,7 +527,7 @@
           1590. File suffixes are mapped to MIME types before file delivery.
           The mapping between file suffixes and MIME types can be specified
 	  as an Apache-like file or directly in the property list. Such
-        a file can look like the follwoing:</p>
+        a file can look like the following:</p>
         <div class="example"><pre>
 # MIME type	Extension  
 text/html	html htm
@@ -1109,7 +1109,7 @@ Transport: TLS
       <dt><strong><a name="prop_block_time"></a>{block_time, integer()}</strong></dt>
       <dd>
 	<p>Specifies the number of minutes a user is blocked. After
-	this timehas passed, the user automatically regains access.
+	this time has passed, the user automatically regains access.
 	Default is <span class="code">60</span>.</p>
       </dd>
       
@@ -1467,7 +1467,7 @@ Transport: TLS
         <p>If <span class="code">Body</span> is returned and equal to <span class="code">{Fun,Arg}</span>,
           the web server tries <span class="code">apply/2</span> on <span class="code">Fun</span> with
           <span class="code">Arg</span> as argument. The web server expects that the fun either
-          returns a list <span class="code">(Body)</span> that is an HTTP repsonse, or the
+          returns a list <span class="code">(Body)</span> that is an HTTP response, or the
           atom <span class="code">sent</span> if the HTTP response is sent back to the
           client. If <span class="code">close</span> is returned from the fun, something has gone
           wrong and the server signals this to the client by

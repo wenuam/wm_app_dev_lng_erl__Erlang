@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.1.8</p>
+<p class="section-version">Version 11.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.1.8.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-11.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -766,22 +766,20 @@
       <span class="code">-spec</span> attribute. The general format is as follows:
     </p>
     <div class="example"><pre>
-  -spec Module:Function(ArgType1, ..., ArgTypeN) -&gt; ReturnType.</pre></div>
+  -spec Function(ArgType1, ..., ArgTypeN) -&gt; ReturnType.</pre></div>
     <p>
-      The arity of the function must match the number of arguments,
-      else a compilation error occurs.
+      An implementation of the function with the same name
+      <span class="code">Function</span> must exist in the current module, and the arity
+      of the function must match the number of arguments, else a
+      compilation error occurs.
     </p>
     <p>
-      This form can also be used in header files (.hrl) to declare type
-      information for exported functions.
-      Then these header files can be included in files that (implicitly or
-      explicitly) import these functions.
-    </p>
-    <p>
-      Within a given module, the following shorthand suffices in most cases:
+      The following longer format with module name is also valid as
+      long as <span class="code">Module</span> is the name of the current module. This
+      can be useful for documentation purposes.
     </p>
     <div class="example"><pre>
-  -spec Function(ArgType1, ..., ArgTypeN) -&gt; ReturnType.</pre></div>
+  -spec Module:Function(ArgType1, ..., ArgTypeN) -&gt; ReturnType.</pre></div>
     <p>
       Also, for documentation purposes, argument names can be given:
     </p>
