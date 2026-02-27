@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 14.1.1</p>
+<p class="section-version">Version 14.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-14.1.1.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-14.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -2497,7 +2497,7 @@ KeyPattern := ValuePattern &lt;- MapExpression</pre></div>
 
     <p>Multiplying each byte in a binary by two, returning a list:</p>
     <div class="example"><pre>
-1&gt; <span class="bold_code bc-12">[X*2 || &lt;&lt;X&gt;&gt; &lt;= &lt;&lt;1,2,3&gt;&gt; &gt;&gt;.</span>
+1&gt; <span class="bold_code bc-12">[X*2 || &lt;&lt;X&gt;&gt; &lt;= &lt;&lt;1,2,3&gt;&gt;].</span>
 [2,4,6]</pre></div>
 
     <p>Multiplying each byte in a binary by two:</p>
@@ -2509,7 +2509,7 @@ KeyPattern := ValuePattern &lt;- MapExpression</pre></div>
     <p>Multiplying each element in a list by two, returning a binary:</p>
 
     <div class="example"><pre>
-1&gt; <span class="bold_code bc-12">&lt;&lt; &lt;&lt;(X*2)&gt;&gt; || X &lt;- [1,2,3]].</span>
+1&gt; <span class="bold_code bc-12">&lt;&lt; &lt;&lt;(X*2)&gt;&gt; || X &lt;- [1,2,3] &gt;&gt;.</span>
 &lt;&lt;2,4,6&gt;&gt;</pre></div>
 
     <p>Creating a mapping from an integer to its square:</p>
