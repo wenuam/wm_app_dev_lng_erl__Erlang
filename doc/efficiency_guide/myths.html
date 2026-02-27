@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- The Seven Myths of Erlang Performance</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="The Seven Myths of Erlang Performance">2 
+                The Seven Myths of Erlang Performance</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -202,11 +196,9 @@
 <li title='Myth: List subtraction ("--" operator) is slow'><a href="retired_myths.html#myth--list-subtraction-------operator--is-slow">Myth: List subtraction ("--" operator) is slow</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>2 The Seven Myths of Erlang Performance</h1>
+<h1 id="The Seven Myths of Erlang Performance">2 The Seven Myths of Erlang Performance</h1>
   
 
   <a name="myths"></a>
@@ -218,9 +210,12 @@
   <p>This section tries to kill the old truths (or semi-truths) that have
   become myths.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-myth--tail-recursive-functions-are-much-faster-----than-recursive-functions-idm69').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--tail-recursive-functions-are-much-faster-----than-recursive-functions-idm69').style.visibility = 'hidden';"><a class="title_link" name="myth--tail-recursive-functions-are-much-faster-----than-recursive-functions">2.1 
-          Myth: Tail-Recursive Functions are Much Faster
-    Than Recursive Functions</a><span id="ghlink-myth--tail-recursive-functions-are-much-faster-----than-recursive-functions-idm69" class="ghlink-after"><a href="#myth--tail-recursive-functions-are-much-faster-----than-recursive-functions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L44" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="myth--tail-recursive-functions-are-much-faster-----than-recursive-functions" class="title-link" onMouseOver="document.getElementById('ghlink-myth--tail-recursive-functions-are-much-faster-----than-recursive-functions-idm69').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--tail-recursive-functions-are-much-faster-----than-recursive-functions-idm69').style.visibility = 'hidden';">
+<div class="title-name">2.1 
+        Myth: Tail-Recursive Functions are Much Faster
+    Than Recursive Functions</div>
+<div class="title-anchors"><span id="ghlink-myth--tail-recursive-functions-are-much-faster-----than-recursive-functions-idm69" class="ghlink-after"><a href="#myth--tail-recursive-functions-are-much-faster-----than-recursive-functions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L44" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p><a name="tail_recursive"></a>According to the myth,
@@ -250,8 +245,11 @@
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-myth--operator--++--is-always-bad-idm79').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--operator--++--is-always-bad-idm79').style.visibility = 'hidden';"><a class="title_link" name="myth--operator--++--is-always-bad">2.2 
-          Myth: Operator "++" is Always Bad</a><span id="ghlink-myth--operator--++--is-always-bad-idm79" class="ghlink-after"><a href="#myth--operator--++--is-always-bad" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L72" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="myth--operator--++--is-always-bad" class="title-link" onMouseOver="document.getElementById('ghlink-myth--operator--++--is-always-bad-idm79').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--operator--++--is-always-bad-idm79').style.visibility = 'hidden';">
+<div class="title-name">2.2 
+        Myth: Operator "++" is Always Bad</div>
+<div class="title-anchors"><span id="ghlink-myth--operator--++--is-always-bad-idm79" class="ghlink-after"><a href="#myth--operator--++--is-always-bad" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L72" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>The <span class="code">++</span> operator has, somewhat undeservedly, got a bad reputation.
@@ -293,8 +291,11 @@ vanilla_reverse([], Acc) -&gt;
     to <span class="code">[H|Acc]</span>.)</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-myth--strings-are-slow-idm104').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--strings-are-slow-idm104').style.visibility = 'hidden';"><a class="title_link" name="myth--strings-are-slow">2.3 
-          Myth: Strings are Slow</a><span id="ghlink-myth--strings-are-slow-idm104" class="ghlink-after"><a href="#myth--strings-are-slow" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L117" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="myth--strings-are-slow" class="title-link" onMouseOver="document.getElementById('ghlink-myth--strings-are-slow-idm104').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--strings-are-slow-idm104').style.visibility = 'hidden';">
+<div class="title-name">2.3 
+        Myth: Strings are Slow</div>
+<div class="title-anchors"><span id="ghlink-myth--strings-are-slow-idm104" class="ghlink-after"><a href="#myth--strings-are-slow" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L117" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>String handling can be slow if done improperly.
@@ -305,8 +306,11 @@ vanilla_reverse([], Acc) -&gt;
     instead of the obsolete <span class="code">regexp</span> module.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-myth--repairing-a-dets-file-is-very-slow-idm109').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--repairing-a-dets-file-is-very-slow-idm109').style.visibility = 'hidden';"><a class="title_link" name="myth--repairing-a-dets-file-is-very-slow">2.4 
-          Myth: Repairing a Dets File is Very Slow</a><span id="ghlink-myth--repairing-a-dets-file-is-very-slow-idm109" class="ghlink-after"><a href="#myth--repairing-a-dets-file-is-very-slow" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L128" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="myth--repairing-a-dets-file-is-very-slow" class="title-link" onMouseOver="document.getElementById('ghlink-myth--repairing-a-dets-file-is-very-slow-idm109').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--repairing-a-dets-file-is-very-slow-idm109').style.visibility = 'hidden';">
+<div class="title-name">2.4 
+        Myth: Repairing a Dets File is Very Slow</div>
+<div class="title-anchors"><span id="ghlink-myth--repairing-a-dets-file-is-very-slow-idm109" class="ghlink-after"><a href="#myth--repairing-a-dets-file-is-very-slow" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L128" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>The repair time is still proportional to the number of records
@@ -314,9 +318,12 @@ vanilla_reverse([], Acc) -&gt;
     Dets has been massively rewritten and improved.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow--idm112').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow--idm112').style.visibility = 'hidden';"><a class="title_link" name="myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow-">2.5 
-          Myth: BEAM is a Stack-Based Byte-Code Virtual Machine
-    (and Therefore Slow)</a><span id="ghlink-myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow--idm112" class="ghlink-after"><a href="#myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L136" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow-" class="title-link" onMouseOver="document.getElementById('ghlink-myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow--idm112').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow--idm112').style.visibility = 'hidden';">
+<div class="title-name">2.5 
+        Myth: BEAM is a Stack-Based Byte-Code Virtual Machine
+    (and Therefore Slow)</div>
+<div class="title-anchors"><span id="ghlink-myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow--idm112" class="ghlink-after"><a href="#myth--beam-is-a-stack-based-byte-code-virtual-machine------and-therefore-slow-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L136" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>BEAM is a register-based virtual machine. It has 1024 virtual registers
@@ -328,9 +335,12 @@ vanilla_reverse([], Acc) -&gt;
     directly to executable C-code, making instruction dispatching very fast.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used-idm116').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used-idm116').style.visibility = 'hidden';"><a class="title_link" name="myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used">2.6 
-          Myth: Use "_" to Speed Up Your Program When a Variable
-    is Not Used</a><span id="ghlink-myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used-idm116" class="ghlink-after"><a href="#myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L149" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used" class="title-link" onMouseOver="document.getElementById('ghlink-myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used-idm116').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used-idm116').style.visibility = 'hidden';">
+<div class="title-name">2.6 
+        Myth: Use "_" to Speed Up Your Program When a Variable
+    is Not Used</div>
+<div class="title-anchors"><span id="ghlink-myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used-idm116" class="ghlink-after"><a href="#myth--use--_--to-speed-up-your-program-when-a-variable-----is-not-used" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L149" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>That was once true, but from R6B the BEAM compiler can see
@@ -342,8 +352,11 @@ vanilla_reverse([], Acc) -&gt;
     generated code.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-myth--a-nif-always-speeds-up-your-program-idm121').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--a-nif-always-speeds-up-your-program-idm121').style.visibility = 'hidden';"><a class="title_link" name="myth--a-nif-always-speeds-up-your-program">2.7 
-          Myth: A NIF Always Speeds Up Your Program</a><span id="ghlink-myth--a-nif-always-speeds-up-your-program-idm121" class="ghlink-after"><a href="#myth--a-nif-always-speeds-up-your-program" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L162" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="myth--a-nif-always-speeds-up-your-program" class="title-link" onMouseOver="document.getElementById('ghlink-myth--a-nif-always-speeds-up-your-program-idm121').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-myth--a-nif-always-speeds-up-your-program-idm121').style.visibility = 'hidden';">
+<div class="title-name">2.7 
+        Myth: A NIF Always Speeds Up Your Program</div>
+<div class="title-anchors"><span id="ghlink-myth--a-nif-always-speeds-up-your-program-idm121" class="ghlink-after"><a href="#myth--a-nif-always-speeds-up-your-program" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/myths.xml#L162" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Rewriting Erlang code to a NIF to make it faster should be

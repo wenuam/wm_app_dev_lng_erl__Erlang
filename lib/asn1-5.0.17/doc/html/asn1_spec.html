@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Specialized Decodes</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Specialized Decodes">4 
+                Specialized Decodes</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">ASN.1</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 5.0.17</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/asn1-5.0.17.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="asn1_introduction.html">
@@ -102,11 +96,9 @@
 <li title="Performance"><a href="asn1_spec.html#performance">Performance</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>4 Specialized Decodes</h1>
+<h1 id="Specialized Decodes">4 Specialized Decodes</h1>
   
   <a name="SpecializedDecodes"></a>
   <p>When performance is of highest priority and you are interested in
@@ -129,8 +121,11 @@
   <p>This functionality is only provided when using <span class="code">BER</span>
   (option <span class="code">ber</span>).</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-exclusive-decode-idm911').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exclusive-decode-idm911').style.visibility = 'hidden';"><a class="title_link" name="exclusive-decode">4.1 
-          Exclusive Decode</a><span id="ghlink-exclusive-decode-idm911" class="ghlink-after"><a href="#exclusive-decode" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="exclusive-decode" class="title-link" onMouseOver="document.getElementById('ghlink-exclusive-decode-idm911').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exclusive-decode-idm911').style.visibility = 'hidden';">
+<div class="title-name">4.1 
+        Exclusive Decode</div>
+<div class="title-anchors"><span id="ghlink-exclusive-decode-idm911" class="ghlink-after"><a href="#exclusive-decode" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The basic idea with exclusive
       decode is to specify which parts of the message you want to
@@ -143,7 +138,10 @@
       more complete decodes.
       </p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-procedure-idm915').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-procedure-idm915').style.visibility = 'hidden';"><a class="title_link" name="procedure">Procedure</a><span id="ghlink-procedure-idm915" class="ghlink-after"><a href="#procedure" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L66" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="procedure" class="title-link" onMouseOver="document.getElementById('ghlink-procedure-idm915').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-procedure-idm915').style.visibility = 'hidden';">
+<div class="title-name">Procedure</div>
+<div class="title-anchors"><span id="ghlink-procedure-idm915" class="ghlink-after"><a href="#procedure" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L66" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>To perform an exclusive decode:
         </p>
@@ -173,7 +171,10 @@
       </ul>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-user-interface-idm933').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-interface-idm933').style.visibility = 'hidden';"><a class="title_link" name="user-interface">User Interface</a><span id="ghlink-user-interface-idm933" class="ghlink-after"><a href="#user-interface" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="user-interface" class="title-link" onMouseOver="document.getElementById('ghlink-user-interface-idm933').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-interface-idm933').style.visibility = 'hidden';">
+<div class="title-name">User Interface</div>
+<div class="title-anchors"><span id="ghlink-user-interface-idm933" class="ghlink-after"><a href="#user-interface" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The runtime user interface for exclusive decode consists of
         the following two functions:</p>
@@ -203,8 +204,9 @@
 {ok,Part_Message} = 'MyModule':decode_part(Type_Key,Undecoded_Value)</pre></div>
     
 
-    <h4>
-<a name="Exclusive%20Instruction"></a><span onMouseOver="document.getElementById('ghlink-writing-an-exclusive-decode-instruction-idm952').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-an-exclusive-decode-instruction-idm952').style.visibility = 'hidden';"><a class="title_link" name="writing-an-exclusive-decode-instruction">Writing an Exclusive Decode Instruction</a><span id="ghlink-writing-an-exclusive-decode-instruction-idm952" class="ghlink-after"><a href="#writing-an-exclusive-decode-instruction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L121" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="Exclusive%20Instruction"></a><h4 id="writing-an-exclusive-decode-instruction" class="title-link" onMouseOver="document.getElementById('ghlink-writing-an-exclusive-decode-instruction-idm952').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-an-exclusive-decode-instruction-idm952').style.visibility = 'hidden';">
+<div class="title-name">Writing an Exclusive Decode Instruction</div>
+<div class="title-anchors"><span id="ghlink-writing-an-exclusive-decode-instruction-idm952" class="ghlink-after"><a href="#writing-an-exclusive-decode-instruction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L121" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -268,7 +270,10 @@ Name = atom()</pre></div>
         </p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-example-idm985').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-idm985').style.visibility = 'hidden';"><a class="title_link" name="example">Example</a><span id="ghlink-example-idm985" class="ghlink-after"><a href="#example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L181" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="example" class="title-link" onMouseOver="document.getElementById('ghlink-example-idm985').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-idm985').style.visibility = 'hidden';">
+<div class="title-name">Example</div>
+<div class="title-anchors"><span id="ghlink-example-idm985" class="ghlink-after"><a href="#example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L181" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>In this examples, the definitions from the following ASN.1
         specification are used:</p>
@@ -309,7 +314,8 @@ Status ::= SEQUENCE
  }
 
 
-END</pre></div>      <p>If <span class="code">Button</span> is a top type and it is needed to exclude
+END</pre></div>
+      <p>If <span class="code">Button</span> is a top type and it is needed to exclude
         component <span class="code">number</span> from decode, <span class="code">Type_List</span> in the
         instruction in the configuration file is
         <span class="code">['Button',[{number,undecoded}]]</span>. If you call the decode
@@ -323,7 +329,8 @@ END</pre></div>      <p>If <span class="code">Button</span> is a top type and it
         <span class="code">Exclusive_Decode_Instruction</span> configuration is as follows:</p>
 <div class="example example-none"><pre>{exclusive_decode,{'GUI',
 	[{decode_Window_exclusive,['Window',[{status,[{buttonList,parts},{actions,undecoded}]}]]},
-	 {decode_Button_exclusive,['Button',[{number,undecoded}]]}]}}.</pre></div>      <p>The following figure shows the bytes of a <span class="code">Window:status</span>
+	 {decode_Button_exclusive,['Button',[{number,undecoded}]]}]}}.</pre></div>
+      <p>The following figure shows the bytes of a <span class="code">Window:status</span>
         message. The components <span class="code">buttonList</span> and <span class="code">actions</span> are
 	excluded from decode. Only <span class="code">state</span> and <span class="code">enabled</span> are decoded
 	when <span class="code">decode__Window_exclusive</span> is called.</p>
@@ -436,8 +443,11 @@ BoolOpt,{Type_Key_Choice,Val_Choice}}}}=
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-selective-decode-idm1021').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-selective-decode-idm1021').style.visibility = 'hidden';"><a class="title_link" name="selective-decode">4.2 
-          Selective Decode</a><span id="ghlink-selective-decode-idm1021" class="ghlink-after"><a href="#selective-decode" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L309" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="selective-decode" class="title-link" onMouseOver="document.getElementById('ghlink-selective-decode-idm1021').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-selective-decode-idm1021').style.visibility = 'hidden';">
+<div class="title-name">4.2 
+        Selective Decode</div>
+<div class="title-anchors"><span id="ghlink-selective-decode-idm1021" class="ghlink-after"><a href="#selective-decode" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L309" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>This specialized decode decodes a subtype of a
       constructed value and is the fastest method to extract a
@@ -447,7 +457,10 @@ BoolOpt,{Type_Key_Choice,Val_Choice}}}}=
       <span class="code">{ok,Value}</span> or <span class="code">{error,Reason}</span>.
       </p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-procedure-idm1026').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-procedure-idm1026').style.visibility = 'hidden';"><a class="title_link" name="procedure">Procedure</a><span id="ghlink-procedure-idm1026" class="ghlink-after"><a href="#procedure" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L319" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="procedure" class="title-link" onMouseOver="document.getElementById('ghlink-procedure-idm1026').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-procedure-idm1026').style.visibility = 'hidden';">
+<div class="title-name">Procedure</div>
+<div class="title-anchors"><span id="ghlink-procedure-idm1026" class="ghlink-after"><a href="#procedure" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L319" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>To perform a selective decode:
         </p>
@@ -474,7 +487,10 @@ BoolOpt,{Type_Key_Choice,Val_Choice}}}}=
       </ul>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-user-interface-idm1041').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-interface-idm1041').style.visibility = 'hidden';"><a class="title_link" name="user-interface">User Interface</a><span id="ghlink-user-interface-idm1041" class="ghlink-after"><a href="#user-interface" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L343" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="user-interface" class="title-link" onMouseOver="document.getElementById('ghlink-user-interface-idm1041').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-interface-idm1041').style.visibility = 'hidden';">
+<div class="title-name">User Interface</div>
+<div class="title-anchors"><span id="ghlink-user-interface-idm1041" class="ghlink-after"><a href="#user-interface" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L343" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The only new user interface function is the one provided by the
         user in the configuration file. The function is started by
@@ -486,8 +502,9 @@ BoolOpt,{Type_Key_Choice,Val_Choice}}}}=
         <span class="code">{ok,Result}='ModuleName':selected_decode_Window(EncodedBinary).</span></p>
     
 
-    <h4>
-<a name="Selective%20Instruction"></a><span onMouseOver="document.getElementById('ghlink-writing-a-selective-decode-instruction-idm1048').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-a-selective-decode-instruction-idm1048').style.visibility = 'hidden';"><a class="title_link" name="writing-a-selective-decode-instruction">Writing a Selective Decode Instruction</a><span id="ghlink-writing-a-selective-decode-instruction-idm1048" class="ghlink-after"><a href="#writing-a-selective-decode-instruction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L355" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="Selective%20Instruction"></a><h4 id="writing-a-selective-decode-instruction" class="title-link" onMouseOver="document.getElementById('ghlink-writing-a-selective-decode-instruction-idm1048').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-a-selective-decode-instruction-idm1048').style.visibility = 'hidden';">
+<div class="title-name">Writing a Selective Decode Instruction</div>
+<div class="title-anchors"><span id="ghlink-writing-a-selective-decode-instruction-idm1048" class="ghlink-after"><a href="#writing-a-selective-decode-instruction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L355" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -545,7 +562,10 @@ List_Selector = [integer()]</pre></div>
         </p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-another-example-idm1078').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-another-example-idm1078').style.visibility = 'hidden';"><a class="title_link" name="another-example">Another Example</a><span id="ghlink-another-example-idm1078" class="ghlink-after"><a href="#another-example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L409" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="another-example" class="title-link" onMouseOver="document.getElementById('ghlink-another-example-idm1078').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-another-example-idm1078').style.visibility = 'hidden';">
+<div class="title-name">Another Example</div>
+<div class="title-anchors"><span id="ghlink-another-example-idm1078" class="ghlink-after"><a href="#another-example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L409" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>In this example, the same ASN.1 specification as in Section
         <span class="bold_code bc-17"><a href="#Asn1spec">Writing an Exclusive Decode Instruction</a></span>
@@ -659,8 +679,11 @@ ValAction = {'Action',17,{'Button',4711,false}}.
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-performance-idm1141').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-performance-idm1141').style.visibility = 'hidden';"><a class="title_link" name="performance">4.3 
-          Performance</a><span id="ghlink-performance-idm1141" class="ghlink-after"><a href="#performance" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L508" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="performance" class="title-link" onMouseOver="document.getElementById('ghlink-performance-idm1141').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-performance-idm1141').style.visibility = 'hidden';">
+<div class="title-name">4.3 
+        Performance</div>
+<div class="title-anchors"><span id="ghlink-performance-idm1141" class="ghlink-after"><a href="#performance" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L508" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>To give an indication on the possible performance gain using
       the specialized decodes, some measures have been performed. The
@@ -670,7 +693,10 @@ ValAction = {'Action',17,{'Button',4711,false}}.
       selective and exclusive decodes are specified.
       </p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-asn.1-specifications,-messages,-and-configuration-idm1144').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-asn.1-specifications,-messages,-and-configuration-idm1144').style.visibility = 'hidden';"><a class="title_link" name="asn.1-specifications,-messages,-and-configuration">ASN.1 Specifications, Messages, and Configuration</a><span id="ghlink-asn.1-specifications,-messages,-and-configuration-idm1144" class="ghlink-after"><a href="#asn.1-specifications,-messages,-and-configuration" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L518" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="asn.1-specifications,-messages,-and-configuration" class="title-link" onMouseOver="document.getElementById('ghlink-asn.1-specifications,-messages,-and-configuration-idm1144').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-asn.1-specifications,-messages,-and-configuration-idm1144').style.visibility = 'hidden';">
+<div class="title-name">ASN.1 Specifications, Messages, and Configuration</div>
+<div class="title-anchors"><span id="ghlink-asn.1-specifications,-messages,-and-configuration-idm1144" class="ghlink-after"><a href="#asn.1-specifications,-messages,-and-configuration" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L518" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The specifications <span class="bold_code bc-17"><a href="#Asn1spec">GUI</a></span> and
         <span class="bold_code bc-20"><a href="http://www.itu.int/ITU-T/asn1/database/itu-t/h/h248/2002/MEDIA-GATEWAY-CONTROL.html">MEDIA-GATEWAY-CONTROL</a></span>
@@ -828,7 +854,10 @@ ValAction = {'Action',17,{'Button',4711,false}}.
         </p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-results-idm1160').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-results-idm1160').style.visibility = 'hidden';"><a class="title_link" name="results">Results</a><span id="ghlink-results-idm1160" class="ghlink-after"><a href="#results" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L676" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="results" class="title-link" onMouseOver="document.getElementById('ghlink-results-idm1160').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-results-idm1160').style.visibility = 'hidden';">
+<div class="title-name">Results</div>
+<div class="title-anchors"><span id="ghlink-results-idm1160" class="ghlink-after"><a href="#results" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L676" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The ASN.1 specifications in the test were compiled with options
         <span class="code">ber_bin, optimize, driver</span> and <span class="code">asn1config</span>. Omitting
@@ -988,7 +1017,10 @@ ValAction = {'Action',17,{'Button',4711,false}}.
         </p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-final-remarks-idm1352').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-final-remarks-idm1352').style.visibility = 'hidden';"><a class="title_link" name="final-remarks">Final Remarks</a><span id="ghlink-final-remarks-idm1352" class="ghlink-after"><a href="#final-remarks" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L823" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="final-remarks" class="title-link" onMouseOver="document.getElementById('ghlink-final-remarks-idm1352').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-final-remarks-idm1352').style.visibility = 'hidden';">
+<div class="title-name">Final Remarks</div>
+<div class="title-anchors"><span id="ghlink-final-remarks-idm1352" class="ghlink-after"><a href="#final-remarks" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/asn1/doc/src/asn1_spec.xmlsrc#L823" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <ul>
       <li>The gain of using selective and exclusive decode instead of a

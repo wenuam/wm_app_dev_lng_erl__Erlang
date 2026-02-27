@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- sys and proc_lib</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="sys and proc_lib">6 
+                sys and proc_lib</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Overview" expanded="false">Overview<ul>
 <li><a href="des_princ.html">
@@ -240,11 +234,9 @@
 <li title="Emulator Upgrade From Pre OTP R15"><a href="appup_cookbook.html#emulator-upgrade-from-pre-otp-r15">Emulator Upgrade From Pre OTP R15</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>6 sys and proc_lib</h1>
+<h1 id="sys and proc_lib">6 sys and proc_lib</h1>
   
   <a name="sys%20and%20proc_lib"></a>
     <p>The <span class="code">sys</span> module has functions for simple debugging of
@@ -257,8 +249,11 @@
     <p>Both <span class="code">sys</span> and <span class="code">proc_lib</span> belong to the STDLIB
       application.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-simple-debugging-idm1967').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-debugging-idm1967').style.visibility = 'hidden';"><a class="title_link" name="simple-debugging">6.1 
-          Simple Debugging</a><span id="ghlink-simple-debugging-idm1967" class="ghlink-after"><a href="#simple-debugging" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="simple-debugging" class="title-link" onMouseOver="document.getElementById('ghlink-simple-debugging-idm1967').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-debugging-idm1967').style.visibility = 'hidden';">
+<div class="title-name">6.1 
+        Simple Debugging</div>
+<div class="title-anchors"><span id="ghlink-simple-debugging-idm1967" class="ghlink-after"><a href="#simple-debugging" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The <span class="code">sys</span> module has functions for simple debugging of
     processes implemented using behaviours. The <span class="code">code_lock</span>
@@ -322,8 +317,11 @@ ok
     </pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-special-processes-idm1974').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-special-processes-idm1974').style.visibility = 'hidden';"><a class="title_link" name="special-processes">6.2 
-          Special Processes</a><span id="ghlink-special-processes-idm1974" class="ghlink-after"><a href="#special-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L107" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="special-processes" class="title-link" onMouseOver="document.getElementById('ghlink-special-processes-idm1974').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-special-processes-idm1974').style.visibility = 'hidden';">
+<div class="title-name">6.2 
+        Special Processes</div>
+<div class="title-anchors"><span id="ghlink-special-processes-idm1974" class="ghlink-after"><a href="#special-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L107" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>This section describes how to write a process that complies to
     the OTP design principles, without using a standard behaviour.
@@ -343,7 +341,10 @@ ok
       (used during release handling). Processes implemented using
       standard behaviours automatically understand these messages.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-example-idm1985').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-idm1985').style.visibility = 'hidden';"><a class="title_link" name="example">Example</a><span id="ghlink-example-idm1985" class="ghlink-after"><a href="#example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L126" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="example" class="title-link" onMouseOver="document.getElementById('ghlink-example-idm1985').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example-idm1985').style.visibility = 'hidden';">
+<div class="title-name">Example</div>
+<div class="title-anchors"><span id="ghlink-example-idm1985" class="ghlink-after"><a href="#example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L126" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The simple server from
       <span class="bold_code bc-15"><a href="des_princ.html#ch1">Overview</a></span>,
@@ -454,7 +455,10 @@ ok
          [ch1,ch2,ch3]]}</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-starting-the-process-idm2007').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-the-process-idm2007').style.visibility = 'hidden';"><a class="title_link" name="starting-the-process">Starting the Process</a><span id="ghlink-starting-the-process-idm2007" class="ghlink-after"><a href="#starting-the-process" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L237" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="starting-the-process" class="title-link" onMouseOver="document.getElementById('ghlink-starting-the-process-idm2007').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-the-process-idm2007').style.visibility = 'hidden';">
+<div class="title-name">Starting the Process</div>
+<div class="title-anchors"><span id="ghlink-starting-the-process-idm2007" class="ghlink-after"><a href="#starting-the-process" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L237" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>A function in the <span class="code">proc_lib</span> module is to be used to
         start the process. Several functions are available, for
@@ -489,8 +493,9 @@ ok
         until <span class="code">proc_lib:init_ack</span> has been called.</p>
     
 
-    <h4>
-<a name="debug"></a><span onMouseOver="document.getElementById('ghlink-debugging-idm2032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debugging-idm2032').style.visibility = 'hidden';"><a class="title_link" name="debugging">Debugging</a><span id="ghlink-debugging-idm2032" class="ghlink-after"><a href="#debugging" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L274" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="debug"></a><h4 id="debugging" class="title-link" onMouseOver="document.getElementById('ghlink-debugging-idm2032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debugging-idm2032').style.visibility = 'hidden';">
+<div class="title-name">Debugging</div>
+<div class="title-anchors"><span id="ghlink-debugging-idm2032" class="ghlink-after"><a href="#debugging" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L274" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -567,8 +572,9 @@ write_debug(Dev, Event, Name) -&gt;
     io:format(Dev, "~p event = ~p~n", [Name, Event]).</pre></div>
     
 
-    <h4>
-<a name="msg"></a><span onMouseOver="document.getElementById('ghlink-handling-system-messages-idm2078').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-system-messages-idm2078').style.visibility = 'hidden';"><a class="title_link" name="handling-system-messages">Handling System Messages</a><span id="ghlink-handling-system-messages-idm2078" class="ghlink-after"><a href="#handling-system-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L347" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="msg"></a><h4 id="handling-system-messages" class="title-link" onMouseOver="document.getElementById('ghlink-handling-system-messages-idm2078').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-system-messages-idm2078').style.visibility = 'hidden';">
+<div class="title-name">Handling System Messages</div>
+<div class="title-anchors"><span id="ghlink-handling-system-messages-idm2078" class="ghlink-after"><a href="#handling-system-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L347" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -650,8 +656,11 @@ loop(...) -&gt;
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-user-defined-behaviours-idm2119').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-defined-behaviours-idm2119').style.visibility = 'hidden';"><a class="title_link" name="user-defined-behaviours">6.3 
-          User-Defined Behaviours</a><span id="ghlink-user-defined-behaviours-idm2119" class="ghlink-after"><a href="#user-defined-behaviours" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L432" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="user-defined-behaviours" class="title-link" onMouseOver="document.getElementById('ghlink-user-defined-behaviours-idm2119').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-defined-behaviours-idm2119').style.visibility = 'hidden';">
+<div class="title-name">6.3 
+        User-Defined Behaviours</div>
+<div class="title-anchors"><span id="ghlink-user-defined-behaviours-idm2119" class="ghlink-after"><a href="#user-defined-behaviours" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/spec_proc.xml#L432" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p><a name="behaviours"></a>To implement a user-defined behaviour,
       write code similar to

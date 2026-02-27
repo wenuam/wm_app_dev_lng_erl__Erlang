@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- merl</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,20 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="merl">merl</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Syntax_Tools</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 2.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/syntax_tools-2.6.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +53,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li id="no" title="epp_dodger " expanded="false">epp_dodger<ul>
 <li><a href="epp_dodger.html">
@@ -513,22 +506,29 @@
     <li title="text_par-2"><a href="prettypr.html#text_par-2">text_par/2</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>merl</h1></center></div>
 
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm6292').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm6292').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm6292" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm6292').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm6292').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm6292" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">merl</div>
 </div>
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm6293').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm6293').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm6293" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm6293').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm6293').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm6293" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">Metaprogramming in Erlang.</div>
 </div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm6294').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm6294').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm6294" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm6294').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm6294').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm6294" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
 <p>Metaprogramming in Erlang.
   Merl is a more user friendly interface to the <span class="code">erl_syntax</span> module, making
@@ -783,9 +783,11 @@ lifted one level.</p>
  
   <p>Thus, the following pattern matches all possible clauses:
   </p><div class="example"><pre>     "(_@Args) when _@__@Guard -&gt; _@Body"</pre></div></p></div>
-</div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-data-types-idm6507').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm6507').style.visibility = 'hidden';"><a class="title_link" name="data-types">DATA TYPES</a><span id="ghlink-data-types-idm6507" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+</div></section>
+<section class="innertube"><h3 id="data-types" class="title-link" onMouseOver="document.getElementById('ghlink-data-types-idm6507').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm6507').style.visibility = 'hidden';">
+<div class="title-name">DATA TYPES</div>
+<div class="title-anchors"><span id="ghlink-data-types-idm6507" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 <a name="types"></a>
 
@@ -839,63 +841,67 @@ lifted one level.</p>
 <dd>
 <p></p> </dd>
 </dl>
-</div>
-</div>
-<div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm6604').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm6604').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm6604" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+</div></section>
+<div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm6604').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm6604').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm6604" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-alpha-2-idm6606').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-alpha-2-idm6606').style.visibility = 'hidden';"><span id="ghlink-alpha-2-idm6606" class="ghlink-before"><a href="#alpha-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="alpha-2">alpha(Trees::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>, Env::[{<span class="bold_code bc-17"><a href="#type-id">id()</a></span>, <span class="bold_code bc-17"><a href="#type-id">id()</a></span>}]) -&gt; <span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="alpha-2"></a>
+<article class="func"><div class="bold_code func-head"><h4 id="alpha-2" class="title-link" onMouseOver="document.getElementById('ghlink-alpha-2-idm6606').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-alpha-2-idm6606').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-alpha-2-idm6606" class="ghlink-before"><a href="#alpha-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">alpha(Trees::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>, Env::[{<span class="bold_code bc-17"><a href="#type-id">id()</a></span>, <span class="bold_code bc-17"><a href="#type-id">id()</a></span>}]) -&gt; <span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="alpha-2"></a>
 
 <p>Alpha converts a pattern (renames variables). Similar to tsubst/1,
   but only renames variables (including globs).</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#tsubst-2">tsubst/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-compile-1-idm6619').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compile-1-idm6619').style.visibility = 'hidden';"><span id="ghlink-compile-1-idm6619" class="ghlink-before"><a href="#compile-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="compile-1">compile(Code) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="compile-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="compile-1" class="title-link" onMouseOver="document.getElementById('ghlink-compile-1-idm6619').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compile-1-idm6619').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-compile-1-idm6619" class="ghlink-before"><a href="#compile-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">compile(Code) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="compile-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#compile-2">compile(Code, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-compile-2-idm6626').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compile-2-idm6626').style.visibility = 'hidden';"><span id="ghlink-compile-2-idm6626" class="ghlink-before"><a href="#compile-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="compile-2">compile(Code, Options) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="compile-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="compile-2" class="title-link" onMouseOver="document.getElementById('ghlink-compile-2-idm6626').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compile-2-idm6626').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-compile-2-idm6626" class="ghlink-before"><a href="#compile-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">compile(Code, Options) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="compile-2"></a>
 
 <p>Compile a syntax tree or list of syntax trees representing a module
   into a binary BEAM object.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#compile-1">compile/1</a></span>, <span class="bold_code bc-17"><a href="#compile_and_load-2">compile_and_load/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-compile_and_load-1-idm6636').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compile_and_load-1-idm6636').style.visibility = 'hidden';"><span id="ghlink-compile_and_load-1-idm6636" class="ghlink-before"><a href="#compile_and_load-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="compile_and_load-1">compile_and_load(Code) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="compile_and_load-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="compile_and_load-1" class="title-link" onMouseOver="document.getElementById('ghlink-compile_and_load-1-idm6636').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compile_and_load-1-idm6636').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-compile_and_load-1-idm6636" class="ghlink-before"><a href="#compile_and_load-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">compile_and_load(Code) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="compile_and_load-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#compile_and_load-2">compile_and_load(Code, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-compile_and_load-2-idm6643').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compile_and_load-2-idm6643').style.visibility = 'hidden';"><span id="ghlink-compile_and_load-2-idm6643" class="ghlink-before"><a href="#compile_and_load-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="compile_and_load-2">compile_and_load(Code, Options) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="compile_and_load-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="compile_and_load-2" class="title-link" onMouseOver="document.getElementById('ghlink-compile_and_load-2-idm6643').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compile_and_load-2-idm6643').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-compile_and_load-2-idm6643" class="ghlink-before"><a href="#compile_and_load-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">compile_and_load(Code, Options) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="compile_and_load-2"></a>
 
 <p>Compile a syntax tree or list of syntax trees representing a module
   and load the resulting module into memory.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#compile-2">compile/2</a></span>, <span class="bold_code bc-17"><a href="#compile_and_load-1">compile_and_load/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-match-2-idm6653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-match-2-idm6653').style.visibility = 'hidden';"><span id="ghlink-match-2-idm6653" class="ghlink-before"><a href="#match-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="match-2">match(Patterns::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>, Trees::<span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>) -&gt; {ok, <span class="bold_code bc-17"><a href="#type-env">env()</a></span>} | error</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="match-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="match-2" class="title-link" onMouseOver="document.getElementById('ghlink-match-2-idm6653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-match-2-idm6653').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-match-2-idm6653" class="ghlink-before"><a href="#match-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">match(Patterns::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>, Trees::<span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>) -&gt; {ok, <span class="bold_code bc-17"><a href="#type-env">env()</a></span>} | error</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="match-2"></a>
 
 <p>Match a pattern against a syntax tree (or patterns against syntax
   trees) returning an environment mapping variable names to subtrees; the
@@ -903,12 +909,13 @@ lifted one level.</p>
   metavariables in the pattern is not allowed, but is not checked.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#switch-2">switch/2</a></span>, <span class="bold_code bc-17"><a href="#template-1">template/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-meta_template-1-idm6666').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-meta_template-1-idm6666').style.visibility = 'hidden';"><span id="ghlink-meta_template-1-idm6666" class="ghlink-before"><a href="#meta_template-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="meta_template-1">meta_template(Templates::<span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="meta_template-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="meta_template-1" class="title-link" onMouseOver="document.getElementById('ghlink-meta_template-1-idm6666').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-meta_template-1-idm6666').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-meta_template-1-idm6666" class="ghlink-before"><a href="#meta_template-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">meta_template(Templates::<span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="meta_template-1"></a>
 
 <p>Turn a template into a syntax tree representing the template.
   Meta-variables in the template are turned into normal Erlang variables if
@@ -917,31 +924,33 @@ lifted one level.</p>
   <span class="code">Foo</span> in the meta-template. Furthermore, variables ending with <span class="code">@</span> are
   automatically wrapped in a call to merl:term/1, so e.g. <span class="code">_@Foo@ in the
   template becomes `merl:term(Foo)</span> in the meta-template.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-print-1-idm6678').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-print-1-idm6678').style.visibility = 'hidden';"><span id="ghlink-print-1-idm6678" class="ghlink-before"><a href="#print-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="print-1">print(Ts) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="print-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="print-1" class="title-link" onMouseOver="document.getElementById('ghlink-print-1-idm6678').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-print-1-idm6678').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-print-1-idm6678" class="ghlink-before"><a href="#print-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">print(Ts) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="print-1"></a>
 
 <p>Pretty-print a syntax tree or template to the standard output. This
   is a utility function for development and debugging.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-qquote-2-idm6684').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-qquote-2-idm6684').style.visibility = 'hidden';"><span id="ghlink-qquote-2-idm6684" class="ghlink-before"><a href="#qquote-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="qquote-2">qquote(Text::<span class="bold_code bc-17"><a href="#type-text">text()</a></span>, Env::<span class="bold_code bc-17"><a href="#type-env">env()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="qquote-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="qquote-2" class="title-link" onMouseOver="document.getElementById('ghlink-qquote-2-idm6684').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-qquote-2-idm6684').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-qquote-2-idm6684" class="ghlink-before"><a href="#qquote-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">qquote(Text::<span class="bold_code bc-17"><a href="#type-text">text()</a></span>, Env::<span class="bold_code bc-17"><a href="#type-env">env()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="qquote-2"></a>
 
 <p>Parse text and substitute meta-variables.
  </p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-qquote-3-idm6693').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-qquote-3-idm6693').style.visibility = 'hidden';"><span id="ghlink-qquote-3-idm6693" class="ghlink-before"><a href="#qquote-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="qquote-3">qquote(StartPos::<span class="bold_code bc-17"><a href="#type-location">location()</a></span>, Text::<span class="bold_code bc-17"><a href="#type-text">text()</a></span>, Env::<span class="bold_code bc-17"><a href="#type-env">env()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="qquote-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="qquote-3" class="title-link" onMouseOver="document.getElementById('ghlink-qquote-3-idm6693').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-qquote-3-idm6693').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-qquote-3-idm6693" class="ghlink-before"><a href="#qquote-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">qquote(StartPos::<span class="bold_code bc-17"><a href="#type-location">location()</a></span>, Text::<span class="bold_code bc-17"><a href="#type-text">text()</a></span>, Env::<span class="bold_code bc-17"><a href="#type-env">env()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="qquote-3"></a>
 
 <p>Parse text and substitute meta-variables. Takes an initial scanner  
 starting position as first argument.</p>
@@ -949,21 +958,23 @@ starting position as first argument.</p>
   <p>The macro <span class="code">?Q(Text, Env)</span> expands to <span class="code">merl:qquote(?LINE, Text, Env)</span>.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#quote-2">quote/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quote-1-idm6709').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quote-1-idm6709').style.visibility = 'hidden';"><span id="ghlink-quote-1-idm6709" class="ghlink-before"><a href="#quote-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quote-1">quote(Text::<span class="bold_code bc-17"><a href="#type-text">text()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quote-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quote-1" class="title-link" onMouseOver="document.getElementById('ghlink-quote-1-idm6709').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quote-1-idm6709').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quote-1-idm6709" class="ghlink-before"><a href="#quote-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quote(Text::<span class="bold_code bc-17"><a href="#type-text">text()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quote-1"></a>
 
 <p>Parse text.
  </p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quote-2-idm6717').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quote-2-idm6717').style.visibility = 'hidden';"><span id="ghlink-quote-2-idm6717" class="ghlink-before"><a href="#quote-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quote-2">quote(StartPos::<span class="bold_code bc-17"><a href="#type-location">location()</a></span>, Text::<span class="bold_code bc-17"><a href="#type-text">text()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quote-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quote-2" class="title-link" onMouseOver="document.getElementById('ghlink-quote-2-idm6717').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quote-2-idm6717').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quote-2-idm6717" class="ghlink-before"><a href="#quote-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quote(StartPos::<span class="bold_code bc-17"><a href="#type-location">location()</a></span>, Text::<span class="bold_code bc-17"><a href="#type-text">text()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quote-2"></a>
 
 <p>Parse text. Takes an initial scanner starting position as first  
 argument.</p>
@@ -971,22 +982,23 @@ argument.</p>
   <p>The macro <span class="code">?Q(Text)</span> expands to <span class="code">merl:quote(?LINE, Text, Env)</span>.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#quote-1">quote/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-show-1-idm6732').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-show-1-idm6732').style.visibility = 'hidden';"><span id="ghlink-show-1-idm6732" class="ghlink-before"><a href="#show-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="show-1">show(Ts) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="show-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="show-1" class="title-link" onMouseOver="document.getElementById('ghlink-show-1-idm6732').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-show-1-idm6732').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-show-1-idm6732" class="ghlink-before"><a href="#show-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">show(Ts) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="show-1"></a>
 
 <p>Print the structure of a syntax tree or template to the standard
   output. This is a utility function for development and debugging.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-subst-2-idm6738').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-subst-2-idm6738').style.visibility = 'hidden';"><span id="ghlink-subst-2-idm6738" class="ghlink-before"><a href="#subst-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="subst-2">subst(Trees::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>, Env::<span class="bold_code bc-17"><a href="#type-env">env()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="subst-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="subst-2" class="title-link" onMouseOver="document.getElementById('ghlink-subst-2-idm6738').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-subst-2-idm6738').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-subst-2-idm6738" class="ghlink-before"><a href="#subst-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">subst(Trees::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>, Env::<span class="bold_code bc-17"><a href="#type-env">env()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="subst-2"></a>
 
 <p>Substitute metavariables in a pattern or list of patterns, yielding
   a syntax tree or list of trees as result. Both for normal metavariables
@@ -994,24 +1006,25 @@ argument.</p>
   a list of elements. For example, if a list representing <span class="code">1, 2, 3</span> is
   substituted for <span class="code">var</span> in either of <span class="code">[foo, _@var, bar]</span> or <span class="code">[foo, _@var,
   bar]</span>, the result represents <span class="code">[foo, 1, 2, 3, bar]</span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-switch-2-idm6752').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-switch-2-idm6752').style.visibility = 'hidden';"><span id="ghlink-switch-2-idm6752" class="ghlink-before"><a href="#switch-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="switch-2">switch(Trees::<span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>, Cs::[<span class="bold_code bc-17"><a href="#type-switch_clause">switch_clause()</a></span>]) -&gt; any()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="switch-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="switch-2" class="title-link" onMouseOver="document.getElementById('ghlink-switch-2-idm6752').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-switch-2-idm6752').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-switch-2-idm6752" class="ghlink-before"><a href="#switch-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">switch(Trees::<span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>, Cs::[<span class="bold_code bc-17"><a href="#type-switch_clause">switch_clause()</a></span>]) -&gt; any()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="switch-2"></a>
 
 <p>Match against one or more clauses with patterns and optional guards.</p>
  
   <p>Note that clauses following a default action will be ignored.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#match-2">match/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-template-1-idm6764').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-template-1-idm6764').style.visibility = 'hidden';"><span id="ghlink-template-1-idm6764" class="ghlink-before"><a href="#template-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="template-1">template(Trees::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="template-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="template-1" class="title-link" onMouseOver="document.getElementById('ghlink-template-1-idm6764').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-template-1-idm6764').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-template-1-idm6764" class="ghlink-before"><a href="#template-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">template(Trees::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="template-1"></a>
 
 <p>Turn a syntax tree or list of trees into a template or templates.
   Templates can be instantiated or matched against, and reverted back to
@@ -1019,52 +1032,56 @@ argument.</p>
   template, it is not modified further.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#match-2">match/2</a></span>, <span class="bold_code bc-17"><a href="#subst-2">subst/2</a></span>, <span class="bold_code bc-17"><a href="#tree-1">tree/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-template_vars-1-idm6778').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-template_vars-1-idm6778').style.visibility = 'hidden';"><span id="ghlink-template_vars-1-idm6778" class="ghlink-before"><a href="#template_vars-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="template_vars-1">template_vars(Template::<span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>) -&gt; [<span class="bold_code bc-17"><a href="#type-id">id()</a></span>]</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="template_vars-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="template_vars-1" class="title-link" onMouseOver="document.getElementById('ghlink-template_vars-1-idm6778').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-template_vars-1-idm6778').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-template_vars-1-idm6778" class="ghlink-before"><a href="#template_vars-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">template_vars(Template::<span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>) -&gt; [<span class="bold_code bc-17"><a href="#type-id">id()</a></span>]</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="template_vars-1"></a>
 
 <p>Return an ordered list of the metavariables in the template.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-term-1-idm6786').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-term-1-idm6786').style.visibility = 'hidden';"><span id="ghlink-term-1-idm6786" class="ghlink-before"><a href="#term-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="term-1">term(Term::term()) -&gt; <span class="bold_code bc-17"><a href="#type-tree">tree()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="term-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="term-1" class="title-link" onMouseOver="document.getElementById('ghlink-term-1-idm6786').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-term-1-idm6786').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-term-1-idm6786" class="ghlink-before"><a href="#term-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">term(Term::term()) -&gt; <span class="bold_code bc-17"><a href="#type-tree">tree()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="term-1"></a>
 
 <p>Create a syntax tree for a constant term.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tree-1-idm6793').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tree-1-idm6793').style.visibility = 'hidden';"><span id="ghlink-tree-1-idm6793" class="ghlink-before"><a href="#tree-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="tree-1">tree(Templates::<span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="tree-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tree-1" class="title-link" onMouseOver="document.getElementById('ghlink-tree-1-idm6793').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tree-1-idm6793').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tree-1-idm6793" class="ghlink-before"><a href="#tree-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">tree(Templates::<span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-tree_or_trees">tree_or_trees()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="tree-1"></a>
 
 <p>Revert a template to a normal syntax tree. Any remaining
   metavariables are turned into <span class="code">@</span>-prefixed atoms or <span class="code">909</span>-prefixed
   integers.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#template-1">template/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tsubst-2-idm6806').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tsubst-2-idm6806').style.visibility = 'hidden';"><span id="ghlink-tsubst-2-idm6806" class="ghlink-before"><a href="#tsubst-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="tsubst-2">tsubst(Trees::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>, Env::<span class="bold_code bc-17"><a href="#type-env">env()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="tsubst-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tsubst-2" class="title-link" onMouseOver="document.getElementById('ghlink-tsubst-2-idm6806').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tsubst-2-idm6806').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tsubst-2-idm6806" class="ghlink-before"><a href="#tsubst-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">tsubst(Trees::<span class="bold_code bc-17"><a href="#type-pattern_or_patterns">pattern_or_patterns()</a></span>, Env::<span class="bold_code bc-17"><a href="#type-env">env()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-template_or_templates">template_or_templates()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="tsubst-2"></a>
 
 <p>Like subst/2, but does not convert the result from a template back
   to a tree. Useful if you want to do multiple separate substitutions.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#subst-2">subst/2</a></span>, <span class="bold_code bc-17"><a href="#tree-1">tree/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-var-1-idm6819').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-var-1-idm6819').style.visibility = 'hidden';"><span id="ghlink-var-1-idm6819" class="ghlink-before"><a href="#var-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="var-1">var(Name::atom()) -&gt; <span class="bold_code bc-17"><a href="#type-tree">tree()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="var-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="var-1" class="title-link" onMouseOver="document.getElementById('ghlink-var-1-idm6819').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-var-1-idm6819').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-var-1-idm6819" class="ghlink-before"><a href="#var-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">var(Name::atom()) -&gt; <span class="bold_code bc-17"><a href="#type-tree">tree()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="var-1"></a>
 
 <p>Create a variable.</p>
-</p></div></div>
+</div></div></article>
 </div>
 
 

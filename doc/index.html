@@ -2,7 +2,7 @@
 <!--
 %CopyrightBegin%
 
-Copyright Ericsson AB 2009-2020. All Rights Reserved.
+Copyright Ericsson AB 2009-2021. All Rights Reserved.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -20,20 +20,45 @@ limitations under the License.
 -->
 
 <html>
-<head>
+  <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+  <meta charset="utf-8"></meta>
   <link rel="stylesheet" href="otp_doc.css" type="text/css"/>
-  <title>Erlang/OTP 24.1.7</title>
+  <title>Erlang/OTP 24.2</title>
 
 <script id="js" type="text/javascript" language="JavaScript" src="js/flipmenu/flipmenu.js">
-
+</script>
+<script id="js2" type="text/javascript" language="JavaScript" src="js/topbar.js">
 </script>
 </head> 
 
 <body>
-
-<div id="container">
-<div id="leftnav">
-<div class="leftnav-tube">
+  <div id="container">
+      <div class="topbar">
+    <div class="topbar-expand">
+      <button onclick="toggleDisplay();">
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 54 54" width="24" height="24">
+<g>
+	<path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"/>
+	<path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16
+		c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"/>
+	<path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414
+		s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"/>
+	<path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"/>
+</g>
+        </svg>
+      </button>
+    </div>
+    <div class="topbar-title">
+      <h1>
+        Erlang/OTP 24.2
+      </h1>
+    </div>
+    <div class="search-expand">
+    </div>
+  </div>
+<aside id="leftnav">
+<nav class="leftnav-tube">
 <div class="erlang-logo-wrapper">
  <img alt="Erlang logo" src="erlang-logo.png" class="erlang-logo"/ >
 </div>
@@ -78,17 +103,17 @@ limitations under the License.
 
 <li>Basic
 <ul>
-<li><a href="../lib/compiler-8.0.3/doc/html/index.html">compiler</a></li>
-<li><a href="../erts-12.1.5/doc/html/index.html">erts</a></li>
-<li><a href="../lib/kernel-8.1.3/doc/html/index.html">kernel</a></li>
-<li><a href="../lib/sasl-4.1/doc/html/index.html">sasl</a></li>
-<li><a href="../lib/stdlib-3.16.1/doc/html/index.html">stdlib</a></li>
+<li><a href="../lib/compiler-8.0.4/doc/html/index.html">compiler</a></li>
+<li><a href="../erts-12.2/doc/html/index.html">erts</a></li>
+<li><a href="../lib/kernel-8.2/doc/html/index.html">kernel</a></li>
+<li><a href="../lib/sasl-4.1.1/doc/html/index.html">sasl</a></li>
+<li><a href="../lib/stdlib-3.17/doc/html/index.html">stdlib</a></li>
 
 </ul></li>
 
 <li>Database
 <ul>
-<li><a href="../lib/mnesia-4.20/doc/html/index.html">mnesia</a></li>
+<li><a href="../lib/mnesia-4.20.1/doc/html/index.html">mnesia</a></li>
 <li><a href="../lib/odbc-2.13.5/doc/html/index.html">odbc</a></li>
 
 </ul></li>
@@ -96,26 +121,26 @@ limitations under the License.
 <li>Operation & Maintenance
 <ul>
 <li><a href="../lib/os_mon-2.7.1/doc/html/index.html">os_mon</a></li>
-<li><a href="../lib/snmp-5.10.1/doc/html/index.html">snmp</a></li>
+<li><a href="../lib/snmp-5.11/doc/html/index.html">snmp</a></li>
 
 </ul></li>
 
 <li>Interface and Communication
 <ul>
 <li><a href="../lib/asn1-5.0.17/doc/html/index.html">asn1</a></li>
-<li><a href="../lib/crypto-5.0.4/doc/html/index.html">crypto</a></li>
+<li><a href="../lib/crypto-5.0.5/doc/html/index.html">crypto</a></li>
 <li><a href="../lib/diameter-2.2.4/doc/html/index.html">diameter</a></li>
 <li><a href="../lib/eldap-1.2.9/doc/html/index.html">eldap</a></li>
 <li><a href="../lib/erl_interface-5.1/doc/html/index.html">erl_interface</a></li>
 <li><a href="../lib/ftp-1.1/doc/html/index.html">ftp</a></li>
-<li><a href="../lib/inets-7.4.2/doc/html/index.html">inets</a></li>
+<li><a href="../lib/inets-7.5/doc/html/index.html">inets</a></li>
 <li><a href="../lib/jinterface-1.12.1/doc/html/index.html">jinterface</a></li>
-<li><a href="../lib/megaco-4.1/doc/html/index.html">megaco</a></li>
+<li><a href="../lib/megaco-4.2/doc/html/index.html">megaco</a></li>
 <li><a href="../lib/public_key-1.11.3/doc/html/index.html">public_key</a></li>
-<li><a href="../lib/ssh-4.12.5/doc/html/index.html">ssh</a></li>
-<li><a href="../lib/ssl-10.5.3/doc/html/index.html">ssl</a></li>
+<li><a href="../lib/ssh-4.13/doc/html/index.html">ssh</a></li>
+<li><a href="../lib/ssl-10.6/doc/html/index.html">ssl</a></li>
 <li><a href="../lib/tftp-1.0.3/doc/html/index.html">tftp</a></li>
-<li><a href="../lib/wx-2.1/doc/html/index.html">wx</a></li>
+<li><a href="../lib/wx-2.1.1/doc/html/index.html">wx</a></li>
 <li><a href="../lib/xmerl-1.3.28/doc/html/index.html">xmerl</a></li>
 
 </ul></li>
@@ -123,40 +148,40 @@ limitations under the License.
 <li>Tools
 <ul>
 <li><a href="../lib/debugger-5.2/doc/html/index.html">debugger</a></li>
-<li><a href="../lib/dialyzer-4.4.2/doc/html/index.html">dialyzer</a></li>
+<li><a href="../lib/dialyzer-4.4.3/doc/html/index.html">dialyzer</a></li>
 <li><a href="../lib/et-1.6.5/doc/html/index.html">et</a></li>
-<li><a href="../lib/observer-2.10/doc/html/index.html">observer</a></li>
-<li><a href="../lib/parsetools-2.3.1/doc/html/index.html">parsetools</a></li>
+<li><a href="../lib/observer-2.10.1/doc/html/index.html">observer</a></li>
+<li><a href="../lib/parsetools-2.3.2/doc/html/index.html">parsetools</a></li>
 <li><a href="../lib/reltool-0.9/doc/html/index.html">reltool</a></li>
 <li><a href="../lib/runtime_tools-1.17/doc/html/index.html">runtime_tools</a></li>
 <li><a href="../lib/syntax_tools-2.6/doc/html/index.html">syntax_tools</a></li>
-<li><a href="../lib/tools-3.5.1/doc/html/index.html">tools</a></li>
+<li><a href="../lib/tools-3.5.2/doc/html/index.html">tools</a></li>
 
 </ul></li>
 
 <li>Test
 <ul>
-<li><a href="../lib/common_test-1.21/doc/html/index.html">common_test</a></li>
+<li><a href="../lib/common_test-1.22/doc/html/index.html">common_test</a></li>
 <li><a href="../lib/eunit-2.7/doc/html/index.html">eunit</a></li>
 
 </ul></li>
 
 <li>Documentation
 <ul>
-<li><a href="../lib/edoc-1.0.1/doc/html/index.html">edoc</a></li>
-<li><a href="../lib/erl_docgen-1.1.2/doc/html/index.html">erl_docgen</a></li>
+<li><a href="../lib/edoc-1.1/doc/html/index.html">edoc</a></li>
+<li><a href="../lib/erl_docgen-1.2/doc/html/index.html">erl_docgen</a></li>
 
 </ul></li>
 
 </ul>
 
-</div>
-</div>
+</nav>
+</aside>
 
 
 <div id="content">
 <div class="innertube">
-    <h1 class="main-title">Erlang/OTP 24.1.7</h1>
+    <h1 class="main-title">Erlang/OTP 24.2</h1>
     <p class="main-description">
     Welcome to Erlang/OTP, a complete development environment for concurrent programming.
     </p>
@@ -164,7 +189,18 @@ limitations under the License.
     <h2>Some hints that may get you started faster</h2>
 
 <ul>
-
+  <li class="mobile-only">
+    The navigation menu can be accessed by clicking the <svg style="transform: rotate(180deg);" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 54 54" width="24" height="24">
+<g>
+	<path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"/>
+	<path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16
+		c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"/>
+	<path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414
+		s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"/>
+	<path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"/>
+</g>
+        </svg> symbol in the top left corner.
+  </li>
 <li>
 The Erlang language is described in the 
 <a href="reference_manual/users_guide.html">Erlang Reference Manual</a>. 
@@ -217,7 +253,7 @@ line using
 programs, but if you use Emacs there exists editing support such as
 indentation, syntax highlighting, electric commands, module name
 verification, comment support including paragraph filling, skeletons,
-tags support and more. See the <a href="../lib/tools-3.5.1/doc/html/index.html">
+tags support and more. See the <a href="../lib/tools-3.5.2/doc/html/index.html">
 Tools</a> application for details.  
 <p>
 There are also Erlang plugins for other code editors
@@ -229,7 +265,7 @@ There are also Erlang plugins for other code editors
 from the interactive shell (see <a href="getting_started/users_guide.html">
 Getting Started With Erlang</a>) where you can call individual
 functions. There is also a number of tools available, such as the graphical <a
-href="../lib/debugger-5.2/doc/html/index.html" >Debugger</a> and the <a href="../lib/observer-2.10/doc/html/index.html" >Observer tool</a> for inspection of system information, ets and mnesia tables  etc.
+href="../lib/debugger-5.2/doc/html/index.html" >Debugger</a> and the <a href="../lib/observer-2.10.1/doc/html/index.html" >Observer tool</a> for inspection of system information, ets and mnesia tables  etc.
 <p> Also note that there are some shell features like history list
 (control-p and control-n), in line editing (Emacs key bindings) and
 module and function name completion (tab) if the module is loaded.

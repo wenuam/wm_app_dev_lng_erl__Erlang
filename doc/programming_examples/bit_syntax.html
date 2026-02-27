@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Bit Syntax</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Bit Syntax">4 
+                Bit Syntax</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Programming Examples</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Records" expanded="false">Records<ul>
 <li><a href="records.html">
@@ -112,15 +106,16 @@
 <li title="Appending to a Binary"><a href="bit_syntax.html#appending-to-a-binary">Appending to a Binary</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>4 Bit Syntax</h1>
+<h1 id="Bit Syntax">4 Bit Syntax</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-introduction-idm639').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm639').style.visibility = 'hidden';"><a class="title_link" name="introduction">4.1 
-          Introduction</a><span id="ghlink-introduction-idm639" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="introduction" class="title-link" onMouseOver="document.getElementById('ghlink-introduction-idm639').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm639').style.visibility = 'hidden';">
+<div class="title-name">4.1 
+        Introduction</div>
+<div class="title-anchors"><span id="ghlink-introduction-idm639" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The complete specification for the bit syntax appears in the
     <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/reference_manual','expressions.html#bit_syntax');">Reference Manual</a></span>.</p>
@@ -147,7 +142,10 @@
     <p>The following examples illustrate how binaries are constructed,
       or matched, and how elements and tails are specified.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-examples-idm657').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-examples-idm657').style.visibility = 'hidden';"><a class="title_link" name="examples">Examples</a><span id="ghlink-examples-idm657" class="ghlink-after"><a href="#examples" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L63" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="examples" class="title-link" onMouseOver="document.getElementById('ghlink-examples-idm657').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-examples-idm657').style.visibility = 'hidden';">
+<div class="title-name">Examples</div>
+<div class="title-anchors"><span id="ghlink-examples-idm657" class="ghlink-after"><a href="#examples" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L63" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><strong>Example 1:</strong> A binary can be constructed from a set of
         constants or a string literal:</p>
@@ -215,8 +213,11 @@ end.</pre></div>
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-lexical-note-idm718').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lexical-note-idm718').style.visibility = 'hidden';"><a class="title_link" name="lexical-note">4.2 
-          Lexical Note</a><span id="ghlink-lexical-note-idm718" class="ghlink-after"><a href="#lexical-note" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L132" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="lexical-note" class="title-link" onMouseOver="document.getElementById('ghlink-lexical-note-idm718').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lexical-note-idm718').style.visibility = 'hidden';">
+<div class="title-name">4.2 
+        Lexical Note</div>
+<div class="title-anchors"><span id="ghlink-lexical-note-idm718" class="ghlink-after"><a href="#lexical-note" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L132" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Notice that "<span class="code">B=&lt;&lt;1&gt;&gt;</span>" will be interpreted as
       "<span class="code">B =&lt; &lt;1&gt;&gt;</span>", which is a syntax error.
@@ -224,8 +225,11 @@ end.</pre></div>
       <span class="code">B = &lt;&lt;1&gt;&gt;</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-segments-idm724').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-segments-idm724').style.visibility = 'hidden';"><a class="title_link" name="segments">4.3 
-          Segments</a><span id="ghlink-segments-idm724" class="ghlink-after"><a href="#segments" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L140" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="segments" class="title-link" onMouseOver="document.getElementById('ghlink-segments-idm724').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-segments-idm724').style.visibility = 'hidden';">
+<div class="title-name">4.3 
+        Segments</div>
+<div class="title-anchors"><span id="ghlink-segments-idm724" class="ghlink-after"><a href="#segments" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L140" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Each segment has the following general syntax:</p>
     <p><span class="code">Value:Size/TypeSpecifierList</span></p>
@@ -281,8 +285,11 @@ end.</pre></div>
       a signed integer in little-endian order.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-defaults-idm778').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defaults-idm778').style.visibility = 'hidden';"><a class="title_link" name="defaults">4.4 
-          Defaults</a><span id="ghlink-defaults-idm778" class="ghlink-after"><a href="#defaults" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L197" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="defaults" class="title-link" onMouseOver="document.getElementById('ghlink-defaults-idm778').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defaults-idm778').style.visibility = 'hidden';">
+<div class="title-name">4.4 
+        Defaults</div>
+<div class="title-anchors"><span id="ghlink-defaults-idm778" class="ghlink-after"><a href="#defaults" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L197" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p><a name="Defaults"></a>The default type for
      a segment is integer. The default
@@ -300,8 +307,11 @@ end.</pre></div>
     <p>The default endianness is <span class="code">big</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-constructing-binaries-and-bitstrings-idm793').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-constructing-binaries-and-bitstrings-idm793').style.visibility = 'hidden';"><a class="title_link" name="constructing-binaries-and-bitstrings">4.5 
-          Constructing Binaries and Bitstrings</a><span id="ghlink-constructing-binaries-and-bitstrings-idm793" class="ghlink-after"><a href="#constructing-binaries-and-bitstrings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L215" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="constructing-binaries-and-bitstrings" class="title-link" onMouseOver="document.getElementById('ghlink-constructing-binaries-and-bitstrings-idm793').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-constructing-binaries-and-bitstrings-idm793').style.visibility = 'hidden';">
+<div class="title-name">4.5 
+        Constructing Binaries and Bitstrings</div>
+<div class="title-anchors"><span id="ghlink-constructing-binaries-and-bitstrings-idm793" class="ghlink-after"><a href="#constructing-binaries-and-bitstrings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L215" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <a name="Constructing%20Binaries%20and%20Bitstrings"></a>
     <p>This section describes the rules for constructing binaries using
@@ -347,7 +357,10 @@ end.</pre></div>
     to be accepted by the compiler:</p>
     <div class="example example-none"><pre>&lt;&lt;(X+1):8&gt;&gt;</pre></div>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-including-literal-strings-idm832').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-including-literal-strings-idm832').style.visibility = 'hidden';"><a class="title_link" name="including-literal-strings">Including Literal Strings</a><span id="ghlink-including-literal-strings-idm832" class="ghlink-after"><a href="#including-literal-strings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L265" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="including-literal-strings" class="title-link" onMouseOver="document.getElementById('ghlink-including-literal-strings-idm832').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-including-literal-strings-idm832').style.visibility = 'hidden';">
+<div class="title-name">Including Literal Strings</div>
+<div class="title-anchors"><span id="ghlink-including-literal-strings-idm832" class="ghlink-after"><a href="#including-literal-strings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L265" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>A literal string can be written instead of an element:</p>
       <div class="example example-none"><pre>&lt;&lt;"hello"&gt;&gt;</pre></div>
@@ -356,8 +369,11 @@ end.</pre></div>
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-matching-binaries-idm838').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-matching-binaries-idm838').style.visibility = 'hidden';"><a class="title_link" name="matching-binaries">4.6 
-          Matching Binaries</a><span id="ghlink-matching-binaries-idm838" class="ghlink-after"><a href="#matching-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L276" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="matching-binaries" class="title-link" onMouseOver="document.getElementById('ghlink-matching-binaries-idm838').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-matching-binaries-idm838').style.visibility = 'hidden';">
+<div class="title-name">4.6 
+        Matching Binaries</div>
+<div class="title-anchors"><span id="ghlink-matching-binaries-idm838" class="ghlink-after"><a href="#matching-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L276" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <a name="Matching%20Binaries"></a>
     <p>This section describes the rules for matching binaries, using
@@ -393,7 +409,10 @@ end.</pre></div>
     integer or a variable bound to an integer.</p></p></div>
 </div>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-binding-and-using-a-size-variable-idm865').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-binding-and-using-a-size-variable-idm865').style.visibility = 'hidden';"><a class="title_link" name="binding-and-using-a-size-variable">Binding and Using a Size Variable</a><span id="ghlink-binding-and-using-a-size-variable-idm865" class="ghlink-after"><a href="#binding-and-using-a-size-variable" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L311" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="binding-and-using-a-size-variable" class="title-link" onMouseOver="document.getElementById('ghlink-binding-and-using-a-size-variable-idm865').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-binding-and-using-a-size-variable-idm865').style.visibility = 'hidden';">
+<div class="title-name">Binding and Using a Size Variable</div>
+<div class="title-anchors"><span id="ghlink-binding-and-using-a-size-variable-idm865" class="ghlink-after"><a href="#binding-and-using-a-size-variable" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L311" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>There is one exception to the rule that a variable that is
       as size must be previously bound. It is possible to match and
@@ -416,7 +435,10 @@ end.</pre></div>
     of the payload.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-getting-the-rest-of-the-binary-or-bitstring-idm876').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-getting-the-rest-of-the-binary-or-bitstring-idm876').style.visibility = 'hidden';"><a class="title_link" name="getting-the-rest-of-the-binary-or-bitstring">Getting the Rest of the Binary or Bitstring</a><span id="ghlink-getting-the-rest-of-the-binary-or-bitstring-idm876" class="ghlink-after"><a href="#getting-the-rest-of-the-binary-or-bitstring" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L336" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="getting-the-rest-of-the-binary-or-bitstring" class="title-link" onMouseOver="document.getElementById('ghlink-getting-the-rest-of-the-binary-or-bitstring-idm876').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-getting-the-rest-of-the-binary-or-bitstring-idm876').style.visibility = 'hidden';">
+<div class="title-name">Getting the Rest of the Binary or Bitstring</div>
+<div class="title-anchors"><span id="ghlink-getting-the-rest-of-the-binary-or-bitstring-idm876" class="ghlink-after"><a href="#getting-the-rest-of-the-binary-or-bitstring" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L336" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>To match out the rest of a binary, specify a binary field
         without size:</p>
@@ -430,8 +452,11 @@ end.</pre></div>
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-appending-to-a-binary-idm884').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-appending-to-a-binary-idm884').style.visibility = 'hidden';"><a class="title_link" name="appending-to-a-binary">4.7 
-          Appending to a Binary</a><span id="ghlink-appending-to-a-binary-idm884" class="ghlink-after"><a href="#appending-to-a-binary" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L352" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="appending-to-a-binary" class="title-link" onMouseOver="document.getElementById('ghlink-appending-to-a-binary-idm884').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-appending-to-a-binary-idm884').style.visibility = 'hidden';">
+<div class="title-name">4.7 
+        Appending to a Binary</div>
+<div class="title-anchors"><span id="ghlink-appending-to-a-binary-idm884" class="ghlink-after"><a href="#appending-to-a-binary" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/programming_examples/bit_syntax.xml#L352" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Appending to a binary in an efficient way can be done as follows:</p>
     <div class="example example-none"><pre>triples_to_bin(T) -&gt;

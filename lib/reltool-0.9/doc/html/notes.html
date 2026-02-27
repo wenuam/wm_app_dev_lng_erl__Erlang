@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Reltool Release Notes</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Reltool Release Notes">1 
+                Reltool Release Notes</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Reltool</p>
 <p class="section-subtitle">Release Notes</p>
 <p class="section-version">Version 0.9</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/reltool-0.9.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu"><li id="loadscrollpos" title="Reltool Release Notes" expanded="true">Reltool Release Notes<ul>
 <li><a href="notes.html">
               Top of chapter
@@ -97,11 +91,9 @@
 <li title="Reltool 0.2.1"><a href="notes.html#reltool-0.2.1">Reltool 0.2.1</a></li>
 <li title="Reltool 0.2"><a href="notes.html#reltool-0.2">Reltool 0.2</a></li>
 </ul>
-</li></ul>
-</div></div>
-<div id="content">
+</li></ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>1 Reltool Release Notes</h1>
+<h1 id="Reltool Release Notes">1 Reltool Release Notes</h1>
   
   <p>This document describes the changes made to the Reltool system
     from version to version. The intention of this document is to
@@ -110,10 +102,16 @@
     thus constitutes one section in this document. The title of each
     section is the version number of Reltool.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-reltool-0.9-idm854').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.9-idm854').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.9">1.1 
-          Reltool 0.9</a><span id="ghlink-reltool-0.9-idm854" class="ghlink-after"><a href="#reltool-0.9" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L41" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="reltool-0.9" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.9-idm854').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.9-idm854').style.visibility = 'hidden';">
+<div class="title-name">1.1 
+        Reltool 0.9</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.9-idm854" class="ghlink-after"><a href="#reltool-0.9" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L41" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm856').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm856').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm856" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm856').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm856').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm856" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -133,10 +131,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.8-idm867').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.8-idm867').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.8">1.2 
-          Reltool 0.8</a><span id="ghlink-reltool-0.8-idm867" class="ghlink-after"><a href="#reltool-0.8" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L63" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.8" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.8-idm867').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.8-idm867').style.visibility = 'hidden';">
+<div class="title-name">1.2 
+        Reltool 0.8</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.8-idm867" class="ghlink-after"><a href="#reltool-0.8" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L63" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm869').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm869').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm869" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L65" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm869').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm869').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm869" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L65" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -167,10 +171,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7.8-idm893').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.8-idm893').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7.8">1.3 
-          Reltool 0.7.8</a><span id="ghlink-reltool-0.7.8-idm893" class="ghlink-after"><a href="#reltool-0.7.8" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L96" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7.8" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7.8-idm893').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.8-idm893').style.visibility = 'hidden';">
+<div class="title-name">1.3 
+        Reltool 0.7.8</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7.8-idm893" class="ghlink-after"><a href="#reltool-0.7.8" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L96" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm895').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm895').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm895" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L98" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm895').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm895').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm895" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L98" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -186,10 +196,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7.7-idm904').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.7-idm904').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7.7">1.4 
-          Reltool 0.7.7</a><span id="ghlink-reltool-0.7.7-idm904" class="ghlink-after"><a href="#reltool-0.7.7" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L114" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7.7" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7.7-idm904').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.7-idm904').style.visibility = 'hidden';">
+<div class="title-name">1.4 
+        Reltool 0.7.7</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7.7-idm904" class="ghlink-after"><a href="#reltool-0.7.7" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L114" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm906').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm906').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm906" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L116" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm906').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm906').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm906" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L116" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -202,10 +218,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7.6-idm912').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.6-idm912').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7.6">1.5 
-          Reltool 0.7.6</a><span id="ghlink-reltool-0.7.6-idm912" class="ghlink-after"><a href="#reltool-0.7.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7.6" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7.6-idm912').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.6-idm912').style.visibility = 'hidden';">
+<div class="title-name">1.5 
+        Reltool 0.7.6</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7.6-idm912" class="ghlink-after"><a href="#reltool-0.7.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm914').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm914').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm914" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L131" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm914').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm914').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm914" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L131" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
 	    <p> Calls to <span class="code">erlang:get_stacktrace()</span> are removed.
@@ -218,10 +240,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7.5-idm921').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.5-idm921').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7.5">1.6 
-          Reltool 0.7.5</a><span id="ghlink-reltool-0.7.5-idm921" class="ghlink-after"><a href="#reltool-0.7.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L144" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7.5" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7.5-idm921').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.5-idm921').style.visibility = 'hidden';">
+<div class="title-name">1.6 
+        Reltool 0.7.5</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7.5-idm921" class="ghlink-after"><a href="#reltool-0.7.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L144" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm923').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm923').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm923" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm923').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm923').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm923" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -238,10 +266,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7.4-idm932').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.4-idm932').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7.4">1.7 
-          Reltool 0.7.4</a><span id="ghlink-reltool-0.7.4-idm932" class="ghlink-after"><a href="#reltool-0.7.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L163" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7.4" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7.4-idm932').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.4-idm932').style.visibility = 'hidden';">
+<div class="title-name">1.7 
+        Reltool 0.7.4</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7.4-idm932" class="ghlink-after"><a href="#reltool-0.7.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L163" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm934').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm934').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm934" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm934').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm934').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm934" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
 	    <p> The User's Guide examples are updated after removal
@@ -255,10 +289,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7.3-idm940').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.3-idm940').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7.3">1.8 
-          Reltool 0.7.3</a><span id="ghlink-reltool-0.7.3-idm940" class="ghlink-after"><a href="#reltool-0.7.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L179" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7.3" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7.3-idm940').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.3-idm940').style.visibility = 'hidden';">
+<div class="title-name">1.8 
+        Reltool 0.7.3</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7.3-idm940" class="ghlink-after"><a href="#reltool-0.7.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L179" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm942').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm942').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm942" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L181" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm942').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm942').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm942" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L181" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -271,10 +311,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7.2-idm948').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.2-idm948').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7.2">1.9 
-          Reltool 0.7.2</a><span id="ghlink-reltool-0.7.2-idm948" class="ghlink-after"><a href="#reltool-0.7.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L194" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7.2" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7.2-idm948').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.2-idm948').style.visibility = 'hidden';">
+<div class="title-name">1.9 
+        Reltool 0.7.2</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7.2-idm948" class="ghlink-after"><a href="#reltool-0.7.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L194" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm950').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm950').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm950" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L196" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm950').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm950').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm950" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L196" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -303,10 +349,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7.1-idm961').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.1-idm961').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7.1">1.10 
-          Reltool 0.7.1</a><span id="ghlink-reltool-0.7.1-idm961" class="ghlink-after"><a href="#reltool-0.7.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L225" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7.1" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7.1-idm961').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7.1-idm961').style.visibility = 'hidden';">
+<div class="title-name">1.10 
+        Reltool 0.7.1</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7.1-idm961" class="ghlink-after"><a href="#reltool-0.7.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L225" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm963').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm963').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm963" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L227" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm963').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm963').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm963" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L227" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
 	    <p> Modify the code as motivated by a change of the
@@ -321,10 +373,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.7-idm970').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7-idm970').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.7">1.11 
-          Reltool 0.7</a><span id="ghlink-reltool-0.7-idm970" class="ghlink-after"><a href="#reltool-0.7" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L242" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.7" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.7-idm970').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.7-idm970').style.visibility = 'hidden';">
+<div class="title-name">1.11 
+        Reltool 0.7</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.7-idm970" class="ghlink-after"><a href="#reltool-0.7" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L242" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm972').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm972').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm972" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L244" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm972').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm972').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm972" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L244" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -338,10 +396,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.6.6-idm978').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.6-idm978').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.6.6">1.12 
-          Reltool 0.6.6</a><span id="ghlink-reltool-0.6.6-idm978" class="ghlink-after"><a href="#reltool-0.6.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L258" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.6.6" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.6.6-idm978').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.6-idm978').style.visibility = 'hidden';">
+<div class="title-name">1.12 
+        Reltool 0.6.6</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.6.6-idm978" class="ghlink-after"><a href="#reltool-0.6.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L258" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm980').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm980').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm980" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L260" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm980').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm980').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm980" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L260" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -355,10 +419,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.6.5-idm986').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.5-idm986').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.6.5">1.13 
-          Reltool 0.6.5</a><span id="ghlink-reltool-0.6.5-idm986" class="ghlink-after"><a href="#reltool-0.6.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L274" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.6.5" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.6.5-idm986').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.5-idm986').style.visibility = 'hidden';">
+<div class="title-name">1.13 
+        Reltool 0.6.5</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.6.5-idm986" class="ghlink-after"><a href="#reltool-0.6.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L274" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm988').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm988').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm988" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L276" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm988').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm988').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm988" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L276" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -402,10 +472,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.6.4.1-idm1004').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.4.1-idm1004').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.6.4.1">1.14 
-          Reltool 0.6.4.1</a><span id="ghlink-reltool-0.6.4.1-idm1004" class="ghlink-after"><a href="#reltool-0.6.4.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L320" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.6.4.1" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.6.4.1-idm1004').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.4.1-idm1004').style.visibility = 'hidden';">
+<div class="title-name">1.14 
+        Reltool 0.6.4.1</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.6.4.1-idm1004" class="ghlink-after"><a href="#reltool-0.6.4.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L320" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1006').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1006').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1006" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L322" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1006').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1006').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1006" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L322" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -420,10 +496,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.6.4-idm1013').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.4-idm1013').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.6.4">1.15 
-          Reltool 0.6.4</a><span id="ghlink-reltool-0.6.4-idm1013" class="ghlink-after"><a href="#reltool-0.6.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L337" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.6.4" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.6.4-idm1013').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.4-idm1013').style.visibility = 'hidden';">
+<div class="title-name">1.15 
+        Reltool 0.6.4</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.6.4-idm1013" class="ghlink-after"><a href="#reltool-0.6.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L337" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1015').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1015').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm1015" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L339" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1015').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1015').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm1015" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L339" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -436,7 +518,10 @@
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1021').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1021').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1021" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L352" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1021').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1021').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1021" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L352" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -462,10 +547,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.6.3-idm1030').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.3-idm1030').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.6.3">1.16 
-          Reltool 0.6.3</a><span id="ghlink-reltool-0.6.3-idm1030" class="ghlink-after"><a href="#reltool-0.6.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L378" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.6.3" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.6.3-idm1030').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.3-idm1030').style.visibility = 'hidden';">
+<div class="title-name">1.16 
+        Reltool 0.6.3</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.6.3-idm1030" class="ghlink-after"><a href="#reltool-0.6.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L378" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1032').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1032" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L380" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1032').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1032" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L380" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -478,10 +569,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.6.2-idm1038').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.2-idm1038').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.6.2">1.17 
-          Reltool 0.6.2</a><span id="ghlink-reltool-0.6.2-idm1038" class="ghlink-after"><a href="#reltool-0.6.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L393" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.6.2" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.6.2-idm1038').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.2-idm1038').style.visibility = 'hidden';">
+<div class="title-name">1.17 
+        Reltool 0.6.2</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.6.2-idm1038" class="ghlink-after"><a href="#reltool-0.6.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L393" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1040').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1040').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm1040" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L395" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1040').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1040').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm1040" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L395" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
 	    <ul> <li> If <span class="code">incl_cond</span> was set to
@@ -522,7 +619,10 @@
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1073').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1073').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1073" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L436" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1073').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1073').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1073" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L436" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
 	    <p> Some examples overflowing the width of PDF pages have
@@ -535,10 +635,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.6.1-idm1079').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.1-idm1079').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.6.1">1.18 
-          Reltool 0.6.1</a><span id="ghlink-reltool-0.6.1-idm1079" class="ghlink-after"><a href="#reltool-0.6.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L449" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.6.1" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.6.1-idm1079').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6.1-idm1079').style.visibility = 'hidden';">
+<div class="title-name">1.18 
+        Reltool 0.6.1</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.6.1-idm1079" class="ghlink-after"><a href="#reltool-0.6.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L449" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1081').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1081').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1081" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L451" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1081').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1081').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1081" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L451" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -557,10 +663,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.6-idm1090').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6-idm1090').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.6">1.19 
-          Reltool 0.6</a><span id="ghlink-reltool-0.6-idm1090" class="ghlink-after"><a href="#reltool-0.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L470" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.6" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.6-idm1090').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.6-idm1090').style.visibility = 'hidden';">
+<div class="title-name">1.19 
+        Reltool 0.6</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.6-idm1090" class="ghlink-after"><a href="#reltool-0.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L470" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1092').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1092').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm1092" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L472" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1092').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1092').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm1092" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L472" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
 	    Miscellaneous corrections: <ul> <li> Start of reltool
@@ -670,7 +782,10 @@
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1132').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1132').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1132" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L582" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1132').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1132').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1132" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L582" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -699,10 +814,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5.7.1-idm1143').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.7.1-idm1143').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5.7.1">1.20 
-          Reltool 0.5.7.1</a><span id="ghlink-reltool-0.5.7.1-idm1143" class="ghlink-after"><a href="#reltool-0.5.7.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L611" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.5.7.1" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5.7.1-idm1143').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.7.1-idm1143').style.visibility = 'hidden';">
+<div class="title-name">1.20 
+        Reltool 0.5.7.1</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5.7.1-idm1143" class="ghlink-after"><a href="#reltool-0.5.7.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L611" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1145').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1145').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1145" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L613" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1145').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1145').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1145" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L613" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -716,10 +837,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5.7-idm1153').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.7-idm1153').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5.7">1.21 
-          Reltool 0.5.7</a><span id="ghlink-reltool-0.5.7-idm1153" class="ghlink-after"><a href="#reltool-0.5.7" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L627" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.5.7" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5.7-idm1153').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.7-idm1153').style.visibility = 'hidden';">
+<div class="title-name">1.21 
+        Reltool 0.5.7</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5.7-idm1153" class="ghlink-after"><a href="#reltool-0.5.7" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L627" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1155').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1155').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm1155" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L629" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1155').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1155').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm1155" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L629" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -745,10 +872,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5.6-idm1164').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.6-idm1164').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5.6">1.22 
-          Reltool 0.5.6</a><span id="ghlink-reltool-0.5.6-idm1164" class="ghlink-after"><a href="#reltool-0.5.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L655" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.5.6" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5.6-idm1164').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.6-idm1164').style.visibility = 'hidden';">
+<div class="title-name">1.22 
+        Reltool 0.5.6</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5.6-idm1164" class="ghlink-after"><a href="#reltool-0.5.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L655" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1166').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1166').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm1166" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L657" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1166').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1166').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm1166" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L657" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -772,10 +905,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5.5-idm1178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.5-idm1178').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5.5">1.23 
-          Reltool 0.5.5</a><span id="ghlink-reltool-0.5.5-idm1178" class="ghlink-after"><a href="#reltool-0.5.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L681" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.5.5" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5.5-idm1178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.5-idm1178').style.visibility = 'hidden';">
+<div class="title-name">1.23 
+        Reltool 0.5.5</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5.5-idm1178" class="ghlink-after"><a href="#reltool-0.5.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L681" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1180').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1180').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm1180" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L683" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1180').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1180').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm1180" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L683" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -795,10 +934,16 @@
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5.4-idm1187').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.4-idm1187').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5.4">1.24 
-          Reltool 0.5.4</a><span id="ghlink-reltool-0.5.4-idm1187" class="ghlink-after"><a href="#reltool-0.5.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L703" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="reltool-0.5.4" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5.4-idm1187').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.4-idm1187').style.visibility = 'hidden';">
+<div class="title-name">1.24 
+        Reltool 0.5.4</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5.4-idm1187" class="ghlink-after"><a href="#reltool-0.5.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L703" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1189').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1189').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1189" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L705" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1189').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1189').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1189" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L705" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -864,10 +1009,16 @@
 
   
 
-    <h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5.3-idm1229').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.3-idm1229').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5.3">1.25 
-          Reltool 0.5.3</a><span id="ghlink-reltool-0.5.3-idm1229" class="ghlink-after"><a href="#reltool-0.5.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L771" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+    <h3 id="reltool-0.5.3" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5.3-idm1229').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.3-idm1229').style.visibility = 'hidden';">
+<div class="title-name">1.25 
+        Reltool 0.5.3</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5.3-idm1229" class="ghlink-after"><a href="#reltool-0.5.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L771" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-        <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1231').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1231').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1231" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L773" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+        <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1231').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1231').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1231" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L773" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
           <ul>
             <li>
               <p>
@@ -880,10 +1031,16 @@
 
     
 
-    <h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5.2-idm1237').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.2-idm1237').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5.2">1.26 
-          Reltool 0.5.2</a><span id="ghlink-reltool-0.5.2-idm1237" class="ghlink-after"><a href="#reltool-0.5.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L786" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+    <h3 id="reltool-0.5.2" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5.2-idm1237').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.2-idm1237').style.visibility = 'hidden';">
+<div class="title-name">1.26 
+        Reltool 0.5.2</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5.2-idm1237" class="ghlink-after"><a href="#reltool-0.5.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L786" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-        <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1239').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1239').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1239" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L788" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+        <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1239').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1239').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1239" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L788" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
           <ul>
             <li>
               <p>
@@ -898,10 +1055,16 @@
 
     
 
-    <h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5.1-idm1245').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.1-idm1245').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5.1">1.27 
-          Reltool 0.5.1</a><span id="ghlink-reltool-0.5.1-idm1245" class="ghlink-after"><a href="#reltool-0.5.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L803" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+    <h3 id="reltool-0.5.1" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5.1-idm1245').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5.1-idm1245').style.visibility = 'hidden';">
+<div class="title-name">1.27 
+        Reltool 0.5.1</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5.1-idm1245" class="ghlink-after"><a href="#reltool-0.5.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L803" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-	<h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1247').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1247').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm1247" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L805" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+	<h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1247').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1247').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm1247" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L805" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
           <ul>
             <li>
               <p>
@@ -920,10 +1083,16 @@
 
     
 
-    <h3><span onMouseOver="document.getElementById('ghlink-reltool-0.5-idm1253').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5-idm1253').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.5">1.28 
-          Reltool 0.5</a><span id="ghlink-reltool-0.5-idm1253" class="ghlink-after"><a href="#reltool-0.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L824" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+    <h3 id="reltool-0.5" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.5-idm1253').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.5-idm1253').style.visibility = 'hidden';">
+<div class="title-name">1.28 
+        Reltool 0.5</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.5-idm1253" class="ghlink-after"><a href="#reltool-0.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L824" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-        <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1255').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1255').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1255" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L826" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+        <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1255').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1255').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1255" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L826" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
           <ul>
             <li>
               <p>
@@ -963,7 +1132,10 @@
           </ul>
         
 
-     <h4><span onMouseOver="document.getElementById('ghlink-known-bugs-and-problems-idm1270').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-bugs-and-problems-idm1270').style.visibility = 'hidden';"><a class="title_link" name="known-bugs-and-problems">Known Bugs and Problems</a><span id="ghlink-known-bugs-and-problems-idm1270" class="ghlink-after"><a href="#known-bugs-and-problems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L866" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+     <h4 id="known-bugs-and-problems" class="title-link" onMouseOver="document.getElementById('ghlink-known-bugs-and-problems-idm1270').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-bugs-and-problems-idm1270').style.visibility = 'hidden';">
+<div class="title-name">Known Bugs and Problems</div>
+<div class="title-anchors"><span id="ghlink-known-bugs-and-problems-idm1270" class="ghlink-after"><a href="#known-bugs-and-problems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L866" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <ul>
         <li>
@@ -975,11 +1147,17 @@
 
     
 
-    <h3><span onMouseOver="document.getElementById('ghlink-reltool-0.2.2-idm1275').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.2.2-idm1275').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.2.2">1.29 
-          Reltool 0.2.2</a><span id="ghlink-reltool-0.2.2-idm1275" class="ghlink-after"><a href="#reltool-0.2.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L878" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+    <h3 id="reltool-0.2.2" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.2.2-idm1275').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.2.2-idm1275').style.visibility = 'hidden';">
+<div class="title-name">1.29 
+        Reltool 0.2.2</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.2.2-idm1275" class="ghlink-after"><a href="#reltool-0.2.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L878" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
       
       
-      <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1277').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1277').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm1277" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L881" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+      <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1277').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm1277').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm1277" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L881" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
 	
 	<ul>
 	  <li>
@@ -994,11 +1172,17 @@
       
     
 
-  <h3><span onMouseOver="document.getElementById('ghlink-reltool-0.2.1-idm1283').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.2.1-idm1283').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.2.1">1.30 
-          Reltool 0.2.1</a><span id="ghlink-reltool-0.2.1-idm1283" class="ghlink-after"><a href="#reltool-0.2.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L896" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="reltool-0.2.1" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.2.1-idm1283').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.2.1-idm1283').style.visibility = 'hidden';">
+<div class="title-name">1.30 
+        Reltool 0.2.1</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.2.1-idm1283" class="ghlink-after"><a href="#reltool-0.2.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L896" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1285').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1285').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm1285" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L899" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1285').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1285').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1285" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L899" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <ul>
@@ -1013,15 +1197,24 @@
   
   
   
-  <h3><span onMouseOver="document.getElementById('ghlink-reltool-0.2-idm1291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.2-idm1291').style.visibility = 'hidden';"><a class="title_link" name="reltool-0.2">1.31 
-          Reltool 0.2</a><span id="ghlink-reltool-0.2-idm1291" class="ghlink-after"><a href="#reltool-0.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L914" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="reltool-0.2" class="title-link" onMouseOver="document.getElementById('ghlink-reltool-0.2-idm1291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-reltool-0.2-idm1291').style.visibility = 'hidden';">
+<div class="title-name">1.31 
+        Reltool 0.2</div>
+<div class="title-anchors"><span id="ghlink-reltool-0.2-idm1291" class="ghlink-after"><a href="#reltool-0.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L914" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1293').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1293').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and new features</a><span id="ghlink-improvements-and-new-features-idm1293" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L916" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm1293').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm1293').style.visibility = 'hidden';">
+<div class="title-name">Improvements and new features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm1293" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L916" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>This is the first (experimental) release of Reltool.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-known-bugs-and-problems-idm1296').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-bugs-and-problems-idm1296').style.visibility = 'hidden';"><a class="title_link" name="known-bugs-and-problems">Known Bugs and Problems</a><span id="ghlink-known-bugs-and-problems-idm1296" class="ghlink-after"><a href="#known-bugs-and-problems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L921" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="known-bugs-and-problems" class="title-link" onMouseOver="document.getElementById('ghlink-known-bugs-and-problems-idm1296').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-bugs-and-problems-idm1296').style.visibility = 'hidden';">
+<div class="title-name">Known Bugs and Problems</div>
+<div class="title-anchors"><span id="ghlink-known-bugs-and-problems-idm1296" class="ghlink-after"><a href="#known-bugs-and-problems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/notes.xml#L921" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <ul>
         <li>

@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- epp_dodger</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,20 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="epp_dodger">epp_dodger</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Syntax_Tools</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 2.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/syntax_tools-2.6.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +53,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li id="loadscrollpos" title="epp_dodger " expanded="true">epp_dodger<ul>
 <li><a href="epp_dodger.html">
@@ -513,22 +506,29 @@
     <li title="text_par-2"><a href="prettypr.html#text_par-2">text_par/2</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>epp_dodger</h1></center></div>
 
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm86').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm86').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm86" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm86').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm86').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm86" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">epp_dodger</div>
 </div>
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm87').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm87').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm87" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm87').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm87').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm87" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">epp_dodger - bypasses the Erlang preprocessor.</div>
 </div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm88').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm88').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm88" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm88').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm88').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm88" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
 <p><span class="code">epp_dodger</span> - bypasses the Erlang preprocessor.</p>
  
@@ -538,9 +538,11 @@
   trees of the <span class="code">erl_parse</span> module cannot represent these things
   (normally, they are expanded by the Erlang preprocessor <span class="bold_code bc-18"><a href="javascript:erlhref('../../../../doc/../','stdlib','epp.html');">epp(3)</a></span> before the parser sees them), an extended syntax tree
   is created, using the <span class="bold_code bc-19"><a href="erl_syntax.html">erl_syntax</a></span> module.</p></p></div>
-</div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-data-types-idm95').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm95').style.visibility = 'hidden';"><a class="title_link" name="data-types">DATA TYPES</a><span id="ghlink-data-types-idm95" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+</div></section>
+<section class="innertube"><h3 id="data-types" class="title-link" onMouseOver="document.getElementById('ghlink-data-types-idm95').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm95').style.visibility = 'hidden';">
+<div class="title-name">DATA TYPES</div>
+<div class="title-anchors"><span id="ghlink-data-types-idm95" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 <a name="types"></a>
 
@@ -552,30 +554,33 @@
 <dd>
 <p></p> </dd>
 </dl>
-</div>
-</div>
-<div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm108').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm108').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm108" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+</div></section>
+<div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm108').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm108').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm108" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-parse-1-idm110').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse-1-idm110').style.visibility = 'hidden';"><span id="ghlink-parse-1-idm110" class="ghlink-before"><a href="#parse-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="parse-1">parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="parse-1"></a>
+<article class="func"><div class="bold_code func-head"><h4 id="parse-1" class="title-link" onMouseOver="document.getElementById('ghlink-parse-1-idm110').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse-1-idm110').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-parse-1-idm110" class="ghlink-before"><a href="#parse-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="parse-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#parse-2">parse(IODevice, 1)</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-parse-2-idm119').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse-2-idm119').style.visibility = 'hidden';"><span id="ghlink-parse-2-idm119" class="ghlink-before"><a href="#parse-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="parse-2">parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="parse-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="parse-2" class="title-link" onMouseOver="document.getElementById('ghlink-parse-2-idm119').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse-2-idm119').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-parse-2-idm119" class="ghlink-before"><a href="#parse-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="parse-2"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#parse-3">parse(IODevice, StartLocation, [])</a></span>.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#parse-1">parse/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-parse-3-idm132').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse-3-idm132').style.visibility = 'hidden';"><span id="ghlink-parse-3-idm132" class="ghlink-before"><a href="#parse-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="parse-3">parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="parse-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="parse-3" class="title-link" onMouseOver="document.getElementById('ghlink-parse-3-idm132').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse-3-idm132').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-parse-3-idm132" class="ghlink-before"><a href="#parse-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="parse-3"></a>
 
 <p>Reads and parses program text from an I/O stream. Characters are
   read from <span class="code">IODevice</span> until end-of-file; apart from this, the
@@ -583,19 +588,19 @@
   initial location.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#parse-2">parse/2</a></span>, <span class="bold_code bc-17"><a href="#parse_file-2">parse_file/2</a></span>, <span class="bold_code bc-17"><a href="#parse_form-2">parse_form/2</a></span>, <span class="bold_code bc-17"><a href="#quick_parse-3">quick_parse/3</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-parse_file-1-idm151').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse_file-1-idm151').style.visibility = 'hidden';"><span id="ghlink-parse_file-1-idm151" class="ghlink-before"><a href="#parse_file-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="parse_file-1">parse_file(File::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-filename');">file:filename()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="parse_file-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="parse_file-1" class="title-link" onMouseOver="document.getElementById('ghlink-parse_file-1-idm151').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse_file-1-idm151').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-parse_file-1-idm151" class="ghlink-before"><a href="#parse_file-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">parse_file(File::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-filename');">file:filename()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="parse_file-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#parse_file-2">parse_file(File, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-parse_file-2-idm161').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse_file-2-idm161').style.visibility = 'hidden';"><span id="ghlink-parse_file-2-idm161" class="ghlink-before"><a href="#parse_file-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="parse_file-2">parse_file(File::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-filename');">file:filename()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="parse_file-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="parse_file-2" class="title-link" onMouseOver="document.getElementById('ghlink-parse_file-2-idm161').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse_file-2-idm161').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-parse_file-2-idm161" class="ghlink-before"><a href="#parse_file-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">parse_file(File::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-filename');">file:filename()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="parse_file-2"></a>
 
 <p>Reads and parses a file. If successful, <span class="code">{ok, Forms}</span>
   is returned, where <span class="code">Forms</span> is a list of abstract syntax
@@ -607,7 +612,8 @@
   <span class="code">{error, errorinfo()}</span>.</p>
  
   <p>Options:
-  </p><dl>
+  </p>
+<dl>
     <dt><strong><span class="code">{no_fail, boolean()}</span></strong></dt>
     <dd><p>If <span class="code">true</span>, this makes <span class="code">epp_dodger</span> replace any program forms
     that could not be parsed with nodes of type <span class="code">text</span> (see <span class="bold_code bc-15"><a href="erl_syntax.html#text-1">erl_syntax:text/1</a></span>), representing the raw token sequence of the
@@ -619,23 +625,24 @@
     otherwise fail. Currently, it inserts <span class="code">++</span>-operators between string
     literals and macros where it looks like concatenation was intended.
     The default value is <span class="code">false</span>.</p></dd>
-  </dl><p>
+  </dl>
+<p>
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#parse-2">parse/2</a></span>, <span class="bold_code bc-17"><a href="#quick_parse_file-1">quick_parse_file/1</a></span>, <span class="bold_code bc-15"><a href="erl_syntax.html#is_form-1">erl_syntax:is_form/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-parse_form-2-idm201').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse_form-2-idm201').style.visibility = 'hidden';"><span id="ghlink-parse_form-2-idm201" class="ghlink-before"><a href="#parse_form-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="parse_form-2">parse_form(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {eof, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="parse_form-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="parse_form-2" class="title-link" onMouseOver="document.getElementById('ghlink-parse_form-2-idm201').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse_form-2-idm201').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-parse_form-2-idm201" class="ghlink-before"><a href="#parse_form-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">parse_form(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {eof, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="parse_form-2"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#parse_form-3">parse_form(IODevice, StartLocation, [])</a></span>.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#quick_parse_form-2">quick_parse_form/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-parse_form-3-idm218').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse_form-3-idm218').style.visibility = 'hidden';"><span id="ghlink-parse_form-3-idm218" class="ghlink-before"><a href="#parse_form-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="parse_form-3">parse_form(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {eof, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="parse_form-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="parse_form-3" class="title-link" onMouseOver="document.getElementById('ghlink-parse_form-3-idm218').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-parse_form-3-idm218').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-parse_form-3-idm218" class="ghlink-before"><a href="#parse_form-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">parse_form(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {eof, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="parse_form-3"></a>
 
 <p>Reads and parses a single program form from an I/O stream.
   Characters are read from <span class="code">IODevice</span> until an end-of-form
@@ -646,45 +653,45 @@
   location, and that <span class="code">{eof, Location}</span> may be returned.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#parse-3">parse/3</a></span>, <span class="bold_code bc-17"><a href="#parse_form-2">parse_form/2</a></span>, <span class="bold_code bc-17"><a href="#quick_parse_form-3">quick_parse_form/3</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quick_parse-1-idm241').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse-1-idm241').style.visibility = 'hidden';"><span id="ghlink-quick_parse-1-idm241" class="ghlink-before"><a href="#quick_parse-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quick_parse-1">quick_parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quick_parse-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quick_parse-1" class="title-link" onMouseOver="document.getElementById('ghlink-quick_parse-1-idm241').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse-1-idm241').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quick_parse-1-idm241" class="ghlink-before"><a href="#quick_parse-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quick_parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quick_parse-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#quick_parse-2">quick_parse(IODevice, 1)</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quick_parse-2-idm250').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse-2-idm250').style.visibility = 'hidden';"><span id="ghlink-quick_parse-2-idm250" class="ghlink-before"><a href="#quick_parse-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quick_parse-2">quick_parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quick_parse-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quick_parse-2" class="title-link" onMouseOver="document.getElementById('ghlink-quick_parse-2-idm250').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse-2-idm250').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quick_parse-2-idm250" class="ghlink-before"><a href="#quick_parse-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quick_parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quick_parse-2"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#quick_parse-3">quick_parse(IODevice, StartLocation, [])</a></span>.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#quick_parse-1">quick_parse/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quick_parse-3-idm263').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse-3-idm263').style.visibility = 'hidden';"><span id="ghlink-quick_parse-3-idm263" class="ghlink-before"><a href="#quick_parse-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quick_parse-3">quick_parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quick_parse-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quick_parse-3" class="title-link" onMouseOver="document.getElementById('ghlink-quick_parse-3-idm263').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse-3-idm263').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quick_parse-3-idm263" class="ghlink-before"><a href="#quick_parse-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quick_parse(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quick_parse-3"></a>
 
 <p>Similar to <span class="bold_code bc-17"><a href="#parse-3">parse/3</a></span>, but does a more quick-and-dirty
   processing of the code. See <span class="bold_code bc-17"><a href="#quick_parse_file-2">quick_parse_file/2</a></span> for details.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#parse-3">parse/3</a></span>, <span class="bold_code bc-17"><a href="#quick_parse-2">quick_parse/2</a></span>, <span class="bold_code bc-17"><a href="#quick_parse_file-2">quick_parse_file/2</a></span>, <span class="bold_code bc-17"><a href="#quick_parse_form-2">quick_parse_form/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quick_parse_file-1-idm281').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse_file-1-idm281').style.visibility = 'hidden';"><span id="ghlink-quick_parse_file-1-idm281" class="ghlink-before"><a href="#quick_parse_file-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quick_parse_file-1">quick_parse_file(File::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-filename');">file:filename()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quick_parse_file-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quick_parse_file-1" class="title-link" onMouseOver="document.getElementById('ghlink-quick_parse_file-1-idm281').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse_file-1-idm281').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quick_parse_file-1-idm281" class="ghlink-before"><a href="#quick_parse_file-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quick_parse_file(File::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-filename');">file:filename()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quick_parse_file-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#quick_parse_file-2">quick_parse_file(File, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quick_parse_file-2-idm291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse_file-2-idm291').style.visibility = 'hidden';"><span id="ghlink-quick_parse_file-2-idm291" class="ghlink-before"><a href="#quick_parse_file-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quick_parse_file-2">quick_parse_file(File::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-filename');">file:filename()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quick_parse_file-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quick_parse_file-2" class="title-link" onMouseOver="document.getElementById('ghlink-quick_parse_file-2-idm291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse_file-2-idm291').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quick_parse_file-2-idm291" class="ghlink-before"><a href="#quick_parse_file-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quick_parse_file(File::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-filename');">file:filename()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quick_parse_file-2"></a>
 
 <p>Similar to <span class="bold_code bc-17"><a href="#parse_file-2">parse_file/2</a></span>, but does a more quick-and-dirty  
 processing of the code. Macro definitions and other preprocessor  
@@ -698,35 +705,35 @@ parsing.</p>
   <span class="code">quick_parse_file/2</span>, the option <span class="code">no_fail</span> is <span class="code">true</span> by default.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#parse_file-2">parse_file/2</a></span>, <span class="bold_code bc-17"><a href="#quick_parse-2">quick_parse/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quick_parse_form-2-idm311').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse_form-2-idm311').style.visibility = 'hidden';"><span id="ghlink-quick_parse_form-2-idm311" class="ghlink-before"><a href="#quick_parse_form-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quick_parse_form-2">quick_parse_form(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {eof, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quick_parse_form-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quick_parse_form-2" class="title-link" onMouseOver="document.getElementById('ghlink-quick_parse_form-2-idm311').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse_form-2-idm311').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quick_parse_form-2-idm311" class="ghlink-before"><a href="#quick_parse_form-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quick_parse_form(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {eof, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quick_parse_form-2"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#quick_parse_form-3">quick_parse_form(IODevice, StartLocation, [])</a></span>.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#parse_form-2">parse_form/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-quick_parse_form-3-idm328').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse_form-3-idm328').style.visibility = 'hidden';"><span id="ghlink-quick_parse_form-3-idm328" class="ghlink-before"><a href="#quick_parse_form-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="quick_parse_form-3">quick_parse_form(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {eof, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="quick_parse_form-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="quick_parse_form-3" class="title-link" onMouseOver="document.getElementById('ghlink-quick_parse_form-3-idm328').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-quick_parse_form-3-idm328').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-quick_parse_form-3-idm328" class="ghlink-before"><a href="#quick_parse_form-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">quick_parse_form(Dev::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','kernel','file.html#type-io_device');">file:io_device()</a></span>, L0::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>, Options::[<span class="bold_code bc-17"><a href="#type-option">option()</a></span>]) -&gt; {ok, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-forms');">erl_syntax:forms()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {eof, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>} | {error, <span class="bold_code bc-17"><a href="#type-errorinfo">errorinfo()</a></span>, <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_anno.html#type-location');">erl_anno:location()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="quick_parse_form-3"></a>
 
 <p>Similar to <span class="bold_code bc-17"><a href="#parse_form-3">parse_form/3</a></span>, but does a more quick-and-dirty
   processing of the code. See <span class="bold_code bc-17"><a href="#quick_parse_file-2">quick_parse_file/2</a></span> for details.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#parse-3">parse/3</a></span>, <span class="bold_code bc-17"><a href="#parse_form-3">parse_form/3</a></span>, <span class="bold_code bc-17"><a href="#quick_parse_form-2">quick_parse_form/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tokens_to_string-1-idm349').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tokens_to_string-1-idm349').style.visibility = 'hidden';"><span id="ghlink-tokens_to_string-1-idm349" class="ghlink-before"><a href="#tokens_to_string-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="tokens_to_string-1">tokens_to_string(Ts::[term()]) -&gt; string()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="tokens_to_string-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tokens_to_string-1" class="title-link" onMouseOver="document.getElementById('ghlink-tokens_to_string-1-idm349').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tokens_to_string-1-idm349').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tokens_to_string-1-idm349" class="ghlink-before"><a href="#tokens_to_string-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">tokens_to_string(Ts::[term()]) -&gt; string()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="tokens_to_string-1"></a>
 
 <p>Generates a string corresponding to the given token sequence.
   The string can be re-tokenized to yield the same token list again.</p>
-</p></div></div>
+</div></div></article>
 </div>
 
 

@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- dbg</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,20 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="dbg">dbg</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Runtime_Tools</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 1.17</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/runtime_tools-1.17.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +53,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li title="runtime_tools (App)"><a href="runtime_tools_app.html">runtime_tools (App)
                 </a></li>
@@ -194,22 +187,29 @@
     <li title="to_file-1"><a href="system_information.html#to_file-1">to_file/1</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>dbg</h1></center></div>
   
   <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm935').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm935').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm935" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm935').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm935').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm935" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">dbg</div>
 </div>
   <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm936').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm936').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm936" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm936').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm936').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm936" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">The Text Based Trace Facility</div>
 </div>
-  <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm937').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm937').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm937" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm937').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm937').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm937" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
     <p>This module implements a text based interface to the
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','erts','erlang.html#trace-3');"><span class="code">trace/3</span></a></span> and the
@@ -242,16 +242,19 @@
       is also included, see the <span class="bold_code bc-17"><a href="#advanced">advanced topics</a></span> section.
       </p>
   </p></div>
-</div>
-  <div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm950').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm950').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm950" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+</div></section>
+  <div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm950').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm950').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm950" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-fun2ms-1-idm952').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun2ms-1-idm952').style.visibility = 'hidden';"><span id="ghlink-fun2ms-1-idm952" class="ghlink-before"><a href="#fun2ms-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="fun2ms-1">fun2ms(LiteralFun) -&gt; MatchSpec</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+<article class="func"><div class="bold_code func-head"><h4 id="fun2ms-1" class="title-link" onMouseOver="document.getElementById('ghlink-fun2ms-1-idm952').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fun2ms-1-idm952').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-fun2ms-1-idm952" class="ghlink-before"><a href="#fun2ms-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">fun2ms(LiteralFun) -&gt; MatchSpec</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">LiteralFun = fun() literal</span><br>
 </div>
@@ -259,7 +262,7 @@
 <span class="bold_code fun-param-type">MatchSpec = term()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Pseudo function that by means of a <span class="code">parse_transform</span>
           translates the <strong>literal</strong> <span class="code">fun()</span> typed as parameter in
           the function call to a match specification as described in
@@ -330,45 +333,41 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 </div>
         <p>More information is provided by the <span class="code">ms_transform</span>
           manual page in STDLIB.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-h-0-idm999').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-h-0-idm999').style.visibility = 'hidden';"><span id="ghlink-h-0-idm999" class="ghlink-before"><a href="#h-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L147" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="h-0">h() -&gt; ok </a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="h-0" class="title-link" onMouseOver="document.getElementById('ghlink-h-0-idm999').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-h-0-idm999').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-h-0-idm999" class="ghlink-before"><a href="#h-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L147" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">h() -&gt; ok </div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p><span class="code">h</span> stands for <strong>h</strong>elp. Gives a list of items for brief online help. </p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-h-1-idm1006').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-h-1-idm1006').style.visibility = 'hidden';"><span id="ghlink-h-1-idm1006" class="ghlink-before"><a href="#h-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="h-1">h(Item) -&gt; ok </a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="h-1" class="title-link" onMouseOver="document.getElementById('ghlink-h-1-idm1006').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-h-1-idm1006').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-h-1-idm1006" class="ghlink-before"><a href="#h-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">h(Item) -&gt; ok </div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Item = atom()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">h</span> stands for <strong>h</strong>elp. Gives a brief help text for functions in the dbg module. The
           available items can be listed with <span class="code">dbg:h/0</span>.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-p-1-idm1016').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-p-1-idm1016').style.visibility = 'hidden';"><span id="ghlink-p-1-idm1016" class="ghlink-before"><a href="#p-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="p-1">p(Item) -&gt; {ok, MatchDesc} | {error, term()} </a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="p-1" class="title-link" onMouseOver="document.getElementById('ghlink-p-1-idm1016').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-p-1-idm1016').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-p-1-idm1016" class="ghlink-before"><a href="#p-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">p(Item) -&gt; {ok, MatchDesc} | {error, term()} </div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Equivalent to <span class="code">p(Item, [m])</span>.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-p-2-idm1022').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-p-2-idm1022').style.visibility = 'hidden';"><span id="ghlink-p-2-idm1022" class="ghlink-before"><a href="#p-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="p-2">p(Item, Flags) -&gt; {ok, MatchDesc} | {error, term()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="p-2" class="title-link" onMouseOver="document.getElementById('ghlink-p-2-idm1022').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-p-2-idm1022').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-p-2-idm1022" class="ghlink-before"><a href="#p-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">p(Item, Flags) -&gt; {ok, MatchDesc} | {error, term()}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">MatchDesc = [MatchNum]</span><br>
 </div>
@@ -379,7 +378,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">RPCError = term()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">p</span> stands for <strong>p</strong>rocess. Traces <span class="code">Item</span> in accordance to the value specified
           by <span class="code">Flags</span>. The variation of <span class="code">Item</span> is listed below:</p>
         <dl>
@@ -502,59 +501,52 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
           argument and the number of matched processes are 0. Note
           that the result {ok, List} may contain a list where
           <span class="code">rpc</span> calls to one, several or even all nodes failed.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-c-3-idm1169').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-3-idm1169').style.visibility = 'hidden';"><span id="ghlink-c-3-idm1169" class="ghlink-before"><a href="#c-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L305" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="c-3">c(Mod, Fun, Args)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="c-3" class="title-link" onMouseOver="document.getElementById('ghlink-c-3-idm1169').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-3-idm1169').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-c-3-idm1169" class="ghlink-before"><a href="#c-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L305" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">c(Mod, Fun, Args)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Equivalent to <span class="code">c(Mod, Fun, Args, all)</span>.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-c-4-idm1177').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-4-idm1177').style.visibility = 'hidden';"><span id="ghlink-c-4-idm1177" class="ghlink-before"><a href="#c-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L312" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="c-4">c(Mod, Fun, Args, Flags)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="c-4" class="title-link" onMouseOver="document.getElementById('ghlink-c-4-idm1177').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-4-idm1177').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-c-4-idm1177" class="ghlink-before"><a href="#c-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L312" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">c(Mod, Fun, Args, Flags)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p><span class="code">c</span> stands for <strong>c</strong>all. Evaluates the expression <span class="code">apply(Mod, Fun, Args)</span> with the trace
           flags in <span class="code">Flags</span> set. This is a convenient way to trace processes 
           from the Erlang shell.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-i-0-idm1188').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-i-0-idm1188').style.visibility = 'hidden';"><span id="ghlink-i-0-idm1188" class="ghlink-before"><a href="#i-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="i-0">i() -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="i-0" class="title-link" onMouseOver="document.getElementById('ghlink-i-0-idm1188').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-i-0-idm1188').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-i-0-idm1188" class="ghlink-before"><a href="#i-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">i() -&gt; ok</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p><span class="code">i</span> stands for <strong>i</strong>nformation. Displays information about all traced processes and ports.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tp-2-idm1195').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tp-2-idm1195').style.visibility = 'hidden';"><span id="ghlink-tp-2-idm1195" class="ghlink-before"><a href="#tp-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L328" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tp-2">tp(Module,MatchSpec)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tp-2" class="title-link" onMouseOver="document.getElementById('ghlink-tp-2-idm1195').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tp-2-idm1195').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tp-2-idm1195" class="ghlink-before"><a href="#tp-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L328" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tp(Module,MatchSpec)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as tp({Module, '_', '_'}, MatchSpec)</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tp-3-idm1200').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tp-3-idm1200').style.visibility = 'hidden';"><span id="ghlink-tp-3-idm1200" class="ghlink-before"><a href="#tp-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L335" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tp-3">tp(Module,Function,MatchSpec)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tp-3" class="title-link" onMouseOver="document.getElementById('ghlink-tp-3-idm1200').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tp-3-idm1200').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tp-3-idm1200" class="ghlink-before"><a href="#tp-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L335" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tp(Module,Function,MatchSpec)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as tp({Module, Function, '_'}, MatchSpec)</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tp-4-idm1205').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tp-4-idm1205').style.visibility = 'hidden';"><span id="ghlink-tp-4-idm1205" class="ghlink-before"><a href="#tp-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L342" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tp-4">tp(Module, Function, Arity, MatchSpec)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tp-4" class="title-link" onMouseOver="document.getElementById('ghlink-tp-4-idm1205').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tp-4-idm1205').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tp-4-idm1205" class="ghlink-before"><a href="#tp-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L342" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tp(Module, Function, Arity, MatchSpec)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as tp({Module, Function, Arity}, MatchSpec)</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tp-2-idm1210').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tp-2-idm1210').style.visibility = 'hidden';"><span id="ghlink-tp-2-idm1210" class="ghlink-before"><a href="#tp-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L349" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tp-2">tp({Module, Function, Arity}, MatchSpec) -&gt; {ok, MatchDesc} | {error, term()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tp-2" class="title-link" onMouseOver="document.getElementById('ghlink-tp-2-idm1210').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tp-2-idm1210').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tp-2-idm1210" class="ghlink-before"><a href="#tp-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L349" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tp({Module, Function, Arity}, MatchSpec) -&gt; {ok, MatchDesc} | {error, term()}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Module = atom() | '_'</span><br>
 </div>
@@ -580,7 +572,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">MatchNum = {matched, node(), integer()} | {matched, node(), 0, RPCError}</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">tp</span> stands for <strong>t</strong>race <strong>p</strong>attern. This function enables call trace for one or more
           functions. All exported functions matching the <span class="code">{Module, Function, Arity}</span>
           argument will be concerned, but the
@@ -628,45 +620,41 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
  [{error,"Special form 'message' called with wrong number of
           arguments in {message,two,arguments}."},
   {error,"Function noexist/1 does_not_exist."}]}</pre></div>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tpl-2-idm1261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpl-2-idm1261').style.visibility = 'hidden';"><span id="ghlink-tpl-2-idm1261" class="ghlink-before"><a href="#tpl-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L412" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tpl-2">tpl(Module,MatchSpec)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="tpl-2" class="title-link" onMouseOver="document.getElementById('ghlink-tpl-2-idm1261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpl-2-idm1261').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tpl-2-idm1261" class="ghlink-before"><a href="#tpl-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L412" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tpl(Module,MatchSpec)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as tpl({Module, '_', '_'}, MatchSpec)</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tpl-3-idm1266').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpl-3-idm1266').style.visibility = 'hidden';"><span id="ghlink-tpl-3-idm1266" class="ghlink-before"><a href="#tpl-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L419" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tpl-3">tpl(Module,Function,MatchSpec)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tpl-3" class="title-link" onMouseOver="document.getElementById('ghlink-tpl-3-idm1266').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpl-3-idm1266').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tpl-3-idm1266" class="ghlink-before"><a href="#tpl-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L419" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tpl(Module,Function,MatchSpec)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as tpl({Module, Function, '_'}, MatchSpec)</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tpl-4-idm1271').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpl-4-idm1271').style.visibility = 'hidden';"><span id="ghlink-tpl-4-idm1271" class="ghlink-before"><a href="#tpl-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L426" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tpl-4">tpl(Module, Function, Arity, MatchSpec)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tpl-4" class="title-link" onMouseOver="document.getElementById('ghlink-tpl-4-idm1271').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpl-4-idm1271').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tpl-4-idm1271" class="ghlink-before"><a href="#tpl-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L426" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tpl(Module, Function, Arity, MatchSpec)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as tpl({Module, Function, Arity}, MatchSpec)</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tpl-2-idm1276').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpl-2-idm1276').style.visibility = 'hidden';"><span id="ghlink-tpl-2-idm1276" class="ghlink-before"><a href="#tpl-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L433" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tpl-2">tpl({Module, Function, Arity}, MatchSpec) -&gt; {ok, MatchDesc} | {error, term()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tpl-2" class="title-link" onMouseOver="document.getElementById('ghlink-tpl-2-idm1276').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpl-2-idm1276').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tpl-2-idm1276" class="ghlink-before"><a href="#tpl-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L433" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tpl({Module, Function, Arity}, MatchSpec) -&gt; {ok, MatchDesc} | {error, term()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
           <p><span class="code">tpl</span> stands for <strong>t</strong>race <strong>p</strong>attern <strong>l</strong>ocal. This function works as <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span>, but enables
           tracing for local calls (and local functions) as well as for
           global calls (and functions).</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tpe-2-idm1287').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpe-2-idm1287').style.visibility = 'hidden';"><span id="ghlink-tpe-2-idm1287" class="ghlink-before"><a href="#tpe-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L444" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tpe-2">tpe(Event, MatchSpec) -&gt; {ok, MatchDesc} | {error, term()}</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP 19.0</span></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tpe-2" class="title-link" onMouseOver="document.getElementById('ghlink-tpe-2-idm1287').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tpe-2-idm1287').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tpe-2-idm1287" class="ghlink-before"><a href="#tpe-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L444" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tpe(Event, MatchSpec) -&gt; {ok, MatchDesc} | {error, term()}</div>
+<div class="title-since"><span class="since">OTP 19.0</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 	<div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Event = send | 'receive'</span><br>
 </div>
@@ -686,7 +674,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">MatchNum = {matched, node(), 1} | {matched, node(), 0, RPCError}</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">tpe</span> stands for <strong>t</strong>race <strong>p</strong>attern <strong>e</strong>vent.
           This function associates a match specification with trace event
 	  <span class="code">send</span> or <span class="code">'receive'</span>. By default all executed <span class="code">send</span>
@@ -716,43 +704,38 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 	  <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span>. The number of matched
 	  events are never larger than 1 as <span class="code">tpe/2</span> does not
 	  accept any form of wildcards for argument <span class="code">Event</span>.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctp-0-idm1337').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-0-idm1337').style.visibility = 'hidden';"><span id="ghlink-ctp-0-idm1337" class="ghlink-before"><a href="#ctp-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L487" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctp-0">ctp()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="ctp-0" class="title-link" onMouseOver="document.getElementById('ghlink-ctp-0-idm1337').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-0-idm1337').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctp-0-idm1337" class="ghlink-before"><a href="#ctp-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L487" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctp()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctp({'_', '_', '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctp-1-idm1342').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-1-idm1342').style.visibility = 'hidden';"><span id="ghlink-ctp-1-idm1342" class="ghlink-before"><a href="#ctp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L494" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctp-1">ctp(Module)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctp-1" class="title-link" onMouseOver="document.getElementById('ghlink-ctp-1-idm1342').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-1-idm1342').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctp-1-idm1342" class="ghlink-before"><a href="#ctp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L494" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctp(Module)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctp({Module, '_', '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctp-2-idm1347').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-2-idm1347').style.visibility = 'hidden';"><span id="ghlink-ctp-2-idm1347" class="ghlink-before"><a href="#ctp-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L501" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctp-2">ctp(Module, Function)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctp-2" class="title-link" onMouseOver="document.getElementById('ghlink-ctp-2-idm1347').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-2-idm1347').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctp-2-idm1347" class="ghlink-before"><a href="#ctp-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L501" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctp(Module, Function)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctp({Module, Function, '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctp-3-idm1352').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-3-idm1352').style.visibility = 'hidden';"><span id="ghlink-ctp-3-idm1352" class="ghlink-before"><a href="#ctp-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L508" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctp-3">ctp(Module, Function, Arity)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctp-3" class="title-link" onMouseOver="document.getElementById('ghlink-ctp-3-idm1352').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-3-idm1352').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctp-3-idm1352" class="ghlink-before"><a href="#ctp-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L508" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctp(Module, Function, Arity)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctp({Module, Function, Arity})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctp-1-idm1357').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-1-idm1357').style.visibility = 'hidden';"><span id="ghlink-ctp-1-idm1357" class="ghlink-before"><a href="#ctp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L515" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctp-1">ctp({Module, Function, Arity}) -&gt; {ok, MatchDesc} | {error, term()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctp-1" class="title-link" onMouseOver="document.getElementById('ghlink-ctp-1-idm1357').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctp-1-idm1357').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctp-1-idm1357" class="ghlink-before"><a href="#ctp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L515" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctp({Module, Function, Arity}) -&gt; {ok, MatchDesc} | {error, term()}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Module = atom() | '_'</span><br>
 </div>
@@ -769,7 +752,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">MatchNum = {matched, node(), integer()} | {matched, node(), 0, RPCError}</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">ctp</span> stands for <strong>c</strong>lear <strong>t</strong>race <strong>p</strong>attern.
           This function disables call tracing on the specified
           functions. The semantics of the parameter is the same
@@ -779,91 +762,81 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
         <p>The return value reflects how many functions that matched,
             and is constructed as described in <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span>. No tuple
           <span class="code">{saved, N}</span> is however ever returned (for obvious reasons).</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpl-0-idm1380').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-0-idm1380').style.visibility = 'hidden';"><span id="ghlink-ctpl-0-idm1380" class="ghlink-before"><a href="#ctpl-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L537" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpl-0">ctpl()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpl-0" class="title-link" onMouseOver="document.getElementById('ghlink-ctpl-0-idm1380').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-0-idm1380').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpl-0-idm1380" class="ghlink-before"><a href="#ctpl-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L537" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpl()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctpl({'_', '_', '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpl-1-idm1385').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-1-idm1385').style.visibility = 'hidden';"><span id="ghlink-ctpl-1-idm1385" class="ghlink-before"><a href="#ctpl-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L544" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpl-1">ctpl(Module)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpl-1" class="title-link" onMouseOver="document.getElementById('ghlink-ctpl-1-idm1385').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-1-idm1385').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpl-1-idm1385" class="ghlink-before"><a href="#ctpl-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L544" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpl(Module)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctpl({Module, '_', '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpl-2-idm1390').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-2-idm1390').style.visibility = 'hidden';"><span id="ghlink-ctpl-2-idm1390" class="ghlink-before"><a href="#ctpl-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L551" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpl-2">ctpl(Module, Function)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpl-2" class="title-link" onMouseOver="document.getElementById('ghlink-ctpl-2-idm1390').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-2-idm1390').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpl-2-idm1390" class="ghlink-before"><a href="#ctpl-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L551" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpl(Module, Function)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctpl({Module, Function, '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpl-3-idm1395').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-3-idm1395').style.visibility = 'hidden';"><span id="ghlink-ctpl-3-idm1395" class="ghlink-before"><a href="#ctpl-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L558" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpl-3">ctpl(Module, Function, Arity)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpl-3" class="title-link" onMouseOver="document.getElementById('ghlink-ctpl-3-idm1395').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-3-idm1395').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpl-3-idm1395" class="ghlink-before"><a href="#ctpl-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L558" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpl(Module, Function, Arity)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctpl({Module, Function, Arity})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpl-1-idm1400').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-1-idm1400').style.visibility = 'hidden';"><span id="ghlink-ctpl-1-idm1400" class="ghlink-before"><a href="#ctpl-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L565" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpl-1">ctpl({Module, Function, Arity}) -&gt; {ok, MatchDesc} | {error, term()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpl-1" class="title-link" onMouseOver="document.getElementById('ghlink-ctpl-1-idm1400').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpl-1-idm1400').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpl-1-idm1400" class="ghlink-before"><a href="#ctpl-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L565" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpl({Module, Function, Arity}) -&gt; {ok, MatchDesc} | {error, term()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p><span class="code">ctpl</span> stands for <strong>c</strong>lear <strong>t</strong>race <strong>p</strong>attern <strong>l</strong>ocal.
           This function works as <span class="bold_code bc-17"><a href="#ctp-1"><span class="code">ctp/1</span></a></span>, but only disables
               tracing set up with <span class="bold_code bc-17"><a href="#tpl-2"><span class="code">tpl/2</span></a></span>
               (not with <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span>).</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpg-0-idm1416').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-0-idm1416').style.visibility = 'hidden';"><span id="ghlink-ctpg-0-idm1416" class="ghlink-before"><a href="#ctpg-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L575" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpg-0">ctpg()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpg-0" class="title-link" onMouseOver="document.getElementById('ghlink-ctpg-0-idm1416').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-0-idm1416').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpg-0-idm1416" class="ghlink-before"><a href="#ctpg-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L575" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpg()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctpg({'_', '_', '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpg-1-idm1421').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-1-idm1421').style.visibility = 'hidden';"><span id="ghlink-ctpg-1-idm1421" class="ghlink-before"><a href="#ctpg-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L582" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpg-1">ctpg(Module)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpg-1" class="title-link" onMouseOver="document.getElementById('ghlink-ctpg-1-idm1421').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-1-idm1421').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpg-1-idm1421" class="ghlink-before"><a href="#ctpg-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L582" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpg(Module)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctpg({Module, '_', '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpg-2-idm1426').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-2-idm1426').style.visibility = 'hidden';"><span id="ghlink-ctpg-2-idm1426" class="ghlink-before"><a href="#ctpg-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L589" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpg-2">ctpg(Module, Function)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpg-2" class="title-link" onMouseOver="document.getElementById('ghlink-ctpg-2-idm1426').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-2-idm1426').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpg-2-idm1426" class="ghlink-before"><a href="#ctpg-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L589" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpg(Module, Function)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctpg({Module, Function, '_'})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpg-3-idm1431').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-3-idm1431').style.visibility = 'hidden';"><span id="ghlink-ctpg-3-idm1431" class="ghlink-before"><a href="#ctpg-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L596" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpg-3">ctpg(Module, Function, Arity)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpg-3" class="title-link" onMouseOver="document.getElementById('ghlink-ctpg-3-idm1431').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-3-idm1431').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpg-3-idm1431" class="ghlink-before"><a href="#ctpg-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L596" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpg(Module, Function, Arity)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as ctpg({Module, Function, Arity})</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpg-1-idm1436').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-1-idm1436').style.visibility = 'hidden';"><span id="ghlink-ctpg-1-idm1436" class="ghlink-before"><a href="#ctpg-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L603" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpg-1">ctpg({Module, Function, Arity}) -&gt; {ok, MatchDesc} | {error, term()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpg-1" class="title-link" onMouseOver="document.getElementById('ghlink-ctpg-1-idm1436').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpg-1-idm1436').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpg-1-idm1436" class="ghlink-before"><a href="#ctpg-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L603" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpg({Module, Function, Arity}) -&gt; {ok, MatchDesc} | {error, term()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p><span class="code">ctpg</span> stands for <strong>c</strong>lear <strong>t</strong>race <strong>p</strong>attern <strong>g</strong>lobal.
           This function works as <span class="bold_code bc-17"><a href="#ctp-1"><span class="code">ctp/1</span></a></span>, but only disables
               tracing set up with <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span>
               (not with <span class="bold_code bc-17"><a href="#tpl-2"><span class="code">tpl/2</span></a></span>).</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ctpe-1-idm1452').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpe-1-idm1452').style.visibility = 'hidden';"><span id="ghlink-ctpe-1-idm1452" class="ghlink-before"><a href="#ctpe-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L613" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ctpe-1">ctpe(Event) -&gt; {ok, MatchDesc} | {error, term()}</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP 19.0</span></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="ctpe-1" class="title-link" onMouseOver="document.getElementById('ghlink-ctpe-1-idm1452').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ctpe-1-idm1452').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ctpe-1-idm1452" class="ghlink-before"><a href="#ctpe-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L613" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ctpe(Event) -&gt; {ok, MatchDesc} | {error, term()}</div>
+<div class="title-since"><span class="since">OTP 19.0</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Event = send | 'receive'</span><br>
 </div>
@@ -874,20 +847,19 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">MatchNum = {matched, node(), 1} | {matched, node(), 0, RPCError}</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">ctpe</span> stands for <strong>c</strong>lear <strong>t</strong>race <strong>p</strong>attern <strong>e</strong>vent.
           This function clears match specifications for the specified
 	  trace event (<span class="code">send</span> or <span class="code">'receive'</span>). It will revert back
 	  to the default behavior of tracing all triggered events.</p>
         <p>The return value follow the same style as for
 	  <span class="bold_code bc-17"><a href="#ctp-1"><span class="code">ctp/1</span></a></span>.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ltp-0-idm1471').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ltp-0-idm1471').style.visibility = 'hidden';"><span id="ghlink-ltp-0-idm1471" class="ghlink-before"><a href="#ltp-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L630" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ltp-0">ltp() -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="ltp-0" class="title-link" onMouseOver="document.getElementById('ghlink-ltp-0-idm1471').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ltp-0-idm1471').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ltp-0-idm1471" class="ghlink-before"><a href="#ltp-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L630" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ltp() -&gt; ok</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p><span class="code">ltp</span> stands for <strong>l</strong>ist <strong>t</strong>race <strong>p</strong>atterns.
           Use this function to recall all match specifications previously
           used in the session (i. e. previously saved during calls
@@ -914,43 +886,40 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 (&lt;0.32.0&gt;) call lists:sort([2,1]) ({erl_eval,do_apply,5})
 (&lt;0.32.0&gt;) returned from lists:sort/1 -&gt; [1,2]
 [1,2]</pre></div>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-dtp-0-idm1499').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dtp-0-idm1499').style.visibility = 'hidden';"><span id="ghlink-dtp-0-idm1499" class="ghlink-before"><a href="#dtp-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L662" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="dtp-0">dtp() -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="dtp-0" class="title-link" onMouseOver="document.getElementById('ghlink-dtp-0-idm1499').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dtp-0-idm1499').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-dtp-0-idm1499" class="ghlink-before"><a href="#dtp-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L662" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">dtp() -&gt; ok</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p><span class="code">dtp</span> stands for <strong>d</strong>elete <strong>t</strong>race <strong>p</strong>atterns.
             Use this function to "forget" all match specifications
             saved during calls to <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span>.
             This is useful when one wants to restore other match
             specifications from a file with <span class="bold_code bc-17"><a href="#rtp-1"><span class="code">rtp/1</span></a></span>. Use
             <span class="bold_code bc-17"><a href="#dtp-1"><span class="code">dtp/1</span></a></span> to delete specific saved match specifications.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-dtp-1-idm1514').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dtp-1-idm1514').style.visibility = 'hidden';"><span id="ghlink-dtp-1-idm1514" class="ghlink-before"><a href="#dtp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L674" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="dtp-1">dtp(N) -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="dtp-1" class="title-link" onMouseOver="document.getElementById('ghlink-dtp-1-idm1514').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dtp-1-idm1514').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-dtp-1-idm1514" class="ghlink-before"><a href="#dtp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L674" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">dtp(N) -&gt; ok</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">N = integer()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">dtp</span> stands for <strong>d</strong>elete <strong>t</strong>race <strong>p</strong>attern.
             Use this function to "forget" a specific match specification
             saved during calls to <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span>.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-wtp-1-idm1527').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-wtp-1-idm1527').style.visibility = 'hidden';"><span id="ghlink-wtp-1-idm1527" class="ghlink-before"><a href="#wtp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L686" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="wtp-1">wtp(Name) -&gt; ok | {error, IOError}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="wtp-1" class="title-link" onMouseOver="document.getElementById('ghlink-wtp-1-idm1527').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-wtp-1-idm1527').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-wtp-1-idm1527" class="ghlink-before"><a href="#wtp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L686" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">wtp(Name) -&gt; ok | {error, IOError}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Name = string()</span><br>
 </div>
@@ -958,7 +927,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">IOError = term()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">wtp</span> stands for <strong>w</strong>rite <strong>t</strong>race <strong>p</strong>atterns.
           This function will save all match specifications saved
             during the session (during calls to <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span>)
@@ -973,15 +942,14 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
         <p>The function returns <span class="code">ok</span> or an error tuple where the
           second element contains the I/O error that made the
           writing impossible.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-rtp-1-idm1548').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rtp-1-idm1548').style.visibility = 'hidden';"><span id="ghlink-rtp-1-idm1548" class="ghlink-before"><a href="#rtp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L710" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="rtp-1">rtp(Name) -&gt; ok | {error, Error}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="rtp-1" class="title-link" onMouseOver="document.getElementById('ghlink-rtp-1-idm1548').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rtp-1-idm1548').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-rtp-1-idm1548" class="ghlink-before"><a href="#rtp-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L710" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">rtp(Name) -&gt; ok | {error, Error}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Name = string()</span><br>
 </div>
@@ -989,7 +957,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">Error = term()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">rtp</span> stands for <strong>r</strong>ead <strong>t</strong>race <strong>p</strong>atterns.
            This function reads match specifications from a file
            (possibly) generated by the <span class="bold_code bc-17"><a href="#wtp-1"><span class="code">wtp/1</span></a></span>
@@ -1010,15 +978,14 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
           are in a more or less textual format, which will give a hint
           to what's causing the problem.
         </p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-n-1-idm1567').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-n-1-idm1567').style.visibility = 'hidden';"><span id="ghlink-n-1-idm1567" class="ghlink-before"><a href="#n-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L740" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="n-1">n(Nodename) -&gt; {ok, Nodename} | {error, Reason}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="n-1" class="title-link" onMouseOver="document.getElementById('ghlink-n-1-idm1567').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-n-1-idm1567').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-n-1-idm1567" class="ghlink-before"><a href="#n-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L740" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">n(Nodename) -&gt; {ok, Nodename} | {error, Reason}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Nodename = atom()</span><br>
 </div>
@@ -1026,7 +993,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">Reason = term()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">n</span> stands for <strong>n</strong>ode.
             The <span class="code">dbg</span> server keeps a list of nodes where tracing
             should be performed. Whenever a <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span> call or a
@@ -1057,20 +1024,19 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
           </p>
         <p>The function will also return an error if the node
           <span class="code">Nodename</span> is not reachable.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-cn-1-idm1602').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cn-1-idm1602').style.visibility = 'hidden';"><span id="ghlink-cn-1-idm1602" class="ghlink-before"><a href="#cn-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L780" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="cn-1">cn(Nodename) -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="cn-1" class="title-link" onMouseOver="document.getElementById('ghlink-cn-1-idm1602').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-cn-1-idm1602').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-cn-1-idm1602" class="ghlink-before"><a href="#cn-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L780" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">cn(Nodename) -&gt; ok</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Nodename = atom()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p><span class="code">cn</span> stands for <strong>c</strong>lear <strong>n</strong>ode.
             Clears a node from the list of traced nodes. Subsequent
             calls to <span class="bold_code bc-17"><a href="#tp-2"><span class="code">tp/2</span></a></span> and
@@ -1078,21 +1044,19 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
             node, but tracing already activated on the node will continue
             to be in effect.</p>
         <p>Returns <span class="code">ok</span>, cannot fail.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-ln-0-idm1618').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ln-0-idm1618').style.visibility = 'hidden';"><span id="ghlink-ln-0-idm1618" class="ghlink-before"><a href="#ln-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L796" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="ln-0">ln() -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="ln-0" class="title-link" onMouseOver="document.getElementById('ghlink-ln-0-idm1618').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ln-0-idm1618').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-ln-0-idm1618" class="ghlink-before"><a href="#ln-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L796" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">ln() -&gt; ok</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p><span class="code">ln</span> stands for <strong>l</strong>ist <strong>n</strong>odes.
            Shows the list of traced nodes on the console.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tracer-0-idm1626').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tracer-0-idm1626').style.visibility = 'hidden';"><span id="ghlink-tracer-0-idm1626" class="ghlink-before"><a href="#tracer-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L804" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tracer-0">tracer() -&gt; {ok, pid()} | {error, already_started}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tracer-0" class="title-link" onMouseOver="document.getElementById('ghlink-tracer-0-idm1626').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tracer-0-idm1626').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tracer-0-idm1626" class="ghlink-before"><a href="#tracer-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L804" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tracer() -&gt; {ok, pid()} | {error, already_started}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>This function starts a server on the local node that will
           be the recipient of all trace messages. All subsequent calls
           to <span class="bold_code bc-17"><a href="#p-2"><span class="code">p/2</span></a></span> will result in messages sent to the newly
@@ -1103,14 +1067,13 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
           for a description of how the trace message handler can be customized.
         </p>
         <p>To start a similar tracer on a remote node, use <span class="bold_code bc-17"><a href="#n-1"><span class="code">n/1</span></a></span>.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tracer-2-idm1639').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tracer-2-idm1639').style.visibility = 'hidden';"><span id="ghlink-tracer-2-idm1639" class="ghlink-before"><a href="#tracer-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L820" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tracer-2">tracer(Type, Data) -&gt; {ok, pid()} | {error, Error}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="tracer-2" class="title-link" onMouseOver="document.getElementById('ghlink-tracer-2-idm1639').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tracer-2-idm1639').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tracer-2-idm1639" class="ghlink-before"><a href="#tracer-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L820" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tracer(Type, Data) -&gt; {ok, pid()} | {error, Error}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Type = port | process | module</span><br>
 </div>
@@ -1139,7 +1102,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">InitialData = TracerState = term()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>This function starts a tracer server with additional
           parameters on the local node. The first parameter, the
           <span class="code">Type</span>, indicates if trace messages should be handled
@@ -1177,20 +1140,19 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
         <p>To start a similar tracer on a remote node, use
             <span class="bold_code bc-17"><a href="#tracer-3"><span class="code">tracer/3</span></a></span>.
         </p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-tracer-3-idm1688').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tracer-3-idm1688').style.visibility = 'hidden';"><span id="ghlink-tracer-3-idm1688" class="ghlink-before"><a href="#tracer-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L874" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="tracer-3">tracer(Nodename, Type, Data) -&gt; {ok, Nodename} | {error, Reason}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="tracer-3" class="title-link" onMouseOver="document.getElementById('ghlink-tracer-3-idm1688').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tracer-3-idm1688').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-tracer-3-idm1688" class="ghlink-before"><a href="#tracer-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L874" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">tracer(Nodename, Type, Data) -&gt; {ok, Nodename} | {error, Reason}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Nodename = atom()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
           <p>This function is equivalent to <span class="bold_code bc-17"><a href="#tracer-2"><span class="code">tracer/2</span></a></span>, but acts on
           the given node. A tracer is started on the node
           (<span class="code">Nodename</span>) and the node is added to the list of traced nodes.
@@ -1207,15 +1169,14 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
         </p></div>
 </div>
         <p>For details, see <span class="bold_code bc-17"><a href="#tracer-2"><span class="code">tracer/2</span></a></span>.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-trace_port-2-idm1709').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_port-2-idm1709').style.visibility = 'hidden';"><span id="ghlink-trace_port-2-idm1709" class="ghlink-before"><a href="#trace_port-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L896" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="trace_port-2">trace_port(Type, Parameters) -&gt; fun()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="trace_port-2" class="title-link" onMouseOver="document.getElementById('ghlink-trace_port-2-idm1709').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_port-2-idm1709').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-trace_port-2-idm1709" class="ghlink-before"><a href="#trace_port-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L896" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">trace_port(Type, Parameters) -&gt; fun()</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Type = ip | file</span><br>
 </div>
@@ -1250,7 +1211,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">QueSize = integer()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>This function creates a trace port generating <strong>fun</strong>.
           The <strong>fun</strong> takes no arguments and returns a newly opened
           trace port. The return value from this function is suitable as
@@ -1309,41 +1270,37 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
           dropped. In case of heavy tracing, drop's are likely to occur,
           and they surely occur if no client is reading the trace
           messages. The default value of <span class="code">QueSize</span> is 200.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-flush_trace_port-0-idm1768').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-flush_trace_port-0-idm1768').style.visibility = 'hidden';"><span id="ghlink-flush_trace_port-0-idm1768" class="ghlink-before"><a href="#flush_trace_port-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L973" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="flush_trace_port-0">flush_trace_port()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="flush_trace_port-0" class="title-link" onMouseOver="document.getElementById('ghlink-flush_trace_port-0-idm1768').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-flush_trace_port-0-idm1768').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-flush_trace_port-0-idm1768" class="ghlink-before"><a href="#flush_trace_port-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L973" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">flush_trace_port()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Equivalent to <span class="code">flush_trace_port(node())</span>.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-flush_trace_port-1-idm1774').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-flush_trace_port-1-idm1774').style.visibility = 'hidden';"><span id="ghlink-flush_trace_port-1-idm1774" class="ghlink-before"><a href="#flush_trace_port-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L980" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="flush_trace_port-1">flush_trace_port(Nodename) -&gt; ok | {error, Reason}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="flush_trace_port-1" class="title-link" onMouseOver="document.getElementById('ghlink-flush_trace_port-1-idm1774').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-flush_trace_port-1-idm1774').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-flush_trace_port-1-idm1774" class="ghlink-before"><a href="#flush_trace_port-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L980" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">flush_trace_port(Nodename) -&gt; ok | {error, Reason}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Equivalent to <span class="code">trace_port_control(Nodename,flush)</span>.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-trace_port_control-1-idm1780').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_port_control-1-idm1780').style.visibility = 'hidden';"><span id="ghlink-trace_port_control-1-idm1780" class="ghlink-before"><a href="#trace_port_control-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L987" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="trace_port_control-1">trace_port_control(Operation)</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="trace_port_control-1" class="title-link" onMouseOver="document.getElementById('ghlink-trace_port_control-1-idm1780').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_port_control-1-idm1780').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-trace_port_control-1-idm1780" class="ghlink-before"><a href="#trace_port_control-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L987" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">trace_port_control(Operation)</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Equivalent to <span class="code">trace_port_control(node(),Operation)</span>.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-trace_port_control-2-idm1786').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_port_control-2-idm1786').style.visibility = 'hidden';"><span id="ghlink-trace_port_control-2-idm1786" class="ghlink-before"><a href="#trace_port_control-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L994" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="trace_port_control-2">trace_port_control(Nodename,Operation) -&gt;  ok | {ok, Result} | {error, Reason}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="trace_port_control-2" class="title-link" onMouseOver="document.getElementById('ghlink-trace_port_control-2-idm1786').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_port_control-2-idm1786').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-trace_port_control-2-idm1786" class="ghlink-before"><a href="#trace_port_control-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L994" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">trace_port_control(Nodename,Operation) -&gt;  ok | {ok, Result} | {error, Reason}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Nodename = atom()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>This function is used to do a control operation on the
           active trace port driver on the given node
           (<span class="code">Nodename</span>). Which operations are allowed as well
@@ -1369,15 +1326,14 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
               Only the ip trace driver supports this operation.</p>
           </dd>
         </dl>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-trace_client-2-idm1812').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_client-2-idm1812').style.visibility = 'hidden';"><span id="ghlink-trace_client-2-idm1812" class="ghlink-before"><a href="#trace_client-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1028" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="trace_client-2">trace_client(Type, Parameters) -&gt; pid()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="trace_client-2" class="title-link" onMouseOver="document.getElementById('ghlink-trace_client-2-idm1812').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_client-2-idm1812').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-trace_client-2-idm1812" class="ghlink-before"><a href="#trace_client-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1028" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">trace_client(Type, Parameters) -&gt; pid()</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Type = ip | file | follow_file</span><br>
 </div>
@@ -1403,7 +1359,7 @@ Error: fun containing local erlang function calls ('is_atomm' called in guard)\
 <span class="bold_code fun-param-type">Hostname = string()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>This function starts a trace client that reads the output
           created by a trace port driver and handles it in mostly the
           same way as a tracer process created by the
@@ -1455,15 +1411,14 @@ hello</pre></div>
 (&lt;0.23.0&gt;) &lt;0.22.0&gt; ! {shell_rep,&lt;0.23.0&gt;,{value,hello,[],[]}}</pre></div>
         <p>The last line is generated due to internal message passing
           in the Erlang shell. The process id's will vary.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-trace_client-3-idm1865').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_client-3-idm1865').style.visibility = 'hidden';"><span id="ghlink-trace_client-3-idm1865" class="ghlink-before"><a href="#trace_client-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1095" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="trace_client-3">trace_client(Type, Parameters, HandlerSpec) -&gt; pid()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="trace_client-3" class="title-link" onMouseOver="document.getElementById('ghlink-trace_client-3-idm1865').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-trace_client-3-idm1865').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-trace_client-3-idm1865" class="ghlink-before"><a href="#trace_client-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1095" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">trace_client(Type, Parameters, HandlerSpec) -&gt; pid()</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Type = ip | file | follow_file</span><br>
 </div>
@@ -1498,7 +1453,7 @@ hello</pre></div>
 <span class="bold_code fun-param-type">InitialData = term()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
           <p>This function works exactly as <span class="bold_code bc-17"><a href="#trace_client-2"><span class="code">trace_client/2</span></a></span>,
           but allows you to write your own handler function. The handler
           function works mostly as the one described in
@@ -1510,40 +1465,37 @@ hello</pre></div>
           <span class="code">end_of_trace</span> will appear at the end of the trace. The
           return value from the handler function is in this case
           ignored.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-stop_trace_client-1-idm1891').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stop_trace_client-1-idm1891').style.visibility = 'hidden';"><span id="ghlink-stop_trace_client-1-idm1891" class="ghlink-before"><a href="#stop_trace_client-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1125" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="stop_trace_client-1">stop_trace_client(Pid) -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="stop_trace_client-1" class="title-link" onMouseOver="document.getElementById('ghlink-stop_trace_client-1-idm1891').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stop_trace_client-1-idm1891').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-stop_trace_client-1-idm1891" class="ghlink-before"><a href="#stop_trace_client-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1125" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">stop_trace_client(Pid) -&gt; ok</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Pid = pid()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>This function shuts down a previously started trace
           client. The <span class="code">Pid</span> argument is the process id returned
           from the <span class="bold_code bc-17"><a href="#trace_client-2"><span class="code">trace_client/2</span></a></span>
           or <span class="bold_code bc-17"><a href="#trace_client-3"><span class="code">trace_client/3</span></a></span> call.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_tracer-0-idm1903').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_tracer-0-idm1903').style.visibility = 'hidden';"><span id="ghlink-get_tracer-0-idm1903" class="ghlink-before"><a href="#get_tracer-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1138" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="get_tracer-0">get_tracer()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="get_tracer-0" class="title-link" onMouseOver="document.getElementById('ghlink-get_tracer-0-idm1903').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_tracer-0-idm1903').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_tracer-0-idm1903" class="ghlink-before"><a href="#get_tracer-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1138" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">get_tracer()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Equivalent to <span class="code">get_tracer(node())</span>.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_tracer-1-idm1909').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_tracer-1-idm1909').style.visibility = 'hidden';"><span id="ghlink-get_tracer-1-idm1909" class="ghlink-before"><a href="#get_tracer-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="get_tracer-1">get_tracer(Nodename) -&gt; {ok, Tracer}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="get_tracer-1" class="title-link" onMouseOver="document.getElementById('ghlink-get_tracer-1-idm1909').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_tracer-1-idm1909').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_tracer-1-idm1909" class="ghlink-before"><a href="#get_tracer-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">get_tracer(Nodename) -&gt; {ok, Tracer}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Nodename = atom()</span><br>
 </div>
@@ -1551,34 +1503,32 @@ hello</pre></div>
 <span class="bold_code fun-param-type">Tracer = port() | pid() | {module(), term()}</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Returns the process, port or tracer module to which all trace
           messages are sent.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-stop-0-idm1917').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stop-0-idm1917').style.visibility = 'hidden';"><span id="ghlink-stop-0-idm1917" class="ghlink-before"><a href="#stop-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1157" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="stop-0">stop() -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="stop-0" class="title-link" onMouseOver="document.getElementById('ghlink-stop-0-idm1917').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stop-0-idm1917').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-stop-0-idm1917" class="ghlink-before"><a href="#stop-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1157" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">stop() -&gt; ok</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Stops the <span class="code">dbg</span> server and clears all trace flags for
           all processes and all local trace patterns for all functions. Also
           shuts down all trace clients and closes all trace ports.</p>
         <p>Note that no global trace patterns are affected by this
           function.</p>
-      </p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-stop_clear-0-idm1925').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stop_clear-0-idm1925').style.visibility = 'hidden';"><span id="ghlink-stop_clear-0-idm1925" class="ghlink-before"><a href="#stop_clear-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1168" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="stop_clear-0">stop_clear() -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p>
+      </div></div></article><article class="func"><div class="bold_code func-head"><h4 id="stop_clear-0" class="title-link" onMouseOver="document.getElementById('ghlink-stop_clear-0-idm1925').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stop_clear-0-idm1925').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-stop_clear-0-idm1925" class="ghlink-before"><a href="#stop_clear-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1168" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">stop_clear() -&gt; ok</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
         <p>Same as stop/0, but also clears all trace patterns on global functions calls.</p>
-      </p></div></div>
+      </div></div></article>
 </div>
 
-  <div class="innertube">
-<h3>
-<a name="simple_example"></a><span onMouseOver="document.getElementById('ghlink-simple-examples---tracing-from-the-shell-idm1930').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-examples---tracing-from-the-shell-idm1930').style.visibility = 'hidden';"><a class="title_link" name="simple-examples---tracing-from-the-shell">Simple examples - tracing from the shell</a><span id="ghlink-simple-examples---tracing-from-the-shell-idm1930" class="ghlink-after"><a href="#simple-examples---tracing-from-the-shell" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1177" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <section class="innertube"><a name="simple_example"></a><h3 id="simple-examples---tracing-from-the-shell" class="title-link" onMouseOver="document.getElementById('ghlink-simple-examples---tracing-from-the-shell-idm1930').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-examples---tracing-from-the-shell-idm1930').style.visibility = 'hidden';">
+<div class="title-name">Simple examples - tracing from the shell</div>
+<div class="title-anchors"><span id="ghlink-simple-examples---tracing-from-the-shell-idm1930" class="ghlink-after"><a href="#simple-examples---tracing-from-the-shell" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1177" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
 <div class="REFBODY rb-3">
     
@@ -1635,12 +1585,11 @@ ok
 (&lt;0.116.0&gt;) returned from dbg:get_tracer/0 -&gt; {ok,&lt;0.143.0&gt;}
 {ok,&lt;0.143.0&gt;}
 (tiger@durin)83&gt;</pre></div>
-  </div>
-</div>
+  </div></section>
 
-  <div class="innertube">
-<h3>
-<a name="advanced"></a><span onMouseOver="document.getElementById('ghlink-advanced-topics---combining-with-seq_trace-idm1958').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-advanced-topics---combining-with-seq_trace-idm1958').style.visibility = 'hidden';"><a class="title_link" name="advanced-topics---combining-with-seq_trace">Advanced topics - combining with seq_trace</a><span id="ghlink-advanced-topics---combining-with-seq_trace-idm1958" class="ghlink-after"><a href="#advanced-topics---combining-with-seq_trace" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1234" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <section class="innertube"><a name="advanced"></a><h3 id="advanced-topics---combining-with-seq_trace" class="title-link" onMouseOver="document.getElementById('ghlink-advanced-topics---combining-with-seq_trace-idm1958').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-advanced-topics---combining-with-seq_trace-idm1958').style.visibility = 'hidden';">
+<div class="title-name">Advanced topics - combining with seq_trace</div>
+<div class="title-anchors"><span id="ghlink-advanced-topics---combining-with-seq_trace-idm1958" class="ghlink-after"><a href="#advanced-topics---combining-with-seq_trace" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1234" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
 <div class="REFBODY rb-3">
     
@@ -1688,11 +1637,12 @@ SeqTrace [0]: (&lt;0.30.0&gt;) &lt;0.25.0&gt; ! {dbg,{ok,&lt;0.31.0&gt;}} [Seria
       call clears the <span class="code">seq_trace</span> token, why no messages are sent
       when the answer propagates via the shell to the console port. 
       The output would otherwise have been more noisy.</p>
-  </div>
-</div>
+  </div></section>
 
-  <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-note-of-caution-idm1985').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-note-of-caution-idm1985').style.visibility = 'hidden';"><a class="title_link" name="note-of-caution">Note of caution</a><span id="ghlink-note-of-caution-idm1985" class="ghlink-after"><a href="#note-of-caution" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1282" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <section class="innertube"><h3 id="note-of-caution" class="title-link" onMouseOver="document.getElementById('ghlink-note-of-caution-idm1985').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-note-of-caution-idm1985').style.visibility = 'hidden';">
+<div class="title-name">Note of caution</div>
+<div class="title-anchors"><span id="ghlink-note-of-caution-idm1985" class="ghlink-after"><a href="#note-of-caution" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/runtime_tools/doc/src/dbg.xml#L1282" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
     
     <p>When tracing function calls on a group leader process (an IO process), there is risk 
@@ -1745,8 +1695,7 @@ SeqTrace [0]: (&lt;0.30.0&gt;) &lt;0.25.0&gt; ! {dbg,{ok,&lt;0.31.0&gt;}} [Seria
       <span class="code">user</span> instead of the default group leader. Example:
       <span class="code">io:format(user,Str,Args)</span>.</li>
     </ul>
-  </div>
-</div>
+  </div></section>
 <div class="footer">
 <hr>
 <p>Copyright © 1999-2021 Ericsson AB. All Rights Reserved.</p>

@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Maps</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Maps">5 
+                Maps</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -202,11 +196,9 @@
 <li title='Myth: List subtraction ("--" operator) is slow'><a href="retired_myths.html#myth--list-subtraction-------operator--is-slow">Myth: List subtraction ("--" operator) is slow</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>5 Maps</h1>
+<h1 id="Maps">5 Maps</h1>
   
 
   <p>This guide to using maps efficiently starts with a brief section
@@ -224,8 +216,11 @@
     <strong>large map</strong>.</li>
   </ul>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-maps-or-records--idm477').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-or-records--idm477').style.visibility = 'hidden';"><a class="title_link" name="maps-or-records-">5.1 
-          Maps or Records?</a><span id="ghlink-maps-or-records--idm477" class="ghlink-after"><a href="#maps-or-records-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="maps-or-records-" class="title-link" onMouseOver="document.getElementById('ghlink-maps-or-records--idm477').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-or-records--idm477').style.visibility = 'hidden';">
+<div class="title-name">5.1 
+        Maps or Records?</div>
+<div class="title-anchors"><span id="ghlink-maps-or-records--idm477" class="ghlink-after"><a href="#maps-or-records-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>If the advice in this chapter is followed, the performance of
     records compared to using small maps instead of records is
@@ -253,8 +248,11 @@
     example within a single application or single module.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-using-maps-as-an-alternative-to-records-idm486').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-maps-as-an-alternative-to-records-idm486').style.visibility = 'hidden';"><a class="title_link" name="using-maps-as-an-alternative-to-records">5.2 
-          Using Maps as an Alternative to Records</a><span id="ghlink-using-maps-as-an-alternative-to-records-idm486" class="ghlink-after"><a href="#using-maps-as-an-alternative-to-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L76" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="using-maps-as-an-alternative-to-records" class="title-link" onMouseOver="document.getElementById('ghlink-using-maps-as-an-alternative-to-records-idm486').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-maps-as-an-alternative-to-records-idm486').style.visibility = 'hidden';">
+<div class="title-name">5.2 
+        Using Maps as an Alternative to Records</div>
+<div class="title-anchors"><span id="ghlink-using-maps-as-an-alternative-to-records-idm486" class="ghlink-after"><a href="#using-maps-as-an-alternative-to-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L76" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <ul>
@@ -301,8 +299,11 @@
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-using-maps-as-dictionaries-idm514').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-maps-as-dictionaries-idm514').style.visibility = 'hidden';"><a class="title_link" name="using-maps-as-dictionaries">5.3 
-          Using Maps as Dictionaries</a><span id="ghlink-using-maps-as-dictionaries-idm514" class="ghlink-after"><a href="#using-maps-as-dictionaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L125" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="using-maps-as-dictionaries" class="title-link" onMouseOver="document.getElementById('ghlink-using-maps-as-dictionaries-idm514').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-maps-as-dictionaries-idm514').style.visibility = 'hidden';">
+<div class="title-name">5.3 
+        Using Maps as Dictionaries</div>
+<div class="title-anchors"><span id="ghlink-using-maps-as-dictionaries-idm514" class="ghlink-after"><a href="#using-maps-as-dictionaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L125" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Using a map as a dictionary implies the following usage pattern:</p>
@@ -332,8 +333,11 @@
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-using-maps-as-sets-idm533').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-maps-as-sets-idm533').style.visibility = 'hidden';"><a class="title_link" name="using-maps-as-sets">5.4 
-          Using Maps as Sets</a><span id="ghlink-using-maps-as-sets-idm533" class="ghlink-after"><a href="#using-maps-as-sets" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L156" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="using-maps-as-sets" class="title-link" onMouseOver="document.getElementById('ghlink-using-maps-as-sets-idm533').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-maps-as-sets-idm533').style.visibility = 'hidden';">
+<div class="title-name">5.4 
+        Using Maps as Sets</div>
+<div class="title-anchors"><span id="ghlink-using-maps-as-sets-idm533" class="ghlink-after"><a href="#using-maps-as-sets" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L156" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Starting in OTP 24, the <span class="bold_code bc-18"><a href="javascript:erlhref('../../','stdlib','sets.html');">sets</a></span> module
@@ -368,8 +372,11 @@
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-how-maps-are-implemented-idm557').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-maps-are-implemented-idm557').style.visibility = 'hidden';"><a class="title_link" name="how-maps-are-implemented">5.5 
-          How Maps are Implemented</a><span id="ghlink-how-maps-are-implemented-idm557" class="ghlink-after"><a href="#how-maps-are-implemented" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L196" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="how-maps-are-implemented" class="title-link" onMouseOver="document.getElementById('ghlink-how-maps-are-implemented-idm557').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-maps-are-implemented-idm557').style.visibility = 'hidden';">
+<div class="title-name">5.5 
+        How Maps are Implemented</div>
+<div class="title-anchors"><span id="ghlink-how-maps-are-implemented-idm557" class="ghlink-after"><a href="#how-maps-are-implemented" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L196" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Internally, maps have two distinct representations depending on
     the number of elements in the map. The representation changes
@@ -385,7 +392,10 @@
       many elements there are.</li>
     </ul>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-how-small-maps-are-implemented-idm563').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-small-maps-are-implemented-idm563').style.visibility = 'hidden';"><a class="title_link" name="how-small-maps-are-implemented">How Small Maps are Implemented</a><span id="ghlink-how-small-maps-are-implemented-idm563" class="ghlink-after"><a href="#how-small-maps-are-implemented" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L212" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="how-small-maps-are-implemented" class="title-link" onMouseOver="document.getElementById('ghlink-how-small-maps-are-implemented-idm563').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-small-maps-are-implemented-idm563').style.visibility = 'hidden';">
+<div class="title-name">How Small Maps are Implemented</div>
+<div class="title-anchors"><span id="ghlink-how-small-maps-are-implemented-idm563" class="ghlink-after"><a href="#how-small-maps-are-implemented" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L212" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>A small map looks like this inside the runtime system:</p>
       <div class="doc-table-wrapper">
@@ -505,7 +515,10 @@
       for more information about memory sizes.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-how-large-maps-are-implemented-idm653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-large-maps-are-implemented-idm653').style.visibility = 'hidden';"><a class="title_link" name="how-large-maps-are-implemented">How Large Maps are Implemented</a><span id="ghlink-how-large-maps-are-implemented-idm653" class="ghlink-after"><a href="#how-large-maps-are-implemented" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L322" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="how-large-maps-are-implemented" class="title-link" onMouseOver="document.getElementById('ghlink-how-large-maps-are-implemented-idm653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-large-maps-are-implemented-idm653').style.visibility = 'hidden';">
+<div class="title-name">How Large Maps are Implemented</div>
+<div class="title-anchors"><span id="ghlink-how-large-maps-are-implemented-idm653" class="ghlink-after"><a href="#how-large-maps-are-implemented" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L322" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>A map with more than 32 elements is implemented as a <span class="bold_code bc-20"><a href="https://en.wikipedia.org/wiki/Hash_array_mapped_trie">Hash
@@ -539,8 +552,11 @@
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-using-the-map-syntax-idm662').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-the-map-syntax-idm662').style.visibility = 'hidden';"><a class="title_link" name="using-the-map-syntax">5.6 
-          Using the Map Syntax</a><span id="ghlink-using-the-map-syntax-idm662" class="ghlink-after"><a href="#using-the-map-syntax" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L358" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="using-the-map-syntax" class="title-link" onMouseOver="document.getElementById('ghlink-using-the-map-syntax-idm662').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-the-map-syntax-idm662').style.visibility = 'hidden';">
+<div class="title-name">5.6 
+        Using the Map Syntax</div>
+<div class="title-anchors"><span id="ghlink-using-the-map-syntax-idm662" class="ghlink-after"><a href="#using-the-map-syntax" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L358" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Using the map syntax is usually slightly more efficient than
@@ -587,8 +603,11 @@
     operator for a small map.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-using-the-functions-in-the-maps-module-idm689').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-the-functions-in-the-maps-module-idm689').style.visibility = 'hidden';"><a class="title_link" name="using-the-functions-in-the-maps-module">5.7 
-          Using the Functions in the maps Module</a><span id="ghlink-using-the-functions-in-the-maps-module-idm689" class="ghlink-after"><a href="#using-the-functions-in-the-maps-module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L410" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="using-the-functions-in-the-maps-module" class="title-link" onMouseOver="document.getElementById('ghlink-using-the-functions-in-the-maps-module-idm689').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-the-functions-in-the-maps-module-idm689').style.visibility = 'hidden';">
+<div class="title-name">5.7 
+        Using the Functions in the maps Module</div>
+<div class="title-anchors"><span id="ghlink-using-the-functions-in-the-maps-module-idm689" class="ghlink-after"><a href="#using-the-functions-in-the-maps-module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L410" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Here follows some notes about most of the functions in the
@@ -623,7 +642,10 @@
     change in the future.</p></p></div>
 </div>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-filter-2-idm704').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-filter-2-idm704').style.visibility = 'hidden';"><a class="title_link" name="maps-filter-2">maps:filter/2</a><span id="ghlink-maps-filter-2-idm704" class="ghlink-after"><a href="#maps-filter-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L442" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-filter-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-filter-2-idm704').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-filter-2-idm704').style.visibility = 'hidden';">
+<div class="title-name">maps:filter/2</div>
+<div class="title-anchors"><span id="ghlink-maps-filter-2-idm704" class="ghlink-after"><a href="#maps-filter-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L442" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#filter-2');">maps:filter/2</a></span>
       is implemented in Erlang. It creates a new map using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#from_list-1');">maps:from_list/1</a></span>. If
@@ -633,7 +655,10 @@
       the unwanted values.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-filtermap-2-idm711').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-filtermap-2-idm711').style.visibility = 'hidden';"><a class="title_link" name="maps-filtermap-2">maps:filtermap/2</a><span id="ghlink-maps-filtermap-2-idm711" class="ghlink-after"><a href="#maps-filtermap-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L454" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-filtermap-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-filtermap-2-idm711').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-filtermap-2-idm711').style.visibility = 'hidden';">
+<div class="title-name">maps:filtermap/2</div>
+<div class="title-anchors"><span id="ghlink-maps-filtermap-2-idm711" class="ghlink-after"><a href="#maps-filtermap-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L454" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#filtermap-2');">maps:filtermap/2</a></span> is
       implemented in Erlang. It creates a new map using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#from_list-1');">maps:from_list/1</a></span>. See
@@ -641,7 +666,10 @@
       hints on how to implement a more efficient version.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-find-2-idm718').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-find-2-idm718').style.visibility = 'hidden';"><a class="title_link" name="maps-find-2">maps:find/2</a><span id="ghlink-maps-find-2-idm718" class="ghlink-after"><a href="#maps-find-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L464" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-find-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-find-2-idm718').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-find-2-idm718').style.visibility = 'hidden';">
+<div class="title-name">maps:find/2</div>
+<div class="title-anchors"><span id="ghlink-maps-find-2-idm718" class="ghlink-after"><a href="#maps-find-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L464" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#find-2');">maps:find/2</a></span> is
       implemented in C.</p>
@@ -650,7 +678,10 @@
       <span class="code">{ok,Value}</span> tuple will be avoided.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-get-2-idm725').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-get-2-idm725').style.visibility = 'hidden';"><a class="title_link" name="maps-get-2">maps:get/2</a><span id="ghlink-maps-get-2-idm725" class="ghlink-after"><a href="#maps-get-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L473" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-get-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-get-2-idm725').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-get-2-idm725').style.visibility = 'hidden';">
+<div class="title-name">maps:get/2</div>
+<div class="title-anchors"><span id="ghlink-maps-get-2-idm725" class="ghlink-after"><a href="#maps-get-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L473" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>As an optimization, the compiler will rewrite a call to <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#get-2');">maps:get/2</a></span> to a call to the
       guard BIF <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#map_get-2');">map_get/2</a></span>. A call to a
@@ -662,8 +693,9 @@
       efficient than multiple calls to <span class="code">maps:get/2</span>.</p>
     
 
-    <h4>
-<a name="maps_get_3"></a><span onMouseOver="document.getElementById('ghlink-maps-get-3-idm732').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-get-3-idm732').style.visibility = 'hidden';"><a class="title_link" name="maps-get-3">maps:get/3</a><span id="ghlink-maps-get-3-idm732" class="ghlink-after"><a href="#maps-get-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L487" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="maps_get_3"></a><h4 id="maps-get-3" class="title-link" onMouseOver="document.getElementById('ghlink-maps-get-3-idm732').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-get-3-idm732').style.visibility = 'hidden';">
+<div class="title-name">maps:get/3</div>
+<div class="title-anchors"><span id="ghlink-maps-get-3-idm732" class="ghlink-after"><a href="#maps-get-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L487" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -692,7 +724,10 @@
       default values.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-intersect-2,-maps-intersect_with-3-idm746').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-intersect-2,-maps-intersect_with-3-idm746').style.visibility = 'hidden';"><a class="title_link" name="maps-intersect-2,-maps-intersect_with-3">maps:intersect/2, maps:intersect_with/3</a><span id="ghlink-maps-intersect-2,-maps-intersect_with-3-idm746" class="ghlink-after"><a href="#maps-intersect-2,-maps-intersect_with-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L517" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-intersect-2,-maps-intersect_with-3" class="title-link" onMouseOver="document.getElementById('ghlink-maps-intersect-2,-maps-intersect_with-3-idm746').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-intersect-2,-maps-intersect_with-3-idm746').style.visibility = 'hidden';">
+<div class="title-name">maps:intersect/2, maps:intersect_with/3</div>
+<div class="title-anchors"><span id="ghlink-maps-intersect-2,-maps-intersect_with-3-idm746" class="ghlink-after"><a href="#maps-intersect-2,-maps-intersect_with-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L517" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#intersect-2');">maps:intersect/2</a></span> and
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#intersect_with-3');">maps:intersect_with/3</a></span>
@@ -708,19 +743,28 @@
 </div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-from_list-1-idm757').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-from_list-1-idm757').style.visibility = 'hidden';"><a class="title_link" name="maps-from_list-1">maps:from_list/1</a><span id="ghlink-maps-from_list-1-idm757" class="ghlink-after"><a href="#maps-from_list-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L532" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-from_list-1" class="title-link" onMouseOver="document.getElementById('ghlink-maps-from_list-1-idm757').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-from_list-1-idm757').style.visibility = 'hidden';">
+<div class="title-name">maps:from_list/1</div>
+<div class="title-anchors"><span id="ghlink-maps-from_list-1-idm757" class="ghlink-after"><a href="#maps-from_list-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L532" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#from_list-1');">maps:from_list/1</a></span> is
       implemented in C.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-from_keys-2-idm761').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-from_keys-2-idm761').style.visibility = 'hidden';"><a class="title_link" name="maps-from_keys-2">maps:from_keys/2</a><span id="ghlink-maps-from_keys-2-idm761" class="ghlink-after"><a href="#maps-from_keys-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L538" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-from_keys-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-from_keys-2-idm761').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-from_keys-2-idm761').style.visibility = 'hidden';">
+<div class="title-name">maps:from_keys/2</div>
+<div class="title-anchors"><span id="ghlink-maps-from_keys-2-idm761" class="ghlink-after"><a href="#maps-from_keys-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L538" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#from_keys-2');">maps:from_keys/2</a></span> is
       implemented in C.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-is_key-2-idm765').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-is_key-2-idm765').style.visibility = 'hidden';"><a class="title_link" name="maps-is_key-2">maps:is_key/2</a><span id="ghlink-maps-is_key-2-idm765" class="ghlink-after"><a href="#maps-is_key-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L544" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-is_key-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-is_key-2-idm765').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-is_key-2-idm765').style.visibility = 'hidden';">
+<div class="title-name">maps:is_key/2</div>
+<div class="title-anchors"><span id="ghlink-maps-is_key-2-idm765" class="ghlink-after"><a href="#maps-is_key-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L544" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>As an optimization, the compiler rewrites calls to <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#is_key-2');">maps:is_key/2</a></span> to calls
       to the guard BIF <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#is_map_key-2');">is_map_key/2</a></span>. A call
@@ -728,13 +772,19 @@
       making the performance similar to using the map matching syntax.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-iterator-1-idm770').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-iterator-1-idm770').style.visibility = 'hidden';"><a class="title_link" name="maps-iterator-1">maps:iterator/1</a><span id="ghlink-maps-iterator-1-idm770" class="ghlink-after"><a href="#maps-iterator-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L554" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-iterator-1" class="title-link" onMouseOver="document.getElementById('ghlink-maps-iterator-1-idm770').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-iterator-1-idm770').style.visibility = 'hidden';">
+<div class="title-name">maps:iterator/1</div>
+<div class="title-anchors"><span id="ghlink-maps-iterator-1-idm770" class="ghlink-after"><a href="#maps-iterator-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L554" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#iterator-1');">maps:iterator/1</a></span>
       is efficiently implemented in C and Erlang.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-keys-1-idm774').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-keys-1-idm774').style.visibility = 'hidden';"><a class="title_link" name="maps-keys-1">maps:keys/1</a><span id="ghlink-maps-keys-1-idm774" class="ghlink-after"><a href="#maps-keys-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L560" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-keys-1" class="title-link" onMouseOver="document.getElementById('ghlink-maps-keys-1-idm774').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-keys-1-idm774').style.visibility = 'hidden';">
+<div class="title-name">maps:keys/1</div>
+<div class="title-anchors"><span id="ghlink-maps-keys-1-idm774" class="ghlink-after"><a href="#maps-keys-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L560" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#keys-1');">maps:keys/1</a></span> is
       implemented in C. If the resulting list needs to be ordered, use
@@ -742,7 +792,10 @@
       sort the result.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-map-2-idm779').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-map-2-idm779').style.visibility = 'hidden';"><a class="title_link" name="maps-map-2">maps:map/2</a><span id="ghlink-maps-map-2-idm779" class="ghlink-after"><a href="#maps-map-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L568" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-map-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-map-2-idm779').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-map-2-idm779').style.visibility = 'hidden';">
+<div class="title-name">maps:map/2</div>
+<div class="title-anchors"><span id="ghlink-maps-map-2-idm779" class="ghlink-after"><a href="#maps-map-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L568" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#map-2');">maps:map/2</a></span> is
       implemented in Erlang. It creates a new map using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#from_list-1');">maps:from_list/1</a></span>. If
@@ -752,32 +805,47 @@
       only the values that have changed.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-merge-2-idm786').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-merge-2-idm786').style.visibility = 'hidden';"><a class="title_link" name="maps-merge-2">maps:merge/2</a><span id="ghlink-maps-merge-2-idm786" class="ghlink-after"><a href="#maps-merge-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L580" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-merge-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-merge-2-idm786').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-merge-2-idm786').style.visibility = 'hidden';">
+<div class="title-name">maps:merge/2</div>
+<div class="title-anchors"><span id="ghlink-maps-merge-2-idm786" class="ghlink-after"><a href="#maps-merge-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L580" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#merge-2');">maps:merge/2</a></span>
       is implemented in C.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-merge_with-3-idm790').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-merge_with-3-idm790').style.visibility = 'hidden';"><a class="title_link" name="maps-merge_with-3">maps:merge_with/3</a><span id="ghlink-maps-merge_with-3-idm790" class="ghlink-after"><a href="#maps-merge_with-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L586" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-merge_with-3" class="title-link" onMouseOver="document.getElementById('ghlink-maps-merge_with-3-idm790').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-merge_with-3-idm790').style.visibility = 'hidden';">
+<div class="title-name">maps:merge_with/3</div>
+<div class="title-anchors"><span id="ghlink-maps-merge_with-3-idm790" class="ghlink-after"><a href="#maps-merge_with-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L586" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#merge_with-3');">maps:merge_with/3</a></span>
       is implemented in Erlang. It updates and returns the larger of the
       two maps.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-new-0-idm794').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-new-0-idm794').style.visibility = 'hidden';"><a class="title_link" name="maps-new-0">maps:new/0</a><span id="ghlink-maps-new-0-idm794" class="ghlink-after"><a href="#maps-new-0" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L593" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-new-0" class="title-link" onMouseOver="document.getElementById('ghlink-maps-new-0-idm794').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-new-0-idm794').style.visibility = 'hidden';">
+<div class="title-name">maps:new/0</div>
+<div class="title-anchors"><span id="ghlink-maps-new-0-idm794" class="ghlink-after"><a href="#maps-new-0" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L593" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The compiler rewrites a call to <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#new-0');">maps:new/0</a></span> to using the
       syntax <span class="code">#{}</span> for constructing an empty map.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-next-1-idm799').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-next-1-idm799').style.visibility = 'hidden';"><a class="title_link" name="maps-next-1">maps:next/1</a><span id="ghlink-maps-next-1-idm799" class="ghlink-after"><a href="#maps-next-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L600" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-next-1" class="title-link" onMouseOver="document.getElementById('ghlink-maps-next-1-idm799').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-next-1-idm799').style.visibility = 'hidden';">
+<div class="title-name">maps:next/1</div>
+<div class="title-anchors"><span id="ghlink-maps-next-1-idm799" class="ghlink-after"><a href="#maps-next-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L600" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#next-1');">maps:next/1</a></span>
       is efficiently implemented in C and Erlang.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-put-3-idm803').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-put-3-idm803').style.visibility = 'hidden';"><a class="title_link" name="maps-put-3">maps:put/3</a><span id="ghlink-maps-put-3-idm803" class="ghlink-after"><a href="#maps-put-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L606" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-put-3" class="title-link" onMouseOver="document.getElementById('ghlink-maps-put-3-idm803').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-put-3-idm803').style.visibility = 'hidden';">
+<div class="title-name">maps:put/3</div>
+<div class="title-anchors"><span id="ghlink-maps-put-3-idm803" class="ghlink-after"><a href="#maps-put-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L606" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#put-3');">maps:put/3</a></span> is
       implemented in C.</p>
@@ -789,13 +857,19 @@
       especially for small maps.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-remove-2-idm813').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-remove-2-idm813').style.visibility = 'hidden';"><a class="title_link" name="maps-remove-2">maps:remove/2</a><span id="ghlink-maps-remove-2-idm813" class="ghlink-after"><a href="#maps-remove-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L619" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-remove-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-remove-2-idm813').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-remove-2-idm813').style.visibility = 'hidden';">
+<div class="title-name">maps:remove/2</div>
+<div class="title-anchors"><span id="ghlink-maps-remove-2-idm813" class="ghlink-after"><a href="#maps-remove-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L619" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#remove-2');">maps:remove/2</a></span>
       is implemented in C.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-size-1-idm817').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-size-1-idm817').style.visibility = 'hidden';"><a class="title_link" name="maps-size-1">maps:size/1</a><span id="ghlink-maps-size-1-idm817" class="ghlink-after"><a href="#maps-size-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L625" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-size-1" class="title-link" onMouseOver="document.getElementById('ghlink-maps-size-1-idm817').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-size-1-idm817').style.visibility = 'hidden';">
+<div class="title-name">maps:size/1</div>
+<div class="title-anchors"><span id="ghlink-maps-size-1-idm817" class="ghlink-after"><a href="#maps-size-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L625" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>As an optimization, the compiler rewrites calls to
       <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#size-1');">maps:size/1</a></span>
@@ -803,13 +877,19 @@
       Calls to guard BIFs are more efficient than calls to other BIFs.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-take-2-idm822').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-take-2-idm822').style.visibility = 'hidden';"><a class="title_link" name="maps-take-2">maps:take/2</a><span id="ghlink-maps-take-2-idm822" class="ghlink-after"><a href="#maps-take-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L634" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-take-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-take-2-idm822').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-take-2-idm822').style.visibility = 'hidden';">
+<div class="title-name">maps:take/2</div>
+<div class="title-anchors"><span id="ghlink-maps-take-2-idm822" class="ghlink-after"><a href="#maps-take-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L634" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#take-2');">maps:take/2</a></span>
       is implemented in C.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-to_list-1-idm826').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-to_list-1-idm826').style.visibility = 'hidden';"><a class="title_link" name="maps-to_list-1">maps:to_list/1</a><span id="ghlink-maps-to_list-1-idm826" class="ghlink-after"><a href="#maps-to_list-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L640" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-to_list-1" class="title-link" onMouseOver="document.getElementById('ghlink-maps-to_list-1-idm826').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-to_list-1-idm826').style.visibility = 'hidden';">
+<div class="title-name">maps:to_list/1</div>
+<div class="title-anchors"><span id="ghlink-maps-to_list-1-idm826" class="ghlink-after"><a href="#maps-to_list-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L640" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#to_list-1');">maps:to_list/1</a></span> is
       efficiently implemented in C and Erlang. If the resulting list
@@ -824,7 +904,10 @@
 </div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-update-3-idm835').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-update-3-idm835').style.visibility = 'hidden';"><a class="title_link" name="maps-update-3">maps:update/3</a><span id="ghlink-maps-update-3-idm835" class="ghlink-after"><a href="#maps-update-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L655" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-update-3" class="title-link" onMouseOver="document.getElementById('ghlink-maps-update-3-idm835').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-update-3-idm835').style.visibility = 'hidden';">
+<div class="title-name">maps:update/3</div>
+<div class="title-anchors"><span id="ghlink-maps-update-3-idm835" class="ghlink-after"><a href="#maps-update-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L655" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#update-3');">maps:update/3</a></span>
       is implemented in C.</p>
@@ -835,19 +918,28 @@
       especially for small maps.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-values-1-idm842').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-values-1-idm842').style.visibility = 'hidden';"><a class="title_link" name="maps-values-1">maps:values/1</a><span id="ghlink-maps-values-1-idm842" class="ghlink-after"><a href="#maps-values-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L666" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-values-1" class="title-link" onMouseOver="document.getElementById('ghlink-maps-values-1-idm842').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-values-1-idm842').style.visibility = 'hidden';">
+<div class="title-name">maps:values/1</div>
+<div class="title-anchors"><span id="ghlink-maps-values-1-idm842" class="ghlink-after"><a href="#maps-values-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L666" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#values-1');">maps:values/1</a></span>
       is implemented in C.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-with-2-idm846').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-with-2-idm846').style.visibility = 'hidden';"><a class="title_link" name="maps-with-2">maps:with/2</a><span id="ghlink-maps-with-2-idm846" class="ghlink-after"><a href="#maps-with-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L672" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-with-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-with-2-idm846').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-with-2-idm846').style.visibility = 'hidden';">
+<div class="title-name">maps:with/2</div>
+<div class="title-anchors"><span id="ghlink-maps-with-2-idm846" class="ghlink-after"><a href="#maps-with-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L672" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#with-2');">maps:with/2</a></span>
       is implemented in Erlang. It creates a new map using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#from_list-1');">maps:from_list/1</a></span>.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-maps-without-2-idm851').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-without-2-idm851').style.visibility = 'hidden';"><a class="title_link" name="maps-without-2">maps:without/2</a><span id="ghlink-maps-without-2-idm851" class="ghlink-after"><a href="#maps-without-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L679" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="maps-without-2" class="title-link" onMouseOver="document.getElementById('ghlink-maps-without-2-idm851').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-maps-without-2-idm851').style.visibility = 'hidden';">
+<div class="title-name">maps:without/2</div>
+<div class="title-anchors"><span id="ghlink-maps-without-2-idm851" class="ghlink-after"><a href="#maps-without-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/maps.xml#L679" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','stdlib','maps.html#without-2');">maps:without/2</a></span>
       is implemented in Erlang. It returns a modified copy of the

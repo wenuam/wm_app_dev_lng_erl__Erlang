@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Release Notes</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Release Notes">1 
+                Release Notes</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Diameter</p>
 <p class="section-subtitle">Release Notes</p>
 <p class="section-version">Version 2.2.4</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/diameter-2.2.4.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu"><li id="loadscrollpos" title="Release Notes" expanded="true">Release Notes<ul>
 <li><a href="notes.html">
               Top of chapter
@@ -108,11 +102,9 @@
 <li title="diameter 0.10"><a href="notes.html#diameter-0.10">diameter 0.10</a></li>
 <li title="diameter 0.9"><a href="notes.html#diameter-0.9">diameter 0.9</a></li>
 </ul>
-</li></ul>
-</div></div>
-<div id="content">
+</li></ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>1 Release Notes</h1>
+<h1 id="Release Notes">1 Release Notes</h1>
 
 
 
@@ -122,10 +114,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.2.4-idm3921').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2.4-idm3921').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.2.4">1.1 
-          diameter 2.2.4</a><span id="ghlink-diameter-2.2.4-idm3921" class="ghlink-after"><a href="#diameter-2.2.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L46" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.2.4" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.2.4-idm3921').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2.4-idm3921').style.visibility = 'hidden';">
+<div class="title-name">1.1 
+        diameter 2.2.4</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.2.4-idm3921" class="ghlink-after"><a href="#diameter-2.2.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L46" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3923').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3923').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm3923" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3923').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3923').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm3923" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -146,10 +144,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.2.3-idm3931').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2.3-idm3931').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.2.3">1.2 
-          diameter 2.2.3</a><span id="ghlink-diameter-2.2.3-idm3931" class="ghlink-after"><a href="#diameter-2.2.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L69" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.2.3" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.2.3-idm3931').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2.3-idm3931').style.visibility = 'hidden';">
+<div class="title-name">1.2 
+        diameter 2.2.3</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.2.3-idm3931" class="ghlink-after"><a href="#diameter-2.2.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L69" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3933').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3933').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm3933" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L71" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3933').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3933').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm3933" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L71" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -164,10 +168,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.2.2-idm3939').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2.2-idm3939').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.2.2">1.3 
-          diameter 2.2.2</a><span id="ghlink-diameter-2.2.2-idm3939" class="ghlink-after"><a href="#diameter-2.2.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L86" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.2.2" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.2.2-idm3939').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2.2-idm3939').style.visibility = 'hidden';">
+<div class="title-name">1.3 
+        diameter 2.2.2</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.2.2-idm3939" class="ghlink-after"><a href="#diameter-2.2.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L86" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3941').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3941').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm3941" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L88" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3941').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3941').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm3941" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L88" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -216,10 +226,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.2.1-idm3954').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2.1-idm3954').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.2.1">1.4 
-          diameter 2.2.1</a><span id="ghlink-diameter-2.2.1-idm3954" class="ghlink-after"><a href="#diameter-2.2.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L137" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.2.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.2.1-idm3954').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2.1-idm3954').style.visibility = 'hidden';">
+<div class="title-name">1.4 
+        diameter 2.2.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.2.1-idm3954" class="ghlink-after"><a href="#diameter-2.2.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L137" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3956').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3956').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm3956" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L139" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3956').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3956').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm3956" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L139" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -234,10 +250,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.2-idm3962').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2-idm3962').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.2">1.5 
-          diameter 2.2</a><span id="ghlink-diameter-2.2-idm3962" class="ghlink-after"><a href="#diameter-2.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.2" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.2-idm3962').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.2-idm3962').style.visibility = 'hidden';">
+<div class="title-name">1.5 
+        diameter 2.2</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.2-idm3962" class="ghlink-after"><a href="#diameter-2.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3964').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3964').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm3964" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L156" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3964').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3964').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm3964" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L156" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -252,7 +274,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm3970').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm3970').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm3970" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L171" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm3970').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm3970').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm3970" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L171" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -270,10 +295,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.1.6-idm3976').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.6-idm3976').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.1.6">1.6 
-          diameter 2.1.6</a><span id="ghlink-diameter-2.1.6-idm3976" class="ghlink-after"><a href="#diameter-2.1.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L189" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.1.6" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.1.6-idm3976').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.6-idm3976').style.visibility = 'hidden';">
+<div class="title-name">1.6 
+        diameter 2.1.6</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.1.6-idm3976" class="ghlink-after"><a href="#diameter-2.1.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L189" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3978').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3978').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm3978" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3978').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3978').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm3978" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -291,10 +322,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.1.5-idm3984').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.5-idm3984').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.1.5">1.7 
-          diameter 2.1.5</a><span id="ghlink-diameter-2.1.5-idm3984" class="ghlink-after"><a href="#diameter-2.1.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L209" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.1.5" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.1.5-idm3984').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.5-idm3984').style.visibility = 'hidden';">
+<div class="title-name">1.7 
+        diameter 2.1.5</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.1.5-idm3984" class="ghlink-after"><a href="#diameter-2.1.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L209" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3986').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3986').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm3986" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L211" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3986').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3986').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm3986" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L211" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -307,10 +344,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.1.4.1-idm3992').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.4.1-idm3992').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.1.4.1">1.8 
-          diameter 2.1.4.1</a><span id="ghlink-diameter-2.1.4.1-idm3992" class="ghlink-after"><a href="#diameter-2.1.4.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L224" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.1.4.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.1.4.1-idm3992').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.4.1-idm3992').style.visibility = 'hidden';">
+<div class="title-name">1.8 
+        diameter 2.1.4.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.1.4.1-idm3992" class="ghlink-after"><a href="#diameter-2.1.4.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L224" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3994').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3994').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm3994" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L226" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3994').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm3994').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm3994" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L226" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -326,10 +369,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.1.4-idm4000').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.4-idm4000').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.1.4">1.9 
-          diameter 2.1.4</a><span id="ghlink-diameter-2.1.4-idm4000" class="ghlink-after"><a href="#diameter-2.1.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L242" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.1.4" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.1.4-idm4000').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.4-idm4000').style.visibility = 'hidden';">
+<div class="title-name">1.9 
+        diameter 2.1.4</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.1.4-idm4000" class="ghlink-after"><a href="#diameter-2.1.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L242" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4002').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4002').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4002" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L244" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4002').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4002').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4002" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L244" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -353,10 +402,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.1.3-idm4011').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.3-idm4011').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.1.3">1.10 
-          diameter 2.1.3</a><span id="ghlink-diameter-2.1.3-idm4011" class="ghlink-after"><a href="#diameter-2.1.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L268" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.1.3" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.1.3-idm4011').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.3-idm4011').style.visibility = 'hidden';">
+<div class="title-name">1.10 
+        diameter 2.1.3</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.1.3-idm4011" class="ghlink-after"><a href="#diameter-2.1.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L268" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4013').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4013').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4013" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L270" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4013').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4013').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4013" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L270" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -370,10 +425,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.1.2-idm4019').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.2-idm4019').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.1.2">1.11 
-          diameter 2.1.2</a><span id="ghlink-diameter-2.1.2-idm4019" class="ghlink-after"><a href="#diameter-2.1.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L284" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.1.2" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.1.2-idm4019').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.2-idm4019').style.visibility = 'hidden';">
+<div class="title-name">1.11 
+        diameter 2.1.2</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.1.2-idm4019" class="ghlink-after"><a href="#diameter-2.1.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L284" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4021').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4021').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4021" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L286" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4021').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4021').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4021" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L286" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -388,10 +449,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.1.1-idm4027').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.1-idm4027').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.1.1">1.12 
-          diameter 2.1.1</a><span id="ghlink-diameter-2.1.1-idm4027" class="ghlink-after"><a href="#diameter-2.1.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L301" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.1.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.1.1-idm4027').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1.1-idm4027').style.visibility = 'hidden';">
+<div class="title-name">1.12 
+        diameter 2.1.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.1.1-idm4027" class="ghlink-after"><a href="#diameter-2.1.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L301" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4029').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4029').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4029" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L303" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4029').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4029').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4029" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L303" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -406,10 +473,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.1-idm4035').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1-idm4035').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.1">1.13 
-          diameter 2.1</a><span id="ghlink-diameter-2.1-idm4035" class="ghlink-after"><a href="#diameter-2.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L318" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.1-idm4035').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.1-idm4035').style.visibility = 'hidden';">
+<div class="title-name">1.13 
+        diameter 2.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.1-idm4035" class="ghlink-after"><a href="#diameter-2.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L318" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4037').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4037').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4037" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L320" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4037').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4037').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4037" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L320" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -495,7 +568,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4068').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4068').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4068" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L406" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4068').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4068').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4068" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L406" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -609,10 +685,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-2.0-idm4109').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.0-idm4109').style.visibility = 'hidden';"><a class="title_link" name="diameter-2.0">1.14 
-          diameter 2.0</a><span id="ghlink-diameter-2.0-idm4109" class="ghlink-after"><a href="#diameter-2.0" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L520" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-2.0" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-2.0-idm4109').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-2.0-idm4109').style.visibility = 'hidden';">
+<div class="title-name">1.14 
+        diameter 2.0</div>
+<div class="title-anchors"><span id="ghlink-diameter-2.0-idm4109" class="ghlink-after"><a href="#diameter-2.0" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L520" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4111').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4111').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4111" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L522" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4111').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4111').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4111" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L522" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -680,10 +762,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.12.2-idm4129').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.12.2-idm4129').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.12.2">1.15 
-          diameter 1.12.2</a><span id="ghlink-diameter-1.12.2-idm4129" class="ghlink-after"><a href="#diameter-1.12.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L590" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.12.2" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.12.2-idm4129').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.12.2-idm4129').style.visibility = 'hidden';">
+<div class="title-name">1.15 
+        diameter 1.12.2</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.12.2-idm4129" class="ghlink-after"><a href="#diameter-1.12.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L590" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4131').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4131').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4131" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L592" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4131').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4131').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4131" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L592" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -705,10 +793,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.12.1-idm4140').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.12.1-idm4140').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.12.1">1.16 
-          diameter 1.12.1</a><span id="ghlink-diameter-1.12.1-idm4140" class="ghlink-after"><a href="#diameter-1.12.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L614" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.12.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.12.1-idm4140').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.12.1-idm4140').style.visibility = 'hidden';">
+<div class="title-name">1.16 
+        diameter 1.12.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.12.1-idm4140" class="ghlink-after"><a href="#diameter-1.12.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L614" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4142').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4142').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4142" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L616" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4142').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4142').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4142" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L616" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -731,10 +825,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.12-idm4152').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.12-idm4152').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.12">1.17 
-          diameter 1.12</a><span id="ghlink-diameter-1.12-idm4152" class="ghlink-after"><a href="#diameter-1.12" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L639" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.12" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.12-idm4152').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.12-idm4152').style.visibility = 'hidden';">
+<div class="title-name">1.17 
+        diameter 1.12</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.12-idm4152" class="ghlink-after"><a href="#diameter-1.12" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L639" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4154').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4154').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4154" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L641" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4154').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4154').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4154" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L641" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -750,7 +850,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4162').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4162').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4162" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L657" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4162').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4162').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4162" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L657" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -767,10 +870,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.11.2-idm4171').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.11.2-idm4171').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.11.2">1.18 
-          diameter 1.11.2</a><span id="ghlink-diameter-1.11.2-idm4171" class="ghlink-after"><a href="#diameter-1.11.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L674" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.11.2" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.11.2-idm4171').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.11.2-idm4171').style.visibility = 'hidden';">
+<div class="title-name">1.18 
+        diameter 1.11.2</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.11.2-idm4171" class="ghlink-after"><a href="#diameter-1.11.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L674" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4173').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4173').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4173" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L676" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4173').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4173').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4173" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L676" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -800,10 +909,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.11.1-idm4184').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.11.1-idm4184').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.11.1">1.19 
-          diameter 1.11.1</a><span id="ghlink-diameter-1.11.1-idm4184" class="ghlink-after"><a href="#diameter-1.11.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L706" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.11.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.11.1-idm4184').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.11.1-idm4184').style.visibility = 'hidden';">
+<div class="title-name">1.19 
+        diameter 1.11.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.11.1-idm4184" class="ghlink-after"><a href="#diameter-1.11.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L706" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4186').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4186').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4186" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L708" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4186').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4186').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4186" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L708" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -824,10 +939,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.11-idm4193').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.11-idm4193').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.11">1.20 
-          diameter 1.11</a><span id="ghlink-diameter-1.11-idm4193" class="ghlink-after"><a href="#diameter-1.11" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L729" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.11" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.11-idm4193').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.11-idm4193').style.visibility = 'hidden';">
+<div class="title-name">1.20 
+        diameter 1.11</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.11-idm4193" class="ghlink-after"><a href="#diameter-1.11" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L729" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4195').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4195').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4195" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L731" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4195').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4195').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4195" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L731" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -862,7 +983,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4211').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4211').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4211" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L766" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4211').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4211').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4211" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L766" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -913,10 +1037,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.10-idm4231').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.10-idm4231').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.10">1.21 
-          diameter 1.10</a><span id="ghlink-diameter-1.10-idm4231" class="ghlink-after"><a href="#diameter-1.10" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L817" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.10" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.10-idm4231').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.10-idm4231').style.visibility = 'hidden';">
+<div class="title-name">1.21 
+        diameter 1.10</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.10-idm4231" class="ghlink-after"><a href="#diameter-1.10" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L817" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4233').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4233').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4233" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L819" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4233').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4233').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4233" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L819" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1007,7 +1137,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4261').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4261" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L904" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4261').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4261" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L904" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1021,10 +1154,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.9.2-idm4267').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.9.2-idm4267').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.9.2">1.22 
-          diameter 1.9.2</a><span id="ghlink-diameter-1.9.2-idm4267" class="ghlink-after"><a href="#diameter-1.9.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L918" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.9.2" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.9.2-idm4267').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.9.2-idm4267').style.visibility = 'hidden';">
+<div class="title-name">1.22 
+        diameter 1.9.2</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.9.2-idm4267" class="ghlink-after"><a href="#diameter-1.9.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L918" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4269').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4269').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4269" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L920" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4269').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4269').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4269" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L920" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1052,10 +1191,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.9.1-idm4280').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.9.1-idm4280').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.9.1">1.23 
-          diameter 1.9.1</a><span id="ghlink-diameter-1.9.1-idm4280" class="ghlink-after"><a href="#diameter-1.9.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L948" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.9.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.9.1-idm4280').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.9.1-idm4280').style.visibility = 'hidden';">
+<div class="title-name">1.23 
+        diameter 1.9.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.9.1-idm4280" class="ghlink-after"><a href="#diameter-1.9.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L948" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-known-bugs-and-problems-idm4282').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-bugs-and-problems-idm4282').style.visibility = 'hidden';"><a class="title_link" name="known-bugs-and-problems">Known Bugs and Problems</a><span id="ghlink-known-bugs-and-problems-idm4282" class="ghlink-after"><a href="#known-bugs-and-problems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L950" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="known-bugs-and-problems" class="title-link" onMouseOver="document.getElementById('ghlink-known-bugs-and-problems-idm4282').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-bugs-and-problems-idm4282').style.visibility = 'hidden';">
+<div class="title-name">Known Bugs and Problems</div>
+<div class="title-anchors"><span id="ghlink-known-bugs-and-problems-idm4282" class="ghlink-after"><a href="#known-bugs-and-problems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L950" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1094,10 +1239,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.9-idm4297').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.9-idm4297').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.9">1.24 
-          diameter 1.9</a><span id="ghlink-diameter-1.9-idm4297" class="ghlink-after"><a href="#diameter-1.9" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L989" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.9" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.9-idm4297').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.9-idm4297').style.visibility = 'hidden';">
+<div class="title-name">1.24 
+        diameter 1.9</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.9-idm4297" class="ghlink-after"><a href="#diameter-1.9" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L989" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4299').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4299').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4299" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L991" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4299').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4299').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4299" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L991" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1186,7 +1337,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4331').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4331').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4331" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1080" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4331').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4331').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4331" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1080" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1278,10 +1432,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.8-idm4360').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.8-idm4360').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.8">1.25 
-          diameter 1.8</a><span id="ghlink-diameter-1.8-idm4360" class="ghlink-after"><a href="#diameter-1.8" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.8" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.8-idm4360').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.8-idm4360').style.visibility = 'hidden';">
+<div class="title-name">1.25 
+        diameter 1.8</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.8-idm4360" class="ghlink-after"><a href="#diameter-1.8" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4362').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4362').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4362" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1174" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4362').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4362').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4362" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1174" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1322,7 +1482,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4377').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4377').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4377" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1215" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4377').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4377').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4377" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1215" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1341,10 +1504,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.7.1-idm4384').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.7.1-idm4384').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.7.1">1.26 
-          diameter 1.7.1</a><span id="ghlink-diameter-1.7.1-idm4384" class="ghlink-after"><a href="#diameter-1.7.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1234" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.7.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.7.1-idm4384').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.7.1-idm4384').style.visibility = 'hidden';">
+<div class="title-name">1.26 
+        diameter 1.7.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.7.1-idm4384" class="ghlink-after"><a href="#diameter-1.7.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1234" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4386').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4386').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4386" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1236" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4386').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4386').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4386" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1236" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1395,10 +1564,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.7-idm4404').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.7-idm4404').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.7">1.27 
-          diameter 1.7</a><span id="ghlink-diameter-1.7-idm4404" class="ghlink-after"><a href="#diameter-1.7" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1287" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.7" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.7-idm4404').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.7-idm4404').style.visibility = 'hidden';">
+<div class="title-name">1.27 
+        diameter 1.7</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.7-idm4404" class="ghlink-after"><a href="#diameter-1.7" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1287" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4406').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4406').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4406" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1289" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4406').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4406').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4406" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1289" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1488,7 +1663,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4439').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4439').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4439" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1379" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4439').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4439').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4439" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1379" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1531,10 +1709,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.6-idm4455').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.6-idm4455').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.6">1.28 
-          diameter 1.6</a><span id="ghlink-diameter-1.6-idm4455" class="ghlink-after"><a href="#diameter-1.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1422" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.6" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.6-idm4455').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.6-idm4455').style.visibility = 'hidden';">
+<div class="title-name">1.28 
+        diameter 1.6</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.6-idm4455" class="ghlink-after"><a href="#diameter-1.6" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1422" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4457').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4457').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4457" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1424" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4457').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4457').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4457" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1424" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1696,10 +1880,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.5-idm4508').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.5-idm4508').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.5">1.29 
-          diameter 1.5</a><span id="ghlink-diameter-1.5-idm4508" class="ghlink-after"><a href="#diameter-1.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1580" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.5" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.5-idm4508').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.5-idm4508').style.visibility = 'hidden';">
+<div class="title-name">1.29 
+        diameter 1.5</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.5-idm4508" class="ghlink-after"><a href="#diameter-1.5" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1580" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4510').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4510').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4510" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1582" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4510').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4510').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4510" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1582" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1733,10 +1923,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.4.4-idm4524').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.4-idm4524').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.4.4">1.30 
-          diameter 1.4.4</a><span id="ghlink-diameter-1.4.4-idm4524" class="ghlink-after"><a href="#diameter-1.4.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1616" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.4.4" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.4.4-idm4524').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.4-idm4524').style.visibility = 'hidden';">
+<div class="title-name">1.30 
+        diameter 1.4.4</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.4.4-idm4524" class="ghlink-after"><a href="#diameter-1.4.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1616" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4526').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4526').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4526" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1618" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4526').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4526').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4526" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1618" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1764,10 +1960,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.4.3-idm4537').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.3-idm4537').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.4.3">1.31 
-          diameter 1.4.3</a><span id="ghlink-diameter-1.4.3-idm4537" class="ghlink-after"><a href="#diameter-1.4.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1646" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.4.3" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.4.3-idm4537').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.3-idm4537').style.visibility = 'hidden';">
+<div class="title-name">1.31 
+        diameter 1.4.3</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.4.3-idm4537" class="ghlink-after"><a href="#diameter-1.4.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1646" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4539').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4539').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4539" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1648" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4539').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4539').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4539" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1648" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1811,10 +2013,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.4.2-idm4558').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.2-idm4558').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.4.2">1.32 
-          diameter 1.4.2</a><span id="ghlink-diameter-1.4.2-idm4558" class="ghlink-after"><a href="#diameter-1.4.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1692" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.4.2" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.4.2-idm4558').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.2-idm4558').style.visibility = 'hidden';">
+<div class="title-name">1.32 
+        diameter 1.4.2</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.4.2-idm4558" class="ghlink-after"><a href="#diameter-1.4.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1692" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4560').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4560').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4560" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1694" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4560').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4560').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4560" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1694" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -1952,7 +2160,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4612').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4612').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4612" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1832" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4612').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4612').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4612" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1832" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2035,10 +2246,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.4.1.1-idm4642').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.1.1-idm4642').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.4.1.1">1.33 
-          diameter 1.4.1.1</a><span id="ghlink-diameter-1.4.1.1-idm4642" class="ghlink-after"><a href="#diameter-1.4.1.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1915" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.4.1.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.4.1.1-idm4642').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.1.1-idm4642').style.visibility = 'hidden';">
+<div class="title-name">1.33 
+        diameter 1.4.1.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.4.1.1-idm4642" class="ghlink-after"><a href="#diameter-1.4.1.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1915" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4644').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4644').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4644" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1917" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4644').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4644').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4644" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1917" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2056,7 +2273,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4651').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4651').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4651" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1935" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4651').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4651').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4651" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1935" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2073,10 +2293,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.4.1-idm4658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.1-idm4658').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.4.1">1.34 
-          diameter 1.4.1</a><span id="ghlink-diameter-1.4.1-idm4658" class="ghlink-after"><a href="#diameter-1.4.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1952" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.4.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.4.1-idm4658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4.1-idm4658').style.visibility = 'hidden';">
+<div class="title-name">1.34 
+        diameter 1.4.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.4.1-idm4658" class="ghlink-after"><a href="#diameter-1.4.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1952" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4660').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4660').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4660" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1954" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4660').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4660').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4660" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1954" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2092,7 +2318,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4667').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4667').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4667" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1970" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4667').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4667').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4667" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L1970" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2161,10 +2390,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.4-idm4693').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4-idm4693').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.4">1.35 
-          diameter 1.4</a><span id="ghlink-diameter-1.4-idm4693" class="ghlink-after"><a href="#diameter-1.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2039" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.4" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.4-idm4693').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.4-idm4693').style.visibility = 'hidden';">
+<div class="title-name">1.35 
+        diameter 1.4</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.4-idm4693" class="ghlink-after"><a href="#diameter-1.4" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2039" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4695').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4695').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4695" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2041" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4695').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4695').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4695" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2041" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2241,10 +2476,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.3.1-idm4729').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.3.1-idm4729').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.3.1">1.36 
-          diameter 1.3.1</a><span id="ghlink-diameter-1.3.1-idm4729" class="ghlink-after"><a href="#diameter-1.3.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2118" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.3.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.3.1-idm4729').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.3.1-idm4729').style.visibility = 'hidden';">
+<div class="title-name">1.36 
+        diameter 1.3.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.3.1-idm4729" class="ghlink-after"><a href="#diameter-1.3.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2118" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-known-bugs-and-problems-idm4731').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-bugs-and-problems-idm4731').style.visibility = 'hidden';"><a class="title_link" name="known-bugs-and-problems">Known Bugs and Problems</a><span id="ghlink-known-bugs-and-problems-idm4731" class="ghlink-after"><a href="#known-bugs-and-problems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2120" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="known-bugs-and-problems" class="title-link" onMouseOver="document.getElementById('ghlink-known-bugs-and-problems-idm4731').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-bugs-and-problems-idm4731').style.visibility = 'hidden';">
+<div class="title-name">Known Bugs and Problems</div>
+<div class="title-anchors"><span id="ghlink-known-bugs-and-problems-idm4731" class="ghlink-after"><a href="#known-bugs-and-problems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2120" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2258,10 +2499,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.3-idm4737').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.3-idm4737').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.3">1.37 
-          diameter 1.3</a><span id="ghlink-diameter-1.3-idm4737" class="ghlink-after"><a href="#diameter-1.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2134" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.3" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.3-idm4737').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.3-idm4737').style.visibility = 'hidden';">
+<div class="title-name">1.37 
+        diameter 1.3</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.3-idm4737" class="ghlink-after"><a href="#diameter-1.3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2134" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4739').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4739').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4739" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2136" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4739').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4739').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4739" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2136" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2320,7 +2567,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4762').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4762').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4762" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2195" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4762').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4762').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4762" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2195" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2416,10 +2666,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.2-idm4801').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.2-idm4801').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.2">1.38 
-          diameter 1.2</a><span id="ghlink-diameter-1.2-idm4801" class="ghlink-after"><a href="#diameter-1.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2291" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.2" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.2-idm4801').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.2-idm4801').style.visibility = 'hidden';">
+<div class="title-name">1.38 
+        diameter 1.2</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.2-idm4801" class="ghlink-after"><a href="#diameter-1.2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2291" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4803').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4803').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4803" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2293" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4803').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4803').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4803" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2293" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2461,7 +2717,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4818').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4818').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4818" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2335" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4818').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4818').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4818" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2335" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2517,10 +2776,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.1-idm4840').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.1-idm4840').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.1">1.39 
-          diameter 1.1</a><span id="ghlink-diameter-1.1-idm4840" class="ghlink-after"><a href="#diameter-1.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2391" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.1" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.1-idm4840').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.1-idm4840').style.visibility = 'hidden';">
+<div class="title-name">1.39 
+        diameter 1.1</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.1-idm4840" class="ghlink-after"><a href="#diameter-1.1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2391" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4842').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4842').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4842" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2393" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4842').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4842').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4842" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2393" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2545,10 +2810,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-1.0-idm4853').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.0-idm4853').style.visibility = 'hidden';"><a class="title_link" name="diameter-1.0">1.40 
-          diameter 1.0</a><span id="ghlink-diameter-1.0-idm4853" class="ghlink-after"><a href="#diameter-1.0" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2418" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-1.0" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-1.0-idm4853').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-1.0-idm4853').style.visibility = 'hidden';">
+<div class="title-name">1.40 
+        diameter 1.0</div>
+<div class="title-anchors"><span id="ghlink-diameter-1.0-idm4853" class="ghlink-after"><a href="#diameter-1.0" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2418" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4855').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4855').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4855" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2420" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4855').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4855').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4855" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2420" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2563,7 +2834,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4862').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4862').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4862" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2435" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4862').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4862').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4862" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2435" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2660,10 +2934,16 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-0.10-idm4891').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-0.10-idm4891').style.visibility = 'hidden';"><a class="title_link" name="diameter-0.10">1.41 
-          diameter 0.10</a><span id="ghlink-diameter-0.10-idm4891" class="ghlink-after"><a href="#diameter-0.10" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2532" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-0.10" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-0.10-idm4891').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-0.10-idm4891').style.visibility = 'hidden';">
+<div class="title-name">1.41 
+        diameter 0.10</div>
+<div class="title-anchors"><span id="ghlink-diameter-0.10-idm4891" class="ghlink-after"><a href="#diameter-0.10" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2532" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4893').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4893').style.visibility = 'hidden';"><a class="title_link" name="fixed-bugs-and-malfunctions">Fixed Bugs and Malfunctions</a><span id="ghlink-fixed-bugs-and-malfunctions-idm4893" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2534" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fixed-bugs-and-malfunctions" class="title-link" onMouseOver="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4893').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixed-bugs-and-malfunctions-idm4893').style.visibility = 'hidden';">
+<div class="title-name">Fixed Bugs and Malfunctions</div>
+<div class="title-anchors"><span id="ghlink-fixed-bugs-and-malfunctions-idm4893" class="ghlink-after"><a href="#fixed-bugs-and-malfunctions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2534" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2738,7 +3018,10 @@ first.</p>
     
 
 
-    <h4><span onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4920').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4920').style.visibility = 'hidden';"><a class="title_link" name="improvements-and-new-features">Improvements and New Features</a><span id="ghlink-improvements-and-new-features-idm4920" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2609" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="improvements-and-new-features" class="title-link" onMouseOver="document.getElementById('ghlink-improvements-and-new-features-idm4920').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-improvements-and-new-features-idm4920').style.visibility = 'hidden';">
+<div class="title-name">Improvements and New Features</div>
+<div class="title-anchors"><span id="ghlink-improvements-and-new-features-idm4920" class="ghlink-after"><a href="#improvements-and-new-features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2609" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       <ul>
         <li>
           <p>
@@ -2790,8 +3073,11 @@ first.</p>
 
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-diameter-0.9-idm4939').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-0.9-idm4939').style.visibility = 'hidden';"><a class="title_link" name="diameter-0.9">1.42 
-          diameter 0.9</a><span id="ghlink-diameter-0.9-idm4939" class="ghlink-after"><a href="#diameter-0.9" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2661" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="diameter-0.9" class="title-link" onMouseOver="document.getElementById('ghlink-diameter-0.9-idm4939').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-diameter-0.9-idm4939').style.visibility = 'hidden';">
+<div class="title-name">1.42 
+        diameter 0.9</div>
+<div class="title-anchors"><span id="ghlink-diameter-0.9-idm4939" class="ghlink-after"><a href="#diameter-0.9" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/notes.xml#L2661" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 
 
 <p>

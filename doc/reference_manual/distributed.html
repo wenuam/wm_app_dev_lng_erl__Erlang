@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Distributed Erlang</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Distributed Erlang">13 
+                Distributed Erlang</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -260,15 +254,16 @@
 <li title="Port BIFs"><a href="ports.html#port-bifs">Port BIFs</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>13 Distributed Erlang</h1>
+<h1 id="Distributed Erlang">13 Distributed Erlang</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-distributed-erlang-system-idm3752').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distributed-erlang-system-idm3752').style.visibility = 'hidden';"><a class="title_link" name="distributed-erlang-system">13.1 
-          Distributed Erlang System</a><span id="ghlink-distributed-erlang-system-idm3752" class="ghlink-after"><a href="#distributed-erlang-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="distributed-erlang-system" class="title-link" onMouseOver="document.getElementById('ghlink-distributed-erlang-system-idm3752').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distributed-erlang-system-idm3752').style.visibility = 'hidden';">
+<div class="title-name">13.1 
+        Distributed Erlang System</div>
+<div class="title-anchors"><span id="ghlink-distributed-erlang-system-idm3752" class="ghlink-after"><a href="#distributed-erlang-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>A <strong>distributed Erlang system</strong> consists of a number of
       Erlang runtime systems communicating with each other. Each such
@@ -298,8 +293,11 @@
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-nodes-idm3764').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nodes-idm3764').style.visibility = 'hidden';"><a class="title_link" name="nodes">13.2 
-          Nodes</a><span id="ghlink-nodes-idm3764" class="ghlink-after"><a href="#nodes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L60" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="nodes" class="title-link" onMouseOver="document.getElementById('ghlink-nodes-idm3764').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nodes-idm3764').style.visibility = 'hidden';">
+<div class="title-name">13.2 
+        Nodes</div>
+<div class="title-anchors"><span id="ghlink-nodes-idm3764" class="ghlink-after"><a href="#nodes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L60" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>A <strong>node</strong> is an executing Erlang runtime system that has
       been given a name, using the command-line flag <span class="code">-name</span>
@@ -327,8 +325,11 @@ dilbert@uab</pre></div>
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-node-connections-idm3784').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-node-connections-idm3784').style.visibility = 'hidden';"><a class="title_link" name="node-connections">13.3 
-          Node Connections</a><span id="ghlink-node-connections-idm3784" class="ghlink-after"><a href="#node-connections" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L85" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="node-connections" class="title-link" onMouseOver="document.getElementById('ghlink-node-connections-idm3784').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-node-connections-idm3784').style.visibility = 'hidden';">
+<div class="title-name">13.3 
+        Node Connections</div>
+<div class="title-anchors"><span id="ghlink-node-connections-idm3784" class="ghlink-after"><a href="#node-connections" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L85" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The nodes in a distributed Erlang system are loosely connected.
       The first time the name of another node is used, for example, if
@@ -346,8 +347,11 @@ dilbert@uab</pre></div>
       <span class="code">nodes()</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-epmd-idm3796').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-epmd-idm3796').style.visibility = 'hidden';"><a class="title_link" name="epmd">13.4 
-          epmd</a><span id="ghlink-epmd-idm3796" class="ghlink-after"><a href="#epmd" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L103" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="epmd" class="title-link" onMouseOver="document.getElementById('ghlink-epmd-idm3796').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-epmd-idm3796').style.visibility = 'hidden';">
+<div class="title-name">13.4 
+        epmd</div>
+<div class="title-anchors"><span id="ghlink-epmd-idm3796" class="ghlink-after"><a href="#epmd" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L103" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The Erlang Port Mapper Daemon <strong>epmd</strong> is automatically
       started at every host where an Erlang node is started. It is
@@ -356,8 +360,11 @@ dilbert@uab</pre></div>
       <span class="bold_code bc-18"><a href="javascript:erlhref('../../','erts','epmd.html');">epmd(1)</a></span> manual page in ERTS.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-hidden-nodes-idm3801').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-hidden-nodes-idm3801').style.visibility = 'hidden';"><a class="title_link" name="hidden-nodes">13.5 
-          Hidden Nodes</a><span id="ghlink-hidden-nodes-idm3801" class="ghlink-after"><a href="#hidden-nodes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L112" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="hidden-nodes" class="title-link" onMouseOver="document.getElementById('ghlink-hidden-nodes-idm3801').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-hidden-nodes-idm3801').style.visibility = 'hidden';">
+<div class="title-name">13.5 
+        Hidden Nodes</div>
+<div class="title-anchors"><span id="ghlink-hidden-nodes-idm3801" class="ghlink-after"><a href="#hidden-nodes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L112" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>In a distributed Erlang system, it is sometimes useful to
       connect to a node without also connecting to all other nodes.
@@ -375,8 +382,11 @@ dilbert@uab</pre></div>
     <p>This feature was added in Erlang 5.0/OTP R7.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-c-nodes-idm3812').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-nodes-idm3812').style.visibility = 'hidden';"><a class="title_link" name="c-nodes">13.6 
-          C Nodes</a><span id="ghlink-c-nodes-idm3812" class="ghlink-after"><a href="#c-nodes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L130" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="c-nodes" class="title-link" onMouseOver="document.getElementById('ghlink-c-nodes-idm3812').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-nodes-idm3812').style.visibility = 'hidden';">
+<div class="title-name">13.6 
+        C Nodes</div>
+<div class="title-anchors"><span id="ghlink-c-nodes-idm3812" class="ghlink-after"><a href="#c-nodes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L130" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>A <strong>C node</strong> is a C program written to act as a hidden node
       in a distributed Erlang system. The library <strong>Erl_Interface</strong>
@@ -387,8 +397,11 @@ dilbert@uab</pre></div>
       Interoperability Tutorial.</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-security-idm3819').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-security-idm3819').style.visibility = 'hidden';"><a class="title_link" name="security">13.7 
-          Security</a><span id="ghlink-security-idm3819" class="ghlink-after"><a href="#security" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L141" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="security" class="title-link" onMouseOver="document.getElementById('ghlink-security-idm3819').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-security-idm3819').style.visibility = 'hidden';">
+<div class="title-name">13.7 
+        Security</div>
+<div class="title-anchors"><span id="ghlink-security-idm3819" class="ghlink-after"><a href="#security" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L141" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <div class="note">
 <div class="label">Note</div>
@@ -487,8 +500,11 @@ dilbert@uab</pre></div>
       <span class="code">erlang:get_cookie()</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-distribution-bifs-idm3871').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distribution-bifs-idm3871').style.visibility = 'hidden';"><a class="title_link" name="distribution-bifs">13.8 
-          Distribution BIFs</a><span id="ghlink-distribution-bifs-idm3871" class="ghlink-after"><a href="#distribution-bifs" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L234" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="distribution-bifs" class="title-link" onMouseOver="document.getElementById('ghlink-distribution-bifs-idm3871').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distribution-bifs-idm3871').style.visibility = 'hidden';">
+<div class="title-name">13.8 
+        Distribution BIFs</div>
+<div class="title-anchors"><span id="ghlink-distribution-bifs-idm3871" class="ghlink-after"><a href="#distribution-bifs" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L234" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Some useful BIFs for distributed programming
       (for more information, see the <span class="bold_code bc-18"><a href="javascript:erlhref('../../','erts','erlang.html');">
@@ -570,8 +586,11 @@ dilbert@uab</pre></div>
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-distribution-command-line-flags-idm3946').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distribution-command-line-flags-idm3946').style.visibility = 'hidden';"><a class="title_link" name="distribution-command-line-flags">13.9 
-          Distribution Command-Line Flags</a><span id="ghlink-distribution-command-line-flags-idm3946" class="ghlink-after"><a href="#distribution-command-line-flags" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L311" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="distribution-command-line-flags" class="title-link" onMouseOver="document.getElementById('ghlink-distribution-command-line-flags-idm3946').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distribution-command-line-flags-idm3946').style.visibility = 'hidden';">
+<div class="title-name">13.9 
+        Distribution Command-Line Flags</div>
+<div class="title-anchors"><span id="ghlink-distribution-command-line-flags-idm3946" class="ghlink-after"><a href="#distribution-command-line-flags" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L311" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Examples of command-line flags used for distributed programming
       (for more information, see the <span class="bold_code bc-18"><a href="javascript:erlhref('../../','erts','erl.html');">erl(1)
@@ -615,8 +634,11 @@ dilbert@uab</pre></div>
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-distribution-modules-idm3983').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distribution-modules-idm3983').style.visibility = 'hidden';"><a class="title_link" name="distribution-modules">13.10 
-          Distribution Modules</a><span id="ghlink-distribution-modules-idm3983" class="ghlink-after"><a href="#distribution-modules" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="distribution-modules" class="title-link" onMouseOver="document.getElementById('ghlink-distribution-modules-idm3983').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distribution-modules-idm3983').style.visibility = 'hidden';">
+<div class="title-name">13.10 
+        Distribution Modules</div>
+<div class="title-anchors"><span id="ghlink-distribution-modules-idm3983" class="ghlink-after"><a href="#distribution-modules" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/distributed.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Examples of modules useful for distributed programming:</p>
     <p>In the Kernel application:</p>

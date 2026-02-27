@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Robustness</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Robustness">4 
+                Robustness</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Getting Started with Erlang</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="intro.html">
@@ -118,11 +112,9 @@
 <li title="Macros"><a href="record_macros.html#macros">Macros</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>4 Robustness</h1>
+<h1 id="Robustness">4 Robustness</h1>
   
   <p>Several things are wrong with the messenger example in
     <span class="bold_code bc-15"><a href="conc_prog.html#ex">A Larger Example</a></span>.
@@ -135,8 +127,11 @@
     message, leaving the sending client hanging forever in
     the <span class="code">await_result</span> function?</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-time-outs-idm1076').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-time-outs-idm1076').style.visibility = 'hidden';"><a class="title_link" name="time-outs">4.1 
-          Time-outs</a><span id="ghlink-time-outs-idm1076" class="ghlink-after"><a href="#time-outs" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/robustness.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="time-outs" class="title-link" onMouseOver="document.getElementById('ghlink-time-outs-idm1076').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-time-outs-idm1076').style.visibility = 'hidden';">
+<div class="title-name">4.1 
+        Time-outs</div>
+<div class="title-anchors"><span id="ghlink-time-outs-idm1076" class="ghlink-after"><a href="#time-outs" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/robustness.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Before improving the messenger program, let us look at some
       general principles, using the ping pong program as an example.
@@ -223,8 +218,11 @@ ping finished   </pre></div>
       say, ten minutes.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-error-handling-idm1102').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-idm1102').style.visibility = 'hidden';"><a class="title_link" name="error-handling">4.2 
-          Error Handling</a><span id="ghlink-error-handling-idm1102" class="ghlink-after"><a href="#error-handling" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/robustness.xml#L133" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="error-handling" class="title-link" onMouseOver="document.getElementById('ghlink-error-handling-idm1102').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-idm1102').style.visibility = 'hidden';">
+<div class="title-name">4.2 
+        Error Handling</div>
+<div class="title-anchors"><span id="ghlink-error-handling-idm1102" class="ghlink-after"><a href="#error-handling" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/robustness.xml#L133" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Before going into details of the supervision and error handling
       in an Erlang system, let us see how Erlang processes terminate,
@@ -373,8 +371,11 @@ Ping received pong
 pong exiting, got {'EXIT',&lt;3820.39.0&gt;,ping}</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-larger-example-with-robustness-added-idm1144').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-larger-example-with-robustness-added-idm1144').style.visibility = 'hidden';"><a class="title_link" name="the-larger-example-with-robustness-added">4.3 
-          The Larger Example with Robustness Added</a><span id="ghlink-the-larger-example-with-robustness-added-idm1144" class="ghlink-after"><a href="#the-larger-example-with-robustness-added" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/robustness.xml#L285" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="the-larger-example-with-robustness-added" class="title-link" onMouseOver="document.getElementById('ghlink-the-larger-example-with-robustness-added-idm1144').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-larger-example-with-robustness-added-idm1144').style.visibility = 'hidden';">
+<div class="title-name">4.3 
+        The Larger Example with Robustness Added</div>
+<div class="title-anchors"><span id="ghlink-the-larger-example-with-robustness-added-idm1144" class="ghlink-after"><a href="#the-larger-example-with-robustness-added" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/getting_started/robustness.xml#L285" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Let us return to the messenger program and add changes to
       make it more robust:</p>

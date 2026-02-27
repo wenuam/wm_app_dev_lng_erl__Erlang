@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Introduction</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Introduction">1 
+                Introduction</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Reltool</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 0.9</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/reltool-0.9.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu">
 <li id="loadscrollpos" title="Introduction" expanded="true">Introduction<ul>
 <li><a href="reltool_intro.html">
@@ -92,11 +86,9 @@
 <li title="Create a target system"><a href="reltool_examples.html#create-a-target-system">Create a target system</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>1 Introduction</h1>
+<h1 id="Introduction">1 Introduction</h1>
   
   <p>Reltool is a release management tool. It analyses a given
   Erlang/OTP installation and determines various dependencies between
@@ -104,8 +96,11 @@
   enables interactive customization of a target system. The backend provides a
   <span class="code">batch</span> interface for generation of customized target systems.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-scope-and-purpose-idm53').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-scope-and-purpose-idm53').style.visibility = 'hidden';"><a class="title_link" name="scope-and-purpose">1.1 
-          Scope and Purpose</a><span id="ghlink-scope-and-purpose-idm53" class="ghlink-after"><a href="#scope-and-purpose" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_intro.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="scope-and-purpose" class="title-link" onMouseOver="document.getElementById('ghlink-scope-and-purpose-idm53').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-scope-and-purpose-idm53').style.visibility = 'hidden';">
+<div class="title-name">1.1 
+        Scope and Purpose</div>
+<div class="title-anchors"><span id="ghlink-scope-and-purpose-idm53" class="ghlink-after"><a href="#scope-and-purpose" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_intro.xml#L43" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>This manual describes the Reltool application, as a component of the
     Erlang/Open Telecom Platform development environment. It is assumed that
@@ -113,8 +108,11 @@
     described in a separate User's Guide.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-prerequisites-idm56').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-prerequisites-idm56').style.visibility = 'hidden';"><a class="title_link" name="prerequisites">1.2 
-          Prerequisites</a><span id="ghlink-prerequisites-idm56" class="ghlink-after"><a href="#prerequisites" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_intro.xml#L51" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="prerequisites" class="title-link" onMouseOver="document.getElementById('ghlink-prerequisites-idm56').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-prerequisites-idm56').style.visibility = 'hidden';">
+<div class="title-name">1.2 
+        Prerequisites</div>
+<div class="title-anchors"><span id="ghlink-prerequisites-idm56" class="ghlink-after"><a href="#prerequisites" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_intro.xml#L51" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The following prerequisites is required for understanding the material
     in the Reltool User's Guide:</p>
@@ -127,8 +125,11 @@
     <p>The application requires Erlang/OTP release R13B02 or later.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-about-this-manual-idm63').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-about-this-manual-idm63').style.visibility = 'hidden';"><a class="title_link" name="about-this-manual">1.3 
-          About This Manual</a><span id="ghlink-about-this-manual-idm63" class="ghlink-after"><a href="#about-this-manual" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_intro.xml#L64" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="about-this-manual" class="title-link" onMouseOver="document.getElementById('ghlink-about-this-manual-idm63').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-about-this-manual-idm63').style.visibility = 'hidden';">
+<div class="title-name">1.3 
+        About This Manual</div>
+<div class="title-anchors"><span id="ghlink-about-this-manual-idm63" class="ghlink-after"><a href="#about-this-manual" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_intro.xml#L64" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>In addition to this introductory chapter, the Reltool User's Guide
     contains the following chapters:</p>
@@ -143,8 +144,11 @@
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-where-to-find-more-information-idm71').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-where-to-find-more-information-idm71').style.visibility = 'hidden';"><a class="title_link" name="where-to-find-more-information">1.4 
-          Where to Find More Information</a><span id="ghlink-where-to-find-more-information-idm71" class="ghlink-after"><a href="#where-to-find-more-information" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_intro.xml#L79" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="where-to-find-more-information" class="title-link" onMouseOver="document.getElementById('ghlink-where-to-find-more-information-idm71').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-where-to-find-more-information-idm71').style.visibility = 'hidden';">
+<div class="title-name">1.4 
+        Where to Find More Information</div>
+<div class="title-anchors"><span id="ghlink-where-to-find-more-information-idm71" class="ghlink-after"><a href="#where-to-find-more-information" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_intro.xml#L79" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Refer to the following documentation for more information about Reltool
     and about the Erlang/OTP development system:</p>

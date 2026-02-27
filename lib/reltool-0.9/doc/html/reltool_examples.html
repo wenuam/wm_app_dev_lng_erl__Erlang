@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Examples</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Examples">3 
+                Examples</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Reltool</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 0.9</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/reltool-0.9.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="reltool_intro.html">
@@ -92,15 +86,16 @@
 <li title="Create a target system"><a href="reltool_examples.html#create-a-target-system">Create a target system</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>3 Examples</h1>
+<h1 id="Examples">3 Examples</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-start-and-stop-windows-and-servers-idm284').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-start-and-stop-windows-and-servers-idm284').style.visibility = 'hidden';"><a class="title_link" name="start-and-stop-windows-and-servers">3.1 
-          Start and stop windows and servers</a><span id="ghlink-start-and-stop-windows-and-servers-idm284" class="ghlink-after"><a href="#start-and-stop-windows-and-servers" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_examples.xml#L38" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="start-and-stop-windows-and-servers" class="title-link" onMouseOver="document.getElementById('ghlink-start-and-stop-windows-and-servers-idm284').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-start-and-stop-windows-and-servers-idm284').style.visibility = 'hidden';">
+<div class="title-name">3.1 
+        Start and stop windows and servers</div>
+<div class="title-anchors"><span id="ghlink-start-and-stop-windows-and-servers-idm284" class="ghlink-after"><a href="#start-and-stop-windows-and-servers" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_examples.xml#L38" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>The main process in Reltool is the server. It can be used as it
@@ -136,8 +131,11 @@ ok
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-inspecting-the-configuration-idm296').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-inspecting-the-configuration-idm296').style.visibility = 'hidden';"><a class="title_link" name="inspecting-the-configuration">3.2 
-          Inspecting the configuration</a><span id="ghlink-inspecting-the-configuration-idm296" class="ghlink-after"><a href="#inspecting-the-configuration" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_examples.xml#L74" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="inspecting-the-configuration" class="title-link" onMouseOver="document.getElementById('ghlink-inspecting-the-configuration-idm296').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-inspecting-the-configuration-idm296').style.visibility = 'hidden';">
+<div class="title-name">3.2 
+        Inspecting the configuration</div>
+<div class="title-anchors"><span id="ghlink-inspecting-the-configuration-idm296" class="ghlink-after"><a href="#inspecting-the-configuration" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_examples.xml#L74" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <div class="example"><pre>
@@ -372,8 +370,11 @@ Eshell V9.0  (abort with ^G)
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-generate-release-and-script-files-idm299').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-generate-release-and-script-files-idm299').style.visibility = 'hidden';"><a class="title_link" name="generate-release-and-script-files">3.3 
-          Generate release and script files</a><span id="ghlink-generate-release-and-script-files-idm299" class="ghlink-after"><a href="#generate-release-and-script-files" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_examples.xml#L309" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="generate-release-and-script-files" class="title-link" onMouseOver="document.getElementById('ghlink-generate-release-and-script-files-idm299').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-generate-release-and-script-files-idm299').style.visibility = 'hidden';">
+<div class="title-name">3.3 
+        Generate release and script files</div>
+<div class="title-anchors"><span id="ghlink-generate-release-and-script-files-idm299" class="ghlink-after"><a href="#generate-release-and-script-files" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_examples.xml#L309" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <div class="example"><pre>
 Erlang/OTP 20 [erts-10.0] [source-c13b302] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:10]
@@ -441,8 +442,11 @@ ok
     </pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-create-a-target-system-idm302').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-create-a-target-system-idm302').style.visibility = 'hidden';"><a class="title_link" name="create-a-target-system">3.4 
-          Create a target system</a><span id="ghlink-create-a-target-system-idm302" class="ghlink-after"><a href="#create-a-target-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_examples.xml#L377" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="create-a-target-system" class="title-link" onMouseOver="document.getElementById('ghlink-create-a-target-system-idm302').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-create-a-target-system-idm302').style.visibility = 'hidden';">
+<div class="title-name">3.4 
+        Create a target system</div>
+<div class="title-anchors"><span id="ghlink-create-a-target-system-idm302" class="ghlink-after"><a href="#create-a-target-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_examples.xml#L377" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <div class="example"><pre>
 Erlang/OTP 20 [erts-10.0] [source-c13b302] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:10]

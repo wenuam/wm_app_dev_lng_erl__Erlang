@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Common Caveats</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Common Caveats">3 
+                Common Caveats</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -202,18 +196,19 @@
 <li title='Myth: List subtraction ("--" operator) is slow'><a href="retired_myths.html#myth--list-subtraction-------operator--is-slow">Myth: List subtraction ("--" operator) is slow</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>3 Common Caveats</h1>
+<h1 id="Common Caveats">3 Common Caveats</h1>
   
 
   <p>This section lists a few modules and BIFs to watch out for, not only
   from a performance point of view.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-timer-module-idm142').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-timer-module-idm142').style.visibility = 'hidden';"><a class="title_link" name="timer-module">3.1 
-          Timer Module</a><span id="ghlink-timer-module-idm142" class="ghlink-after"><a href="#timer-module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="timer-module" class="title-link" onMouseOver="document.getElementById('ghlink-timer-module-idm142').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-timer-module-idm142').style.visibility = 'hidden';">
+<div class="title-name">3.1 
+        Timer Module</div>
+<div class="title-anchors"><span id="ghlink-timer-module-idm142" class="ghlink-after"><a href="#timer-module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L35" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
      
 
      <p>Creating timers using <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#send_after-3');">erlang:send_after/3</a></span>
@@ -230,18 +225,19 @@
      timer-server process and are therefore harmless.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-accidental-copying-and-loss-of-sharing-idm153').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-accidental-copying-and-loss-of-sharing-idm153').style.visibility = 'hidden';"><a class="title_link" name="accidental-copying-and-loss-of-sharing">3.2 
-          Accidental Copying and Loss of Sharing</a><span id="ghlink-accidental-copying-and-loss-of-sharing-idm153" class="ghlink-after"><a href="#accidental-copying-and-loss-of-sharing" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="accidental-copying-and-loss-of-sharing" class="title-link" onMouseOver="document.getElementById('ghlink-accidental-copying-and-loss-of-sharing-idm153').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-accidental-copying-and-loss-of-sharing-idm153').style.visibility = 'hidden';">
+<div class="title-name">3.2 
+        Accidental Copying and Loss of Sharing</div>
+<div class="title-anchors"><span id="ghlink-accidental-copying-and-loss-of-sharing-idm153" class="ghlink-after"><a href="#accidental-copying-and-loss-of-sharing" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>When spawning a new process using a fun, one can accidentally
     copy more data to the process than intended. For example:</p>
 
     <p><strong>DO NOT</strong></p>
-<div class="example example-none"><pre>accidental1(State) -&gt;
-    spawn(fun() -&gt;
-                  io:format("~p\n", [State#state.info])
-          end).</pre></div>
+    
+
     <p>The code in the fun will extract one element from the record
     and print it. The rest of the <span class="code">state</span> record is not used.
     However, when the <span class="code">spawn/1</span> function is executed, the entire
@@ -249,25 +245,22 @@
 
     <p>The same kind of problem can happen with a map:</p>
     <p><strong>DO NOT</strong></p>
-<div class="example example-none"><pre>accidental2(State) -&gt;
-    spawn(fun() -&gt;
-                  io:format("~p\n", [map_get(info, State)])
-          end).</pre></div>
+    
+
     <p>In the following example (part of a module implementing the
     <span class="bold_code bc-18"><a href="javascript:erlhref('../../','stdlib','gen_server.html');">gen_server</a></span> behavior)
     the created fun is sent to another process:</p>
 
     <p><strong>DO NOT</strong></p>
-<div class="example example-none"><pre>handle_call(give_me_a_fun, _From, State) -&gt;
-    Fun = fun() -&gt; State#state.size =:= 42 end,
-    {reply, Fun, State}.</pre></div>
+    
+
     <p>How bad that unnecessary copy is depends on the contents of
     the record or the map.</p>
 
     <p>For example, if the <span class="code">state</span> record is initialized like
     this:</p>
-<div class="example example-none"><pre>init1() -&gt;
-    #state{data=lists:seq(1, 10000)}.</pre></div>
+    
+
     <p>a list with 10000 elements (or about 20000 heap words) will be
     copied to the newly created process.</p>
 
@@ -281,9 +274,8 @@
     will be lost and the copied term can be many times larger than the
     original term. For example:</p>
 
-<div class="example example-none"><pre>init2() -&gt;
-    SharedSubTerms = lists:foldl(fun(_, A) -&gt; [A|A] end, [0], lists:seq(1, 15)),
-    #state{data=Shared}.</pre></div>
+    
+
     <p>In the process that calls <span class="code">init2/0</span>, the size of the
     <span class="code">data</span> field in the <span class="code">state</span> record will be 32 heap
     words. When the record is copied to the newly created process,
@@ -295,23 +287,20 @@
     fields of the record that are actually used:</p>
 
     <p><strong>DO</strong></p>
-<div class="example example-none"><pre>fixed_accidental1(State) -&gt;
-    Info = State#state.info,
-    spawn(fun() -&gt;
-                  io:format("~p\n", [Info])
-          end).</pre></div>
+    
+
     <p>Similarly, outside of the fun extract only the map elements
     that are actually used:</p>
 
     <p><strong>DO</strong></p>
-<div class="example example-none"><pre>fixed_accidental2(State) -&gt;
-    Info = map_get(info, State),
-    spawn(fun() -&gt;
-                  io:format("~p\n", [Info])
-          end).</pre></div>  
+    
+  
 
-  <h3><span onMouseOver="document.getElementById('ghlink-list_to_atom-1-idm196').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list_to_atom-1-idm196').style.visibility = 'hidden';"><a class="title_link" name="list_to_atom-1">3.3 
-          list_to_atom/1</a><span id="ghlink-list_to_atom-1-idm196" class="ghlink-after"><a href="#list_to_atom-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="list_to_atom-1" class="title-link" onMouseOver="document.getElementById('ghlink-list_to_atom-1-idm196').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-list_to_atom-1-idm196').style.visibility = 'hidden';">
+<div class="title-name">3.3 
+        list_to_atom/1</div>
+<div class="title-anchors"><span id="ghlink-list_to_atom-1-idm196" class="ghlink-after"><a href="#list_to_atom-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Atoms are not garbage-collected. Once an atom is created, it is never
@@ -333,8 +322,11 @@
     <div class="example example-erl"><pre>apply(list_to_atom("some_prefix"++Var), foo, Args)</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-length-1-idm205').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-length-1-idm205').style.visibility = 'hidden';"><a class="title_link" name="length-1">3.4 
-          length/1</a><span id="ghlink-length-1-idm205" class="ghlink-after"><a href="#length-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="length-1" class="title-link" onMouseOver="document.getElementById('ghlink-length-1-idm205').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-length-1-idm205').style.visibility = 'hidden';">
+<div class="title-name">3.4 
+        length/1</div>
+<div class="title-anchors"><span id="ghlink-length-1-idm205" class="ghlink-after"><a href="#length-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>The time for calculating the length of a list is proportional to the
@@ -360,8 +352,11 @@
    accepts an improper list.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-setelement-3-idm221').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-setelement-3-idm221').style.visibility = 'hidden';"><a class="title_link" name="setelement-3">3.5 
-          setelement/3</a><span id="ghlink-setelement-3-idm221" class="ghlink-after"><a href="#setelement-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L173" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="setelement-3" class="title-link" onMouseOver="document.getElementById('ghlink-setelement-3-idm221').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-setelement-3-idm221').style.visibility = 'hidden';">
+<div class="title-name">3.5 
+        setelement/3</div>
+<div class="title-anchors"><span id="ghlink-setelement-3-idm221" class="ghlink-after"><a href="#setelement-3" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L173" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p><span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#setelement-3');">setelement/3</a></span>
@@ -400,8 +395,11 @@
     a tuple.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-size-1-idm245').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-size-1-idm245').style.visibility = 'hidden';"><a class="title_link" name="size-1">3.6 
-          size/1</a><span id="ghlink-size-1-idm245" class="ghlink-after"><a href="#size-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="size-1" class="title-link" onMouseOver="document.getElementById('ghlink-size-1-idm245').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-size-1-idm245').style.visibility = 'hidden';">
+<div class="title-name">3.6 
+        size/1</div>
+<div class="title-anchors"><span id="ghlink-size-1-idm245" class="ghlink-after"><a href="#size-1" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p><span class="code">size/1</span> returns the size for both tuples and binaries.</p>
@@ -412,8 +410,11 @@
     type information.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-split_binary-2-idm252').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-split_binary-2-idm252').style.visibility = 'hidden';"><a class="title_link" name="split_binary-2">3.7 
-          split_binary/2</a><span id="ghlink-split_binary-2-idm252" class="ghlink-after"><a href="#split_binary-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L224" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="split_binary-2" class="title-link" onMouseOver="document.getElementById('ghlink-split_binary-2-idm252').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-split_binary-2-idm252').style.visibility = 'hidden';">
+<div class="title-name">3.7 
+        split_binary/2</div>
+<div class="title-anchors"><span id="ghlink-split_binary-2-idm252" class="ghlink-after"><a href="#split_binary-2" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/commoncaveats.xmlsrc#L224" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
       <p>It is usually more efficient to split a binary using matching
       instead of calling the <span class="code">split_binary/2</span> function.

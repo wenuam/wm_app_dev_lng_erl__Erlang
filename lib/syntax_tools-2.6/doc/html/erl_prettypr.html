@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- erl_prettypr</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,20 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="erl_prettypr">erl_prettypr</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Syntax_Tools</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 2.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/syntax_tools-2.6.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +53,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li id="no" title="epp_dodger " expanded="false">epp_dodger<ul>
 <li><a href="epp_dodger.html">
@@ -513,31 +506,40 @@
     <li title="text_par-2"><a href="prettypr.html#text_par-2">text_par/2</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>erl_prettypr</h1></center></div>
 
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm465').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm465').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm465" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm465').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm465').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm465" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">erl_prettypr</div>
 </div>
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm466').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm466').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm466" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm466').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm466').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm466" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">Pretty printing of abstract Erlang syntax trees.</div>
 </div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm467').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm467').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm467" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm467').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm467').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm467" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
 <p>Pretty printing of abstract Erlang syntax trees.</p>
  
   <p>This module is a front end to the pretty-printing library module
   <span class="code">prettypr</span>, for text formatting of abstract syntax trees defined by
   the module <span class="code">erl_syntax</span>.</p></p></div>
-</div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-data-types-idm472').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm472').style.visibility = 'hidden';"><a class="title_link" name="data-types">DATA TYPES</a><span id="ghlink-data-types-idm472" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+</div></section>
+<section class="innertube"><h3 id="data-types" class="title-link" onMouseOver="document.getElementById('ghlink-data-types-idm472').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm472').style.visibility = 'hidden';">
+<div class="title-name">DATA TYPES</div>
+<div class="title-anchors"><span id="ghlink-data-types-idm472" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 <a name="types"></a>
 
@@ -559,22 +561,27 @@
  </p>
 </dd>
 </dl>
-</div>
-</div>
-<div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm502').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm502').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm502" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+</div></section>
+<div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm502').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm502').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm502" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-best-1-idm504').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-best-1-idm504').style.visibility = 'hidden';"><span id="ghlink-best-1-idm504" class="ghlink-before"><a href="#best-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="best-1">best(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>) -&gt; empty | <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','prettypr.html#type-document');">prettypr:document()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="best-1"></a>
+<article class="func"><div class="bold_code func-head"><h4 id="best-1" class="title-link" onMouseOver="document.getElementById('ghlink-best-1-idm504').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-best-1-idm504').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-best-1-idm504" class="ghlink-before"><a href="#best-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">best(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>) -&gt; empty | <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','prettypr.html#type-document');">prettypr:document()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="best-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#best-2">best(Tree, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-best-2-idm513').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-best-2-idm513').style.visibility = 'hidden';"><span id="ghlink-best-2-idm513" class="ghlink-before"><a href="#best-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="best-2">best(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>, Options::[term()]) -&gt; empty | <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','prettypr.html#type-document');">prettypr:document()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="best-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="best-2" class="title-link" onMouseOver="document.getElementById('ghlink-best-2-idm513').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-best-2-idm513').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-best-2-idm513" class="ghlink-before"><a href="#best-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">best(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>, Options::[term()]) -&gt; empty | <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','prettypr.html#type-document');">prettypr:document()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="best-2"></a>
 
 <p>Creates a fixed "best" abstract layout for a syntax tree. This
   is similar to the <span class="code">layout/2</span> function, except that here, the final
@@ -583,30 +590,33 @@
   information on the options, see the <span class="code">format/2</span> function.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#best-1">best/1</a></span>, <span class="bold_code bc-17"><a href="#format-2">format/2</a></span>, <span class="bold_code bc-17"><a href="#layout-2">layout/2</a></span>, <span class="bold_code bc-15"><a href="prettypr.html#best-3">prettypr:best/3</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-format-1-idm530').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-1-idm530').style.visibility = 'hidden';"><span id="ghlink-format-1-idm530" class="ghlink-before"><a href="#format-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="format-1">format(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>) -&gt; string()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="format-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="format-1" class="title-link" onMouseOver="document.getElementById('ghlink-format-1-idm530').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-1-idm530').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-format-1-idm530" class="ghlink-before"><a href="#format-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">format(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>) -&gt; string()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="format-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#format-2">format(Tree, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-format-2-idm538').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-2-idm538').style.visibility = 'hidden';"><span id="ghlink-format-2-idm538" class="ghlink-before"><a href="#format-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="format-2">format(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>, Options::[term()]) -&gt; string()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="format-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="format-2" class="title-link" onMouseOver="document.getElementById('ghlink-format-2-idm538').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-2-idm538').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-format-2-idm538" class="ghlink-before"><a href="#format-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">format(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>, Options::[term()]) -&gt; string()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="format-2"></a>
 
 <p>Prettyprint-formats an abstract Erlang syntax tree as text. For
   example, if you have a <span class="code">.beam</span> file that has been compiled with
   <span class="code">debug_info</span>, the following should print the source code for the
   module (as it looks in the debug info representation):
-  </p><div class="example"><pre>     {ok,{_,[{abstract_code,{_,AC}}]}} =
+  </p>
+<div class="example"><pre>     {ok,{_,[{abstract_code,{_,AC}}]}} =
              beam_lib:chunks("myfile.beam",[abstract_code]),
-     io:put_chars(erl_prettypr:format(erl_syntax:form_list(AC)))</pre></div><p>
+     io:put_chars(erl_prettypr:format(erl_syntax:form_list(AC)))</pre></div>
+<p>
  
   Available options:
-  </p><dl>
+  </p>
+<dl>
     <dt><strong>{hook, none | <span class="bold_code bc-17"><a href="#type-hook">hook()</a></span>}</strong></dt>
         <dd><p>Unless the value is <span class="code">none</span>, the given function is called
         for each node whose list of annotations is not empty; see below
@@ -625,7 +635,8 @@
         value is <span class="code">undefined</span>.</p></dd>
     <dt><strong>{encoding, epp:source_encoding()}</strong></dt>
         <dd><p>Specifies the encoding of the generated file.</p></dd>
-  </dl><p>
+  </dl>
+<p>
  
   A hook function (cf. the <span class="bold_code bc-17"><a href="#type-hook">hook()</a></span> type) is passed the current
   syntax tree node, the context, and a continuation. The context can be
@@ -634,80 +645,87 @@
   (see <span class="bold_code bc-17"><a href="#layout-2">layout/2</a></span> and <span class="bold_code bc-17"><a href="#best-2">best/2</a></span>); this may be constructed in
   part or in whole by applying the continuation function. For example,
   the following is a trivial hook:
-  </p><div class="example"><pre>      fun (Node, Ctxt, Cont) -&gt; Cont(Node, Ctxt) end</pre></div><p>
+  </p>
+<div class="example"><pre>      fun (Node, Ctxt, Cont) -&gt; Cont(Node, Ctxt) end</pre></div>
+<p>
   which yields the same result as if no hook was given.
   The following, however:
-  </p><div class="example"><pre>      fun (Node, Ctxt, Cont) -&gt;
+  </p>
+<div class="example"><pre>      fun (Node, Ctxt, Cont) -&gt;
           Doc = Cont(Node, Ctxt),
           prettypr:beside(prettypr:text("&lt;b&gt;"),
                           prettypr:beside(Doc,
                                           prettypr:text("&lt;/b&gt;")))
-      end</pre></div><p>
+      end</pre></div>
+<p>
   will place the text of any annotated node (regardless of the
   annotation data) between HTML "boldface begin" and "boldface end"
   tags.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-19"><a href="erl_syntax.html">erl_syntax</a></span>, <span class="bold_code bc-17"><a href="#best-2">best/2</a></span>, <span class="bold_code bc-17"><a href="#format-1">format/1</a></span>, <span class="bold_code bc-17"><a href="#get_ctxt_user-1">get_ctxt_user/1</a></span>, <span class="bold_code bc-17"><a href="#layout-2">layout/2</a></span>, <span class="bold_code bc-17"><a href="#set_ctxt_user-2">set_ctxt_user/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_ctxt_hook-1-idm587').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_hook-1-idm587').style.visibility = 'hidden';"><span id="ghlink-get_ctxt_hook-1-idm587" class="ghlink-before"><a href="#get_ctxt_hook-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="get_ctxt_hook-1">get_ctxt_hook(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-hook">hook()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="get_ctxt_hook-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="get_ctxt_hook-1" class="title-link" onMouseOver="document.getElementById('ghlink-get_ctxt_hook-1-idm587').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_hook-1-idm587').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_ctxt_hook-1-idm587" class="ghlink-before"><a href="#get_ctxt_hook-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">get_ctxt_hook(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-hook">hook()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="get_ctxt_hook-1"></a>
 
 <p>Returns the hook function field of the prettyprinter context.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#set_ctxt_hook-2">set_ctxt_hook/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_ctxt_linewidth-1-idm598').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_linewidth-1-idm598').style.visibility = 'hidden';"><span id="ghlink-get_ctxt_linewidth-1-idm598" class="ghlink-before"><a href="#get_ctxt_linewidth-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="get_ctxt_linewidth-1">get_ctxt_linewidth(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; integer()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="get_ctxt_linewidth-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="get_ctxt_linewidth-1" class="title-link" onMouseOver="document.getElementById('ghlink-get_ctxt_linewidth-1-idm598').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_linewidth-1-idm598').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_ctxt_linewidth-1-idm598" class="ghlink-before"><a href="#get_ctxt_linewidth-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">get_ctxt_linewidth(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; integer()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="get_ctxt_linewidth-1"></a>
 
 <p>Returns the line widh field of the prettyprinter context.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#set_ctxt_linewidth-2">set_ctxt_linewidth/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_ctxt_paperwidth-1-idm608').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_paperwidth-1-idm608').style.visibility = 'hidden';"><span id="ghlink-get_ctxt_paperwidth-1-idm608" class="ghlink-before"><a href="#get_ctxt_paperwidth-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="get_ctxt_paperwidth-1">get_ctxt_paperwidth(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; integer()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="get_ctxt_paperwidth-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="get_ctxt_paperwidth-1" class="title-link" onMouseOver="document.getElementById('ghlink-get_ctxt_paperwidth-1-idm608').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_paperwidth-1-idm608').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_ctxt_paperwidth-1-idm608" class="ghlink-before"><a href="#get_ctxt_paperwidth-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">get_ctxt_paperwidth(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; integer()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="get_ctxt_paperwidth-1"></a>
 
 <p>Returns the paper widh field of the prettyprinter context.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#set_ctxt_paperwidth-2">set_ctxt_paperwidth/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_ctxt_precedence-1-idm618').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_precedence-1-idm618').style.visibility = 'hidden';"><span id="ghlink-get_ctxt_precedence-1-idm618" class="ghlink-before"><a href="#get_ctxt_precedence-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="get_ctxt_precedence-1">get_ctxt_precedence(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; integer()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="get_ctxt_precedence-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="get_ctxt_precedence-1" class="title-link" onMouseOver="document.getElementById('ghlink-get_ctxt_precedence-1-idm618').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_precedence-1-idm618').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_ctxt_precedence-1-idm618" class="ghlink-before"><a href="#get_ctxt_precedence-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">get_ctxt_precedence(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; integer()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="get_ctxt_precedence-1"></a>
 
 <p>Returns the operator precedence field of the prettyprinter
   context.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#set_ctxt_precedence-2">set_ctxt_precedence/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_ctxt_user-1-idm628').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_user-1-idm628').style.visibility = 'hidden';"><span id="ghlink-get_ctxt_user-1-idm628" class="ghlink-before"><a href="#get_ctxt_user-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="get_ctxt_user-1">get_ctxt_user(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; term()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="get_ctxt_user-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="get_ctxt_user-1" class="title-link" onMouseOver="document.getElementById('ghlink-get_ctxt_user-1-idm628').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_ctxt_user-1-idm628').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_ctxt_user-1-idm628" class="ghlink-before"><a href="#get_ctxt_user-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">get_ctxt_user(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>) -&gt; term()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="get_ctxt_user-1"></a>
 
 <p>Returns the user data field of the prettyprinter context.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#set_ctxt_user-2">set_ctxt_user/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-layout-1-idm638').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-layout-1-idm638').style.visibility = 'hidden';"><span id="ghlink-layout-1-idm638" class="ghlink-before"><a href="#layout-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="layout-1">layout(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>) -&gt; <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','prettypr.html#type-document');">prettypr:document()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="layout-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="layout-1" class="title-link" onMouseOver="document.getElementById('ghlink-layout-1-idm638').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-layout-1-idm638').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-layout-1-idm638" class="ghlink-before"><a href="#layout-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">layout(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>) -&gt; <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','prettypr.html#type-document');">prettypr:document()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="layout-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#layout-2">layout(Tree, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-layout-2-idm647').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-layout-2-idm647').style.visibility = 'hidden';"><span id="ghlink-layout-2-idm647" class="ghlink-before"><a href="#layout-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="layout-2">layout(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>, Options::[term()]) -&gt; <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','prettypr.html#type-document');">prettypr:document()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="layout-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="layout-2" class="title-link" onMouseOver="document.getElementById('ghlink-layout-2-idm647').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-layout-2-idm647').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-layout-2-idm647" class="ghlink-before"><a href="#layout-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">layout(Node::<span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','erl_syntax.html#type-syntaxTree');">erl_syntax:syntaxTree()</a></span>, Options::[term()]) -&gt; <span class="bold_code bc-13"><a href="javascript:erlhref('../../../../doc/../','syntax_tools','prettypr.html#type-document');">prettypr:document()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="layout-2"></a>
 
 <p>Creates an abstract document layout for a syntax tree. The
   result represents a set of possible layouts (cf. module <span class="code">prettypr</span>).
@@ -722,21 +740,23 @@
   function (see <span class="code">format/2</span> for details).
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-19"><a href="prettypr.html">prettypr</a></span>, <span class="bold_code bc-17"><a href="#format-2">format/2</a></span>, <span class="bold_code bc-17"><a href="#layout-1">layout/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-set_ctxt_hook-2-idm667').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_hook-2-idm667').style.visibility = 'hidden';"><span id="ghlink-set_ctxt_hook-2-idm667" class="ghlink-before"><a href="#set_ctxt_hook-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="set_ctxt_hook-2">set_ctxt_hook(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, Hook::<span class="bold_code bc-17"><a href="#type-hook">hook()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="set_ctxt_hook-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="set_ctxt_hook-2" class="title-link" onMouseOver="document.getElementById('ghlink-set_ctxt_hook-2-idm667').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_hook-2-idm667').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-set_ctxt_hook-2-idm667" class="ghlink-before"><a href="#set_ctxt_hook-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">set_ctxt_hook(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, Hook::<span class="bold_code bc-17"><a href="#type-hook">hook()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="set_ctxt_hook-2"></a>
 
 <p>Updates the hook function field of the prettyprinter context.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#get_ctxt_hook-1">get_ctxt_hook/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-set_ctxt_linewidth-2-idm679').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_linewidth-2-idm679').style.visibility = 'hidden';"><span id="ghlink-set_ctxt_linewidth-2-idm679" class="ghlink-before"><a href="#set_ctxt_linewidth-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="set_ctxt_linewidth-2">set_ctxt_linewidth(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, W::integer()) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="set_ctxt_linewidth-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="set_ctxt_linewidth-2" class="title-link" onMouseOver="document.getElementById('ghlink-set_ctxt_linewidth-2-idm679').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_linewidth-2-idm679').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-set_ctxt_linewidth-2-idm679" class="ghlink-before"><a href="#set_ctxt_linewidth-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">set_ctxt_linewidth(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, W::integer()) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="set_ctxt_linewidth-2"></a>
 
 <p>Updates the line widh field of the prettyprinter context.</p>
  
@@ -745,12 +765,13 @@
   affect user-defined behaviour in hook functions.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#get_ctxt_linewidth-1">get_ctxt_linewidth/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-set_ctxt_paperwidth-2-idm691').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_paperwidth-2-idm691').style.visibility = 'hidden';"><span id="ghlink-set_ctxt_paperwidth-2-idm691" class="ghlink-before"><a href="#set_ctxt_paperwidth-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="set_ctxt_paperwidth-2">set_ctxt_paperwidth(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, W::integer()) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="set_ctxt_paperwidth-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="set_ctxt_paperwidth-2" class="title-link" onMouseOver="document.getElementById('ghlink-set_ctxt_paperwidth-2-idm691').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_paperwidth-2-idm691').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-set_ctxt_paperwidth-2-idm691" class="ghlink-before"><a href="#set_ctxt_paperwidth-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">set_ctxt_paperwidth(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, W::integer()) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="set_ctxt_paperwidth-2"></a>
 
 <p>Updates the paper widh field of the prettyprinter context.</p>
  
@@ -759,27 +780,29 @@
   affect user-defined behaviour in hook functions.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#get_ctxt_paperwidth-1">get_ctxt_paperwidth/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-set_ctxt_precedence-2-idm703').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_precedence-2-idm703').style.visibility = 'hidden';"><span id="ghlink-set_ctxt_precedence-2-idm703" class="ghlink-before"><a href="#set_ctxt_precedence-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="set_ctxt_precedence-2">set_ctxt_precedence(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, Prec::integer()) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="set_ctxt_precedence-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="set_ctxt_precedence-2" class="title-link" onMouseOver="document.getElementById('ghlink-set_ctxt_precedence-2-idm703').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_precedence-2-idm703').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-set_ctxt_precedence-2-idm703" class="ghlink-before"><a href="#set_ctxt_precedence-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">set_ctxt_precedence(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, Prec::integer()) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="set_ctxt_precedence-2"></a>
 
 <p>Updates the operator precedence field of the prettyprinter
   context. See the <span class="bold_code bc-18"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_parse.html');">erl_parse(3)</a></span> module for operator precedences.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-18"><a href="javascript:erlhref('../../../../doc/../','stdlib','erl_parse.html');">erl_parse(3)</a></span>, <span class="bold_code bc-17"><a href="#get_ctxt_precedence-1">get_ctxt_precedence/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-set_ctxt_user-2-idm716').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_user-2-idm716').style.visibility = 'hidden';"><span id="ghlink-set_ctxt_user-2-idm716" class="ghlink-before"><a href="#set_ctxt_user-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="set_ctxt_user-2">set_ctxt_user(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, X::term()) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="set_ctxt_user-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="set_ctxt_user-2" class="title-link" onMouseOver="document.getElementById('ghlink-set_ctxt_user-2-idm716').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_ctxt_user-2-idm716').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-set_ctxt_user-2-idm716" class="ghlink-before"><a href="#set_ctxt_user-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">set_ctxt_user(Ctxt::<span class="bold_code bc-17"><a href="#type-context">context()</a></span>, X::term()) -&gt; <span class="bold_code bc-17"><a href="#type-context">context()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="set_ctxt_user-2"></a>
 
 <p>Updates the user data field of the prettyprinter context.</p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#get_ctxt_user-1">get_ctxt_user/1</a></span>.</p>
-</p></div></div>
+</div></div></article>
 </div>
 
 

@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Processes</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Processes">9 
+                Processes</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -202,15 +196,16 @@
 <li title='Myth: List subtraction ("--" operator) is slow'><a href="retired_myths.html#myth--list-subtraction-------operator--is-slow">Myth: List subtraction ("--" operator) is slow</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>9 Processes</h1>
+<h1 id="Processes">9 Processes</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-creating-an-erlang-process-idm1235').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-an-erlang-process-idm1235').style.visibility = 'hidden';"><a class="title_link" name="creating-an-erlang-process">9.1 
-          Creating an Erlang Process</a><span id="ghlink-creating-an-erlang-process-idm1235" class="ghlink-after"><a href="#creating-an-erlang-process" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="creating-an-erlang-process" class="title-link" onMouseOver="document.getElementById('ghlink-creating-an-erlang-process-idm1235').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-an-erlang-process-idm1235').style.visibility = 'hidden';">
+<div class="title-name">9.1 
+        Creating an Erlang Process</div>
+<div class="title-anchors"><span id="ghlink-creating-an-erlang-process-idm1235" class="ghlink-after"><a href="#creating-an-erlang-process" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>An Erlang process is lightweight compared to threads and
@@ -266,7 +261,10 @@ Eshell V5.6  (abort with ^G)
             loop()
     end.</pre></div>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-initial-heap-size-idm1255').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-initial-heap-size-idm1255').style.visibility = 'hidden';"><a class="title_link" name="initial-heap-size">Initial Heap Size</a><span id="ghlink-initial-heap-size-idm1255" class="ghlink-after"><a href="#initial-heap-size" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="initial-heap-size" class="title-link" onMouseOver="document.getElementById('ghlink-initial-heap-size-idm1255').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-initial-heap-size-idm1255').style.visibility = 'hidden';">
+<div class="title-name">Initial Heap Size</div>
+<div class="title-anchors"><span id="ghlink-initial-heap-size-idm1255" class="ghlink-after"><a href="#initial-heap-size" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>The default initial heap size of 233 words is quite conservative
@@ -309,8 +307,11 @@ Eshell V5.6  (abort with ^G)
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-sending-messages-idm1272').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sending-messages-idm1272').style.visibility = 'hidden';"><a class="title_link" name="sending-messages">9.2 
-          Sending Messages</a><span id="ghlink-sending-messages-idm1272" class="ghlink-after"><a href="#sending-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L131" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="sending-messages" class="title-link" onMouseOver="document.getElementById('ghlink-sending-messages-idm1272').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sending-messages-idm1272').style.visibility = 'hidden';">
+<div class="title-name">9.2 
+        Sending Messages</div>
+<div class="title-anchors"><span id="ghlink-sending-messages-idm1272" class="ghlink-after"><a href="#sending-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L131" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>All data in messages sent between Erlang processes is copied,
@@ -324,9 +325,10 @@ Eshell V5.6  (abort with ^G)
     the message and distributes it to the correct process.</p>
   
 
-  <h3>
-<a name="receiving-messages"></a><span onMouseOver="document.getElementById('ghlink-receiving-messages-idm1278').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-messages-idm1278').style.visibility = 'hidden';"><a class="title_link" name="receiving-messages">9.3 
-          Receiving messages</a><span id="ghlink-receiving-messages-idm1278" class="ghlink-after"><a href="#receiving-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="receiving-messages"></a><h3 id="receiving-messages" class="title-link" onMouseOver="document.getElementById('ghlink-receiving-messages-idm1278').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-messages-idm1278').style.visibility = 'hidden';">
+<div class="title-name">9.3 
+        Receiving messages</div>
+<div class="title-anchors"><span id="ghlink-receiving-messages-idm1278" class="ghlink-after"><a href="#receiving-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -375,8 +377,9 @@ end.</pre></div>
     <p>The above is a simple example where one is but guaranteed that the
     optimization will take, but what about more complicated code?</p>
 
-    <h4>
-<a name="recv_opt_info"></a><span onMouseOver="document.getElementById('ghlink-option-recv_opt_info-idm1297').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-option-recv_opt_info-idm1297').style.visibility = 'hidden';"><a class="title_link" name="option-recv_opt_info">Option recv_opt_info</a><span id="ghlink-option-recv_opt_info-idm1297" class="ghlink-after"><a href="#option-recv_opt_info" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L197" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="recv_opt_info"></a><h4 id="option-recv_opt_info" class="title-link" onMouseOver="document.getElementById('ghlink-option-recv_opt_info-idm1297').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-option-recv_opt_info-idm1297').style.visibility = 'hidden';">
+<div class="title-name">Option recv_opt_info</div>
+<div class="title-anchors"><span id="ghlink-option-recv_opt_info-idm1297" class="ghlink-after"><a href="#option-recv_opt_info" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L197" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -453,9 +456,10 @@ cross_function_receive(Ref) -&gt;
     
   
 
-  <h3>
-<a name="literal-pool"></a><span onMouseOver="document.getElementById('ghlink-literal-pool-idm1313').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-literal-pool-idm1313').style.visibility = 'hidden';"><a class="title_link" name="literal-pool">9.4 
-          Literal Pool</a><span id="ghlink-literal-pool-idm1313" class="ghlink-after"><a href="#literal-pool" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L277" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="literal-pool"></a><h3 id="literal-pool" class="title-link" onMouseOver="document.getElementById('ghlink-literal-pool-idm1313').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-literal-pool-idm1313').style.visibility = 'hidden';">
+<div class="title-name">9.4 
+        Literal Pool</div>
+<div class="title-anchors"><span id="ghlink-literal-pool-idm1313" class="ghlink-after"><a href="#literal-pool" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L277" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -497,9 +501,10 @@ cross_function_receive(Ref) -&gt;
     erl +MIscs 2048</pre></div>
   
 
-  <h3>
-<a name="loss-of-sharing"></a><span onMouseOver="document.getElementById('ghlink-loss-of-sharing-idm1333').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-loss-of-sharing-idm1333').style.visibility = 'hidden';"><a class="title_link" name="loss-of-sharing">9.5 
-          Loss of Sharing</a><span id="ghlink-loss-of-sharing-idm1333" class="ghlink-after"><a href="#loss-of-sharing" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L319" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="loss-of-sharing"></a><h3 id="loss-of-sharing" class="title-link" onMouseOver="document.getElementById('ghlink-loss-of-sharing-idm1333').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-loss-of-sharing-idm1333').style.visibility = 'hidden';">
+<div class="title-name">9.5 
+        Loss of Sharing</div>
+<div class="title-anchors"><span id="ghlink-loss-of-sharing-idm1333" class="ghlink-after"><a href="#loss-of-sharing" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L319" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -522,13 +527,8 @@ cross_function_receive(Ref) -&gt;
 
     <p>The following example shows how a shared subterm can be created:</p>
 
-<div class="example example-none"><pre>kilo_byte() -&gt;
-    kilo_byte(10, [42]).
+    
 
-kilo_byte(0, Acc) -&gt;
-    Acc;
-kilo_byte(N, Acc) -&gt;
-    kilo_byte(N-1, [Acc|Acc]).</pre></div>
     <p><span class="code">kilo_byte/1</span> creates a deep list.
     If <span class="code">list_to_binary/1</span> is called, the deep list can be
     converted to a binary of 1024 bytes:</p>
@@ -576,8 +576,11 @@ true
     <span class="code">configure</span> script.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-smp-emulator-idm1374').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-smp-emulator-idm1374').style.visibility = 'hidden';"><a class="title_link" name="smp-emulator">9.6 
-          SMP Emulator</a><span id="ghlink-smp-emulator-idm1374" class="ghlink-after"><a href="#smp-emulator" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L391" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="smp-emulator" class="title-link" onMouseOver="document.getElementById('ghlink-smp-emulator-idm1374').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-smp-emulator-idm1374').style.visibility = 'hidden';">
+<div class="title-name">9.6 
+        SMP Emulator</div>
+<div class="title-anchors"><span id="ghlink-smp-emulator-idm1374" class="ghlink-after"><a href="#smp-emulator" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xmlsrc#L391" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>The emulator takes advantage of a multi-core or multi-CPU

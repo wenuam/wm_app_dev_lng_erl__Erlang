@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- System Principles</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="System Principles">1 
+                System Principles</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">System Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="loadscrollpos" title="System Principles" expanded="true">System Principles<ul>
 <li><a href="system_principles.html">
@@ -125,16 +119,17 @@
 <li title="Removal"><a href="misc.html#removal">Removal</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>1 System Principles</h1>
+<h1 id="System Principles">1 System Principles</h1>
   
   <a name="system%20principles"></a>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-starting-the-system-idm46').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-the-system-idm46').style.visibility = 'hidden';"><a class="title_link" name="starting-the-system">1.1 
-          Starting the System</a><span id="ghlink-starting-the-system-idm46" class="ghlink-after"><a href="#starting-the-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="starting-the-system" class="title-link" onMouseOver="document.getElementById('ghlink-starting-the-system-idm46').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-the-system-idm46').style.visibility = 'hidden';">
+<div class="title-name">1.1 
+        Starting the System</div>
+<div class="title-anchors"><span id="ghlink-starting-the-system-idm46" class="ghlink-after"><a href="#starting-the-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>An Erlang runtime system is started with command <span class="code">erl</span>:</p>
     <div class="example"><pre>
@@ -153,8 +148,11 @@ Eshell V6.0  (abort with ^G)
       ERTS.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-restarting-and-stopping-the-system-idm59').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restarting-and-stopping-the-system-idm59').style.visibility = 'hidden';"><a class="title_link" name="restarting-and-stopping-the-system">1.2 
-          Restarting and Stopping the System</a><span id="ghlink-restarting-and-stopping-the-system-idm59" class="ghlink-after"><a href="#restarting-and-stopping-the-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="restarting-and-stopping-the-system" class="title-link" onMouseOver="document.getElementById('ghlink-restarting-and-stopping-the-system-idm59').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restarting-and-stopping-the-system-idm59').style.visibility = 'hidden';">
+<div class="title-name">1.2 
+        Restarting and Stopping the System</div>
+<div class="title-anchors"><span id="ghlink-restarting-and-stopping-the-system-idm59" class="ghlink-after"><a href="#restarting-and-stopping-the-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L53" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The runtime system is halted by calling <span class="code">halt/0,1</span>. For
       details, see the <span class="bold_code bc-18"><a href="javascript:erlhref('../../','erts','erlang.html');">erlang(3)</a></span>
@@ -171,9 +169,10 @@ init:stop()</pre></div>
       terminated.</p>
   
 
-  <h3>
-<a name="BOOTSCRIPT"></a><span onMouseOver="document.getElementById('ghlink-boot-scripts-idm70').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boot-scripts-idm70').style.visibility = 'hidden';"><a class="title_link" name="boot-scripts">1.3 
-          Boot Scripts</a><span id="ghlink-boot-scripts-idm70" class="ghlink-after"><a href="#boot-scripts" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="BOOTSCRIPT"></a><h3 id="boot-scripts" class="title-link" onMouseOver="document.getElementById('ghlink-boot-scripts-idm70').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-boot-scripts-idm70').style.visibility = 'hidden';">
+<div class="title-name">1.3 
+        Boot Scripts</div>
+<div class="title-anchors"><span id="ghlink-boot-scripts-idm70" class="ghlink-after"><a href="#boot-scripts" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -205,8 +204,9 @@ init:stop()</pre></div>
     <p>For a detailed description of the syntax and contents of the
     boot script, see the <span class="code">script(4)</span> manual page in SASL.</p>
 
-    <h4>
-<a name="default_boot_scripts"></a><span onMouseOver="document.getElementById('ghlink-default-boot-scripts-idm95').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-default-boot-scripts-idm95').style.visibility = 'hidden';"><a class="title_link" name="default-boot-scripts">Default Boot Scripts</a><span id="ghlink-default-boot-scripts-idm95" class="ghlink-after"><a href="#default-boot-scripts" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L101" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="default_boot_scripts"></a><h4 id="default-boot-scripts" class="title-link" onMouseOver="document.getElementById('ghlink-default-boot-scripts-idm95').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-default-boot-scripts-idm95').style.visibility = 'hidden';">
+<div class="title-name">Default Boot Scripts</div>
+<div class="title-anchors"><span id="ghlink-default-boot-scripts-idm95" class="ghlink-after"><a href="#default-boot-scripts" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L101" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -236,7 +236,10 @@ init:stop()</pre></div>
         <span class="code">ROOT/bin</span>.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-user-defined-boot-scripts-idm115').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-defined-boot-scripts-idm115').style.visibility = 'hidden';"><a class="title_link" name="user-defined-boot-scripts">User-Defined Boot Scripts</a><span id="ghlink-user-defined-boot-scripts-idm115" class="ghlink-after"><a href="#user-defined-boot-scripts" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L127" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="user-defined-boot-scripts" class="title-link" onMouseOver="document.getElementById('ghlink-user-defined-boot-scripts-idm115').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-user-defined-boot-scripts-idm115').style.visibility = 'hidden';">
+<div class="title-name">User-Defined Boot Scripts</div>
+<div class="title-anchors"><span id="ghlink-user-defined-boot-scripts-idm115" class="ghlink-after"><a href="#user-defined-boot-scripts" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L127" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>It is sometimes useful or necessary to create a user-defined
         boot script. This is true especially when running Erlang in
@@ -260,9 +263,10 @@ init:stop()</pre></div>
     
   
 
-  <h3>
-<a name="code_loading"></a><span onMouseOver="document.getElementById('ghlink-code-loading-strategy-idm130').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-loading-strategy-idm130').style.visibility = 'hidden';"><a class="title_link" name="code-loading-strategy">1.4 
-          Code Loading Strategy</a><span id="ghlink-code-loading-strategy-idm130" class="ghlink-after"><a href="#code-loading-strategy" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L151" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="code_loading"></a><h3 id="code-loading-strategy" class="title-link" onMouseOver="document.getElementById('ghlink-code-loading-strategy-idm130').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-loading-strategy-idm130').style.visibility = 'hidden';">
+<div class="title-name">1.4 
+        Code Loading Strategy</div>
+<div class="title-anchors"><span id="ghlink-code-loading-strategy-idm130" class="ghlink-after"><a href="#code-loading-strategy" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L151" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -303,8 +307,11 @@ init:stop()</pre></div>
       <span class="code">code(3)</span> manual page in Kernel.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-file-types-idm163').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-types-idm163').style.visibility = 'hidden';"><a class="title_link" name="file-types">1.5 
-          File Types</a><span id="ghlink-file-types-idm163" class="ghlink-after"><a href="#file-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="file-types" class="title-link" onMouseOver="document.getElementById('ghlink-file-types-idm163').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-types-idm163').style.visibility = 'hidden';">
+<div class="title-name">1.5 
+        File Types</div>
+<div class="title-anchors"><span id="ghlink-file-types-idm163" class="ghlink-after"><a href="#file-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/system_principles/system_principles.xml#L191" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The following file types are defined in Erlang/OTP:</p>
     <div class="doc-table-wrapper">

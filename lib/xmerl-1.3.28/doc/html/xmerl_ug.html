@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- xmerl</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="xmerl">1 
+                xmerl</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">xmerl</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 1.3.28</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/xmerl-1.3.28.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu"><li id="loadscrollpos" title="xmerl" expanded="true">xmerl<ul>
 <li><a href="xmerl_ug.html">
               Top of chapter
@@ -72,18 +66,22 @@
 <li title="Example: Create XML Out Of Arbitrary Data"><a href="xmerl_ug.html#example--create-xml-out-of-arbitrary-data">Example: Create XML Out Of Arbitrary Data</a></li>
 <li title="Example: Transforming XML To HTML"><a href="xmerl_ug.html#example--transforming-xml-to-html">Example: Transforming XML To HTML</a></li>
 </ul>
-</li></ul>
-</div></div>
-<div id="content">
+</li></ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>1 xmerl</h1>
+<h1 id="xmerl">1 xmerl</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-introduction-idm48').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm48').style.visibility = 'hidden';"><a class="title_link" name="introduction">1.1 
-          Introduction</a><span id="ghlink-introduction-idm48" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="introduction" class="title-link" onMouseOver="document.getElementById('ghlink-introduction-idm48').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm48').style.visibility = 'hidden';">
+<div class="title-name">1.1 
+        Introduction</div>
+<div class="title-anchors"><span id="ghlink-introduction-idm48" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-features-idm50').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-features-idm50').style.visibility = 'hidden';"><a class="title_link" name="features">Features</a><span id="ghlink-features-idm50" class="ghlink-after"><a href="#features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="features" class="title-link" onMouseOver="document.getElementById('ghlink-features-idm50').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-features-idm50').style.visibility = 'hidden';">
+<div class="title-name">Features</div>
+<div class="title-anchors"><span id="ghlink-features-idm50" class="ghlink-after"><a href="#features" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The <strong>xmerl</strong> XML parser is able to parse XML documents
         according to the XML 1.0 standard. As default it performs
@@ -95,7 +93,10 @@
         e.g. text, HTML, XML etc.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-overview-idm54').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-overview-idm54').style.visibility = 'hidden';"><a class="title_link" name="overview">Overview</a><span id="ghlink-overview-idm54" class="ghlink-after"><a href="#overview" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="overview" class="title-link" onMouseOver="document.getElementById('ghlink-overview-idm54').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-overview-idm54').style.visibility = 'hidden';">
+<div class="title-name">Overview</div>
+<div class="title-anchors"><span id="ghlink-overview-idm54" class="ghlink-after"><a href="#overview" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L48" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>This document does not give an introduction to XML. There
         are a lot of books available that describe XML from
@@ -136,8 +137,11 @@
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-xmerl-user-interface-data-structure-idm70').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-xmerl-user-interface-data-structure-idm70').style.visibility = 'hidden';"><a class="title_link" name="xmerl-user-interface-data-structure">1.2 
-          xmerl User Interface Data Structure</a><span id="ghlink-xmerl-user-interface-data-structure-idm70" class="ghlink-after"><a href="#xmerl-user-interface-data-structure" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="xmerl-user-interface-data-structure" class="title-link" onMouseOver="document.getElementById('ghlink-xmerl-user-interface-data-structure-idm70').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-xmerl-user-interface-data-structure-idm70').style.visibility = 'hidden';">
+<div class="title-name">1.2 
+        xmerl User Interface Data Structure</div>
+<div class="title-anchors"><span id="ghlink-xmerl-user-interface-data-structure-idm70" class="ghlink-after"><a href="#xmerl-user-interface-data-structure" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The following records used by xmerl to save the parsed
       data are defined in <span class="code">xmerl.hrl</span></p>
@@ -196,7 +200,10 @@ Grand Danois\
       <span class="code">tab</span> and <span class="code">line feed</span> are normalized and returned as
       xmlText records.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-errors-idm104').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-errors-idm104').style.visibility = 'hidden';"><a class="title_link" name="errors">Errors</a><span id="ghlink-errors-idm104" class="ghlink-after"><a href="#errors" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L148" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="errors" class="title-link" onMouseOver="document.getElementById('ghlink-errors-idm104').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-errors-idm104').style.visibility = 'hidden';">
+<div class="title-name">Errors</div>
+<div class="title-anchors"><span id="ghlink-errors-idm104" class="ghlink-after"><a href="#errors" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L148" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>An unsuccessful parse results in an error, which may be a
         tuple <span class="code">{error,Reason}</span> or an exit:
@@ -209,8 +216,11 @@ Grand Danois\
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-getting-started-idm113').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-getting-started-idm113').style.visibility = 'hidden';"><a class="title_link" name="getting-started">1.3 
-          Getting Started</a><span id="ghlink-getting-started-idm113" class="ghlink-after"><a href="#getting-started" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L161" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="getting-started" class="title-link" onMouseOver="document.getElementById('ghlink-getting-started-idm113').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-getting-started-idm113').style.visibility = 'hidden';">
+<div class="title-name">1.3 
+        Getting Started</div>
+<div class="title-anchors"><span id="ghlink-getting-started-idm113" class="ghlink-after"><a href="#getting-started" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L161" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>In the following examples we use the XML file
       "motorcycles.xml" and the corresponding DTD
@@ -242,7 +252,8 @@ Grand Danois\
     &lt;drive&gt;chain&lt;/drive&gt;
     &lt;comment&gt;Good shape!&lt;/comment&gt;
   &lt;/bike&gt;
-&lt;/motorcycles&gt;</pre></div>    <p>and motorcycles.dtd looks like: </p>
+&lt;/motorcycles&gt;</pre></div>
+    <p>and motorcycles.dtd looks like: </p>
 <div class="example example-none"><pre>&lt;?xml version="1.0" encoding="utf-8" ?&gt;
 &lt;!ELEMENT motorcycles (bike,date?)+ &gt;
 &lt;!ELEMENT bike        (name,engine,kind,drive, accessories?,comment?) &gt;
@@ -261,7 +272,8 @@ Grand Danois\
 &lt;!ATTLIST  bike year NMTOKEN #REQUIRED
                 color NMTOKENS #REQUIRED
                 condition (useless | bad | serviceable | moderate | good |
-                           excellent | new | outstanding) "excellent" &gt;</pre></div>    <p>If you want to parse the XML file motorcycles.xml you run
+                           excellent | new | outstanding) "excellent" &gt;</pre></div>
+    <p>If you want to parse the XML file motorcycles.xml you run
       it in the Erlang shell like:</p>
     <div class="example"><pre>
 3&gt; {ParsResult,Misc}=xmerl_scan:file("motorcycles.xml"). 
@@ -306,8 +318,11 @@ Grand Danois\
       parser, see the <span class="bold_code bc-19"><a href="xmerl_scan.html">reference manual</a></span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-example--extracting-data-from-xml-content-idm125').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example--extracting-data-from-xml-content-idm125').style.visibility = 'hidden';"><a class="title_link" name="example--extracting-data-from-xml-content">1.4 
-          Example: Extracting Data From XML Content</a><span id="ghlink-example--extracting-data-from-xml-content-idm125" class="ghlink-after"><a href="#example--extracting-data-from-xml-content" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L216" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="example--extracting-data-from-xml-content" class="title-link" onMouseOver="document.getElementById('ghlink-example--extracting-data-from-xml-content-idm125').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example--extracting-data-from-xml-content-idm125').style.visibility = 'hidden';">
+<div class="title-name">1.4 
+        Example: Extracting Data From XML Content</div>
+<div class="title-anchors"><span id="ghlink-example--extracting-data-from-xml-content-idm125" class="ghlink-after"><a href="#example--extracting-data-from-xml-content" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L216" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>In this example consider the situation where you want to
       examine a particular data in the XML file. For instance, you
@@ -335,8 +350,11 @@ Grand Danois\
     <p></p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-example--create-xml-out-of-arbitrary-data-idm138').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example--create-xml-out-of-arbitrary-data-idm138').style.visibility = 'hidden';"><a class="title_link" name="example--create-xml-out-of-arbitrary-data">1.5 
-          Example: Create XML Out Of Arbitrary Data</a><span id="ghlink-example--create-xml-out-of-arbitrary-data-idm138" class="ghlink-after"><a href="#example--create-xml-out-of-arbitrary-data" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L244" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="example--create-xml-out-of-arbitrary-data" class="title-link" onMouseOver="document.getElementById('ghlink-example--create-xml-out-of-arbitrary-data-idm138').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example--create-xml-out-of-arbitrary-data-idm138').style.visibility = 'hidden';">
+<div class="title-name">1.5 
+        Example: Create XML Out Of Arbitrary Data</div>
+<div class="title-anchors"><span id="ghlink-example--create-xml-out-of-arbitrary-data-idm138" class="ghlink-after"><a href="#example--create-xml-out-of-arbitrary-data" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L244" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>For this task there are more than one way to go. The "brute
       force" method is to create the records you need and feed your
@@ -430,7 +448,8 @@ Data =
     &lt;drive&gt;chain&lt;/drive&gt;
     &lt;comment&gt;Good shape!&lt;/comment&gt;
   &lt;/bike&gt;
-&lt;bike year="2003" color="black" condition="new"&gt;&lt;name&gt;&lt;manufacturer&gt;Harley Davidsson&lt;/manufacturer&gt;&lt;brandName&gt;XL1200C&lt;/brandName&gt;&lt;additionalName&gt;Sportster&lt;/additionalName&gt;&lt;/name&gt;&lt;engine&gt;V-engine, 2-cylinders, 1200 cc&lt;/engine&gt;&lt;kind&gt;custom&lt;/kind&gt;&lt;drive&gt;belt&lt;/drive&gt;&lt;/bike&gt;&lt;/motorcycles&gt;</pre></div>    <p>If it is important to get similar indentation and newlines
+&lt;bike year="2003" color="black" condition="new"&gt;&lt;name&gt;&lt;manufacturer&gt;Harley Davidsson&lt;/manufacturer&gt;&lt;brandName&gt;XL1200C&lt;/brandName&gt;&lt;additionalName&gt;Sportster&lt;/additionalName&gt;&lt;/name&gt;&lt;engine&gt;V-engine, 2-cylinders, 1200 cc&lt;/engine&gt;&lt;kind&gt;custom&lt;/kind&gt;&lt;drive&gt;belt&lt;/drive&gt;&lt;/bike&gt;&lt;/motorcycles&gt;</pre></div>
+    <p>If it is important to get similar indentation and newlines
       as in the original document you have to add #xmlText{} records
       with space and newline values in appropriate places. It may also
       be necessary to keep the original prolog where the DTD is
@@ -509,10 +528,14 @@ Data =
     &lt;kind&gt;custom&lt;/kind&gt;
     &lt;drive&gt;belt&lt;/drive&gt;
   &lt;/bike&gt;
-&lt;/motorcycles&gt;</pre></div>  
+&lt;/motorcycles&gt;</pre></div>
+  
 
-  <h3><span onMouseOver="document.getElementById('ghlink-example--transforming-xml-to-html-idm186').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example--transforming-xml-to-html-idm186').style.visibility = 'hidden';"><a class="title_link" name="example--transforming-xml-to-html">1.6 
-          Example: Transforming XML To HTML</a><span id="ghlink-example--transforming-xml-to-html-idm186" class="ghlink-after"><a href="#example--transforming-xml-to-html" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L364" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="example--transforming-xml-to-html" class="title-link" onMouseOver="document.getElementById('ghlink-example--transforming-xml-to-html-idm186').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example--transforming-xml-to-html-idm186').style.visibility = 'hidden';">
+<div class="title-name">1.6 
+        Example: Transforming XML To HTML</div>
+<div class="title-anchors"><span id="ghlink-example--transforming-xml-to-html-idm186" class="ghlink-after"><a href="#example--transforming-xml-to-html" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/xmerl/doc/src/xmerl_ug.xmlsrc#L364" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Assume that you want to transform the <span class="bold_code bc-17"><a href="#motorcyclesxml">motorcycles.xml</a></span> document to
       HTML. If you want the same structure and tags of the resulting
@@ -631,7 +654,7 @@ template(E = #xmlElement{name='bike'}) -&gt;
       purpose. We have to end the template function with the "built
       in clause" <span class="code">template(E) -&gt; built_in_rules(fun template/1, E).</span></p>
     <p>The entire program is motorcycles2html.erl:</p>
-<div class="example example-none"><pre>%%%-------------------------------------------------------------------
+<div class="example example-erl"><pre>%%%-------------------------------------------------------------------
 %%% File    : motorcycles2html.erl
 %%% Author  : Bertil Karlsson &lt;bertil@localhost.localdomain&gt;
 %%% Description : 
@@ -737,7 +760,8 @@ make_ref([H|T]) when is_atom(H) -&gt;
     ["&lt;ul&gt;&lt;a href=\"#"++atom_to_list(H)++"\"&gt;\s"++atom_to_list(H)++",\n&lt;/a&gt;&lt;/ul&gt;"
      |make_ref(T)];
 make_ref([H|T]) when is_list(H) -&gt;
-    ["&lt;ul&gt;&lt;a href=\"#"++H++"\"&gt;\s"++H++",\n&lt;/a&gt;&lt;/ul&gt;"|make_ref(T)].</pre></div>    <p>If we run it like this:
+    ["&lt;ul&gt;&lt;a href=\"#"++H++"\"&gt;\s"++H++",\n&lt;/a&gt;&lt;/ul&gt;"|make_ref(T)].</pre></div>
+    <p>If we run it like this:
       <span class="code">motorcycles2html:process_to_file('result_xs.html', 'motorcycles2.xml').</span> The result will be <span class="bold_code bc-20"><a href="result_xs.html">result_xs.html</a></span>. When the
       input file is of the same structure as the previous
       "motorcycles" XML files but it has a little more 'bike'

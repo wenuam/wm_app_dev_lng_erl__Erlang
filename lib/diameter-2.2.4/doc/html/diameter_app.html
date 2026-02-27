@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- diameter_app(3)</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,20 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="diameter_app(3)">diameter_app(3)</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Diameter</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 2.2.4</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/diameter-2.2.4.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +53,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li id="no" title="diameter " expanded="false">diameter<ul>
 <li><a href="diameter.html">
@@ -136,30 +129,40 @@
     <li title="start-3"><a href="diameter_sctp.html#start-3">start/3</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>diameter_app</h1></center></div>
 
 
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm2499').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm2499').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm2499" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm2499').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm2499').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm2499" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">diameter_app</div>
 </div>
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm2500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm2500').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm2500" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm2500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm2500').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm2500" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">
 Callback module of a Diameter application.</div>
-<h3><span onMouseOver="document.getElementById('ghlink-since-idm2500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-since-idm2500').style.visibility = 'hidden';"><a class="title_link" name="since">Since</a><span id="ghlink-since-idm2500" class="ghlink-after"><a href="#since" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="since" class="title-link" onMouseOver="document.getElementById('ghlink-since-idm2500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-since-idm2500').style.visibility = 'hidden';">
+<div class="title-name">Since</div>
+<div class="title-anchors"><span id="ghlink-since-idm2500" class="ghlink-after"><a href="#since" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-since">
 	Module diameter_app was introduced in
 	OTP R14B03.
       </div>
 </div>
 
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm2501').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm2501').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm2501" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L51" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm2501').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm2501').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm2501" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L51" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
 
 <p>
@@ -211,13 +214,15 @@ and, for the call-specific callbacks, any extra arguments passed to
 <span class="bold_code bc-15"><a href="diameter.html#call-4">diameter:call/4</a></span>.</p>
 
 </p></div>
-</div>
+</div></section>
 
 
 
 
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-data-types-idm2525').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm2525').style.visibility = 'hidden';"><a class="title_link" name="data-types">DATA TYPES</a><span id="ghlink-data-types-idm2525" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L106" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<section class="innertube"><h3 id="data-types" class="title-link" onMouseOver="document.getElementById('ghlink-data-types-idm2525').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm2525').style.visibility = 'hidden';">
+<div class="title-name">DATA TYPES</div>
+<div class="title-anchors"><span id="ghlink-data-types-idm2525" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L106" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 
 
@@ -287,21 +292,24 @@ process.</p>
 </dl>
 
 <a name="peer_up"></a>
-</div>
-</div>
+</div></section>
 
 
 
 
-<div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm2569').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm2569').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm2569" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+<div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm2569').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm2569').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm2569" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-Mod:peer_up-3-idm2571').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:peer_up-3-idm2571').style.visibility = 'hidden';"><span id="ghlink-Mod:peer_up-3-idm2571" class="ghlink-before"><a href="#Mod:peer_up-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L182" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="Mod:peer_up-3">Mod:peer_up(SvcName, Peer, State) -&gt; NewState</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP R14B03</span></td>
-</tr></table>
+<article class="func"><div class="bold_code func-head"><h4 id="Mod:peer_up-3" class="title-link" onMouseOver="document.getElementById('ghlink-Mod:peer_up-3-idm2571').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:peer_up-3-idm2571').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-Mod:peer_up-3-idm2571" class="ghlink-before"><a href="#Mod:peer_up-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L182" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">Mod:peer_up(SvcName, Peer, State) -&gt; NewState</div>
+<div class="title-since"><span class="since">OTP R14B03</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">SvcName = <span class="bold_code bc-15"><a href="diameter.html#service_name">diameter:service_name()</a></span></span><br>
 </div>
@@ -312,7 +320,7 @@ process.</p>
 <span class="bold_code fun-param-type">State   = NewState = <span class="bold_code bc-17"><a href="#state">state()</a></span></span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
 <p>
 Invoked to signal the availability of a peer connection on the local
 Erlang node.
@@ -342,15 +350,15 @@ handled independently of <span class="bold_code bc-17"><a href="#Mod:peer_up-3">
 </p></div>
 </div>
 
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-Mod:peer_down-3-idm2593').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:peer_down-3-idm2593').style.visibility = 'hidden';"><span id="ghlink-Mod:peer_down-3-idm2593" class="ghlink-before"><a href="#Mod:peer_down-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L217" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="Mod:peer_down-3">Mod:peer_down(SvcName, Peer, State) -&gt; NewState</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP R14B03</span></td>
-</tr></table>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="Mod:peer_down-3" class="title-link" onMouseOver="document.getElementById('ghlink-Mod:peer_down-3-idm2593').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:peer_down-3-idm2593').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-Mod:peer_down-3-idm2593" class="ghlink-before"><a href="#Mod:peer_down-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L217" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">Mod:peer_down(SvcName, Peer, State) -&gt; NewState</div>
+<div class="title-since"><span class="since">OTP R14B03</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">SvcName = <span class="bold_code bc-15"><a href="diameter.html#service_name">diameter:service_name()</a></span></span><br>
 </div>
@@ -361,7 +369,7 @@ handled independently of <span class="bold_code bc-17"><a href="#Mod:peer_up-3">
 <span class="bold_code fun-param-type">State   = NewState = <span class="bold_code bc-17"><a href="#state">state()</a></span></span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
 <p>
 Invoked to signal that a peer connection on the local Erlang node is
 no longer available following a previous call to <span class="bold_code bc-17"><a href="#Mod:peer_up-3">peer_up/3</a></span>.
@@ -369,16 +377,16 @@ In particular, that the RFC 3539 watchdog state machine for the
 connection has left state <span class="code">OKAY</span> and the peer will no longer be a
 candidate in <span class="bold_code bc-17"><a href="#Mod:pick_peer-4">pick_peer/4</a></span> callbacks.</p>
 
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-Mod:pick_peer-4-idm2608').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:pick_peer-4-idm2608').style.visibility = 'hidden';"><span id="ghlink-Mod:pick_peer-4-idm2608" class="ghlink-before"><a href="#Mod:pick_peer-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L236" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="Mod:pick_peer-4">Mod:pick_peer(LocalCandidates, RemoteCandidates, SvcName, State)
-      -&gt; Selection | false</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP R14B03</span></td>
-</tr></table>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="Mod:pick_peer-4" class="title-link" onMouseOver="document.getElementById('ghlink-Mod:pick_peer-4-idm2608').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:pick_peer-4-idm2608').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-Mod:pick_peer-4-idm2608" class="ghlink-before"><a href="#Mod:pick_peer-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L236" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">Mod:pick_peer(LocalCandidates, RemoteCandidates, SvcName, State)
+      -&gt; Selection | false</div>
+<div class="title-since"><span class="since">OTP R14B03</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">LocalCandidates = RemoteCandidates = [<span class="bold_code bc-17"><a href="#peer">peer()</a></span>]</span><br>
 </div>
@@ -395,7 +403,7 @@ candidate in <span class="bold_code bc-17"><a href="#Mod:pick_peer-4">pick_peer/
 <span class="bold_code fun-param-type">Peer = <span class="bold_code bc-17"><a href="#peer">peer()</a></span> | false</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
 <p>
 Invoked as a consequence of a call to <span class="bold_code bc-15"><a href="diameter.html#call-4">diameter:call/4</a></span> to select a destination
 peer for an outgoing request.
@@ -463,15 +471,15 @@ or <span class="bold_code bc-17"><a href="#Mod:peer_down-3">peer_down/3</a></spa
 </p></div>
 </div>
 
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-Mod:prepare_request-3-idm2660').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:prepare_request-3-idm2660').style.visibility = 'hidden';"><span id="ghlink-Mod:prepare_request-3-idm2660" class="ghlink-before"><a href="#Mod:prepare_request-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L313" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="Mod:prepare_request-3">Mod:prepare_request(Packet, SvcName, Peer) -&gt; Action</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP R14B03</span></td>
-</tr></table>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="Mod:prepare_request-3" class="title-link" onMouseOver="document.getElementById('ghlink-Mod:prepare_request-3-idm2660').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:prepare_request-3-idm2660').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-Mod:prepare_request-3-idm2660" class="ghlink-before"><a href="#Mod:prepare_request-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L313" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">Mod:prepare_request(Packet, SvcName, Peer) -&gt; Action</div>
+<div class="title-since"><span class="since">OTP R14B03</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Packet = <span class="bold_code bc-17"><a href="#packet">packet()</a></span></span><br>
 </div>
@@ -494,7 +502,7 @@ or <span class="bold_code bc-17"><a href="#Mod:peer_down-3">peer_down/3</a></spa
 <span class="bold_code fun-param-type">PostF = <span class="bold_code bc-15"><a href="diameter.html#eval">diameter:eval()</a></span>}</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
 <p>
 Invoked to return a request for encoding and transport.
 Allows the sender to use the selected peer's capabilities
@@ -531,15 +539,15 @@ callback has taken place to return <span class="code">{error, Reason}</span>.
 Returning <span class="code">discard</span> is equivalent to returning <span class="code">{discard,
 discarded}</span>.</p>
 
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-Mod:prepare_retransmit-3-idm2703').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:prepare_retransmit-3-idm2703').style.visibility = 'hidden';"><span id="ghlink-Mod:prepare_retransmit-3-idm2703" class="ghlink-before"><a href="#Mod:prepare_retransmit-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L365" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="Mod:prepare_retransmit-3">Mod:prepare_retransmit(Packet, SvcName, Peer) -&gt; Action</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP R14B03</span></td>
-</tr></table>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="Mod:prepare_retransmit-3" class="title-link" onMouseOver="document.getElementById('ghlink-Mod:prepare_retransmit-3-idm2703').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:prepare_retransmit-3-idm2703').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-Mod:prepare_retransmit-3-idm2703" class="ghlink-before"><a href="#Mod:prepare_retransmit-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L365" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">Mod:prepare_retransmit(Packet, SvcName, Peer) -&gt; Action</div>
+<div class="title-since"><span class="since">OTP R14B03</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Packet  = <span class="bold_code bc-17"><a href="#packet">packet()</a></span></span><br>
 </div>
@@ -562,7 +570,7 @@ discarded}</span>.</p>
 <span class="bold_code fun-param-type">PostF = <span class="bold_code bc-15"><a href="diameter.html#eval">diameter:eval()</a></span>}</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
 <p>
 Invoked to return a request for encoding and retransmission.
 Has the same role as <span class="bold_code bc-17"><a href="#Mod:prepare_request-3">prepare_request/3</a></span> in the case that
@@ -577,15 +585,15 @@ take place with <span class="code">Reason</span> as initial argument.
 Returning <span class="code">discard</span> is equivalent to returning <span class="code">{discard,
 discarded}</span>.</p>
 
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-Mod:handle_answer-4-idm2731').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:handle_answer-4-idm2731').style.visibility = 'hidden';"><span id="ghlink-Mod:handle_answer-4-idm2731" class="ghlink-before"><a href="#Mod:handle_answer-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L395" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="Mod:handle_answer-4">Mod:handle_answer(Packet, Request, SvcName, Peer) -&gt; Result</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP R14B03</span></td>
-</tr></table>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="Mod:handle_answer-4" class="title-link" onMouseOver="document.getElementById('ghlink-Mod:handle_answer-4-idm2731').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:handle_answer-4-idm2731').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-Mod:handle_answer-4-idm2731" class="ghlink-before"><a href="#Mod:handle_answer-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L395" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">Mod:handle_answer(Packet, Request, SvcName, Peer) -&gt; Result</div>
+<div class="title-since"><span class="since">OTP R14B03</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Packet  = <span class="bold_code bc-17"><a href="#packet">packet()</a></span></span><br>
 </div>
@@ -602,7 +610,7 @@ discarded}</span>.</p>
 <span class="bold_code fun-param-type">Result  = term()</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
 <p>
 Invoked when an answer message is received from a peer.
 The return value is returned from <span class="bold_code bc-15"><a href="diameter.html#call-4">diameter:call/4</a></span> unless the
@@ -633,15 +641,15 @@ case.
 The <span class="bold_code bc-15"><a href="diameter.html#application_opt">diameter:application_opt()</a></span>
 <span class="code">answer_errors</span> can be set to change this behaviour.</p>
 
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-Mod:handle_error-4-idm2767').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:handle_error-4-idm2767').style.visibility = 'hidden';"><span id="ghlink-Mod:handle_error-4-idm2767" class="ghlink-before"><a href="#Mod:handle_error-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L439" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="Mod:handle_error-4">Mod:handle_error(Reason, Request, SvcName, Peer) -&gt; Result</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP R14B03</span></td>
-</tr></table>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="Mod:handle_error-4" class="title-link" onMouseOver="document.getElementById('ghlink-Mod:handle_error-4-idm2767').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:handle_error-4-idm2767').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-Mod:handle_error-4-idm2767" class="ghlink-before"><a href="#Mod:handle_error-4" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L439" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">Mod:handle_error(Reason, Request, SvcName, Peer) -&gt; Result</div>
+<div class="title-since"><span class="since">OTP R14B03</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Reason  = timeout | failover | term()</span><br>
 </div>
@@ -658,7 +666,7 @@ The <span class="bold_code bc-15"><a href="diameter.html#application_opt">diamet
 <span class="bold_code fun-param-type">Result  = term()</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
 <p>
 Invoked when an error occurs before an answer message is received
 in response to an outgoing request.
@@ -673,15 +681,15 @@ that the transport connection to the peer to which the request has
 been sent has become unavailable and that not alternate peer was
 not selected.</p>
 
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-Mod:handle_request-3-idm2787').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:handle_request-3-idm2787').style.visibility = 'hidden';"><span id="ghlink-Mod:handle_request-3-idm2787" class="ghlink-before"><a href="#Mod:handle_request-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L467" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="Mod:handle_request-3">Mod:handle_request(Packet, SvcName, Peer) -&gt; Action</a></span></div></td>
-<td class="func-since-td"><span class="since">OTP R14B03</span></td>
-</tr></table>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="Mod:handle_request-3" class="title-link" onMouseOver="document.getElementById('ghlink-Mod:handle_request-3-idm2787').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-Mod:handle_request-3-idm2787').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-Mod:handle_request-3-idm2787" class="ghlink-before"><a href="#Mod:handle_request-3" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_app.xml#L467" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">Mod:handle_request(Packet, SvcName, Peer) -&gt; Action</div>
+<div class="title-since"><span class="since">OTP R14B03</span></div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Packet  = <span class="bold_code bc-17"><a href="#packet">packet()</a></span></span><br>
 </div>
@@ -709,7 +717,7 @@ not selected.</p>
 <span class="bold_code fun-param-type">PostF   = <span class="bold_code bc-15"><a href="diameter.html#eval">diameter:eval()</a></span></span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
 <p>
 Invoked when a request message is received from a peer.
 The application in which the callback takes place (that is, the
@@ -872,8 +880,8 @@ callback taking place, depending on the value of the
 </p></div>
 </div>
 
-</p></div>
 </div>
+</div></article>
 </div>
 
 <div class="footer">

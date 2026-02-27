@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Constructing and Matching Binaries</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Constructing and Matching Binaries">4 
+                Constructing and Matching Binaries</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -202,11 +196,9 @@
 <li title='Myth: List subtraction ("--" operator) is slow'><a href="retired_myths.html#myth--list-subtraction-------operator--is-slow">Myth: List subtraction ("--" operator) is slow</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>4 Constructing and Matching Binaries</h1>
+<h1 id="Constructing and Matching Binaries">4 Constructing and Matching Binaries</h1>
   
 
   <p>Binaries can be efficiently built in the following way:</p>
@@ -227,8 +219,11 @@ my_list_to_binary([], Acc) -&gt;
     [H|my_binary_to_list(T)];
 my_binary_to_list(&lt;&lt;&gt;&gt;) -&gt; [].</pre></div>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-how-binaries-are-implemented-idm284').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-binaries-are-implemented-idm284').style.visibility = 'hidden';"><a class="title_link" name="how-binaries-are-implemented">4.1 
-          How Binaries are Implemented</a><span id="ghlink-how-binaries-are-implemented-idm284" class="ghlink-after"><a href="#how-binaries-are-implemented" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L55" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="how-binaries-are-implemented" class="title-link" onMouseOver="document.getElementById('ghlink-how-binaries-are-implemented-idm284').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-how-binaries-are-implemented-idm284').style.visibility = 'hidden';">
+<div class="title-name">4.1 
+        How Binaries are Implemented</div>
+<div class="title-anchors"><span id="ghlink-how-binaries-are-implemented-idm284" class="ghlink-after"><a href="#how-binaries-are-implemented" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L55" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Internally, binaries and bitstrings are implemented in the same way.
@@ -256,8 +251,9 @@ my_binary_to_list(&lt;&lt;&gt;&gt;) -&gt; [].</pre></div>
 </li>
     </ul>
 
-    <h4>
-<a name="refc_binary"></a><span onMouseOver="document.getElementById('ghlink-refc-binaries-idm305').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-refc-binaries-idm305').style.visibility = 'hidden';"><a class="title_link" name="refc-binaries">Refc Binaries</a><span id="ghlink-refc-binaries-idm305" class="ghlink-after"><a href="#refc-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L78" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="refc_binary"></a><h4 id="refc-binaries" class="title-link" onMouseOver="document.getElementById('ghlink-refc-binaries-idm305').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-refc-binaries-idm305').style.visibility = 'hidden';">
+<div class="title-name">Refc Binaries</div>
+<div class="title-anchors"><span id="ghlink-refc-binaries-idm305" class="ghlink-after"><a href="#refc-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L78" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -280,8 +276,9 @@ my_binary_to_list(&lt;&lt;&gt;&gt;) -&gt; [].</pre></div>
     counters in the binary when a ProcBin disappears.</p>
     
 
-    <h4>
-<a name="heap_binary"></a><span onMouseOver="document.getElementById('ghlink-heap-binaries-idm315').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-heap-binaries-idm315').style.visibility = 'hidden';"><a class="title_link" name="heap-binaries">Heap Binaries</a><span id="ghlink-heap-binaries-idm315" class="ghlink-after"><a href="#heap-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="heap_binary"></a><h4 id="heap-binaries" class="title-link" onMouseOver="document.getElementById('ghlink-heap-binaries-idm315').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-heap-binaries-idm315').style.visibility = 'hidden';">
+<div class="title-name">Heap Binaries</div>
+<div class="title-anchors"><span id="ghlink-heap-binaries-idm315" class="ghlink-after"><a href="#heap-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -291,7 +288,10 @@ my_binary_to_list(&lt;&lt;&gt;&gt;) -&gt; [].</pre></div>
     require any special handling by the garbage collector.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-sub-binaries-idm319').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sub-binaries-idm319').style.visibility = 'hidden';"><a class="title_link" name="sub-binaries">Sub Binaries</a><span id="ghlink-sub-binaries-idm319" class="ghlink-after"><a href="#sub-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L108" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="sub-binaries" class="title-link" onMouseOver="document.getElementById('ghlink-sub-binaries-idm319').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sub-binaries-idm319').style.visibility = 'hidden';">
+<div class="title-name">Sub Binaries</div>
+<div class="title-anchors"><span id="ghlink-sub-binaries-idm319" class="ghlink-after"><a href="#sub-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L108" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
     <p>The reference objects <strong>sub binaries</strong> and
     <strong>match contexts</strong> can reference part of
@@ -305,7 +305,10 @@ my_binary_to_list(&lt;&lt;&gt;&gt;) -&gt; [].</pre></div>
     the actual binary data is never copied.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-match-context-idm328').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-match-context-idm328').style.visibility = 'hidden';"><a class="title_link" name="match-context">Match Context</a><span id="ghlink-match-context-idm328" class="ghlink-after"><a href="#match-context" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="match-context" class="title-link" onMouseOver="document.getElementById('ghlink-match-context-idm328').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-match-context-idm328').style.visibility = 'hidden';">
+<div class="title-name">Match Context</div>
+<div class="title-anchors"><span id="ghlink-match-context-idm328" class="ghlink-after"><a href="#match-context" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <a name="match_context"></a>
       <p>A <strong>match context</strong> is similar to a sub binary, but is
@@ -325,8 +328,11 @@ my_binary_to_list(&lt;&lt;&gt;&gt;) -&gt; [].</pre></div>
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-constructing-binaries-idm335').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-constructing-binaries-idm335').style.visibility = 'hidden';"><a class="title_link" name="constructing-binaries">4.2 
-          Constructing Binaries</a><span id="ghlink-constructing-binaries-idm335" class="ghlink-after"><a href="#constructing-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L142" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="constructing-binaries" class="title-link" onMouseOver="document.getElementById('ghlink-constructing-binaries-idm335').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-constructing-binaries-idm335').style.visibility = 'hidden';">
+<div class="title-name">4.2 
+        Constructing Binaries</div>
+<div class="title-anchors"><span id="ghlink-constructing-binaries-idm335" class="ghlink-after"><a href="#constructing-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L142" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Appending to a binary or bitstring
     is specially optimized by the <strong>runtime system</strong>:</p>
@@ -391,7 +397,10 @@ Bin4 = &lt;&lt;Bin1/binary,17&gt;&gt;,       %% 5 !!!
     it is left as an exercise to the curious reader to figure out how it is
     done by reading the emulator sources, primarily <span class="code">erl_bits.c</span>.)</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-circumstances-that-force-copying-idm375').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-circumstances-that-force-copying-idm375').style.visibility = 'hidden';"><a class="title_link" name="circumstances-that-force-copying">Circumstances That Force Copying</a><span id="ghlink-circumstances-that-force-copying-idm375" class="ghlink-after"><a href="#circumstances-that-force-copying" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L209" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="circumstances-that-force-copying" class="title-link" onMouseOver="document.getElementById('ghlink-circumstances-that-force-copying-idm375').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-circumstances-that-force-copying-idm375').style.visibility = 'hidden';">
+<div class="title-name">Circumstances That Force Copying</div>
+<div class="title-anchors"><span id="ghlink-circumstances-that-force-copying-idm375" class="ghlink-after"><a href="#circumstances-that-force-copying" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L209" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>The optimization of the binary append operation requires that
@@ -453,8 +462,11 @@ Bin = &lt;&lt;Bin1,...&gt;&gt;  %% Bin1 will be COPIED</pre></div>
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-matching-binaries-idm398').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-matching-binaries-idm398').style.visibility = 'hidden';"><a class="title_link" name="matching-binaries">4.3 
-          Matching Binaries</a><span id="ghlink-matching-binaries-idm398" class="ghlink-after"><a href="#matching-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L276" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="matching-binaries" class="title-link" onMouseOver="document.getElementById('ghlink-matching-binaries-idm398').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-matching-binaries-idm398').style.visibility = 'hidden';">
+<div class="title-name">4.3 
+        Matching Binaries</div>
+<div class="title-anchors"><span id="ghlink-matching-binaries-idm398" class="ghlink-after"><a href="#matching-binaries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L276" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Let us revisit the example in the beginning of the previous section:</p>
@@ -535,8 +547,9 @@ all_but_zeroes_to_list(&lt;&lt;Byte,T/binary&gt;&gt;, Acc, Remaining) -&gt;
   <p>But in more complicated code, how can one know whether the
   optimization is applied or not?</p>
 
-  <h4>
-<a name="bin_opt_info"></a><span onMouseOver="document.getElementById('ghlink-option-bin_opt_info-idm431').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-option-bin_opt_info-idm431').style.visibility = 'hidden';"><a class="title_link" name="option-bin_opt_info">Option bin_opt_info</a><span id="ghlink-option-bin_opt_info-idm431" class="ghlink-after"><a href="#option-bin_opt_info" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L363" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="bin_opt_info"></a><h4 id="option-bin_opt_info" class="title-link" onMouseOver="document.getElementById('ghlink-option-bin_opt_info-idm431').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-option-bin_opt_info-idm431').style.visibility = 'hidden';">
+<div class="title-name">Option bin_opt_info</div>
+<div class="title-anchors"><span id="ghlink-option-bin_opt_info-idm431" class="ghlink-after"><a href="#option-bin_opt_info" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L363" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
     
     
@@ -580,7 +593,10 @@ after_zero(&lt;&lt;&gt;&gt;) -&gt;
     created (yet).</p>
   
 
-  <h4><span onMouseOver="document.getElementById('ghlink-unused-variables-idm448').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-unused-variables-idm448').style.visibility = 'hidden';"><a class="title_link" name="unused-variables">Unused Variables</a><span id="ghlink-unused-variables-idm448" class="ghlink-after"><a href="#unused-variables" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L410" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+  <h4 id="unused-variables" class="title-link" onMouseOver="document.getElementById('ghlink-unused-variables-idm448').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-unused-variables-idm448').style.visibility = 'hidden';">
+<div class="title-name">Unused Variables</div>
+<div class="title-anchors"><span id="ghlink-unused-variables-idm448" class="ghlink-after"><a href="#unused-variables" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L410" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
 
     <p>The compiler figures out if a variable is unused. The same
@@ -600,8 +616,11 @@ count3(&lt;&lt;&gt;&gt;, Count) -&gt; Count.</pre></div>
   
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-historical-note-idm453').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-historical-note-idm453').style.visibility = 'hidden';"><a class="title_link" name="historical-note">4.4 
-          Historical Note</a><span id="ghlink-historical-note-idm453" class="ghlink-after"><a href="#historical-note" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L431" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="historical-note" class="title-link" onMouseOver="document.getElementById('ghlink-historical-note-idm453').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-historical-note-idm453').style.visibility = 'hidden';">
+<div class="title-name">4.4 
+        Historical Note</div>
+<div class="title-anchors"><span id="ghlink-historical-note-idm453" class="ghlink-after"><a href="#historical-note" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/binaryhandling.xml#L431" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Binary handling was significantly improved in R12B. Because

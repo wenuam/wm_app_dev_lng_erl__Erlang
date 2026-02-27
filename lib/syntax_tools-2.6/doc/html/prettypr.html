@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- prettypr</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,20 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="prettypr">prettypr</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Syntax_Tools</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 2.6</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/syntax_tools-2.6.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +53,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li id="no" title="epp_dodger " expanded="false">epp_dodger<ul>
 <li><a href="epp_dodger.html">
@@ -513,22 +506,29 @@
     <li title="text_par-2"><a href="prettypr.html#text_par-2">text_par/2</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>prettypr</h1></center></div>
 
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm6867').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm6867').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm6867" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm6867').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm6867').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm6867" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">prettypr</div>
 </div>
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm6868').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm6868').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm6868" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm6868').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm6868').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm6868" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">A generic pretty printer library.</div>
 </div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm6869').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm6869').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm6869" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm6869').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm6869').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm6869" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
 <p>A generic pretty printer library. This module uses a  
 strict-style context passing implementation of John Hughes algorithm,  
@@ -543,9 +543,11 @@ null strings are my own additions to the algorithm.</p>
   want to use the <span class="bold_code bc-17"><a href="#text_par-2">text_par/2</a></span> function, as in the following
   example:
   </p><div class="example"><pre>  prettypr:format(prettypr:text_par("Lorem ipsum dolor sit amet"), 20)</pre></div></p></div>
-</div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-data-types-idm6883').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm6883').style.visibility = 'hidden';"><a class="title_link" name="data-types">DATA TYPES</a><span id="ghlink-data-types-idm6883" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+</div></section>
+<section class="innertube"><h3 id="data-types" class="title-link" onMouseOver="document.getElementById('ghlink-data-types-idm6883').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm6883').style.visibility = 'hidden';">
+<div class="title-name">DATA TYPES</div>
+<div class="title-anchors"><span id="ghlink-data-types-idm6883" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 <a name="types"></a>
 
@@ -557,15 +559,18 @@ null strings are my own additions to the algorithm.</p>
 <dd>
 <p></p> </dd>
 </dl>
-</div>
-</div>
-<div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm6905').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm6905').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm6905" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+</div></section>
+<div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm6905').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm6905').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm6905" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-above-2-idm6907').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-above-2-idm6907').style.visibility = 'hidden';"><span id="ghlink-above-2-idm6907" class="ghlink-before"><a href="#above-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="above-2">above(D1::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, D2::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #above{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="above-2"></a>
+<article class="func"><div class="bold_code func-head"><h4 id="above-2" class="title-link" onMouseOver="document.getElementById('ghlink-above-2-idm6907').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-above-2-idm6907').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-above-2-idm6907" class="ghlink-before"><a href="#above-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">above(D1::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, D2::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #above{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="above-2"></a>
 
 <p>Concatenates documents vertically. Returns a document
   representing the concatenation of the documents <span class="code">D1</span> and <span class="code">D2</span> such
@@ -574,19 +579,20 @@ null strings are my own additions to the algorithm.</p>
   column as the first character of <span class="code">D1</span>, in all possible layouts.</p>
  
   <p>Examples:
-  </p><div class="example"><pre>     ab  cd  =&gt;  ab
+  </p>
+<div class="example"><pre>     ab  cd  =&gt;  ab
                  cd
  
                     abc
      abc   fgh  =&gt;   de
       de    ij      fgh
                      ij</pre></div>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-beside-2-idm6925').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-beside-2-idm6925').style.visibility = 'hidden';"><span id="ghlink-beside-2-idm6925" class="ghlink-before"><a href="#beside-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="beside-2">beside(D1::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, D2::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #beside{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="beside-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="beside-2" class="title-link" onMouseOver="document.getElementById('ghlink-beside-2-idm6925').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-beside-2-idm6925').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-beside-2-idm6925" class="ghlink-before"><a href="#beside-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">beside(D1::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, D2::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #beside{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="beside-2"></a>
 
 <p>Concatenates documents horizontally. Returns a document
   representing the concatenation of the documents <span class="code">D1</span> and <span class="code">D2</span> such
@@ -595,17 +601,19 @@ null strings are my own additions to the algorithm.</p>
   <span class="code">D2</span> is lost.)</p>
  
   <p>Examples:
-  </p><div class="example"><pre>     ab  cd  =&gt;  abcd
+  </p>
+<div class="example"><pre>     ab  cd  =&gt;  abcd
  
      ab  ef      ab
      cd  gh  =&gt;  cdef
                    gh</pre></div>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-best-3-idm6942').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-best-3-idm6942').style.visibility = 'hidden';"><span id="ghlink-best-3-idm6942" class="ghlink-before"><a href="#best-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="best-3">best(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, W::integer(), R::integer()) -&gt; empty | <span class="bold_code bc-17"><a href="#type-document">document()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="best-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="best-3" class="title-link" onMouseOver="document.getElementById('ghlink-best-3-idm6942').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-best-3-idm6942').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-best-3-idm6942" class="ghlink-before"><a href="#best-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">best(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, W::integer(), R::integer()) -&gt; empty | <span class="bold_code bc-17"><a href="#type-document">document()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="best-3"></a>
 
 <p>Selects a "best" layout for a document, creating a corresponding
   fixed-layout document. If no layout could be produced, the atom
@@ -615,7 +623,9 @@ null strings are my own additions to the algorithm.</p>
   <p>One possible use of this function is to compute a fixed layout for a
   document, which can then be included as part of a larger document.
   For example:
-  </p><div class="example"><pre>     above(text("Example:"), nest(8, best(D, W - 12, L - 6)))</pre></div><p>
+  </p>
+<div class="example"><pre>     above(text("Example:"), nest(8, best(D, W - 12, L - 6)))</pre></div>
+<p>
   will format <span class="code">D</span> as a displayed-text example indented by 8, whose
   right margin is indented by 4 relative to the paper width <span class="code">W</span> of the
   surrounding document, and whose maximum individual line length is
@@ -623,21 +633,21 @@ null strings are my own additions to the algorithm.</p>
  
  <p>This function is used by the <span class="bold_code bc-17"><a href="#format-3">format/3</a></span> function to prepare a
   document before being laid out as text.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-break-1-idm6962').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-break-1-idm6962').style.visibility = 'hidden';"><span id="ghlink-break-1-idm6962" class="ghlink-before"><a href="#break-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="break-1">break(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #above{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="break-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="break-1" class="title-link" onMouseOver="document.getElementById('ghlink-break-1-idm6962').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-break-1-idm6962').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-break-1-idm6962" class="ghlink-before"><a href="#break-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">break(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #above{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="break-1"></a>
 
 <p>Forces a line break at the end of the given document. This is a
   utility function; see <span class="bold_code bc-17"><a href="#empty-0">empty/0</a></span> for details.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-empty-0-idm6972').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-empty-0-idm6972').style.visibility = 'hidden';"><span id="ghlink-empty-0-idm6972" class="ghlink-before"><a href="#empty-0" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="empty-0">empty() -&gt; null</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="empty-0"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="empty-0" class="title-link" onMouseOver="document.getElementById('ghlink-empty-0-idm6972').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-empty-0-idm6972').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-empty-0-idm6972" class="ghlink-before"><a href="#empty-0" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">empty() -&gt; null</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="empty-0"></a>
 
 <p>Yields the empty document, which has neither height nor width.
   (<span class="code">empty</span> is thus different from an empty <span class="bold_code bc-17"><a href="#text-1">text</a></span>  
@@ -650,19 +660,19 @@ string, which has zero width but height 1.)</p>
   such a context.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#text-1">text/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-floating-1-idm6987').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-floating-1-idm6987').style.visibility = 'hidden';"><span id="ghlink-floating-1-idm6987" class="ghlink-before"><a href="#floating-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="floating-1">floating(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #float{d=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, h=integer(), v=integer()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="floating-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="floating-1" class="title-link" onMouseOver="document.getElementById('ghlink-floating-1-idm6987').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-floating-1-idm6987').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-floating-1-idm6987" class="ghlink-before"><a href="#floating-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">floating(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #float{d=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, h=integer(), v=integer()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="floating-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#floating-3">floating(D, 0, 0)</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-floating-3-idm6996').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-floating-3-idm6996').style.visibility = 'hidden';"><span id="ghlink-floating-3-idm6996" class="ghlink-before"><a href="#floating-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="floating-3">floating(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, H::integer(), V::integer()) -&gt; #float{d=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, h=integer(), v=integer()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="floating-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="floating-3" class="title-link" onMouseOver="document.getElementById('ghlink-floating-3-idm6996').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-floating-3-idm6996').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-floating-3-idm6996" class="ghlink-before"><a href="#floating-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">floating(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, H::integer(), V::integer()) -&gt; #float{d=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, h=integer(), v=integer()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="floating-3"></a>
 
 <p>Creates a "floating" document. The result represents the same
   set of layouts as <span class="code">D</span>; however, a floating document may be moved
@@ -678,52 +688,56 @@ both default to zero.</p>
   In any case, note that the way the algorithm reorders floating
   documents amounts to a "bubblesort", so don't expect it to be able to
   sort large sequences of floating documents quickly.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-follow-2-idm7008').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-follow-2-idm7008').style.visibility = 'hidden';"><span id="ghlink-follow-2-idm7008" class="ghlink-before"><a href="#follow-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="follow-2">follow(D1::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, D2::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #beside{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="follow-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="follow-2" class="title-link" onMouseOver="document.getElementById('ghlink-follow-2-idm7008').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-follow-2-idm7008').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-follow-2-idm7008" class="ghlink-before"><a href="#follow-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">follow(D1::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, D2::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; #beside{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="follow-2"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#follow-3">follow(D1, D2, 0)</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-follow-3-idm7019').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-follow-3-idm7019').style.visibility = 'hidden';"><span id="ghlink-follow-3-idm7019" class="ghlink-before"><a href="#follow-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="follow-3">follow(D1::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, D2::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, N::integer()) -&gt; #beside{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="follow-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="follow-3" class="title-link" onMouseOver="document.getElementById('ghlink-follow-3-idm7019').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-follow-3-idm7019').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-follow-3-idm7019" class="ghlink-before"><a href="#follow-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">follow(D1::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, D2::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, N::integer()) -&gt; #beside{d1=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, d2=<span class="bold_code bc-17"><a href="#type-document">document()</a></span>}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="follow-3"></a>
 
 <p>Separates two documents by either a single space, or a line
   break and intentation. In other words, one of the layouts
-  </p><div class="example"><pre>     abc def</pre></div><p>
+  </p>
+<div class="example"><pre>     abc def</pre></div>
+<p>
   or
-  </p><div class="example"><pre>     abc
-      def</pre></div><p>  
+  </p>
+<div class="example"><pre>     abc
+      def</pre></div>
+<p>  
 will be generated, using the optional offset in the latter case. This  
 is often useful for typesetting programming language constructs.</p>
  
   <p>This is a utility function; see <span class="bold_code bc-17"><a href="#par-2">par/2</a></span> for further details.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#follow-2">follow/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-format-1-idm7038').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-1-idm7038').style.visibility = 'hidden';"><span id="ghlink-format-1-idm7038" class="ghlink-before"><a href="#format-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="format-1">format(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; string()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="format-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="format-1" class="title-link" onMouseOver="document.getElementById('ghlink-format-1-idm7038').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-1-idm7038').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-format-1-idm7038" class="ghlink-before"><a href="#format-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">format(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; string()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="format-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#format-2">format(D, 80)</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-format-2-idm7046').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-2-idm7046').style.visibility = 'hidden';"><span id="ghlink-format-2-idm7046" class="ghlink-before"><a href="#format-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="format-2">format(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, W::integer()) -&gt; string()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="format-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="format-2" class="title-link" onMouseOver="document.getElementById('ghlink-format-2-idm7046').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-2-idm7046').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-format-2-idm7046" class="ghlink-before"><a href="#format-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">format(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, W::integer()) -&gt; string()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="format-2"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#format-3">format(D, PaperWidth, 65)</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-format-3-idm7054').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-3-idm7054').style.visibility = 'hidden';"><span id="ghlink-format-3-idm7054" class="ghlink-before"><a href="#format-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="format-3">format(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, W::integer(), R::integer()) -&gt; string()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="format-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="format-3" class="title-link" onMouseOver="document.getElementById('ghlink-format-3-idm7054').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-format-3-idm7054').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-format-3-idm7054" class="ghlink-before"><a href="#format-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">format(D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>, W::integer(), R::integer()) -&gt; string()</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="format-3"></a>
 
 <p>Computes a layout for a document and returns the corresponding
   text. See <span class="bold_code bc-17"><a href="#type-document">document()</a></span> for further information. Throws
@@ -738,22 +752,23 @@ is often useful for typesetting programming language constructs.</p>
   is 65.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#best-3">best/3</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-nest-2-idm7071').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nest-2-idm7071').style.visibility = 'hidden';"><span id="ghlink-nest-2-idm7071" class="ghlink-before"><a href="#nest-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="nest-2">nest(N::integer(), D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-document">document()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="nest-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="nest-2" class="title-link" onMouseOver="document.getElementById('ghlink-nest-2-idm7071').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-nest-2-idm7071').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-nest-2-idm7071" class="ghlink-before"><a href="#nest-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">nest(N::integer(), D::<span class="bold_code bc-17"><a href="#type-document">document()</a></span>) -&gt; <span class="bold_code bc-17"><a href="#type-document">document()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="nest-2"></a>
 
 <p>Indents a document a number of character positions to the right.
   Note that <span class="code">N</span> may be negative, shifting the text to the left, or
   zero, in which case <span class="code">D</span> is returned unchanged.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-null_text-1-idm7081').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-null_text-1-idm7081').style.visibility = 'hidden';"><span id="ghlink-null_text-1-idm7081" class="ghlink-before"><a href="#null_text-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="null_text-1">null_text(S::string()) -&gt; #text{s=deep_string()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="null_text-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="null_text-1" class="title-link" onMouseOver="document.getElementById('ghlink-null_text-1-idm7081').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-null_text-1-idm7081').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-null_text-1-idm7081" class="ghlink-before"><a href="#null_text-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">null_text(S::string()) -&gt; #text{s=deep_string()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="null_text-1"></a>
 
 <p>Similar to <span class="bold_code bc-17"><a href="#text-1">text/1</a></span>, but the result is treated as having  
 zero width. This is regardless of the actual length of the string.  
@@ -768,19 +783,19 @@ effect on the actual layout.</p>
   width.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#empty-0">empty/0</a></span>, <span class="bold_code bc-17"><a href="#text-1">text/1</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-par-1-idm7096').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-par-1-idm7096').style.visibility = 'hidden';"><span id="ghlink-par-1-idm7096" class="ghlink-before"><a href="#par-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="par-1">par(Ds::[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>]) -&gt; #sep{ds=[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>], i=integer(), p=boolean()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="par-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="par-1" class="title-link" onMouseOver="document.getElementById('ghlink-par-1-idm7096').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-par-1-idm7096').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-par-1-idm7096" class="ghlink-before"><a href="#par-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">par(Ds::[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>]) -&gt; #sep{ds=[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>], i=integer(), p=boolean()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="par-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#par-2">par(Ds, 0)</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-par-2-idm7105').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-par-2-idm7105').style.visibility = 'hidden';"><span id="ghlink-par-2-idm7105" class="ghlink-before"><a href="#par-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="par-2">par(Ds::[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>], N::integer()) -&gt; #sep{ds=[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>], i=integer(), p=boolean()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="par-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="par-2" class="title-link" onMouseOver="document.getElementById('ghlink-par-2-idm7105').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-par-2-idm7105').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-par-2-idm7105" class="ghlink-before"><a href="#par-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">par(Ds::[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>], N::integer()) -&gt; #sep{ds=[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>], i=integer(), p=boolean()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="par-2"></a>
 
 <p>Arranges documents in a paragraph-like layout. Returns a
   document representing all possible left-aligned paragraph-like
@@ -796,9 +811,11 @@ representing the numbers 0 to 15:</p>
   <div class="example"><pre>         0 1 2 3
      4 5 6 7 8 9
      10 11 12 13
-     14 15</pre></div><p>
+     14 15</pre></div>
+<p>
   or with an offset of +2:
-  </p><div class="example"><pre>     0 1 2 3 4 5 6
+  </p>
+<div class="example"><pre>     0 1 2 3 4 5 6
        7 8 9 10 11
        12 13 14 15</pre></div>
  
@@ -808,11 +825,15 @@ it into words.</p>
  
   <p>Note that whenever a document in <span class="code">Docs</span> contains a line break, it
   will be placed on a separate line. Thus, neither a layout such as
-  </p><div class="example"><pre>     ab cd
-        ef</pre></div><p>
+  </p>
+<div class="example"><pre>     ab cd
+        ef</pre></div>
+<p>
   nor
-  </p><div class="example"><pre>     ab
-     cd ef</pre></div><p>
+  </p>
+<div class="example"><pre>     ab
+     cd ef</pre></div>
+<p>
   will be generated. However, a useful idiom for making the former
   variant possible (when wanted) is <span class="code">beside(par([D1, text("")], N),
   D2)</span> for two documents <span class="code">D1</span> and <span class="code">D2</span>. This will break the line
@@ -822,12 +843,12 @@ it into words.</p>
   for two documents <span class="code">D1</span> and <span class="code">D2</span>, and an optional integer <span class="code">N</span>.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#par-1">par/1</a></span>, <span class="bold_code bc-17"><a href="#text_par-2">text_par/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-sep-1-idm7145').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sep-1-idm7145').style.visibility = 'hidden';"><span id="ghlink-sep-1-idm7145" class="ghlink-before"><a href="#sep-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="sep-1">sep(Ds::[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>]) -&gt; #sep{ds=[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>], i=integer(), p=boolean()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="sep-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="sep-1" class="title-link" onMouseOver="document.getElementById('ghlink-sep-1-idm7145').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-sep-1-idm7145').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-sep-1-idm7145" class="ghlink-before"><a href="#sep-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">sep(Ds::[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>]) -&gt; #sep{ds=[<span class="bold_code bc-17"><a href="#type-document">document()</a></span>], i=integer(), p=boolean()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="sep-1"></a>
 
 <p>Arranges documents horizontally or vertically, separated by
   whitespace. Returns a document representing two alternative layouts
@@ -840,21 +861,23 @@ extra separation).</p>
 layout will always be selected.</p>
  
   <p>Examples:
-  </p><div class="example"><pre>                                  ab
+  </p>
+<div class="example"><pre>                                  ab
      ab  cd  ef  =&gt;  ab cd ef  |  cd
                                   ef
  
      ab           ab
      cd  ef  =&gt;   cd
-                  ef</pre></div><p>
+                  ef</pre></div>
+<p>
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#par-2">par/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-text-1-idm7163').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-text-1-idm7163').style.visibility = 'hidden';"><span id="ghlink-text-1-idm7163" class="ghlink-before"><a href="#text-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="text-1">text(S::string()) -&gt; #text{s=deep_string()}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="text-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="text-1" class="title-link" onMouseOver="document.getElementById('ghlink-text-1-idm7163').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-text-1-idm7163').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-text-1-idm7163" class="ghlink-before"><a href="#text-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">text(S::string()) -&gt; #text{s=deep_string()}</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="text-1"></a>
 
 <p>Yields a document representing a fixed, unbreakable sequence of
   characters. The string should contain only <strong>printable</strong>
@@ -864,32 +887,40 @@ layout will always be selected.</p>
   8 characters <strong>within the string</strong>.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#empty-0">empty/0</a></span>, <span class="bold_code bc-17"><a href="#null_text-1">null_text/1</a></span>, <span class="bold_code bc-17"><a href="#text_par-2">text_par/2</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-text_par-1-idm7178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-text_par-1-idm7178').style.visibility = 'hidden';"><span id="ghlink-text_par-1-idm7178" class="ghlink-before"><a href="#text_par-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="text_par-1">text_par(S::string()) -&gt; <span class="bold_code bc-17"><a href="#type-document">document()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="text_par-1"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="text_par-1" class="title-link" onMouseOver="document.getElementById('ghlink-text_par-1-idm7178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-text_par-1-idm7178').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-text_par-1-idm7178" class="ghlink-before"><a href="#text_par-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">text_par(S::string()) -&gt; <span class="bold_code bc-17"><a href="#type-document">document()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="text_par-1"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#text_par-2">text_par(Text, 0)</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-text_par-2-idm7186').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-text_par-2-idm7186').style.visibility = 'hidden';"><span id="ghlink-text_par-2-idm7186" class="ghlink-before"><a href="#text_par-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="text_par-2">text_par(S::string(), N::integer()) -&gt; <span class="bold_code bc-17"><a href="#type-document">document()</a></span></a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="text_par-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="text_par-2" class="title-link" onMouseOver="document.getElementById('ghlink-text_par-2-idm7186').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-text_par-2-idm7186').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-text_par-2-idm7186" class="ghlink-before"><a href="#text_par-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">text_par(S::string(), N::integer()) -&gt; <span class="bold_code bc-17"><a href="#type-document">document()</a></span>
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="text_par-2"></a>
 
 <p>Yields a document representing paragraph-formatted plain text.
   The optional <span class="code">Indentation</span> parameter specifies the extra indentation
   of the first line of the paragraph. For example, <span class="code">text_par("Lorem
   ipsum dolor sit amet", N)</span> could represent
-  </p><div class="example"><pre>     Lorem ipsum dolor
-     sit amet</pre></div><p>
+  </p>
+<div class="example"><pre>     Lorem ipsum dolor
+     sit amet</pre></div>
+<p>
   if <span class="code">N</span> = 0, or
-  </p><div class="example"><pre>       Lorem ipsum
-     dolor sit amet</pre></div><p>
+  </p>
+<div class="example"><pre>       Lorem ipsum
+     dolor sit amet</pre></div>
+<p>
   if <span class="code">N</span> = 2, or
-  </p><div class="example"><pre>     Lorem ipsum dolor
-       sit amet</pre></div><p>
+  </p>
+<div class="example"><pre>     Lorem ipsum dolor
+       sit amet</pre></div>
+<p>
   if <span class="code">N</span> = -2.</p>
  
   <p>(The sign of the indentation is thus reversed compared to the <span class="bold_code bc-17"><a href="#par-2">par/2</a></span> function, and the behaviour varies slightly depending on the  
@@ -901,7 +932,7 @@ sign in order to match the expected layout of a paragraph of text.)</p>
   containing a list of <span class="bold_code bc-17"><a href="#text-1">text</a></span> elements.
  </p>
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#par-2">par/2</a></span>, <span class="bold_code bc-17"><a href="#text-1">text/1</a></span>, <span class="bold_code bc-17"><a href="#text_par-1">text_par/1</a></span>.</p>
-</p></div></div>
+</div></div></article>
 </div>
 
 

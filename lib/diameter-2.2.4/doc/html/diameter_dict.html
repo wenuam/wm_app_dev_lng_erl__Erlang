@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- diameter_dict(4)</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,20 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="diameter_dict(4)">diameter_dict(4)</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Diameter</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 2.2.4</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/diameter-2.2.4.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +53,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li id="no" title="diameter " expanded="false">diameter<ul>
 <li><a href="diameter.html">
@@ -136,9 +129,7 @@
     <li title="start-3"><a href="diameter_sctp.html#start-3">start/3</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>diameter_dict</h1></center></div>
 
@@ -146,16 +137,25 @@
 
 
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-file-idm3169').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-idm3169').style.visibility = 'hidden';"><a class="title_link" name="file">File</a><span id="ghlink-file-idm3169" class="ghlink-after"><a href="#file" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="file" class="title-link" onMouseOver="document.getElementById('ghlink-file-idm3169').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-idm3169').style.visibility = 'hidden';">
+<div class="title-name">File</div>
+<div class="title-anchors"><span id="ghlink-file-idm3169" class="ghlink-after"><a href="#file" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY file-body">diameter_dict</div>
 </div>
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-file-summary-idm3170').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-summary-idm3170').style.visibility = 'hidden';"><a class="title_link" name="file-summary">File Summary</a><span id="ghlink-file-summary-idm3170" class="ghlink-after"><a href="#file-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="file-summary" class="title-link" onMouseOver="document.getElementById('ghlink-file-summary-idm3170').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-summary-idm3170').style.visibility = 'hidden';">
+<div class="title-name">File Summary</div>
+<div class="title-anchors"><span id="ghlink-file-summary-idm3170" class="ghlink-after"><a href="#file-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY file-summary-body">Dictionary interface of the diameter application.</div>
 </div>
 
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm3171').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm3171').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm3171" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L54" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm3171').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm3171').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm3171" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L54" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
 <p>
 A diameter service, as configured with <span class="bold_code bc-15"><a href="diameter.html#start_service-2">diameter:start_service/2</a></span>,
@@ -205,12 +205,14 @@ defined.</p>
 
 <a name="FILE_FORMAT"></a>
 </p></div>
-</div>
+</div></section>
 
 
 
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-file-format-idm3189').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-format-idm3189').style.visibility = 'hidden';"><a class="title_link" name="file-format">FILE FORMAT</a><span id="ghlink-file-format-idm3189" class="ghlink-after"><a href="#file-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L106" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<section class="innertube"><h3 id="file-format" class="title-link" onMouseOver="document.getElementById('ghlink-file-format-idm3189').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-format-idm3189').style.visibility = 'hidden';">
+<div class="title-name">FILE FORMAT</div>
+<div class="title-anchors"><span id="ghlink-file-format-idm3189" class="ghlink-after"><a href="#file-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L106" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 
 
@@ -567,13 +569,14 @@ Comments can be included in a dictionary file using semicolon:
 characters from a semicolon to end of line are ignored.</p>
 
 <a name="MESSAGE_RECORDS"></a>
-</div>
-</div>
+</div></section>
 
 
 
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-message-records-idm3313').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-message-records-idm3313').style.visibility = 'hidden';"><a class="title_link" name="message-records">MESSAGE RECORDS</a><span id="ghlink-message-records-idm3313" class="ghlink-after"><a href="#message-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L463" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<section class="innertube"><h3 id="message-records" class="title-link" onMouseOver="document.getElementById('ghlink-message-records-idm3313').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-message-records-idm3313').style.visibility = 'hidden';">
+<div class="title-name">MESSAGE RECORDS</div>
+<div class="title-anchors"><span id="ghlink-message-records-idm3313" class="ghlink-after"><a href="#message-records" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L463" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 
 
@@ -615,13 +618,14 @@ The AVP's type is as specified in the AVP definition, the RFC 6733
 types being described below.</p>
 
 <a name="DATA_TYPES"></a>
-</div>
-</div>
+</div></section>
 
 
 
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-data-types-idm3324').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm3324').style.visibility = 'hidden';"><a class="title_link" name="data-types">DATA TYPES</a><span id="ghlink-data-types-idm3324" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L508" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<section class="innertube"><h3 id="data-types" class="title-link" onMouseOver="document.getElementById('ghlink-data-types-idm3324').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm3324').style.visibility = 'hidden';">
+<div class="title-name">DATA TYPES</div>
+<div class="title-anchors"><span id="ghlink-data-types-idm3324" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L508" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 
 
@@ -776,22 +780,22 @@ QoSFilterRule() = OctetString()
 <p>
 Values of these types are not currently parsed by diameter.</p>
 
-</div>
-</div>
+</div></section>
 
 
 
 
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-see-also-idm3372').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-see-also-idm3372').style.visibility = 'hidden';"><a class="title_link" name="see-also">SEE ALSO</a><span id="ghlink-see-also-idm3372" class="ghlink-after"><a href="#see-also" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L667" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<section class="innertube"><h3 id="see-also" class="title-link" onMouseOver="document.getElementById('ghlink-see-also-idm3372').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-see-also-idm3372').style.visibility = 'hidden';">
+<div class="title-name">SEE ALSO</div>
+<div class="title-anchors"><span id="ghlink-see-also-idm3372" class="ghlink-after"><a href="#see-also" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/diameter/doc/src/diameter_dict.xml#L667" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
 
 
 <p>
 <span class="bold_code bc-19"><a href="diameterc.html">diameterc(1)</a></span>, <span class="bold_code bc-19"><a href="diameter.html">diameter(3)</a></span>, <span class="bold_code bc-19"><a href="diameter_app.html">diameter_app(3)</a></span>, <span class="bold_code bc-19"><a href="diameter_codec.html">diameter_codec(3)</a></span>, <span class="bold_code bc-19"><a href="diameter_make.html">diameter_make(3)</a></span></p>
 
-</div>
-</div>
+</div></section>
 
 <div class="footer">
 <hr>

@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Getting Started</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Getting Started">3 
+                Getting Started</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">public_key</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 1.11.3</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/public_key-1.11.3.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -96,11 +90,9 @@
 <li title="SSH Files"><a href="using_public_key.html#ssh-files">SSH Files</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>3 Getting Started</h1>
+<h1 id="Getting Started">3 Getting Started</h1>
   
 
   <p>This section describes examples of how to use the 
@@ -112,8 +104,11 @@
     are abbreviated for increased readability.</p>
 
      
-  <h3><span onMouseOver="document.getElementById('ghlink-pem-files-idm527').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pem-files-idm527').style.visibility = 'hidden';"><a class="title_link" name="pem-files">3.1 
-          PEM Files</a><span id="ghlink-pem-files-idm527" class="ghlink-after"><a href="#pem-files" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L42" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="pem-files" class="title-link" onMouseOver="document.getElementById('ghlink-pem-files-idm527').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pem-files-idm527').style.visibility = 'hidden';">
+<div class="title-name">3.1 
+        PEM Files</div>
+<div class="title-anchors"><span id="ghlink-pem-files-idm527" class="ghlink-after"><a href="#pem-files" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L42" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Public-key data (keys, certificates, and so on) can be stored in 
     Privacy Enhanced Mail (PEM) format. 
@@ -131,7 +126,10 @@
     for <span class="code">Proc-Type</span> and <span class="code">DEK-Info</span>, which are used when <span class="code">DER</span> 
     data is encrypted.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-dsa-private-key-idm536').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dsa-private-key-idm536').style.visibility = 'hidden';"><a class="title_link" name="dsa-private-key">DSA Private Key</a><span id="ghlink-dsa-private-key-idm536" class="ghlink-after"><a href="#dsa-private-key" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L61" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="dsa-private-key" class="title-link" onMouseOver="document.getElementById('ghlink-dsa-private-key-idm536').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dsa-private-key-idm536').style.visibility = 'hidden';">
+<div class="title-name">DSA Private Key</div>
+<div class="title-anchors"><span id="ghlink-dsa-private-key-idm536" class="ghlink-after"><a href="#dsa-private-key" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L61" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>A DSA private key can look as follows:</p>
       <div class="note">
@@ -158,7 +156,10 @@
                  x = 510968529856012146351317363807366575075645839654}</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-rsa-private-key-with-password-idm545').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rsa-private-key-with-password-idm545').style.visibility = 'hidden';"><a class="title_link" name="rsa-private-key-with-password">RSA Private Key with Password</a><span id="ghlink-rsa-private-key-with-password-idm545" class="ghlink-after"><a href="#rsa-private-key-with-password" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L85" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="rsa-private-key-with-password" class="title-link" onMouseOver="document.getElementById('ghlink-rsa-private-key-with-password-idm545').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rsa-private-key-with-password-idm545').style.visibility = 'hidden';">
+<div class="title-name">RSA Private Key with Password</div>
+<div class="title-anchors"><span id="ghlink-rsa-private-key-with-password-idm545" class="ghlink-after"><a href="#rsa-private-key-with-password" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L85" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>An RSA private key encrypted with a password can look as follows:</p>
       
@@ -186,7 +187,10 @@
                  otherPrimeInfos = asn1_NOVALUE}</pre></div>
     
   
-  <h4><span onMouseOver="document.getElementById('ghlink-x509-certificates-idm554').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-x509-certificates-idm554').style.visibility = 'hidden';"><a class="title_link" name="x509-certificates">X509 Certificates</a><span id="ghlink-x509-certificates-idm554" class="ghlink-after"><a href="#x509-certificates" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L113" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+  <h4 id="x509-certificates" class="title-link" onMouseOver="document.getElementById('ghlink-x509-certificates-idm554').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-x509-certificates-idm554').style.visibility = 'hidden';">
+<div class="title-name">X509 Certificates</div>
+<div class="title-anchors"><span id="ghlink-x509-certificates-idm554" class="ghlink-after"><a href="#x509-certificates" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L113" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
     <p>The following is an example of X509 certificates:</p>
     
@@ -401,7 +405,10 @@
 #'Certificate'{ ...}</pre></div>
   
 
-  <h4><span onMouseOver="document.getElementById('ghlink-encoding-public-key-data-to-pem-format-idm574').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-encoding-public-key-data-to-pem-format-idm574').style.visibility = 'hidden';"><a class="title_link" name="encoding-public-key-data-to-pem-format">Encoding Public-Key Data to PEM Format</a><span id="ghlink-encoding-public-key-data-to-pem-format-idm574" class="ghlink-after"><a href="#encoding-public-key-data-to-pem-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L328" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+  <h4 id="encoding-public-key-data-to-pem-format" class="title-link" onMouseOver="document.getElementById('ghlink-encoding-public-key-data-to-pem-format-idm574').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-encoding-public-key-data-to-pem-format-idm574').style.visibility = 'hidden';">
+<div class="title-name">Encoding Public-Key Data to PEM Format</div>
+<div class="title-anchors"><span id="ghlink-encoding-public-key-data-to-pem-format-idm574" class="ghlink-after"><a href="#encoding-public-key-data-to-pem-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L328" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
 
     <p>If you have public-key data and want to create a PEM file
@@ -438,8 +445,11 @@ ok</pre></div>
   
 
 
-<h3><span onMouseOver="document.getElementById('ghlink-rsa-public-key-cryptography-idm587').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rsa-public-key-cryptography-idm587').style.visibility = 'hidden';"><a class="title_link" name="rsa-public-key-cryptography">3.2 
-          RSA Public-Key Cryptography</a><span id="ghlink-rsa-public-key-cryptography-idm587" class="ghlink-after"><a href="#rsa-public-key-cryptography" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L365" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="rsa-public-key-cryptography" class="title-link" onMouseOver="document.getElementById('ghlink-rsa-public-key-cryptography-idm587').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rsa-public-key-cryptography-idm587').style.visibility = 'hidden';">
+<div class="title-name">3.2 
+        RSA Public-Key Cryptography</div>
+<div class="title-anchors"><span id="ghlink-rsa-public-key-cryptography-idm587" class="ghlink-after"><a href="#rsa-public-key-cryptography" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L365" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
       
        <p>Suppose you have the following private key and a corresponding public key:</p>
        <ul>
@@ -471,8 +481,11 @@ Msg = public_key:decrypt_private(RsaEncrypted, PrivateKey),</pre></div>
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-digital-signatures-idm603').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-digital-signatures-idm603').style.visibility = 'hidden';"><a class="title_link" name="digital-signatures">3.3 
-          Digital Signatures</a><span id="ghlink-digital-signatures-idm603" class="ghlink-after"><a href="#digital-signatures" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L391" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="digital-signatures" class="title-link" onMouseOver="document.getElementById('ghlink-digital-signatures-idm603').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-digital-signatures-idm603').style.visibility = 'hidden';">
+<div class="title-name">3.3 
+        Digital Signatures</div>
+<div class="title-anchors"><span id="ghlink-digital-signatures-idm603" class="ghlink-after"><a href="#digital-signatures" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L391" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Suppose you have the following private key and a corresponding public key:</p>
@@ -508,13 +521,17 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
     
   
   
- <h3>
-<a name="verify_hostname"></a><span onMouseOver="document.getElementById('ghlink-verifying-a-certificate-hostname-idm623').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-verifying-a-certificate-hostname-idm623').style.visibility = 'hidden';"><a class="title_link" name="verifying-a-certificate-hostname">3.4 
-          Verifying a certificate hostname</a><span id="ghlink-verifying-a-certificate-hostname-idm623" class="ghlink-after"><a href="#verifying-a-certificate-hostname" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L420" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+ <a name="verify_hostname"></a><h3 id="verifying-a-certificate-hostname" class="title-link" onMouseOver="document.getElementById('ghlink-verifying-a-certificate-hostname-idm623').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-verifying-a-certificate-hostname-idm623').style.visibility = 'hidden';">
+<div class="title-name">3.4 
+        Verifying a certificate hostname</div>
+<div class="title-anchors"><span id="ghlink-verifying-a-certificate-hostname-idm623" class="ghlink-after"><a href="#verifying-a-certificate-hostname" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L420" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
    
    
-   <h4><span onMouseOver="document.getElementById('ghlink-background-idm626').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-background-idm626').style.visibility = 'hidden';"><a class="title_link" name="background">Background</a><span id="ghlink-background-idm626" class="ghlink-after"><a href="#background" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L423" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+   <h4 id="background" class="title-link" onMouseOver="document.getElementById('ghlink-background-idm626').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-background-idm626').style.visibility = 'hidden';">
+<div class="title-name">Background</div>
+<div class="title-anchors"><span id="ghlink-background-idm626" class="ghlink-after"><a href="#background" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L423" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
      
      <p>When a client checks a server certificate there are a number of checks available like
      checks that the certificate is not revoked, not forged or not out-of-date.
@@ -552,7 +569,10 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
      <p>Internationalized domain names are not supported.
      </p>
    
-   <h4><span onMouseOver="document.getElementById('ghlink-the-verification-process-idm643').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-verification-process-idm643').style.visibility = 'hidden';"><a class="title_link" name="the-verification-process">The verification process</a><span id="ghlink-the-verification-process-idm643" class="ghlink-after"><a href="#the-verification-process" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L461" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+   <h4 id="the-verification-process" class="title-link" onMouseOver="document.getElementById('ghlink-the-verification-process-idm643').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-verification-process-idm643').style.visibility = 'hidden';">
+<div class="title-name">The verification process</div>
+<div class="title-anchors"><span id="ghlink-the-verification-process-idm643" class="ghlink-after"><a href="#the-verification-process" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L461" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
      
      <p>Traditionally the Presented IDs were found in the <span class="code">Subject</span> certificate field as <span class="code">CN</span>
      names. This is still quite common. When printing a certificate they show up as:
@@ -618,8 +638,9 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
      </p>
    
 
-   <h4>
-<a name="verify_hostname_examples"></a><span onMouseOver="document.getElementById('ghlink-function-call-examples-idm691').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-call-examples-idm691').style.visibility = 'hidden';"><a class="title_link" name="function-call-examples">Function call examples</a><span id="ghlink-function-call-examples-idm691" class="ghlink-after"><a href="#function-call-examples" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L533" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+   <a name="verify_hostname_examples"></a><h4 id="function-call-examples" class="title-link" onMouseOver="document.getElementById('ghlink-function-call-examples-idm691').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-call-examples-idm691').style.visibility = 'hidden';">
+<div class="title-name">Function call examples</div>
+<div class="title-anchors"><span id="ghlink-function-call-examples-idm691" class="ghlink-after"><a href="#function-call-examples" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L533" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
     
      
@@ -655,7 +676,10 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
        </li>
      </ul>
    
-   <h4><span onMouseOver="document.getElementById('ghlink-extending-the-search-mechanism-idm717').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-extending-the-search-mechanism-idm717').style.visibility = 'hidden';"><a class="title_link" name="extending-the-search-mechanism">Extending the search mechanism</a><span id="ghlink-extending-the-search-mechanism-idm717" class="ghlink-after"><a href="#extending-the-search-mechanism" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L567" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+   <h4 id="extending-the-search-mechanism" class="title-link" onMouseOver="document.getElementById('ghlink-extending-the-search-mechanism-idm717').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-extending-the-search-mechanism-idm717').style.visibility = 'hidden';">
+<div class="title-name">Extending the search mechanism</div>
+<div class="title-anchors"><span id="ghlink-extending-the-search-mechanism-idm717" class="ghlink-after"><a href="#extending-the-search-mechanism" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L567" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
      
      <p>The caller can use own extraction and matching rules. This is done with the two options
      <span class="code">fqdn_fun</span> and <span class="code">match_fun</span>.
@@ -721,7 +745,10 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
        </p>
      
    
-   <h4><span onMouseOver="document.getElementById('ghlink--pinning--a-certificate-idm756').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--pinning--a-certificate-idm756').style.visibility = 'hidden';"><a class="title_link" name="-pinning--a-certificate">"Pinning" a Certificate</a><span id="ghlink--pinning--a-certificate-idm756" class="ghlink-after"><a href="#-pinning--a-certificate" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L635" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+   <h4 id="-pinning--a-certificate" class="title-link" onMouseOver="document.getElementById('ghlink--pinning--a-certificate-idm756').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--pinning--a-certificate-idm756').style.visibility = 'hidden';">
+<div class="title-name">"Pinning" a Certificate</div>
+<div class="title-anchors"><span id="ghlink--pinning--a-certificate-idm756" class="ghlink-after"><a href="#-pinning--a-certificate" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L635" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
      
      <p>The <span class="bold_code bc-20"><a href="https://tools.ietf.org/html/rfc6125">RFC 6125</a></span> defines <i>pinning</i>
      as:</p>
@@ -759,15 +786,21 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
    
  
 
-  <h3><span onMouseOver="document.getElementById('ghlink-ssh-files-idm769').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ssh-files-idm769').style.visibility = 'hidden';"><a class="title_link" name="ssh-files">3.5 
-          SSH Files</a><span id="ghlink-ssh-files-idm769" class="ghlink-after"><a href="#ssh-files" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L675" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="ssh-files" class="title-link" onMouseOver="document.getElementById('ghlink-ssh-files-idm769').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ssh-files-idm769').style.visibility = 'hidden';">
+<div class="title-name">3.5 
+        SSH Files</div>
+<div class="title-anchors"><span id="ghlink-ssh-files-idm769" class="ghlink-after"><a href="#ssh-files" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L675" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     
     <p>SSH typically uses PEM files for private keys but has its
     own file format for storing public keys. The <span class="code">public_key</span>
     application can be used to parse the content of SSH public-key files.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-rfc-4716-ssh-public-key-files-idm773').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rfc-4716-ssh-public-key-files-idm773').style.visibility = 'hidden';"><a class="title_link" name="rfc-4716-ssh-public-key-files">RFC 4716 SSH Public-Key Files</a><span id="ghlink-rfc-4716-ssh-public-key-files-idm773" class="ghlink-after"><a href="#rfc-4716-ssh-public-key-files" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L682" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="rfc-4716-ssh-public-key-files" class="title-link" onMouseOver="document.getElementById('ghlink-rfc-4716-ssh-public-key-files-idm773').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rfc-4716-ssh-public-key-files-idm773').style.visibility = 'hidden';">
+<div class="title-name">RFC 4716 SSH Public-Key Files</div>
+<div class="title-anchors"><span id="ghlink-rfc-4716-ssh-public-key-files-idm773" class="ghlink-after"><a href="#rfc-4716-ssh-public-key-files" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L682" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
    
 
     <p>RFC 4716 SSH files looks confusingly like PEM files,
@@ -783,7 +816,10 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
 
  
 
- <h4><span onMouseOver="document.getElementById('ghlink-openssh-public-key-format-idm780').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-openssh-public-key-format-idm780').style.visibility = 'hidden';"><a class="title_link" name="openssh-public-key-format">OpenSSH Public-Key Format</a><span id="ghlink-openssh-public-key-format-idm780" class="ghlink-after"><a href="#openssh-public-key-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L698" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+ <h4 id="openssh-public-key-format" class="title-link" onMouseOver="document.getElementById('ghlink-openssh-public-key-format-idm780').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-openssh-public-key-format-idm780').style.visibility = 'hidden';">
+<div class="title-name">OpenSSH Public-Key Format</div>
+<div class="title-anchors"><span id="ghlink-openssh-public-key-format-idm780" class="ghlink-after"><a href="#openssh-public-key-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L698" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
    
    <p>OpenSSH public-key format looks as follows:</p>
       <div class="example example-none"><pre>1&gt; {ok, SshBin} = file:read_file("openssh_dsa_pub").
@@ -799,7 +835,10 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
   [{comment,"dhopson@VMUbuntu-DSH"}]}]</pre></div>
  
 
- <h4><span onMouseOver="document.getElementById('ghlink-known-hosts---openssh-format-idm787').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-hosts---openssh-format-idm787').style.visibility = 'hidden';"><a class="title_link" name="known-hosts---openssh-format">Known Hosts - OpenSSH Format</a><span id="ghlink-known-hosts---openssh-format-idm787" class="ghlink-after"><a href="#known-hosts---openssh-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L714" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+ <h4 id="known-hosts---openssh-format" class="title-link" onMouseOver="document.getElementById('ghlink-known-hosts---openssh-format-idm787').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-known-hosts---openssh-format-idm787').style.visibility = 'hidden';">
+<div class="title-name">Known Hosts - OpenSSH Format</div>
+<div class="title-anchors"><span id="ghlink-known-hosts---openssh-format-idm787" class="ghlink-after"><a href="#known-hosts---openssh-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L714" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
    
    <p>Known hosts - OpenSSH format looks as follows:</p>
       <div class="example example-none"><pre>1&gt; {ok, SshBin} = file:read_file("known_hosts").
@@ -819,7 +858,10 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
    {hostnames,["|1|BWO5qDxk/cFH0wa05JLdHn+j6xQ=|rXQvIxh5cDD3C43k5DPDamawVNA="]}]}]</pre></div>
   
 
-  <h4><span onMouseOver="document.getElementById('ghlink-authorized-keys---openssh-format-idm793').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-authorized-keys---openssh-format-idm793').style.visibility = 'hidden';"><a class="title_link" name="authorized-keys---openssh-format">Authorized Keys - OpenSSH Format</a><span id="ghlink-authorized-keys---openssh-format-idm793" class="ghlink-after"><a href="#authorized-keys---openssh-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L734" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+  <h4 id="authorized-keys---openssh-format" class="title-link" onMouseOver="document.getElementById('ghlink-authorized-keys---openssh-format-idm793').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-authorized-keys---openssh-format-idm793').style.visibility = 'hidden';">
+<div class="title-name">Authorized Keys - OpenSSH Format</div>
+<div class="title-anchors"><span id="ghlink-authorized-keys---openssh-format-idm793" class="ghlink-after"><a href="#authorized-keys---openssh-format" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L734" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
     <p>Authorized keys - OpenSSH format looks as follows:</p>
 
@@ -843,7 +885,10 @@ true = public_key:verify(Digest, none, Signature, PublicKey),</pre></div>
   [{comment,"dhopson@VMUbuntu-DSH"}]}]</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-creating-an-ssh-file-from-public-key-data-idm799').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-an-ssh-file-from-public-key-data-idm799').style.visibility = 'hidden';"><a class="title_link" name="creating-an-ssh-file-from-public-key-data">Creating an SSH File from Public-Key Data</a><span id="ghlink-creating-an-ssh-file-from-public-key-data-idm799" class="ghlink-after"><a href="#creating-an-ssh-file-from-public-key-data" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L758" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="creating-an-ssh-file-from-public-key-data" class="title-link" onMouseOver="document.getElementById('ghlink-creating-an-ssh-file-from-public-key-data-idm799').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-creating-an-ssh-file-from-public-key-data-idm799').style.visibility = 'hidden';">
+<div class="title-name">Creating an SSH File from Public-Key Data</div>
+<div class="title-anchors"><span id="ghlink-creating-an-ssh-file-from-public-key-data-idm799" class="ghlink-after"><a href="#creating-an-ssh-file-from-public-key-data" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/using_public_key.xml#L758" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>If you got a public key <span class="code">PubKey</span> and a related list of

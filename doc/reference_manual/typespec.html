@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Types and Function Specifications</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Types and Function Specifications">7 
+                Types and Function Specifications</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -260,15 +254,16 @@
 <li title="Port BIFs"><a href="ports.html#port-bifs">Port BIFs</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>7 Types and Function Specifications</h1>
+<h1 id="Types and Function Specifications">7 Types and Function Specifications</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-the-erlang-type-language-idm903').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-type-language-idm903').style.visibility = 'hidden';"><a class="title_link" name="the-erlang-type-language">7.1 
-          The Erlang Type Language</a><span id="ghlink-the-erlang-type-language-idm903" class="ghlink-after"><a href="#the-erlang-type-language" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="the-erlang-type-language" class="title-link" onMouseOver="document.getElementById('ghlink-the-erlang-type-language-idm903').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-erlang-type-language-idm903').style.visibility = 'hidden';">
+<div class="title-name">7.1 
+        The Erlang Type Language</div>
+<div class="title-anchors"><span id="ghlink-the-erlang-type-language-idm903" class="ghlink-after"><a href="#the-erlang-type-language" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>
       Erlang is a dynamically typed language. Still, it comes with a
@@ -293,9 +288,10 @@
       supersedes and replaces the purely comment-based <span class="code">@type</span> and
       <span class="code">@spec</span> declarations used by EDoc.</p>
   
-  <h3>
-<a name="syntax"></a><span onMouseOver="document.getElementById('ghlink-types-and-their-syntax-idm915').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-types-and-their-syntax-idm915').style.visibility = 'hidden';"><a class="title_link" name="types-and-their-syntax">7.2 
-          Types and their Syntax</a><span id="ghlink-types-and-their-syntax-idm915" class="ghlink-after"><a href="#types-and-their-syntax" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="syntax"></a><h3 id="types-and-their-syntax" class="title-link" onMouseOver="document.getElementById('ghlink-types-and-their-syntax-idm915').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-types-and-their-syntax-idm915').style.visibility = 'hidden';">
+<div class="title-name">7.2 
+        Types and their Syntax</div>
+<div class="title-anchors"><span id="ghlink-types-and-their-syntax-idm915" class="ghlink-after"><a href="#types-and-their-syntax" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L58" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -632,8 +628,11 @@
   </p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-type-declarations-of-user-defined-types-idm1145').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-declarations-of-user-defined-types-idm1145').style.visibility = 'hidden';"><a class="title_link" name="type-declarations-of-user-defined-types">7.3 
-          Type Declarations of User-Defined Types</a><span id="ghlink-type-declarations-of-user-defined-types-idm1145" class="ghlink-after"><a href="#type-declarations-of-user-defined-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="type-declarations-of-user-defined-types" class="title-link" onMouseOver="document.getElementById('ghlink-type-declarations-of-user-defined-types-idm1145').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-declarations-of-user-defined-types-idm1145').style.visibility = 'hidden';">
+<div class="title-name">7.3 
+        Type Declarations of User-Defined Types</div>
+<div class="title-anchors"><span id="ghlink-type-declarations-of-user-defined-types-idm1145" class="ghlink-after"><a href="#type-declarations-of-user-defined-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>
       As seen, the basic syntax of a type is an atom followed by closed
@@ -699,9 +698,10 @@
     </p>
   
 
-  <h3>
-<a name="typeinrecords"></a><span onMouseOver="document.getElementById('ghlink-type-information-in-record-declarations-idm1174').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-information-in-record-declarations-idm1174').style.visibility = 'hidden';"><a class="title_link" name="type-information-in-record-declarations">7.4 
-          Type Information in Record Declarations</a><span id="ghlink-type-information-in-record-declarations-idm1174" class="ghlink-after"><a href="#type-information-in-record-declarations" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L416" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="typeinrecords"></a><h3 id="type-information-in-record-declarations" class="title-link" onMouseOver="document.getElementById('ghlink-type-information-in-record-declarations-idm1174').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-type-information-in-record-declarations-idm1174').style.visibility = 'hidden';">
+<div class="title-name">7.4 
+        Type Information in Record Declarations</div>
+<div class="title-anchors"><span id="ghlink-type-information-in-record-declarations-idm1174" class="ghlink-after"><a href="#type-information-in-record-declarations" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L416" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -797,8 +797,11 @@
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-specifications-for-functions-idm1206').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifications-for-functions-idm1206').style.visibility = 'hidden';"><a class="title_link" name="specifications-for-functions">7.5 
-          Specifications for Functions</a><span id="ghlink-specifications-for-functions-idm1206" class="ghlink-after"><a href="#specifications-for-functions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L505" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="specifications-for-functions" class="title-link" onMouseOver="document.getElementById('ghlink-specifications-for-functions-idm1206').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifications-for-functions-idm1206').style.visibility = 'hidden';">
+<div class="title-name">7.5 
+        Specifications for Functions</div>
+<div class="title-anchors"><span id="ghlink-specifications-for-functions-idm1206" class="ghlink-after"><a href="#specifications-for-functions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/typespec.xml#L505" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>
       A specification (or contract) for a function is given using the

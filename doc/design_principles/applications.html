@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Applications</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Applications">7 
+                Applications</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Overview" expanded="false">Overview<ul>
 <li><a href="des_princ.html">
@@ -240,18 +234,19 @@
 <li title="Emulator Upgrade From Pre OTP R15"><a href="appup_cookbook.html#emulator-upgrade-from-pre-otp-r15">Emulator Upgrade From Pre OTP R15</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>7 Applications</h1>
+<h1 id="Applications">7 Applications</h1>
   
   <a name="appl"></a>
   <p>This section is to be read with the <span class="code">app(4)</span> and
   <span class="code">application(3)</span> manual pages in Kernel.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-application-concept-idm2189').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-concept-idm2189').style.visibility = 'hidden';"><a class="title_link" name="application-concept">7.1 
-          Application Concept</a><span id="ghlink-application-concept-idm2189" class="ghlink-after"><a href="#application-concept" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="application-concept" class="title-link" onMouseOver="document.getElementById('ghlink-application-concept-idm2189').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-concept-idm2189').style.visibility = 'hidden';">
+<div class="title-name">7.1 
+        Application Concept</div>
+<div class="title-anchors"><span id="ghlink-application-concept-idm2189" class="ghlink-after"><a href="#application-concept" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>When you have written code implementing some specific functionality
       you might want to make the code into an <strong>application</strong>,
@@ -272,9 +267,10 @@
     <span class="bold_code bc-17"><a href="#app_dir">directory structure</a></span>.</p>
   
 
-  <h3>
-<a name="callback_module"></a><span onMouseOver="document.getElementById('ghlink-application-callback-module-idm2202').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-callback-module-idm2202').style.visibility = 'hidden';"><a class="title_link" name="application-callback-module">7.2 
-          Application Callback Module</a><span id="ghlink-application-callback-module-idm2202" class="ghlink-after"><a href="#application-callback-module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L57" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="callback_module"></a><h3 id="application-callback-module" class="title-link" onMouseOver="document.getElementById('ghlink-application-callback-module-idm2202').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-callback-module-idm2202').style.visibility = 'hidden';">
+<div class="title-name">7.2 
+        Application Callback Module</div>
+<div class="title-anchors"><span id="ghlink-application-callback-module-idm2202" class="ghlink-after"><a href="#application-callback-module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L57" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -324,9 +320,10 @@ stop(_State) -&gt;
       need any application callback module.</p>
   
 
-  <h3>
-<a name="appl_res_file"></a><span onMouseOver="document.getElementById('ghlink-application-resource-file-idm2230').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-resource-file-idm2230').style.visibility = 'hidden';"><a class="title_link" name="application-resource-file">7.3 
-          Application Resource File</a><span id="ghlink-application-resource-file-idm2230" class="ghlink-after"><a href="#application-resource-file" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L105" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="appl_res_file"></a><h3 id="application-resource-file" class="title-link" onMouseOver="document.getElementById('ghlink-application-resource-file-idm2230').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-resource-file-idm2230').style.visibility = 'hidden';">
+<div class="title-name">7.3 
+        Application Resource File</div>
+<div class="title-anchors"><span id="ghlink-application-resource-file-idm2230" class="ghlink-after"><a href="#application-resource-file" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L105" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -399,9 +396,10 @@ stop(_State) -&gt;
 </div>
   
 
-  <h3>
-<a name="app_dir"></a><span onMouseOver="document.getElementById('ghlink-directory-structure-idm2291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-idm2291').style.visibility = 'hidden';"><a class="title_link" name="directory-structure">7.4 
-          Directory Structure</a><span id="ghlink-directory-structure-idm2291" class="ghlink-after"><a href="#directory-structure" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L174" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="app_dir"></a><h3 id="directory-structure" class="title-link" onMouseOver="document.getElementById('ghlink-directory-structure-idm2291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-idm2291').style.visibility = 'hidden';">
+<div class="title-name">7.4 
+        Directory Structure</div>
+<div class="title-anchors"><span id="ghlink-directory-structure-idm2291" class="ghlink-after"><a href="#directory-structure" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L174" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
       
       
@@ -415,7 +413,10 @@ stop(_State) -&gt;
           page in Kernel) automatically uses code from
           the directory with the highest version number, if more than one
           version of an application is present.</p>
-      <h4><span onMouseOver="document.getElementById('ghlink-directory-structure-guidelines-for-a-development-environment-idm2302').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-guidelines-for-a-development-environment-idm2302').style.visibility = 'hidden';"><a class="title_link" name="directory-structure-guidelines-for-a-development-environment">Directory Structure Guidelines for a Development Environment</a><span id="ghlink-directory-structure-guidelines-for-a-development-environment-idm2302" class="ghlink-after"><a href="#directory-structure-guidelines-for-a-development-environment" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L187" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+      <h4 id="directory-structure-guidelines-for-a-development-environment" class="title-link" onMouseOver="document.getElementById('ghlink-directory-structure-guidelines-for-a-development-environment-idm2302').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-guidelines-for-a-development-environment-idm2302').style.visibility = 'hidden';">
+<div class="title-name">Directory Structure Guidelines for a Development Environment</div>
+<div class="title-anchors"><span id="ghlink-directory-structure-guidelines-for-a-development-environment-idm2302" class="ghlink-after"><a href="#directory-structure-guidelines-for-a-development-environment" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L187" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
           
           <p>Any directory structure for development will suffice as long as the released directory structure
               adheres to the <span class="bold_code bc-17"><a href="#app_dir_released">description below</a></span>,
@@ -487,8 +488,9 @@ stop(_State) -&gt;
 
       
 
-      <h4>
-<a name="app_dir_released"></a><span onMouseOver="document.getElementById('ghlink-directory-structure-for-a-released-system-idm2356').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-for-a-released-system-idm2356').style.visibility = 'hidden';"><a class="title_link" name="directory-structure-for-a-released-system">Directory Structure for a Released System</a><span id="ghlink-directory-structure-for-a-released-system-idm2356" class="ghlink-after"><a href="#directory-structure-for-a-released-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L253" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+      <a name="app_dir_released"></a><h4 id="directory-structure-for-a-released-system" class="title-link" onMouseOver="document.getElementById('ghlink-directory-structure-for-a-released-system-idm2356').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-directory-structure-for-a-released-system-idm2356').style.visibility = 'hidden';">
+<div class="title-name">Directory Structure for a Released System</div>
+<div class="title-anchors"><span id="ghlink-directory-structure-for-a-released-system-idm2356" class="ghlink-after"><a href="#directory-structure-for-a-released-system" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L253" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
           
           
@@ -554,9 +556,10 @@ stop(_State) -&gt;
       
   
 
-  <h3>
-<a name="application_controller"></a><span onMouseOver="document.getElementById('ghlink-application-controller-idm2396').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-controller-idm2396').style.visibility = 'hidden';"><a class="title_link" name="application-controller">7.5 
-          Application Controller</a><span id="ghlink-application-controller-idm2396" class="ghlink-after"><a href="#application-controller" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L307" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="application_controller"></a><h3 id="application-controller" class="title-link" onMouseOver="document.getElementById('ghlink-application-controller-idm2396').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-controller-idm2396').style.visibility = 'hidden';">
+<div class="title-name">7.5 
+        Application Controller</div>
+<div class="title-anchors"><span id="ghlink-application-controller-idm2396" class="ghlink-after"><a href="#application-controller" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L307" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -571,8 +574,11 @@ stop(_State) -&gt;
       loaded, unloaded, started, and stopped.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-loading-and-unloading-applications-idm2405').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-loading-and-unloading-applications-idm2405').style.visibility = 'hidden';"><a class="title_link" name="loading-and-unloading-applications">7.6 
-          Loading and Unloading Applications</a><span id="ghlink-loading-and-unloading-applications-idm2405" class="ghlink-after"><a href="#loading-and-unloading-applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="loading-and-unloading-applications" class="title-link" onMouseOver="document.getElementById('ghlink-loading-and-unloading-applications-idm2405').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-loading-and-unloading-applications-idm2405').style.visibility = 'hidden';">
+<div class="title-name">7.6 
+        Loading and Unloading Applications</div>
+<div class="title-anchors"><span id="ghlink-loading-and-unloading-applications-idm2405" class="ghlink-after"><a href="#loading-and-unloading-applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Before an application can be started, it must be <strong>loaded</strong>.
       The application controller reads and stores the information from
@@ -602,9 +608,10 @@ ok
 </div>
   
 
-  <h3>
-<a name="stopping"></a><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-applications-idm2419').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-applications-idm2419').style.visibility = 'hidden';"><a class="title_link" name="starting-and-stopping-applications">7.7 
-          Starting and Stopping Applications</a><span id="ghlink-starting-and-stopping-applications-idm2419" class="ghlink-after"><a href="#starting-and-stopping-applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L348" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="stopping"></a><h3 id="starting-and-stopping-applications" class="title-link" onMouseOver="document.getElementById('ghlink-starting-and-stopping-applications-idm2419').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-applications-idm2419').style.visibility = 'hidden';">
+<div class="title-name">7.7 
+        Starting and Stopping Applications</div>
+<div class="title-anchors"><span id="ghlink-starting-and-stopping-applications-idm2419" class="ghlink-after"><a href="#starting-and-stopping-applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L348" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -645,8 +652,11 @@ ok</pre></div>
       defined by the <span class="code">mod</span> key.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-configuring-an-application-idm2442').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-configuring-an-application-idm2442').style.visibility = 'hidden';"><a class="title_link" name="configuring-an-application">7.8 
-          Configuring an Application</a><span id="ghlink-configuring-an-application-idm2442" class="ghlink-after"><a href="#configuring-an-application" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L388" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="configuring-an-application" class="title-link" onMouseOver="document.getElementById('ghlink-configuring-an-application-idm2442').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-configuring-an-application-idm2442').style.visibility = 'hidden';">
+<div class="title-name">7.8 
+        Configuring an Application</div>
+<div class="title-anchors"><span id="ghlink-configuring-an-application-idm2442" class="ghlink-after"><a href="#configuring-an-application" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L388" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>An application can be configured using
     <strong>configuration parameters</strong>. These are a list of
@@ -721,8 +731,11 @@ ok
 {ok,"testlog"}</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-application-start-types-idm2495').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-start-types-idm2495').style.visibility = 'hidden';"><a class="title_link" name="application-start-types">7.9 
-          Application Start Types</a><span id="ghlink-application-start-types-idm2495" class="ghlink-after"><a href="#application-start-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L466" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="application-start-types" class="title-link" onMouseOver="document.getElementById('ghlink-application-start-types-idm2495').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-start-types-idm2495').style.visibility = 'hidden';">
+<div class="title-name">7.9 
+        Application Start Types</div>
+<div class="title-anchors"><span id="ghlink-application-start-types-idm2495" class="ghlink-after"><a href="#application-start-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/applications.xml#L466" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>A <strong>start type</strong> is defined when starting the application:</p>
     <div class="example example-none"><pre>application:start(Application, Type)</pre></div>

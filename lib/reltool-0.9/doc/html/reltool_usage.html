@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Usage</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Usage">2 
+                Usage</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Reltool</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 0.9</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/reltool-0.9.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="reltool_intro.html">
@@ -92,23 +86,27 @@
 <li title="Create a target system"><a href="reltool_examples.html#create-a-target-system">Create a target system</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>2 Usage</h1>
+<h1 id="Usage">2 Usage</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-overview-idm101').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-overview-idm101').style.visibility = 'hidden';"><a class="title_link" name="overview">2.1 
-          Overview</a><span id="ghlink-overview-idm101" class="ghlink-after"><a href="#overview" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L38" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="overview" class="title-link" onMouseOver="document.getElementById('ghlink-overview-idm101').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-overview-idm101').style.visibility = 'hidden';">
+<div class="title-name">2.1 
+        Overview</div>
+<div class="title-anchors"><span id="ghlink-overview-idm101" class="ghlink-after"><a href="#overview" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L38" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>This document focuses on the graphical parts of the tool. The
     concepts are explained in the reference manual for the module
     <span class="code">reltool</span>.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-system-window-idm105').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-window-idm105').style.visibility = 'hidden';"><a class="title_link" name="system-window">2.2 
-          System window</a><span id="ghlink-system-window-idm105" class="ghlink-after"><a href="#system-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L45" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="system-window" class="title-link" onMouseOver="document.getElementById('ghlink-system-window-idm105').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-window-idm105').style.visibility = 'hidden';">
+<div class="title-name">2.2 
+        System window</div>
+<div class="title-anchors"><span id="ghlink-system-window-idm105" class="ghlink-after"><a href="#system-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L45" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The system window is started with the function
     <span class="code">reltool:start/1</span>. At startup the tool will process all
@@ -131,7 +129,10 @@
 
     <p>Click on a name tag to display its page.</p>
     
-    <h4><span onMouseOver="document.getElementById('ghlink-libraries-idm118').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-libraries-idm118').style.visibility = 'hidden';"><a class="title_link" name="libraries">Libraries</a><span id="ghlink-libraries-idm118" class="ghlink-after"><a href="#libraries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L68" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="libraries" class="title-link" onMouseOver="document.getElementById('ghlink-libraries-idm118').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-libraries-idm118').style.visibility = 'hidden';">
+<div class="title-name">Libraries</div>
+<div class="title-anchors"><span id="ghlink-libraries-idm118" class="ghlink-after"><a href="#libraries" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L68" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
         <p>On the library page it is possible to control which sources
         the tool will use. The page is organized as a tree which
@@ -164,7 +165,10 @@
 	on an application name to launch an application window.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-system-settings-idm128').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-settings-idm128').style.visibility = 'hidden';"><a class="title_link" name="system-settings">System settings</a><span id="ghlink-system-settings-idm128" class="ghlink-after"><a href="#system-settings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L101" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="system-settings" class="title-link" onMouseOver="document.getElementById('ghlink-system-settings-idm128').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-settings-idm128').style.visibility = 'hidden';">
+<div class="title-name">System settings</div>
+<div class="title-anchors"><span id="ghlink-system-settings-idm128" class="ghlink-after"><a href="#system-settings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L101" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
         <p>On the system settings page it is possible to control some
         global settings that are used as defaults for all
@@ -177,7 +181,10 @@
 	<p>The system settings page is rather incomplete.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-applications-idm137').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-applications-idm137').style.visibility = 'hidden';"><a class="title_link" name="applications">Applications</a><span id="ghlink-applications-idm137" class="ghlink-after"><a href="#applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L114" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="applications" class="title-link" onMouseOver="document.getElementById('ghlink-applications-idm137').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-applications-idm137').style.visibility = 'hidden';">
+<div class="title-name">Applications</div>
+<div class="title-anchors"><span id="ghlink-applications-idm137" class="ghlink-after"><a href="#applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L114" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
 	<p>There are four categories of applications on the
 	applications page. <span class="code">Included</span> contains applications that
@@ -211,12 +218,18 @@
 	window.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-releases-idm147').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-releases-idm147').style.visibility = 'hidden';"><a class="title_link" name="releases">Releases</a><span id="ghlink-releases-idm147" class="ghlink-after"><a href="#releases" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L148" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="releases" class="title-link" onMouseOver="document.getElementById('ghlink-releases-idm147').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-releases-idm147').style.visibility = 'hidden';">
+<div class="title-name">Releases</div>
+<div class="title-anchors"><span id="ghlink-releases-idm147" class="ghlink-after"><a href="#releases" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L148" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The releases page is incomplete and very experimental.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-file-menu-idm150').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-menu-idm150').style.visibility = 'hidden';"><a class="title_link" name="file-menu">File menu</a><span id="ghlink-file-menu-idm150" class="ghlink-after"><a href="#file-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L153" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="file-menu" class="title-link" onMouseOver="document.getElementById('ghlink-file-menu-idm150').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-menu-idm150').style.visibility = 'hidden';">
+<div class="title-name">File menu</div>
+<div class="title-anchors"><span id="ghlink-file-menu-idm150" class="ghlink-after"><a href="#file-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L153" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
 
       <ul>
@@ -261,7 +274,10 @@
 
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-dependencies-between-applications-or-modules-displayed-as-a-graph-idm180').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dependencies-between-applications-or-modules-displayed-as-a-graph-idm180').style.visibility = 'hidden';"><a class="title_link" name="dependencies-between-applications-or-modules-displayed-as-a-graph">Dependencies between applications or modules displayed as a graph</a><span id="ghlink-dependencies-between-applications-or-modules-displayed-as-a-graph-idm180" class="ghlink-after"><a href="#dependencies-between-applications-or-modules-displayed-as-a-graph" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L198" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="dependencies-between-applications-or-modules-displayed-as-a-graph" class="title-link" onMouseOver="document.getElementById('ghlink-dependencies-between-applications-or-modules-displayed-as-a-graph-idm180').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dependencies-between-applications-or-modules-displayed-as-a-graph-idm180').style.visibility = 'hidden';">
+<div class="title-name">Dependencies between applications or modules displayed as a graph</div>
+<div class="title-anchors"><span id="ghlink-dependencies-between-applications-or-modules-displayed-as-a-graph-idm180" class="ghlink-after"><a href="#dependencies-between-applications-or-modules-displayed-as-a-graph" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L198" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>The dependency graph windows are launched from the file menu
@@ -299,8 +315,11 @@
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-application-window-idm188').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-window-idm188').style.visibility = 'hidden';"><a class="title_link" name="application-window">2.3 
-          Application window</a><span id="ghlink-application-window-idm188" class="ghlink-after"><a href="#application-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L236" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="application-window" class="title-link" onMouseOver="document.getElementById('ghlink-application-window-idm188').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-window-idm188').style.visibility = 'hidden';">
+<div class="title-name">2.3 
+        Application window</div>
+<div class="title-anchors"><span id="ghlink-application-window-idm188" class="ghlink-after"><a href="#application-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L236" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>The application window is started by double clicking on an
     application name. The application window consists of four
@@ -319,7 +338,10 @@
     
     <p>Click on a name tag to display its page.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-application-settings-idm197').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-settings-idm197').style.visibility = 'hidden';"><a class="title_link" name="application-settings">Application settings</a><span id="ghlink-application-settings-idm197" class="ghlink-after"><a href="#application-settings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L255" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="application-settings" class="title-link" onMouseOver="document.getElementById('ghlink-application-settings-idm197').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-settings-idm197').style.visibility = 'hidden';">
+<div class="title-name">Application settings</div>
+<div class="title-anchors"><span id="ghlink-application-settings-idm197" class="ghlink-after"><a href="#application-settings" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L255" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
     <p>Select version of the application in the <span class="code">Source selection
     policy</span> part of the page. By default the latest version of the
@@ -353,7 +375,10 @@
     <p>The application settings page is rather incomplete.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-modules-idm217').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-modules-idm217').style.visibility = 'hidden';"><a class="title_link" name="modules">Modules</a><span id="ghlink-modules-idm217" class="ghlink-after"><a href="#modules" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L289" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="modules" class="title-link" onMouseOver="document.getElementById('ghlink-modules-idm217').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-modules-idm217').style.visibility = 'hidden';">
+<div class="title-name">Modules</div>
+<div class="title-anchors"><span id="ghlink-modules-idm217" class="ghlink-after"><a href="#modules" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L289" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
     
     <p>There are four categories of modules on the modules
@@ -385,7 +410,10 @@
 
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-application-dependencies-idm227').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-dependencies-idm227').style.visibility = 'hidden';"><a class="title_link" name="application-dependencies">Application dependencies</a><span id="ghlink-application-dependencies-idm227" class="ghlink-after"><a href="#application-dependencies" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="application-dependencies" class="title-link" onMouseOver="document.getElementById('ghlink-application-dependencies-idm227').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-dependencies-idm227').style.visibility = 'hidden';">
+<div class="title-name">Application dependencies</div>
+<div class="title-anchors"><span id="ghlink-application-dependencies-idm227" class="ghlink-after"><a href="#application-dependencies" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L321" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
     <p>There are four categories of applications on the <span class="code">Application
     dependencies</span> page. If the application is used by other
@@ -403,7 +431,10 @@
 
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-module-dependencies-idm240').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-dependencies-idm240').style.visibility = 'hidden';"><a class="title_link" name="module-dependencies">Module dependencies</a><span id="ghlink-module-dependencies-idm240" class="ghlink-after"><a href="#module-dependencies" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L339" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="module-dependencies" class="title-link" onMouseOver="document.getElementById('ghlink-module-dependencies-idm240').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-dependencies-idm240').style.visibility = 'hidden';">
+<div class="title-name">Module dependencies</div>
+<div class="title-anchors"><span id="ghlink-module-dependencies-idm240" class="ghlink-after"><a href="#module-dependencies" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L339" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
 
     <p>There are two categories of modules on the <span class="code">Module
@@ -418,8 +449,11 @@
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-module-window-idm247').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-window-idm247').style.visibility = 'hidden';"><a class="title_link" name="module-window">2.4 
-          Module window</a><span id="ghlink-module-window-idm247" class="ghlink-after"><a href="#module-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L354" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="module-window" class="title-link" onMouseOver="document.getElementById('ghlink-module-window-idm247').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-window-idm247').style.visibility = 'hidden';">
+<div class="title-name">2.4 
+        Module window</div>
+<div class="title-anchors"><span id="ghlink-module-window-idm247" class="ghlink-after"><a href="#module-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L354" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
  <p>The module window is started by double clicking on an module
@@ -434,7 +468,10 @@
     
     <p>Click on a name tag to display its page.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-dependencies-idm254').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dependencies-idm254').style.visibility = 'hidden';"><a class="title_link" name="dependencies">Dependencies</a><span id="ghlink-dependencies-idm254" class="ghlink-after"><a href="#dependencies" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L369" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="dependencies" class="title-link" onMouseOver="document.getElementById('ghlink-dependencies-idm254').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dependencies-idm254').style.visibility = 'hidden';">
+<div class="title-name">Dependencies</div>
+<div class="title-anchors"><span id="ghlink-dependencies-idm254" class="ghlink-after"><a href="#dependencies" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L369" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
 
     <p>There are two categories of modules on the <span class="code">Dependencies</span>
@@ -446,7 +483,10 @@
 
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-code-idm261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-idm261').style.visibility = 'hidden';"><a class="title_link" name="code">Code</a><span id="ghlink-code-idm261" class="ghlink-after"><a href="#code" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L381" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="code" class="title-link" onMouseOver="document.getElementById('ghlink-code-idm261').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-idm261').style.visibility = 'hidden';">
+<div class="title-name">Code</div>
+<div class="title-anchors"><span id="ghlink-code-idm261" class="ghlink-after"><a href="#code" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/reltool/doc/src/reltool_usage.xml#L381" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
     
 
     <p>On the <span class="code">Code</span> page the Erlang source code is displayed. It

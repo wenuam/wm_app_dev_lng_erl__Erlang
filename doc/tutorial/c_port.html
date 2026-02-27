@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Ports</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Ports">4 
+                Ports</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Interoperability Tutorial</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -126,11 +120,9 @@
 <li title="Running the Example"><a href="nif.html#running-the-example">Running the Example</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>4 Ports</h1>
+<h1 id="Ports">4 Ports</h1>
   
   <p>This section outlines an example of how to solve the example
     problem in the <span class="bold_code bc-19"><a href="example.html">previous section</a></span>
@@ -144,8 +136,11 @@
         Port Communication</p>
   </div>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-erlang-program-idm241').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-idm241').style.visibility = 'hidden';"><a class="title_link" name="erlang-program">4.1 
-          Erlang Program</a><span id="ghlink-erlang-program-idm241" class="ghlink-after"><a href="#erlang-program" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L40" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="erlang-program" class="title-link" onMouseOver="document.getElementById('ghlink-erlang-program-idm241').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-erlang-program-idm241').style.visibility = 'hidden';">
+<div class="title-name">4.1 
+        Erlang Program</div>
+<div class="title-anchors"><span id="ghlink-erlang-program-idm241" class="ghlink-after"><a href="#erlang-program" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L40" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>All communication between Erlang and C must be established by
       creating the port. The Erlang process that creates a port is
@@ -224,59 +219,14 @@ decode([Int]) -&gt; Int.</pre></div>
     <p>The resulting Erlang program, including functionality for
       stopping the port and detecting port failures, is as follows:
       </p>
-<div class="example example-none"><pre>-module(complex1).
--export([start/1, stop/0, init/1]).
--export([foo/1, bar/1]).
+      
+  
 
-start(ExtPrg) -&gt;
-    spawn(?MODULE, init, [ExtPrg]).
-stop() -&gt;
-    complex ! stop.
-
-foo(X) -&gt;
-    call_port({foo, X}).
-bar(Y) -&gt;
-    call_port({bar, Y}).
-
-call_port(Msg) -&gt;
-    complex ! {call, self(), Msg},
-    receive
-	{complex, Result} -&gt;
-	    Result
-    end.
-
-init(ExtPrg) -&gt;
-    register(complex, self()),
-    process_flag(trap_exit, true),
-    Port = open_port({spawn, ExtPrg}, [{packet, 2}]),
-    loop(Port).
-
-loop(Port) -&gt;
-    receive
-	{call, Caller, Msg} -&gt;
-	    Port ! {self(), {command, encode(Msg)}},
-	    receive
-		{Port, {data, Data}} -&gt;
-		    Caller ! {complex, decode(Data)}
-	    end,
-	    loop(Port);
-	stop -&gt;
-	    Port ! {self(), close},
-	    receive
-		{Port, closed} -&gt;
-		    exit(normal)
-	    end;
-	{'EXIT', Port, Reason} -&gt;
-	    exit(port_terminated)
-    end.
-
-encode({foo, X}) -&gt; [1, X];
-encode({bar, Y}) -&gt; [2, Y].
-
-decode([Int]) -&gt; Int.</pre></div>  
-
-  <h3><span onMouseOver="document.getElementById('ghlink-c-program-idm272').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-program-idm272').style.visibility = 'hidden';"><a class="title_link" name="c-program">4.2 
-          C Program</a><span id="ghlink-c-program-idm272" class="ghlink-after"><a href="#c-program" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="c-program" class="title-link" onMouseOver="document.getElementById('ghlink-c-program-idm272').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-c-program-idm272').style.visibility = 'hidden';">
+<div class="title-name">4.2 
+        C Program</div>
+<div class="title-anchors"><span id="ghlink-c-program-idm272" class="ghlink-after"><a href="#c-program" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L122" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>On the C side, it is necessary to write functions for receiving
       and sending data with 2 byte length indicators from/to Erlang.
@@ -284,62 +234,8 @@ decode([Int]) -&gt; Int.</pre></div>
       descriptor 0) and write to standard output (file descriptor 1).
       Examples of such functions, <span class="code">read_cmd/1</span> and
       <span class="code">write_cmd/2</span>, follows:</p>
-<div class="example example-none"><pre>/* erl_comm.c */
-
-#include &lt;stdio.h&gt;
-#include &lt;unistd.h&gt;
-
-typedef unsigned char byte;
-
-int read_exact(byte *buf, int len)
-{
-  int i, got=0;
-
-  do {
-      if ((i = read(0, buf+got, len-got)) &lt;= 0){
-          return(i);
-      }
-    got += i;
-  } while (got&lt;len);
-
-  return(len);
-}
-
-int write_exact(byte *buf, int len)
-{
-  int i, wrote = 0;
-
-  do {
-    if ((i = write(1, buf+wrote, len-wrote)) &lt;= 0)
-      return (i);
-    wrote += i;
-  } while (wrote&lt;len);
-
-  return (len);
-}
-
-int read_cmd(byte *buf)
-{
-  int len;
-
-  if (read_exact(buf, 2) != 2)
-    return(-1);
-  len = (buf[0] &lt;&lt; 8) | buf[1];
-  return read_exact(buf, len);
-}
-
-int write_cmd(byte *buf, int len)
-{
-  byte li;
-
-  li = (len &gt;&gt; 8) &amp; 0xff;
-  write_exact(&amp;li, 1);
-  
-  li = len &amp; 0xff;
-  write_exact(&amp;li, 1);
-
-  return write_exact(buf, len);
-}</pre></div>    <p>Notice that <span class="code">stdin</span> and <span class="code">stdout</span> are for buffered
+      
+    <p>Notice that <span class="code">stdin</span> and <span class="code">stdout</span> are for buffered
       input/output and must <strong>not</strong> be used for the communication
       with Erlang.</p>
     <p>In the <span class="code">main</span> function, the C program is to listen for a
@@ -369,13 +265,17 @@ int main() {
     buf[0] = res;
     write_cmd(buf, 1);
   }
-}</pre></div>    <p>Notice that the C program is in a <span class="code">while</span>-loop, checking
+}</pre></div>
+    <p>Notice that the C program is in a <span class="code">while</span>-loop, checking
       for the return value of <span class="code">read_cmd/1</span>. This is because the C
       program must detect when the port closes and terminates.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-running-the-example-idm288').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-idm288').style.visibility = 'hidden';"><a class="title_link" name="running-the-example">4.3 
-          Running the Example</a><span id="ghlink-running-the-example-idm288" class="ghlink-after"><a href="#running-the-example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="running-the-example" class="title-link" onMouseOver="document.getElementById('ghlink-running-the-example-idm288').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-the-example-idm288').style.visibility = 'hidden';">
+<div class="title-name">4.3 
+        Running the Example</div>
+<div class="title-anchors"><span id="ghlink-running-the-example-idm288" class="ghlink-after"><a href="#running-the-example" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/tutorial/c_port.xmlsrc#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p><strong>Step 1.</strong> Compile the C code:</p>
     <div class="example"><pre>

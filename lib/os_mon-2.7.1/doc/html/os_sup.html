@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- os_sup</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,14 +32,19 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="os_sup">os_sup</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OS_Mon</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 2.7.1</p>
 <ul class="panel-sections">
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/os_mon-2.7.1.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -59,7 +52,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li title="os_mon (App)"><a href="os_mon_app.html">os_mon (App)
                 </a></li>
@@ -122,22 +115,29 @@
     <li title="stop-0"><a href="nteventlog.html#stop-0">stop/0</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>os_sup</h1></center></div>
   
   <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm651').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm651').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm651" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm651').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm651').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm651" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">os_sup</div>
 </div>
   <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm652').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm652').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm652" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm652').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm652').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm652" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">Interface to OS System Messages</div>
 </div>
-  <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm653').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm653" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm653').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm653" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
     <p><span class="code">os_sup</span> is a process providing a message passing service
       from the operating system to the error logger in the Erlang
@@ -149,10 +149,12 @@
       whatever filtering and formatting is necessary and then deploy any
       type of logging suitable for the user's application.</p>
   </p></div>
-</div>
+</div></section>
 
-  <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-solaris-operation-idm658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-solaris-operation-idm658').style.visibility = 'hidden';"><a class="title_link" name="solaris-operation">Solaris Operation</a><span id="ghlink-solaris-operation-idm658" class="ghlink-after"><a href="#solaris-operation" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L45" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <section class="innertube"><h3 id="solaris-operation" class="title-link" onMouseOver="document.getElementById('ghlink-solaris-operation-idm658').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-solaris-operation-idm658').style.visibility = 'hidden';">
+<div class="title-name">Solaris Operation</div>
+<div class="title-anchors"><span id="ghlink-solaris-operation-idm658" class="ghlink-after"><a href="#solaris-operation" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L45" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
     
     <p>The Solaris (SunOS 5.x) messages are retrieved from
@@ -175,11 +177,12 @@
     </p></div>
 </div>
     <p>The format of received events is not defined.</p>
-  </div>
-</div>
+  </div></section>
 
-  <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-windows-operation-idm671').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-windows-operation-idm671').style.visibility = 'hidden';"><a class="title_link" name="windows-operation">Windows Operation</a><span id="ghlink-windows-operation-idm671" class="ghlink-after"><a href="#windows-operation" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L66" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <section class="innertube"><h3 id="windows-operation" class="title-link" onMouseOver="document.getElementById('ghlink-windows-operation-idm671').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-windows-operation-idm671').style.visibility = 'hidden';">
+<div class="title-name">Windows Operation</div>
+<div class="title-anchors"><span id="ghlink-windows-operation-idm671" class="ghlink-after"><a href="#windows-operation" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L66" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
     
     <p>The Windows messages are retrieved from the eventlog file.</p>
@@ -226,12 +229,11 @@
           Binary data is not imported into Erlang.</p>
       </dd>
     </dl>
-  </div>
-</div>
+  </div></section>
 
-  <div class="innertube">
-<h3>
-<a name="config"></a><span onMouseOver="document.getElementById('ghlink-configuration-idm712').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-configuration-idm712').style.visibility = 'hidden';"><a class="title_link" name="configuration">Configuration</a><span id="ghlink-configuration-idm712" class="ghlink-after"><a href="#configuration" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L114" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <section class="innertube"><a name="config"></a><h3 id="configuration" class="title-link" onMouseOver="document.getElementById('ghlink-configuration-idm712').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-configuration-idm712').style.visibility = 'hidden';">
+<div class="title-name">Configuration</div>
+<div class="title-anchors"><span id="ghlink-configuration-idm712" class="ghlink-after"><a href="#configuration" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L114" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
 <div class="REFBODY rb-3">
     
@@ -278,26 +280,28 @@
           for <span class="code">syslogd</span>. Default is <span class="code">"/etc/syslog.conf"</span>.</p>
       </dd>
     </dl>
-  </div>
-</div>
-  <div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm758').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm758').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm758" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+  </div></section>
+  <div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm758').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm758').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm758" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-enable-0-idm760').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-enable-0-idm760').style.visibility = 'hidden';"><span id="ghlink-enable-0-idm760" class="ghlink-before"><a href="#enable-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L161" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="enable-0">enable() -&gt; ok | {error, Res}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-enable-2-idm761').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-enable-2-idm761').style.visibility = 'hidden';"><span id="ghlink-enable-2-idm761" class="ghlink-before"><a href="#enable-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L161" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="enable-2">enable(Dir, Conf) -&gt; ok | {error, Error}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+<article class="func"><div class="bold_code func-head"><h4 id="enable-0" class="title-link" onMouseOver="document.getElementById('ghlink-enable-0-idm760').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-enable-0-idm760').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-enable-0-idm760" class="ghlink-before"><a href="#enable-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L161" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">enable() -&gt; ok | {error, Res}</div>
+</h4></div>
+<div class="bold_code func-head"><h4 id="enable-2" class="title-link" onMouseOver="document.getElementById('ghlink-enable-2-idm761').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-enable-2-idm761').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-enable-2-idm761" class="ghlink-before"><a href="#enable-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L161" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">enable(Dir, Conf) -&gt; ok | {error, Error}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Dir = Conf = Res = string()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Enables the <span class="code">os_sup</span> service. Needed on Solaris only.</p>
         <p>If the configuration parameter <span class="code">os_sup_enable</span> is
           <span class="code">false</span>, this function is called automatically by
@@ -324,24 +328,23 @@
           <p>This function requires root privileges to succeed.</p>
         </p></div>
 </div>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-disable-0-idm799').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-disable-0-idm799').style.visibility = 'hidden';"><span id="ghlink-disable-0-idm799" class="ghlink-before"><a href="#disable-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L196" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="disable-0">disable() -&gt; ok | {error, Res}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-disable-2-idm800').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-disable-2-idm800').style.visibility = 'hidden';"><span id="ghlink-disable-2-idm800" class="ghlink-before"><a href="#disable-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L196" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="disable-2">disable(Dir, Conf) -&gt; ok | {error, Error}</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="disable-0" class="title-link" onMouseOver="document.getElementById('ghlink-disable-0-idm799').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-disable-0-idm799').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-disable-0-idm799" class="ghlink-before"><a href="#disable-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L196" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">disable() -&gt; ok | {error, Res}</div>
+</h4></div>
+<div class="bold_code func-head"><h4 id="disable-2" class="title-link" onMouseOver="document.getElementById('ghlink-disable-2-idm800').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-disable-2-idm800').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-disable-2-idm800" class="ghlink-before"><a href="#disable-2" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L196" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">disable(Dir, Conf) -&gt; ok | {error, Error}</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Dir = Conf = Res = string()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Disables the <span class="code">os_sup</span> service. Needed on Solaris only.</p>
         <p>If the configuration parameter <span class="code">os_sup_enable</span> is
           <span class="code">false</span>, this function is called automatically by
@@ -368,12 +371,14 @@
           <p>This function requires root privileges to succeed.</p>
         </p></div>
 </div>
-      </p></div>
-</div>
+      </div>
+</div></article>
 </div>
 
-  <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-see-also-idm836').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-see-also-idm836').style.visibility = 'hidden';"><a class="title_link" name="see-also">See also</a><span id="ghlink-see-also-idm836" class="ghlink-after"><a href="#see-also" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L233" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <section class="innertube"><h3 id="see-also" class="title-link" onMouseOver="document.getElementById('ghlink-see-also-idm836').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-see-also-idm836').style.visibility = 'hidden';">
+<div class="title-name">See also</div>
+<div class="title-anchors"><span id="ghlink-see-also-idm836" class="ghlink-after"><a href="#see-also" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/os_sup.xml#L233" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
     
     <p><span class="bold_code bc-18"><a href="javascript:erlhref('../../../../doc/../','kernel','error_logger.html');">error_logger(3)</a></span>,
@@ -381,8 +386,7 @@
     <p><span class="code">syslogd(1M)</span>, <span class="code">syslog.conf(4)</span> in the Solaris
       documentation.</p>
     <p></p>
-  </div>
-</div>
+  </div></section>
 <div class="footer">
 <hr>
 <p>Copyright © 1997-2021 Ericsson AB. All Rights Reserved.</p>

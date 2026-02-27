@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Public-Key Records</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Public-Key Records">2 
+                Public-Key Records</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">public_key</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 1.11.3</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/public_key-1.11.3.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -96,11 +90,9 @@
 <li title="SSH Files"><a href="using_public_key.html#ssh-files">SSH Files</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>2 Public-Key Records</h1>
+<h1 id="Public-Key Records">2 Public-Key Records</h1>
   
     
   <p>This chapter briefly describes Erlang records derived from ASN.1
@@ -114,8 +106,11 @@
   
   <div class="example example-none"><pre> -include_lib("public_key/include/public_key.hrl"). </pre></div>
 
- <h3><span onMouseOver="document.getElementById('ghlink-data-types-idm81').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm81').style.visibility = 'hidden';"><a class="title_link" name="data-types">2.1 
-          Data Types</a><span id="ghlink-data-types-idm81" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L49" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+ <h3 id="data-types" class="title-link" onMouseOver="document.getElementById('ghlink-data-types-idm81').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-data-types-idm81').style.visibility = 'hidden';">
+<div class="title-name">2.1 
+        Data Types</div>
+<div class="title-anchors"><span id="ghlink-data-types-idm81" class="ghlink-after"><a href="#data-types" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L49" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
        
 
     <p>Common non-standard Erlang
@@ -183,8 +178,11 @@
 
   
   
-  <h3><span onMouseOver="document.getElementById('ghlink-rsa-idm168').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rsa-idm168').style.visibility = 'hidden';"><a class="title_link" name="rsa">2.2 
-          RSA</a><span id="ghlink-rsa-idm168" class="ghlink-after"><a href="#rsa" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L113" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="rsa" class="title-link" onMouseOver="document.getElementById('ghlink-rsa-idm168').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-rsa-idm168').style.visibility = 'hidden';">
+<div class="title-name">2.2 
+        RSA</div>
+<div class="title-anchors"><span id="ghlink-rsa-idm168" class="ghlink-after"><a href="#rsa" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L113" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Erlang representation of <span class="bold_code bc-20"><a href="http://www.ietf.org/rfc/rfc3447.txt"> 
     Rivest-Shamir-Adleman cryptosystem (RSA)</a></span> keys follows:</p>
@@ -229,8 +227,11 @@
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-dsa-idm173').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dsa-idm173').style.visibility = 'hidden';"><a class="title_link" name="dsa">2.3 
-          DSA</a><span id="ghlink-dsa-idm173" class="ghlink-after"><a href="#dsa" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L160" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="dsa" class="title-link" onMouseOver="document.getElementById('ghlink-dsa-idm173').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-dsa-idm173').style.visibility = 'hidden';">
+<div class="title-name">2.3 
+        DSA</div>
+<div class="title-anchors"><span id="ghlink-dsa-idm173" class="ghlink-after"><a href="#dsa" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L160" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
      <p>Erlang representation of <span class="bold_code bc-20"><a href="http://www.ietf.org/rfc/rfc6979.txt">Digital Signature Algorithm (DSA)</a></span> keys</p>
     <div class="example example-none"><pre>#'DSAPrivateKey',{
@@ -250,8 +251,11 @@
 	
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-ecdsa-and-eddsa-idm178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ecdsa-and-eddsa-idm178').style.visibility = 'hidden';"><a class="title_link" name="ecdsa-and-eddsa">2.4 
-          ECDSA and EDDSA</a><span id="ghlink-ecdsa-and-eddsa-idm178" class="ghlink-after"><a href="#ecdsa-and-eddsa" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L181" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="ecdsa-and-eddsa" class="title-link" onMouseOver="document.getElementById('ghlink-ecdsa-and-eddsa-idm178').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ecdsa-and-eddsa-idm178').style.visibility = 'hidden';">
+<div class="title-name">2.4 
+        ECDSA and EDDSA</div>
+<div class="title-anchors"><span id="ghlink-ecdsa-and-eddsa-idm178" class="ghlink-after"><a href="#ecdsa-and-eddsa" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L181" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     
     <p>Erlang representation of  <span class="bold_code bc-20"><a href="http://www.ietf.org/rfc/rfc6979.txt">Elliptic Curve Digital Signature Algorithm (ECDSA)</a></span> and <span class="bold_code bc-20"><a href="https://tools.ietf.org/html/rfc8032">Edwards-Curve Digital Signature Algorithm (EDDSA)</a></span> where
@@ -292,8 +296,11 @@
       }.</pre></div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-pkix-certificates-idm185').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pkix-certificates-idm185').style.visibility = 'hidden';"><a class="title_link" name="pkix-certificates">2.5 
-          PKIX Certificates</a><span id="ghlink-pkix-certificates-idm185" class="ghlink-after"><a href="#pkix-certificates" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L223" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="pkix-certificates" class="title-link" onMouseOver="document.getElementById('ghlink-pkix-certificates-idm185').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pkix-certificates-idm185').style.visibility = 'hidden';">
+<div class="title-name">2.5 
+        PKIX Certificates</div>
+<div class="title-anchors"><span id="ghlink-pkix-certificates-idm185" class="ghlink-after"><a href="#pkix-certificates" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L223" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
        
     <p>Erlang representation of PKIX certificates derived from ASN.1 
     specifications see also <span class="bold_code bc-20"><a href="http://www.ietf.org/rfc/rfc5280.txt">X509 certificates (RFC 5280)</a></span>, also referred to as <span class="code">plain</span> type,  are as follows:</p>
@@ -532,9 +539,10 @@ are as follows:</p>
     
 
   
-<h3>
-<a name="StdCertExt"></a><span onMouseOver="document.getElementById('ghlink-standard-certificate-extensions-idm303').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standard-certificate-extensions-idm303').style.visibility = 'hidden';"><a class="title_link" name="standard-certificate-extensions">2.6 
-          Standard Certificate Extensions</a><span id="ghlink-standard-certificate-extensions-idm303" class="ghlink-after"><a href="#standard-certificate-extensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L452" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="StdCertExt"></a><h3 id="standard-certificate-extensions" class="title-link" onMouseOver="document.getElementById('ghlink-standard-certificate-extensions-idm303').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-standard-certificate-extensions-idm303').style.visibility = 'hidden';">
+<div class="title-name">2.6 
+        Standard Certificate Extensions</div>
+<div class="title-anchors"><span id="ghlink-standard-certificate-extensions-idm303" class="ghlink-after"><a href="#standard-certificate-extensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L452" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
   
   
@@ -737,9 +745,10 @@ are as follows:</p>
 
 
 
- <h3>
-<a name="PrivIntExt"></a><span onMouseOver="document.getElementById('ghlink-private-internet-extensions-idm405').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-private-internet-extensions-idm405').style.visibility = 'hidden';"><a class="title_link" name="private-internet-extensions">2.7 
-          Private Internet Extensions</a><span id="ghlink-private-internet-extensions-idm405" class="ghlink-after"><a href="#private-internet-extensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L655" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+ <a name="PrivIntExt"></a><h3 id="private-internet-extensions" class="title-link" onMouseOver="document.getElementById('ghlink-private-internet-extensions-idm405').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-private-internet-extensions-idm405').style.visibility = 'hidden';">
+<div class="title-name">2.7 
+        Private Internet Extensions</div>
+<div class="title-anchors"><span id="ghlink-private-internet-extensions-idm405" class="ghlink-after"><a href="#private-internet-extensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L655" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
    
       
@@ -775,8 +784,11 @@ are as follows:</p>
 
  
  
-<h3><span onMouseOver="document.getElementById('ghlink-crl-and-crl-extensions-profile-idm423').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-crl-and-crl-extensions-profile-idm423').style.visibility = 'hidden';"><a class="title_link" name="crl-and-crl-extensions-profile">2.8 
-          CRL and CRL Extensions Profile</a><span id="ghlink-crl-and-crl-extensions-profile-idm423" class="ghlink-after"><a href="#crl-and-crl-extensions-profile" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L686" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+<h3 id="crl-and-crl-extensions-profile" class="title-link" onMouseOver="document.getElementById('ghlink-crl-and-crl-extensions-profile-idm423').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-crl-and-crl-extensions-profile-idm423').style.visibility = 'hidden';">
+<div class="title-name">2.8 
+        CRL and CRL Extensions Profile</div>
+<div class="title-anchors"><span id="ghlink-crl-and-crl-extensions-profile-idm423" class="ghlink-after"><a href="#crl-and-crl-extensions-profile" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L686" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Erlang representation of CRL and CRL extensions profile 
@@ -804,8 +816,9 @@ are as follows:</p>
 	 crlEntryExtensions    % [#'Extension'{}]
 	 }).</pre></div>
  
- <h4>
-<a name="CRLCertExt"></a><span onMouseOver="document.getElementById('ghlink-crl-extensions-idm427').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-crl-extensions-idm427').style.visibility = 'hidden';"><a class="title_link" name="crl-extensions">CRL Extensions</a><span id="ghlink-crl-extensions-idm427" class="ghlink-after"><a href="#crl-extensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L715" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+ <a name="CRLCertExt"></a><h4 id="crl-extensions" class="title-link" onMouseOver="document.getElementById('ghlink-crl-extensions-idm427').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-crl-extensions-idm427').style.visibility = 'hidden';">
+<div class="title-name">CRL Extensions</div>
+<div class="title-anchors"><span id="ghlink-crl-extensions-idm427" class="ghlink-after"><a href="#crl-extensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L715" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
    
    
@@ -864,8 +877,9 @@ are as follows:</p>
 	  }).</pre></div> 
  
  
- <h4>
-<a name="CRLEntryExt"></a><span onMouseOver="document.getElementById('ghlink-crl-entry-extensions-idm459').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-crl-entry-extensions-idm459').style.visibility = 'hidden';"><a class="title_link" name="crl-entry-extensions">CRL Entry Extensions</a><span id="ghlink-crl-entry-extensions-idm459" class="ghlink-after"><a href="#crl-entry-extensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L770" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+ <a name="CRLEntryExt"></a><h4 id="crl-entry-extensions" class="title-link" onMouseOver="document.getElementById('ghlink-crl-entry-extensions-idm459').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-crl-entry-extensions-idm459').style.visibility = 'hidden';">
+<div class="title-name">CRL Entry Extensions</div>
+<div class="title-anchors"><span id="ghlink-crl-entry-extensions-idm459" class="ghlink-after"><a href="#crl-entry-extensions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L770" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
    
    
@@ -920,8 +934,9 @@ are as follows:</p>
 
  
 
- <h4>
-<a name="PKCS10"></a><span onMouseOver="document.getElementById('ghlink-pkcs#10-certification-request-idm507').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pkcs#10-certification-request-idm507').style.visibility = 'hidden';"><a class="title_link" name="pkcs#10-certification-request">PKCS#10 Certification Request</a><span id="ghlink-pkcs#10-certification-request-idm507" class="ghlink-after"><a href="#pkcs#10-certification-request" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L819" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+ <a name="PKCS10"></a><h4 id="pkcs#10-certification-request" class="title-link" onMouseOver="document.getElementById('ghlink-pkcs#10-certification-request-idm507').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pkcs#10-certification-request-idm507').style.visibility = 'hidden';">
+<div class="title-name">PKCS#10 Certification Request</div>
+<div class="title-anchors"><span id="ghlink-pkcs#10-certification-request-idm507" class="ghlink-after"><a href="#pkcs#10-certification-request" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/public_key/doc/src/public_key_records.xml#L819" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
    
    

@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Tables and Databases</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Tables and Databases">8 
+                Tables and Databases</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -202,20 +196,24 @@
 <li title='Myth: List subtraction ("--" operator) is slow'><a href="retired_myths.html#myth--list-subtraction-------operator--is-slow">Myth: List subtraction ("--" operator) is slow</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>8 Tables and Databases</h1>
+<h1 id="Tables and Databases">8 Tables and Databases</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-ets,-dets,-and-mnesia-idm1081').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ets,-dets,-and-mnesia-idm1081').style.visibility = 'hidden';"><a class="title_link" name="ets,-dets,-and-mnesia">8.1 
-          Ets, Dets, and Mnesia</a><span id="ghlink-ets,-dets,-and-mnesia-idm1081" class="ghlink-after"><a href="#ets,-dets,-and-mnesia" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="ets,-dets,-and-mnesia" class="title-link" onMouseOver="document.getElementById('ghlink-ets,-dets,-and-mnesia-idm1081').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ets,-dets,-and-mnesia-idm1081').style.visibility = 'hidden';">
+<div class="title-name">8.1 
+        Ets, Dets, and Mnesia</div>
+<div class="title-anchors"><span id="ghlink-ets,-dets,-and-mnesia-idm1081" class="ghlink-after"><a href="#ets,-dets,-and-mnesia" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
     <p>Every example using Ets has a corresponding example in
       Mnesia. In general, all Ets examples also apply to Dets tables.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-select-match-operations-idm1084').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-select-match-operations-idm1084').style.visibility = 'hidden';"><a class="title_link" name="select-match-operations">Select/Match Operations</a><span id="ghlink-select-match-operations-idm1084" class="ghlink-after"><a href="#select-match-operations" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="select-match-operations" class="title-link" onMouseOver="document.getElementById('ghlink-select-match-operations-idm1084').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-select-match-operations-idm1084').style.visibility = 'hidden';">
+<div class="title-name">Select/Match Operations</div>
+<div class="title-anchors"><span id="ghlink-select-match-operations-idm1084" class="ghlink-after"><a href="#select-match-operations" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>Select/match operations on Ets and Mnesia tables can become
         very expensive operations. They usually need to scan the complete
@@ -243,7 +241,10 @@
 #person{age = 42, _ = '_'}. </pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-deleting-an-element-idm1097').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-deleting-an-element-idm1097').style.visibility = 'hidden';"><a class="title_link" name="deleting-an-element">Deleting an Element</a><span id="ghlink-deleting-an-element-idm1097" class="ghlink-after"><a href="#deleting-an-element" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L65" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="deleting-an-element" class="title-link" onMouseOver="document.getElementById('ghlink-deleting-an-element-idm1097').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-deleting-an-element-idm1097').style.visibility = 'hidden';">
+<div class="title-name">Deleting an Element</div>
+<div class="title-anchors"><span id="ghlink-deleting-an-element-idm1097" class="ghlink-after"><a href="#deleting-an-element" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L65" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The <span class="code">delete</span> operation is considered
         successful if the element was not present in the table. Hence
@@ -267,7 +268,10 @@ end,
 ...</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-fetching-data-idm1107').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fetching-data-idm1107').style.visibility = 'hidden';"><a class="title_link" name="fetching-data">Fetching Data</a><span id="ghlink-fetching-data-idm1107" class="ghlink-after"><a href="#fetching-data" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="fetching-data" class="title-link" onMouseOver="document.getElementById('ghlink-fetching-data-idm1107').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fetching-data-idm1107').style.visibility = 'hidden';">
+<div class="title-name">Fetching Data</div>
+<div class="title-anchors"><span id="ghlink-fetching-data-idm1107" class="ghlink-after"><a href="#fetching-data" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>Do not fetch data that you already have.</p>
       <p>Consider that you have a module that handles the abstract data
@@ -333,7 +337,10 @@ print_occupation(PersonID) -&gt;
     io:format("No person ~p~n", [Person#person.occupation]).</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-non-persistent-database-storage-idm1125').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-non-persistent-database-storage-idm1125').style.visibility = 'hidden';"><a class="title_link" name="non-persistent-database-storage">Non-Persistent Database Storage</a><span id="ghlink-non-persistent-database-storage-idm1125" class="ghlink-after"><a href="#non-persistent-database-storage" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="non-persistent-database-storage" class="title-link" onMouseOver="document.getElementById('ghlink-non-persistent-database-storage-idm1125').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-non-persistent-database-storage-idm1125').style.visibility = 'hidden';">
+<div class="title-name">Non-Persistent Database Storage</div>
+<div class="title-anchors"><span id="ghlink-non-persistent-database-storage-idm1125" class="ghlink-after"><a href="#non-persistent-database-storage" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>For non-persistent database storage, prefer Ets tables over
         Mnesia <span class="code">local_content</span> tables. Even the Mnesia <span class="code">dirty_write</span>
@@ -344,7 +351,10 @@ print_occupation(PersonID) -&gt;
         Mnesia writes.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-tab2list-idm1131').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tab2list-idm1131').style.visibility = 'hidden';"><a class="title_link" name="tab2list">tab2list</a><span id="ghlink-tab2list-idm1131" class="ghlink-after"><a href="#tab2list" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="tab2list" class="title-link" onMouseOver="document.getElementById('ghlink-tab2list-idm1131').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tab2list-idm1131').style.visibility = 'hidden';">
+<div class="title-name">tab2list</div>
+<div class="title-anchors"><span id="ghlink-tab2list-idm1131" class="ghlink-after"><a href="#tab2list" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L165" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>Assuming an Ets table that uses <span class="code">idno</span> as key
         and contains the following:</p>
@@ -425,7 +435,10 @@ lists:filter(fun(X) -&gt; X#person.name == "Bryan" end, TabList),
 ...</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-ordered_set-tables-idm1163').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ordered_set-tables-idm1163').style.visibility = 'hidden';"><a class="title_link" name="ordered_set-tables">Ordered_set Tables</a><span id="ghlink-ordered_set-tables-idm1163" class="ghlink-after"><a href="#ordered_set-tables" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L246" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="ordered_set-tables" class="title-link" onMouseOver="document.getElementById('ghlink-ordered_set-tables-idm1163').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ordered_set-tables-idm1163').style.visibility = 'hidden';">
+<div class="title-name">Ordered_set Tables</div>
+<div class="title-anchors"><span id="ghlink-ordered_set-tables-idm1163" class="ghlink-after"><a href="#ordered_set-tables" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L246" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>If the data in the table is to be accessed so that the order
         of the keys in the table is significant, the table type
@@ -449,11 +462,17 @@ lists:filter(fun(X) -&gt; X#person.name == "Bryan" end, TabList),
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-ets-specific-idm1181').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ets-specific-idm1181').style.visibility = 'hidden';"><a class="title_link" name="ets-specific">8.2 
-          Ets-Specific</a><span id="ghlink-ets-specific-idm1181" class="ghlink-after"><a href="#ets-specific" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L267" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="ets-specific" class="title-link" onMouseOver="document.getElementById('ghlink-ets-specific-idm1181').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-ets-specific-idm1181').style.visibility = 'hidden';">
+<div class="title-name">8.2 
+        Ets-Specific</div>
+<div class="title-anchors"><span id="ghlink-ets-specific-idm1181" class="ghlink-after"><a href="#ets-specific" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L267" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-using-keys-of-ets-table-idm1183').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-keys-of-ets-table-idm1183').style.visibility = 'hidden';"><a class="title_link" name="using-keys-of-ets-table">Using Keys of Ets Table</a><span id="ghlink-using-keys-of-ets-table-idm1183" class="ghlink-after"><a href="#using-keys-of-ets-table" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L270" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="using-keys-of-ets-table" class="title-link" onMouseOver="document.getElementById('ghlink-using-keys-of-ets-table-idm1183').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-using-keys-of-ets-table-idm1183').style.visibility = 'hidden';">
+<div class="title-name">Using Keys of Ets Table</div>
+<div class="title-anchors"><span id="ghlink-using-keys-of-ets-table-idm1183" class="ghlink-after"><a href="#using-keys-of-ets-table" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L270" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>An Ets table is a single-key table (either a hash table or a
         tree ordered by the key) and is to be used as one. In other
@@ -506,11 +525,17 @@ lists:map(fun(#index_entry{idno = ID}) -&gt;
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-mnesia-specific-idm1206').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-mnesia-specific-idm1206').style.visibility = 'hidden';"><a class="title_link" name="mnesia-specific">8.3 
-          Mnesia-Specific</a><span id="ghlink-mnesia-specific-idm1206" class="ghlink-after"><a href="#mnesia-specific" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L323" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="mnesia-specific" class="title-link" onMouseOver="document.getElementById('ghlink-mnesia-specific-idm1206').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-mnesia-specific-idm1206').style.visibility = 'hidden';">
+<div class="title-name">8.3 
+        Mnesia-Specific</div>
+<div class="title-anchors"><span id="ghlink-mnesia-specific-idm1206" class="ghlink-after"><a href="#mnesia-specific" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L323" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-secondary-index-idm1208').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-secondary-index-idm1208').style.visibility = 'hidden';"><a class="title_link" name="secondary-index">Secondary Index</a><span id="ghlink-secondary-index-idm1208" class="ghlink-after"><a href="#secondary-index" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L326" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="secondary-index" class="title-link" onMouseOver="document.getElementById('ghlink-secondary-index-idm1208').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-secondary-index-idm1208').style.visibility = 'hidden';">
+<div class="title-name">Secondary Index</div>
+<div class="title-anchors"><span id="ghlink-secondary-index-idm1208" class="ghlink-after"><a href="#secondary-index" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L326" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>If you frequently do a lookup on a field that is not the
         key of the table, you lose performance using
@@ -534,7 +559,10 @@ PersonsAge42 =
 ...</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-transactions--idm1214').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-transactions--idm1214').style.visibility = 'hidden';"><a class="title_link" name="transactions-">Transactions </a><span id="ghlink-transactions--idm1214" class="ghlink-after"><a href="#transactions-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="transactions-" class="title-link" onMouseOver="document.getElementById('ghlink-transactions--idm1214').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-transactions--idm1214').style.visibility = 'hidden';">
+<div class="title-name">Transactions </div>
+<div class="title-anchors"><span id="ghlink-transactions--idm1214" class="ghlink-after"><a href="#transactions-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/tablesDatabases.xml#L350" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>Using transactions is a way to guarantee that the distributed
         Mnesia database remains consistent, even when many different

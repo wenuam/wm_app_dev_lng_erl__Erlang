@@ -2,33 +2,21 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- EUnit - a Lightweight Unit Testing Framework for Erlang
 </title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -45,15 +33,23 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="EUnit - a Lightweight Unit Testing Framework for Erlang
+">1 
+                EUnit - a Lightweight Unit Testing Framework for Erlang
+</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">EUnit</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 2.7</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/eunit-2.7.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -61,7 +57,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu"><li id="loadscrollpos" title="EUnit - a Lightweight Unit Testing Framework for Erlang
 " expanded="true">EUnit - a Lightweight Unit Testing Framework for Erlang
 <ul>
@@ -74,11 +70,10 @@
 <li title="EUnit macros"><a href="chapter.html#eunit-macros">EUnit macros</a></li>
 <li title="EUnit test representation"><a href="chapter.html#eunit-test-representation">EUnit test representation</a></li>
 </ul>
-</li></ul>
-</div></div>
-<div id="content">
+</li></ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>1 EUnit - a Lightweight Unit Testing Framework for Erlang
+<h1 id="EUnit - a Lightweight Unit Testing Framework for Erlang
+">1 EUnit - a Lightweight Unit Testing Framework for Erlang
 </h1>
 
 <p>EUnit is a unit testing framework for Erlang. It is very powerful
@@ -104,9 +99,10 @@ require changing existing code. Furthermore, tests that only exercise
 the exported functions of a module can always be placed in a completely
 separate module, avoiding any conflicts entirely.</p>
 
-<h3>
-<a name="Unit_testing"></a><span onMouseOver="document.getElementById('ghlink-unit-testing-idm61').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-unit-testing-idm61').style.visibility = 'hidden';"><a class="title_link" name="unit-testing">1.1 
-          Unit testing</a><span id="ghlink-unit-testing-idm61" class="ghlink-after"><a href="#unit-testing" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Unit_testing"></a><h3 id="unit-testing" class="title-link" onMouseOver="document.getElementById('ghlink-unit-testing-idm61').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-unit-testing-idm61').style.visibility = 'hidden';">
+<div class="title-name">1.1 
+        Unit testing</div>
+<div class="title-anchors"><span id="ghlink-unit-testing-idm61" class="ghlink-after"><a href="#unit-testing" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
@@ -122,8 +118,9 @@ be run again later. A Unit Testing Framework tries to help you in each
 stage of this process, so that it is easy to write tests, easy to run
 them, and easy to see which tests failed (so you can fix the bugs).</p>
 
-<h4>
-<a name="Advantages_of_unit_testing"></a><span onMouseOver="document.getElementById('ghlink-advantages-of-unit-testing-idm65').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-advantages-of-unit-testing-idm65').style.visibility = 'hidden';"><a class="title_link" name="advantages-of-unit-testing">Advantages of unit testing</a><span id="ghlink-advantages-of-unit-testing-idm65" class="ghlink-after"><a href="#advantages-of-unit-testing" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Advantages_of_unit_testing"></a><h4 id="advantages-of-unit-testing" class="title-link" onMouseOver="document.getElementById('ghlink-advantages-of-unit-testing-idm65').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-advantages-of-unit-testing-idm65').style.visibility = 'hidden';">
+<div class="title-name">Advantages of unit testing</div>
+<div class="title-anchors"><span id="ghlink-advantages-of-unit-testing-idm65" class="ghlink-after"><a href="#advantages-of-unit-testing" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -161,9 +158,10 @@ them, and easy to see which tests failed (so you can fix the bugs).</p>
   examples of correct and incorrect usage, along with the expected
   consequences.</p></dd>
 </dl>
-<h3>
-<a name="Terminology"></a><span onMouseOver="document.getElementById('ghlink-terminology-idm90').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terminology-idm90').style.visibility = 'hidden';"><a class="title_link" name="terminology">1.2 
-          Terminology</a><span id="ghlink-terminology-idm90" class="ghlink-after"><a href="#terminology" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Terminology"></a><h3 id="terminology" class="title-link" onMouseOver="document.getElementById('ghlink-terminology-idm90').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terminology-idm90').style.visibility = 'hidden';">
+<div class="title-name">1.2 
+        Terminology</div>
+<div class="title-anchors"><span id="ghlink-terminology-idm90" class="ghlink-after"><a href="#terminology" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
@@ -221,9 +219,10 @@ them, and easy to see which tests failed (so you can fix the bugs).</p>
   test suite may also be recursively composed by smaller test
   suites.</p></dd>
 </dl>
-<h3>
-<a name="Getting_started"></a><span onMouseOver="document.getElementById('ghlink-getting-started-idm128').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-getting-started-idm128').style.visibility = 'hidden';"><a class="title_link" name="getting-started">1.3 
-          Getting started</a><span id="ghlink-getting-started-idm128" class="ghlink-after"><a href="#getting-started" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Getting_started"></a><h3 id="getting-started" class="title-link" onMouseOver="document.getElementById('ghlink-getting-started-idm128').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-getting-started-idm128').style.visibility = 'hidden';">
+<div class="title-name">1.3 
+        Getting started</div>
+<div class="title-anchors"><span id="ghlink-getting-started-idm128" class="ghlink-after"><a href="#getting-started" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
@@ -236,8 +235,9 @@ them, and easy to see which tests failed (so you can fix the bugs).</p>
   <li><p><span class="bold_code bc-17"><a href="#Disabling_testing">Disabling testing</a></span></p></li>
   <li><p><span class="bold_code bc-17"><a href="#Avoiding_compile-time_dependency_on_EUnit">Avoiding compile-time dependency on EUnit</a></span></p></li>
 </ul>
-<h4>
-<a name="Including_the_EUnit_header_file"></a><span onMouseOver="document.getElementById('ghlink-including-the-eunit-header-file-idm153').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-including-the-eunit-header-file-idm153').style.visibility = 'hidden';"><a class="title_link" name="including-the-eunit-header-file">Including the EUnit header file</a><span id="ghlink-including-the-eunit-header-file-idm153" class="ghlink-after"><a href="#including-the-eunit-header-file" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Including_the_EUnit_header_file"></a><h4 id="including-the-eunit-header-file" class="title-link" onMouseOver="document.getElementById('ghlink-including-the-eunit-header-file-idm153').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-including-the-eunit-header-file-idm153').style.visibility = 'hidden';">
+<div class="title-name">Including the EUnit header file</div>
+<div class="title-anchors"><span id="ghlink-including-the-eunit-header-file-idm153" class="ghlink-after"><a href="#including-the-eunit-header-file" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -281,8 +281,9 @@ interactively, you can add a line like the following to your
 <span class="code">$HOME/.erlang</span> file:
 </p>
 <div class="example"><pre>   code:add_path("/path/to/eunit/ebin").</pre></div>
-<h4>
-<a name="Writing_simple_test_functions"></a><span onMouseOver="document.getElementById('ghlink-writing-simple-test-functions-idm187').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-simple-test-functions-idm187').style.visibility = 'hidden';"><a class="title_link" name="writing-simple-test-functions">Writing simple test functions</a><span id="ghlink-writing-simple-test-functions-idm187" class="ghlink-after"><a href="#writing-simple-test-functions" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Writing_simple_test_functions"></a><h4 id="writing-simple-test-functions" class="title-link" onMouseOver="document.getElementById('ghlink-writing-simple-test-functions-idm187').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-simple-test-functions-idm187').style.visibility = 'hidden';">
+<div class="title-name">Writing simple test functions</div>
+<div class="title-anchors"><span id="ghlink-writing-simple-test-functions-idm187" class="ghlink-after"><a href="#writing-simple-test-functions" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -338,8 +339,9 @@ does not evaluate to <span class="code">true</span>, it will throw an exception;
 just returns <span class="code">ok</span>. In the above example, the test will thus fail if the
 call to <span class="code">length</span> does not return 3.</p>
 
-<h4>
-<a name="Running_EUnit"></a><span onMouseOver="document.getElementById('ghlink-running-eunit-idm224').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-eunit-idm224').style.visibility = 'hidden';"><a class="title_link" name="running-eunit">Running EUnit</a><span id="ghlink-running-eunit-idm224" class="ghlink-after"><a href="#running-eunit" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Running_EUnit"></a><h4 id="running-eunit" class="title-link" onMouseOver="document.getElementById('ghlink-running-eunit-idm224').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-eunit-idm224').style.visibility = 'hidden';">
+<div class="title-name">Running EUnit</div>
+<div class="title-anchors"><span id="ghlink-running-eunit-idm224" class="ghlink-after"><a href="#running-eunit" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -384,8 +386,9 @@ use the EUnit <span class="bold_code bc-17"><a href="#Debugging_macros">Debuggin
 <p>For checking the output produced by the unit under test, see
 <span class="bold_code bc-17"><a href="#Macros_for_checking_output">Macros for checking output</a></span>.</p>
 
-<h4>
-<a name="Writing_test_generating_functions"></a><span onMouseOver="document.getElementById('ghlink-writing-test-generating-functions-idm259').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-test-generating-functions-idm259').style.visibility = 'hidden';"><a class="title_link" name="writing-test-generating-functions">Writing test generating functions</a><span id="ghlink-writing-test-generating-functions-idm259" class="ghlink-after"><a href="#writing-test-generating-functions" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Writing_test_generating_functions"></a><h4 id="writing-test-generating-functions" class="title-link" onMouseOver="document.getElementById('ghlink-writing-test-generating-functions-idm259').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-writing-test-generating-functions-idm259').style.visibility = 'hidden';">
+<div class="title-name">Writing test generating functions</div>
+<div class="title-anchors"><span id="ghlink-writing-test-generating-functions-idm259" class="ghlink-after"><a href="#writing-test-generating-functions" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -445,8 +448,9 @@ which has exactly the same meaning (note the <span class="code">_assert</span> i
 <span class="code">assert</span>). You can think of the initial underscore as signalling
 <strong>test object</strong>.</p>
 
-<h4>
-<a name="An_example"></a><span onMouseOver="document.getElementById('ghlink-an-example-idm294').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-an-example-idm294').style.visibility = 'hidden';"><a class="title_link" name="an-example">An example</a><span id="ghlink-an-example-idm294" class="ghlink-after"><a href="#an-example" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="An_example"></a><h4 id="an-example" class="title-link" onMouseOver="document.getElementById('ghlink-an-example-idm294').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-an-example-idm294').style.visibility = 'hidden';">
+<div class="title-name">An example</div>
+<div class="title-anchors"><span id="ghlink-an-example-idm294" class="ghlink-after"><a href="#an-example" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -480,8 +484,9 @@ immediately when I ran the tests.)</p>
 <p>See <span class="bold_code bc-17"><a href="#EUnit_test_representation">EUnit test representation</a></span> for a full list of all the ways
 you can specify test sets in EUnit.</p>
 
-<h4>
-<a name="Disabling_testing"></a><span onMouseOver="document.getElementById('ghlink-disabling-testing-idm305').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-disabling-testing-idm305').style.visibility = 'hidden';"><a class="title_link" name="disabling-testing">Disabling testing</a><span id="ghlink-disabling-testing-idm305" class="ghlink-after"><a href="#disabling-testing" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Disabling_testing"></a><h4 id="disabling-testing" class="title-link" onMouseOver="document.getElementById('ghlink-disabling-testing-idm305').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-disabling-testing-idm305').style.visibility = 'hidden';">
+<div class="title-name">Disabling testing</div>
+<div class="title-anchors"><span id="ghlink-disabling-testing-idm305" class="ghlink-after"><a href="#disabling-testing" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -518,8 +523,9 @@ option, like this:
 <p>See <span class="bold_code bc-17"><a href="#Compilation_control_macros">Compilation control macros</a></span> for details about these
 macros.</p>
 
-<h4>
-<a name="Avoiding_compile-time_dependency_on_EUnit"></a><span onMouseOver="document.getElementById('ghlink-avoiding-compile-time-dependency-on-eunit-idm326').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-avoiding-compile-time-dependency-on-eunit-idm326').style.visibility = 'hidden';"><a class="title_link" name="avoiding-compile-time-dependency-on-eunit">Avoiding compile-time dependency on EUnit</a><span id="ghlink-avoiding-compile-time-dependency-on-eunit-idm326" class="ghlink-after"><a href="#avoiding-compile-time-dependency-on-eunit" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Avoiding_compile-time_dependency_on_EUnit"></a><h4 id="avoiding-compile-time-dependency-on-eunit" class="title-link" onMouseOver="document.getElementById('ghlink-avoiding-compile-time-dependency-on-eunit-idm326').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-avoiding-compile-time-dependency-on-eunit-idm326').style.visibility = 'hidden';">
+<div class="title-name">Avoiding compile-time dependency on EUnit</div>
+<div class="title-anchors"><span id="ghlink-avoiding-compile-time-dependency-on-eunit-idm326" class="ghlink-after"><a href="#avoiding-compile-time-dependency-on-eunit" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -539,9 +545,10 @@ and, of course, also make sure that you place all test code that uses
 EUnit macros within <span class="code">-ifdef(TEST)</span> or <span class="code">-ifdef(EUNIT)</span> sections.</p>
 
 
-<h3>
-<a name="EUnit_macros"></a><span onMouseOver="document.getElementById('ghlink-eunit-macros-idm334').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-eunit-macros-idm334').style.visibility = 'hidden';"><a class="title_link" name="eunit-macros">1.4 
-          EUnit macros</a><span id="ghlink-eunit-macros-idm334" class="ghlink-after"><a href="#eunit-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="EUnit_macros"></a><h3 id="eunit-macros" class="title-link" onMouseOver="document.getElementById('ghlink-eunit-macros-idm334').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-eunit-macros-idm334').style.visibility = 'hidden';">
+<div class="title-name">1.4 
+        EUnit macros</div>
+<div class="title-anchors"><span id="ghlink-eunit-macros-idm334" class="ghlink-after"><a href="#eunit-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
@@ -564,8 +571,9 @@ your code is compiled with testing enabled or disabled.</p>
 <li><p><span class="bold_code bc-17"><a href="#Macros_for_running_external_commands">Macros for running external commands</a></span></p></li>
 <li><p><span class="bold_code bc-17"><a href="#Debugging_macros">Debugging macros</a></span></p></li>
 </ul>
-<h4>
-<a name="Basic_macros"></a><span onMouseOver="document.getElementById('ghlink-basic-macros-idm361').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-basic-macros-idm361').style.visibility = 'hidden';"><a class="title_link" name="basic-macros">Basic macros</a><span id="ghlink-basic-macros-idm361" class="ghlink-after"><a href="#basic-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Basic_macros"></a><h4 id="basic-macros" class="title-link" onMouseOver="document.getElementById('ghlink-basic-macros-idm361').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-basic-macros-idm361').style.visibility = 'hidden';">
+<div class="title-name">Basic macros</div>
+<div class="title-anchors"><span id="ghlink-basic-macros-idm361" class="ghlink-after"><a href="#basic-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -576,8 +584,9 @@ fun-expression and a source line number. Technically, this is the same
 as <span class="code">{?LINE, fun () -&gt; (Expr) end}</span>.
 </p></dd>
 </dl>
-<h4>
-<a name="Compilation_control_macros"></a><span onMouseOver="document.getElementById('ghlink-compilation-control-macros-idm371').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compilation-control-macros-idm371').style.visibility = 'hidden';"><a class="title_link" name="compilation-control-macros">Compilation control macros</a><span id="ghlink-compilation-control-macros-idm371" class="ghlink-after"><a href="#compilation-control-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Compilation_control_macros"></a><h4 id="compilation-control-macros" class="title-link" onMouseOver="document.getElementById('ghlink-compilation-control-macros-idm371').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compilation-control-macros-idm371').style.visibility = 'hidden';">
+<div class="title-name">Compilation control macros</div>
+<div class="title-anchors"><span id="ghlink-compilation-control-macros-idm371" class="ghlink-after"><a href="#compilation-control-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -660,8 +669,9 @@ unless testing is enabled.
 the debugging macros to be enabled.
 </p></dd>
 </dl>
-<h4>
-<a name="Utility_macros"></a><span onMouseOver="document.getElementById('ghlink-utility-macros-idm437').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-utility-macros-idm437').style.visibility = 'hidden';"><a class="title_link" name="utility-macros">Utility macros</a><span id="ghlink-utility-macros-idm437" class="ghlink-after"><a href="#utility-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Utility_macros"></a><h4 id="utility-macros" class="title-link" onMouseOver="document.getElementById('ghlink-utility-macros-idm437').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-utility-macros-idm437').style.visibility = 'hidden';">
+<div class="title-name">Utility macros</div>
+<div class="title-anchors"><span id="ghlink-utility-macros-idm437" class="ghlink-after"><a href="#utility-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -681,8 +691,9 @@ as <span class="code">(case (Cond) of true-&gt;(TrueCase); false-&gt;(FalseCase)
 that it is an error if <span class="code">Cond</span> does not yield a boolean value.
 </p></dd>
 </dl>
-<h4>
-<a name="Assert_macros"></a><span onMouseOver="document.getElementById('ghlink-assert-macros-idm465').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-assert-macros-idm465').style.visibility = 'hidden';"><a class="title_link" name="assert-macros">Assert macros</a><span id="ghlink-assert-macros-idm465" class="ghlink-after"><a href="#assert-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Assert_macros"></a><h4 id="assert-macros" class="title-link" onMouseOver="document.getElementById('ghlink-assert-macros-idm465').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-assert-macros-idm465').style.visibility = 'hidden';">
+<div class="title-name">Assert macros</div>
+<div class="title-anchors"><span id="ghlink-assert-macros-idm465" class="ghlink-after"><a href="#assert-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -790,8 +801,9 @@ using <span class="code">assertException</span> with a <span class="code">ClassP
 </p>
 </dd>
 </dl>
-<h4>
-<a name="Macros_for_checking_output"></a><span onMouseOver="document.getElementById('ghlink-macros-for-checking-output-idm566').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-for-checking-output-idm566').style.visibility = 'hidden';"><a class="title_link" name="macros-for-checking-output">Macros for checking output</a><span id="ghlink-macros-for-checking-output-idm566" class="ghlink-after"><a href="#macros-for-checking-output" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Macros_for_checking_output"></a><h4 id="macros-for-checking-output" class="title-link" onMouseOver="document.getElementById('ghlink-macros-for-checking-output-idm566').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-for-checking-output-idm566').style.visibility = 'hidden';">
+<div class="title-name">Macros for checking output</div>
+<div class="title-anchors"><span id="ghlink-macros-for-checking-output-idm566" class="ghlink-after"><a href="#macros-for-checking-output" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -811,8 +823,9 @@ output written to standard output.</p>
 </p>
 </dd>
 </dl>
-<h4>
-<a name="Macros_for_running_external_commands"></a><span onMouseOver="document.getElementById('ghlink-macros-for-running-external-commands-idm578').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-for-running-external-commands-idm578').style.visibility = 'hidden';"><a class="title_link" name="macros-for-running-external-commands">Macros for running external commands</a><span id="ghlink-macros-for-running-external-commands-idm578" class="ghlink-after"><a href="#macros-for-running-external-commands" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Macros_for_running_external_commands"></a><h4 id="macros-for-running-external-commands" class="title-link" onMouseOver="document.getElementById('ghlink-macros-for-running-external-commands-idm578').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-for-running-external-commands-idm578').style.visibility = 'hidden';">
+<div class="title-name">Macros for running external commands</div>
+<div class="title-anchors"><span id="ghlink-macros-for-running-external-commands-idm578" class="ghlink-after"><a href="#macros-for-running-external-commands" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -876,8 +889,9 @@ any failures.</p>
 </p>
 </dd>
 </dl>
-<h4>
-<a name="Debugging_macros"></a><span onMouseOver="document.getElementById('ghlink-debugging-macros-idm618').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debugging-macros-idm618').style.visibility = 'hidden';"><a class="title_link" name="debugging-macros">Debugging macros</a><span id="ghlink-debugging-macros-idm618" class="ghlink-after"><a href="#debugging-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Debugging_macros"></a><h4 id="debugging-macros" class="title-link" onMouseOver="document.getElementById('ghlink-debugging-macros-idm618').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debugging-macros-idm618').style.visibility = 'hidden';">
+<div class="title-name">Debugging macros</div>
+<div class="title-anchors"><span id="ghlink-debugging-macros-idm618" class="ghlink-after"><a href="#debugging-macros" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -924,9 +938,10 @@ lists:sort(List))</span> might show as "<span class="code">sorting: 0.015 s</spa
 
 
 </p>
-<h3>
-<a name="EUnit_test_representation"></a><span onMouseOver="document.getElementById('ghlink-eunit-test-representation-idm668').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-eunit-test-representation-idm668').style.visibility = 'hidden';"><a class="title_link" name="eunit-test-representation">1.5 
-          EUnit test representation</a><span id="ghlink-eunit-test-representation-idm668" class="ghlink-after"><a href="#eunit-test-representation" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="EUnit_test_representation"></a><h3 id="eunit-test-representation" class="title-link" onMouseOver="document.getElementById('ghlink-eunit-test-representation-idm668').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-eunit-test-representation-idm668').style.visibility = 'hidden';">
+<div class="title-name">1.5 
+        EUnit test representation</div>
+<div class="title-anchors"><span id="ghlink-eunit-test-representation-idm668" class="ghlink-after"><a href="#eunit-test-representation" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h3>
 
 
@@ -943,8 +958,9 @@ detail.</p>
 <li><p><span class="bold_code bc-17"><a href="#Fixtures">Fixtures</a></span></p></li>
 <li><p><span class="bold_code bc-17"><a href="#Lazy_generators">Lazy generators</a></span></p></li>
 </ul>
-<h4>
-<a name="Simple_test_objects"></a><span onMouseOver="document.getElementById('ghlink-simple-test-objects-idm694').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-test-objects-idm694').style.visibility = 'hidden';"><a class="title_link" name="simple-test-objects">Simple test objects</a><span id="ghlink-simple-test-objects-idm694" class="ghlink-after"><a href="#simple-test-objects" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Simple_test_objects"></a><h4 id="simple-test-objects" class="title-link" onMouseOver="document.getElementById('ghlink-simple-test-objects-idm694').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-simple-test-objects-idm694').style.visibility = 'hidden';">
+<div class="title-name">Simple test objects</div>
+<div class="title-anchors"><span id="ghlink-simple-test-objects-idm694" class="ghlink-after"><a href="#simple-test-objects" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -982,8 +998,9 @@ line number). Evaluation of the function either <strong>succeeds</strong>, by
 returning some value (which is ignored), or <strong>fails</strong>, by throwing
 an exception.</p>
 
-<h4>
-<a name="Test_sets_and_deep_lists"></a><span onMouseOver="document.getElementById('ghlink-test-sets-and-deep-lists-idm727').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-test-sets-and-deep-lists-idm727').style.visibility = 'hidden';"><a class="title_link" name="test-sets-and-deep-lists">Test sets and deep lists</a><span id="ghlink-test-sets-and-deep-lists-idm727" class="ghlink-after"><a href="#test-sets-and-deep-lists" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Test_sets_and_deep_lists"></a><h4 id="test-sets-and-deep-lists" class="title-link" onMouseOver="document.getElementById('ghlink-test-sets-and-deep-lists-idm727').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-test-sets-and-deep-lists-idm727').style.visibility = 'hidden';">
+<div class="title-name">Test sets and deep lists</div>
+<div class="title-anchors"><span id="ghlink-test-sets-and-deep-lists-idm727" class="ghlink-after"><a href="#test-sets-and-deep-lists" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -1002,8 +1019,9 @@ single test; there is no difference between <span class="code">T</span> and <spa
 <p>A module can also be used to represent a test set; see <span class="code">ModuleName</span>
 under <span class="bold_code bc-17"><a href="#Primitives">Primitives</a></span> below.</p>
 
-<h4>
-<a name="Titles"></a><span onMouseOver="document.getElementById('ghlink-titles-idm748').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-titles-idm748').style.visibility = 'hidden';"><a class="title_link" name="titles">Titles</a><span id="ghlink-titles-idm748" class="ghlink-after"><a href="#titles" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Titles"></a><h4 id="titles" class="title-link" onMouseOver="document.getElementById('ghlink-titles-idm748').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-titles-idm748').style.visibility = 'hidden';">
+<div class="title-name">Titles</div>
+<div class="title-anchors"><span id="ghlink-titles-idm748" class="ghlink-after"><a href="#titles" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -1014,8 +1032,9 @@ title string as the first element, i.e., writing <span class="code">{"The Title"
 instead of adding an extra tuple wrapper as in <span class="code">{"The Title", {...}}</span>.</p>
 
 
-<h4>
-<a name="Primitives"></a><span onMouseOver="document.getElementById('ghlink-primitives-idm757').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-primitives-idm757').style.visibility = 'hidden';"><a class="title_link" name="primitives">Primitives</a><span id="ghlink-primitives-idm757" class="ghlink-after"><a href="#primitives" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Primitives"></a><h4 id="primitives" class="title-link" onMouseOver="document.getElementById('ghlink-primitives-idm757').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-primitives-idm757').style.visibility = 'hidden';">
+<div class="title-name">Primitives</div>
+<div class="title-anchors"><span id="ghlink-primitives-idm757" class="ghlink-after"><a href="#primitives" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -1115,8 +1134,9 @@ filetest_c/1]}</span> is equivalent to <span class="code">[fun () -&gt; filetest
 compact. See also <span class="bold_code bc-17"><a href="#Fixtures">Fixtures</a></span>, below.
 </p></dd>
 </dl>
-<h4>
-<a name="Control"></a><span onMouseOver="document.getElementById('ghlink-control-idm844').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-control-idm844').style.visibility = 'hidden';"><a class="title_link" name="control">Control</a><span id="ghlink-control-idm844" class="ghlink-after"><a href="#control" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Control"></a><h4 id="control" class="title-link" onMouseOver="document.getElementById('ghlink-control-idm844').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-control-idm844').style.visibility = 'hidden';">
+<div class="title-name">Control</div>
+<div class="title-anchors"><span id="ghlink-control-idm844" class="ghlink-after"><a href="#control" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -1153,8 +1173,9 @@ Tests}</span>. By default, tests are neither marked as <span class="code">inorde
 <dd><p>Like <span class="code">{inparallel, Tests}</span>, but running no more than <span class="code">N</span> subtests
 simultaneously.</p></dd>
 </dl>
-<h4>
-<a name="Fixtures"></a><span onMouseOver="document.getElementById('ghlink-fixtures-idm880').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixtures-idm880').style.visibility = 'hidden';"><a class="title_link" name="fixtures">Fixtures</a><span id="ghlink-fixtures-idm880" class="ghlink-after"><a href="#fixtures" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Fixtures"></a><h4 id="fixtures" class="title-link" onMouseOver="document.getElementById('ghlink-fixtures-idm880').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-fixtures-idm880').style.visibility = 'hidden';">
+<div class="title-name">Fixtures</div>
+<div class="title-anchors"><span id="ghlink-fixtures-idm880" class="ghlink-after"><a href="#fixtures" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 
@@ -1281,8 +1302,9 @@ operations. In general, <span class="code">local</span> should only be used when
   <li><p>no further teardown needs to be done if the process is killed
   (i.e., no state outside the process was affected by the setup)</p></li>
 </ul>
-<h4>
-<a name="Lazy_generators"></a><span onMouseOver="document.getElementById('ghlink-lazy-generators-idm1010').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lazy-generators-idm1010').style.visibility = 'hidden';"><a class="title_link" name="lazy-generators">Lazy generators</a><span id="ghlink-lazy-generators-idm1010" class="ghlink-after"><a href="#lazy-generators" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Lazy_generators"></a><h4 id="lazy-generators" class="title-link" onMouseOver="document.getElementById('ghlink-lazy-generators-idm1010').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-lazy-generators-idm1010').style.visibility = 'hidden';">
+<div class="title-name">Lazy generators</div>
+<div class="title-anchors"><span id="ghlink-lazy-generators-idm1010" class="ghlink-after"><a href="#lazy-generators" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
 </h4>
 
 

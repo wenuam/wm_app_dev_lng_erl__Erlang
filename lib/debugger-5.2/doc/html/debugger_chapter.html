@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- Debugger</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,21 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Debugger">2 
+                Debugger</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Debugger</p>
 <p class="section-subtitle">User's Guide</p>
 <p class="section-version">Version 5.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/debugger-5.2.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +54,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../../../../doc/js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -86,15 +80,16 @@
 <li title="Debugging Remote Nodes"><a href="debugger_chapter.html#debugging-remote-nodes">Debugging Remote Nodes</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>2 Debugger</h1>
+<h1 id="Debugger">2 Debugger</h1>
 
 
-  <h3><span onMouseOver="document.getElementById('ghlink-getting-started-idm72').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-getting-started-idm72').style.visibility = 'hidden';"><a class="title_link" name="getting-started">2.1 
-          Getting Started</a><span id="ghlink-getting-started-idm72" class="ghlink-after"><a href="#getting-started" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="getting-started" class="title-link" onMouseOver="document.getElementById('ghlink-getting-started-idm72').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-getting-started-idm72').style.visibility = 'hidden';">
+<div class="title-name">2.1 
+        Getting Started</div>
+<div class="title-anchors"><span id="ghlink-getting-started-idm72" class="ghlink-after"><a href="#getting-started" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>To use Debugger, the basic steps are as follows:</p>
@@ -153,9 +148,10 @@
       and so on.</p>
   
 
-  <h3>
-<a name="breakpoints"></a><span onMouseOver="document.getElementById('ghlink-breakpoints-and-break-dialog-windows-idm110').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-breakpoints-and-break-dialog-windows-idm110').style.visibility = 'hidden';"><a class="title_link" name="breakpoints-and-break-dialog-windows">2.2 
-          Breakpoints and Break Dialog Windows</a><span id="ghlink-breakpoints-and-break-dialog-windows-idm110" class="ghlink-after"><a href="#breakpoints-and-break-dialog-windows" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="breakpoints"></a><h3 id="breakpoints-and-break-dialog-windows" class="title-link" onMouseOver="document.getElementById('ghlink-breakpoints-and-break-dialog-windows-idm110').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-breakpoints-and-break-dialog-windows-idm110').style.visibility = 'hidden';">
+<div class="title-name">2.2 
+        Breakpoints and Break Dialog Windows</div>
+<div class="title-anchors"><span id="ghlink-breakpoints-and-break-dialog-windows-idm110" class="ghlink-after"><a href="#breakpoints-and-break-dialog-windows" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -178,7 +174,10 @@
       either the Monitor window, View Module window, or Attach Process
       window.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-executable-lines-idm121').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-executable-lines-idm121').style.visibility = 'hidden';"><a class="title_link" name="executable-lines">Executable Lines</a><span id="ghlink-executable-lines-idm121" class="ghlink-after"><a href="#executable-lines" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L108" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="executable-lines" class="title-link" onMouseOver="document.getElementById('ghlink-executable-lines-idm121').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-executable-lines-idm121').style.visibility = 'hidden';">
+<div class="title-name">Executable Lines</div>
+<div class="title-anchors"><span id="ghlink-executable-lines-idm121" class="ghlink-after"><a href="#executable-lines" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L108" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>To have an effect, a breakpoint must be set at an
@@ -205,7 +204,10 @@
 12:  end.</pre></div>
     
     
-    <h4><span onMouseOver="document.getElementById('ghlink-status-and-trigger-action-idm129').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-status-and-trigger-action-idm129').style.visibility = 'hidden';"><a class="title_link" name="status-and-trigger-action">Status and Trigger Action</a><span id="ghlink-status-and-trigger-action-idm129" class="ghlink-after"><a href="#status-and-trigger-action" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L135" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>		  
+    <h4 id="status-and-trigger-action" class="title-link" onMouseOver="document.getElementById('ghlink-status-and-trigger-action-idm129').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-status-and-trigger-action-idm129').style.visibility = 'hidden';">
+<div class="title-name">Status and Trigger Action</div>
+<div class="title-anchors"><span id="ghlink-status-and-trigger-action-idm129" class="ghlink-after"><a href="#status-and-trigger-action" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L135" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>		  
       
 
       <p>A breakpoint can be either <strong>active</strong> or
@@ -224,7 +226,10 @@
       </ul>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-line-breakpoints-idm143').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-line-breakpoints-idm143').style.visibility = 'hidden';"><a class="title_link" name="line-breakpoints">Line Breakpoints</a><span id="ghlink-line-breakpoints-idm143" class="ghlink-after"><a href="#line-breakpoints" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L151" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="line-breakpoints" class="title-link" onMouseOver="document.getElementById('ghlink-line-breakpoints-idm143').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-line-breakpoints-idm143').style.visibility = 'hidden';">
+<div class="title-name">Line Breakpoints</div>
+<div class="title-anchors"><span id="ghlink-line-breakpoints-idm143" class="ghlink-after"><a href="#line-breakpoints" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L151" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>A line breakpoint is created at a certain line in a module.</p>
@@ -245,7 +250,10 @@
        the View Module window or Attach Process window.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-conditional-breakpoints-idm151').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-conditional-breakpoints-idm151').style.visibility = 'hidden';"><a class="title_link" name="conditional-breakpoints">Conditional Breakpoints</a><span id="ghlink-conditional-breakpoints-idm151" class="ghlink-after"><a href="#conditional-breakpoints" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L168" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="conditional-breakpoints" class="title-link" onMouseOver="document.getElementById('ghlink-conditional-breakpoints-idm151').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-conditional-breakpoints-idm151').style.visibility = 'hidden';">
+<div class="title-name">Conditional Breakpoints</div>
+<div class="title-anchors"><span id="ghlink-conditional-breakpoints-idm151" class="ghlink-after"><a href="#conditional-breakpoints" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L168" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>A conditional breakpoint is created at a certain line in
@@ -303,7 +311,10 @@ c_break(Bindings) -&gt;
     end.</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-function-breakpoints-idm184').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-breakpoints-idm184').style.visibility = 'hidden';"><a class="title_link" name="function-breakpoints">Function Breakpoints</a><span id="ghlink-function-breakpoints-idm184" class="ghlink-after"><a href="#function-breakpoints" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L222" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="function-breakpoints" class="title-link" onMouseOver="document.getElementById('ghlink-function-breakpoints-idm184').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-breakpoints-idm184').style.visibility = 'hidden';">
+<div class="title-name">Function Breakpoints</div>
+<div class="title-anchors"><span id="ghlink-function-breakpoints-idm184" class="ghlink-after"><a href="#function-breakpoints" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L222" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>A function breakpoint is a set of line breakpoints, one at
@@ -326,9 +337,10 @@ c_break(Bindings) -&gt;
     
   
 
-  <h3>
-<a name="stack_trace"></a><span onMouseOver="document.getElementById('ghlink-stack-trace-idm195').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stack-trace-idm195').style.visibility = 'hidden';"><a class="title_link" name="stack-trace">2.3 
-          Stack Trace</a><span id="ghlink-stack-trace-idm195" class="ghlink-after"><a href="#stack-trace" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L241" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="stack_trace"></a><h3 id="stack-trace" class="title-link" onMouseOver="document.getElementById('ghlink-stack-trace-idm195').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stack-trace-idm195').style.visibility = 'hidden';">
+<div class="title-name">2.3 
+        Stack Trace</div>
+<div class="title-anchors"><span id="ghlink-stack-trace-idm195" class="ghlink-after"><a href="#stack-trace" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L241" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -383,9 +395,10 @@ c_break(Bindings) -&gt;
       section <span class="bold_code bc-17"><a href="#monitor">Monitor Window</a></span>.</p>
   
 
-  <h3>
-<a name="monitor"></a><span onMouseOver="document.getElementById('ghlink-monitor-window-idm219').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-monitor-window-idm219').style.visibility = 'hidden';"><a class="title_link" name="monitor-window">2.4 
-          Monitor Window</a><span id="ghlink-monitor-window-idm219" class="ghlink-after"><a href="#monitor-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L292" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="monitor"></a><h3 id="monitor-window" class="title-link" onMouseOver="document.getElementById('ghlink-monitor-window-idm219').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-monitor-window-idm219').style.visibility = 'hidden';">
+<div class="title-name">2.4 
+        Monitor Window</div>
+<div class="title-anchors"><span id="ghlink-monitor-window-idm219" class="ghlink-after"><a href="#monitor-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L292" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -418,7 +431,10 @@ c_break(Bindings) -&gt;
       some options set. For details about these options, see section
       <span class="bold_code bc-17"><a href="#options">Options Menu</a></span>.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-process-grid-idm239').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-grid-idm239').style.visibility = 'hidden';"><a class="title_link" name="process-grid">Process Grid</a><span id="ghlink-process-grid-idm239" class="ghlink-after"><a href="#process-grid" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L319" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="process-grid" class="title-link" onMouseOver="document.getElementById('ghlink-process-grid-idm239').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-grid-idm239').style.visibility = 'hidden';">
+<div class="title-name">Process Grid</div>
+<div class="title-anchors"><span id="ghlink-process-grid-idm239" class="ghlink-after"><a href="#process-grid" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L319" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <dl>
 	<dt><strong><strong>Pid</strong></strong></dt>
@@ -469,7 +485,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-file-menu-idm291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-menu-idm291').style.visibility = 'hidden';"><a class="title_link" name="file-menu">File Menu</a><span id="ghlink-file-menu-idm291" class="ghlink-after"><a href="#file-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L369" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="file-menu" class="title-link" onMouseOver="document.getElementById('ghlink-file-menu-idm291').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-menu-idm291').style.visibility = 'hidden';">
+<div class="title-name">File Menu</div>
+<div class="title-anchors"><span id="ghlink-file-menu-idm291" class="ghlink-after"><a href="#file-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L369" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <dl>
@@ -496,7 +515,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-edit-menu-idm309').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-edit-menu-idm309').style.visibility = 'hidden';"><a class="title_link" name="edit-menu">Edit Menu</a><span id="ghlink-edit-menu-idm309" class="ghlink-after"><a href="#edit-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L394" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="edit-menu" class="title-link" onMouseOver="document.getElementById('ghlink-edit-menu-idm309').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-edit-menu-idm309').style.visibility = 'hidden';">
+<div class="title-name">Edit Menu</div>
+<div class="title-anchors"><span id="ghlink-edit-menu-idm309" class="ghlink-after"><a href="#edit-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L394" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <dl>
 	<dt><strong><strong>Refresh</strong></strong></dt>
@@ -510,7 +532,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-module-menu-idm321').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-menu-idm321').style.visibility = 'hidden';"><a class="title_link" name="module-menu">Module Menu</a><span id="ghlink-module-menu-idm321" class="ghlink-after"><a href="#module-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L408" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="module-menu" class="title-link" onMouseOver="document.getElementById('ghlink-module-menu-idm321').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-menu-idm321').style.visibility = 'hidden';">
+<div class="title-name">Module Menu</div>
+<div class="title-anchors"><span id="ghlink-module-menu-idm321" class="ghlink-after"><a href="#module-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L408" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <dl>
 	<dt><strong><strong>Interpret...</strong></strong></dt>
@@ -537,7 +562,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-process-menu-idm345').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-menu-idm345').style.visibility = 'hidden';"><a class="title_link" name="process-menu">Process Menu</a><span id="ghlink-process-menu-idm345" class="ghlink-after"><a href="#process-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L435" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="process-menu" class="title-link" onMouseOver="document.getElementById('ghlink-process-menu-idm345').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-menu-idm345').style.visibility = 'hidden';">
+<div class="title-name">Process Menu</div>
+<div class="title-anchors"><span id="ghlink-process-menu-idm345" class="ghlink-after"><a href="#process-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L435" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The following menu items apply to the currently selected
         process, provided it is stopped at a breakpoint (for details, see
@@ -566,7 +594,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-break-menu-idm374').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-break-menu-idm374').style.visibility = 'hidden';"><a class="title_link" name="break-menu">Break Menu</a><span id="ghlink-break-menu-idm374" class="ghlink-after"><a href="#break-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L460" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="break-menu" class="title-link" onMouseOver="document.getElementById('ghlink-break-menu-idm374').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-break-menu-idm374').style.visibility = 'hidden';">
+<div class="title-name">Break Menu</div>
+<div class="title-anchors"><span id="ghlink-break-menu-idm374" class="ghlink-after"><a href="#break-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L460" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The items in this menu are used to create and delete breakpoints.
         For details, see section
@@ -597,8 +628,9 @@ c_break(Bindings) -&gt;
 	or delete the breakpoint, and to change its trigger action.</p>
     
 
-    <h4>
-<a name="options"></a><span onMouseOver="document.getElementById('ghlink-options-menu-idm405').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-options-menu-idm405').style.visibility = 'hidden';"><a class="title_link" name="options-menu">Options Menu</a><span id="ghlink-options-menu-idm405" class="ghlink-after"><a href="#options-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L491" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+    <a name="options"></a><h4 id="options-menu" class="title-link" onMouseOver="document.getElementById('ghlink-options-menu-idm405').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-options-menu-idm405').style.visibility = 'hidden';">
+<div class="title-name">Options Menu</div>
+<div class="title-anchors"><span id="ghlink-options-menu-idm405" class="ghlink-after"><a href="#options-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L491" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       
@@ -662,13 +694,19 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-windows-menu-idm458').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-windows-menu-idm458').style.visibility = 'hidden';"><a class="title_link" name="windows-menu">Windows Menu</a><span id="ghlink-windows-menu-idm458" class="ghlink-after"><a href="#windows-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L548" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="windows-menu" class="title-link" onMouseOver="document.getElementById('ghlink-windows-menu-idm458').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-windows-menu-idm458').style.visibility = 'hidden';">
+<div class="title-name">Windows Menu</div>
+<div class="title-anchors"><span id="ghlink-windows-menu-idm458" class="ghlink-after"><a href="#windows-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L548" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>Contains a menu item for each open Debugger window. Selecting
         one of the items raises the corresponding window.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-help-menu-idm461').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-help-menu-idm461').style.visibility = 'hidden';"><a class="title_link" name="help-menu">Help Menu</a><span id="ghlink-help-menu-idm461" class="ghlink-after"><a href="#help-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L554" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="help-menu" class="title-link" onMouseOver="document.getElementById('ghlink-help-menu-idm461').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-help-menu-idm461').style.visibility = 'hidden';">
+<div class="title-name">Help Menu</div>
+<div class="title-anchors"><span id="ghlink-help-menu-idm461" class="ghlink-after"><a href="#help-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L554" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <dl>
 	<dt><strong><strong>Help</strong></strong></dt>
@@ -678,9 +716,10 @@ c_break(Bindings) -&gt;
     
   
 
-  <h3>
-<a name="interpret"></a><span onMouseOver="document.getElementById('ghlink-interpret-modules-window-idm468').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-interpret-modules-window-idm468').style.visibility = 'hidden';"><a class="title_link" name="interpret-modules-window">2.5 
-          Interpret Modules Window</a><span id="ghlink-interpret-modules-window-idm468" class="ghlink-after"><a href="#interpret-modules-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L564" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="interpret"></a><h3 id="interpret-modules-window" class="title-link" onMouseOver="document.getElementById('ghlink-interpret-modules-window-idm468').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-interpret-modules-window-idm468').style.visibility = 'hidden';">
+<div class="title-name">2.5 
+        Interpret Modules Window</div>
+<div class="title-anchors"><span id="ghlink-interpret-modules-window-idm468" class="ghlink-after"><a href="#interpret-modules-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L564" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -742,9 +781,10 @@ c_break(Bindings) -&gt;
 </div>
   
 
-  <h3>
-<a name="attach"></a><span onMouseOver="document.getElementById('ghlink-attach-process-window-idm500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-attach-process-window-idm500').style.visibility = 'hidden';"><a class="title_link" name="attach-process-window">2.6 
-          Attach Process Window</a><span id="ghlink-attach-process-window-idm500" class="ghlink-after"><a href="#attach-process-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L618" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="attach"></a><h3 id="attach-process-window" class="title-link" onMouseOver="document.getElementById('ghlink-attach-process-window-idm500').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-attach-process-window-idm500').style.visibility = 'hidden';">
+<div class="title-name">2.6 
+        Attach Process Window</div>
+<div class="title-anchors"><span id="ghlink-attach-process-window-idm500" class="ghlink-after"><a href="#attach-process-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L618" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -828,7 +868,10 @@ c_break(Bindings) -&gt;
     <p>Using the <strong>Options</strong> menu, you can set which areas to be
       displayed. By default, all areas except the Trace area are displayed.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-file-menu-idm557').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-menu-idm557').style.visibility = 'hidden';"><a class="title_link" name="file-menu">File Menu</a><span id="ghlink-file-menu-idm557" class="ghlink-after"><a href="#file-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L693" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="file-menu" class="title-link" onMouseOver="document.getElementById('ghlink-file-menu-idm557').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-menu-idm557').style.visibility = 'hidden';">
+<div class="title-name">File Menu</div>
+<div class="title-anchors"><span id="ghlink-file-menu-idm557" class="ghlink-after"><a href="#file-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L693" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <dl>
@@ -839,7 +882,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-edit-menu-idm564').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-edit-menu-idm564').style.visibility = 'hidden';"><a class="title_link" name="edit-menu">Edit Menu</a><span id="ghlink-edit-menu-idm564" class="ghlink-after"><a href="#edit-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L703" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="edit-menu" class="title-link" onMouseOver="document.getElementById('ghlink-edit-menu-idm564').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-edit-menu-idm564').style.visibility = 'hidden';">
+<div class="title-name">Edit Menu</div>
+<div class="title-anchors"><span id="ghlink-edit-menu-idm564" class="ghlink-after"><a href="#edit-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L703" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <dl>
@@ -851,7 +897,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-process-menu-idm575').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-menu-idm575').style.visibility = 'hidden';"><a class="title_link" name="process-menu">Process Menu</a><span id="ghlink-process-menu-idm575" class="ghlink-after"><a href="#process-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L715" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="process-menu" class="title-link" onMouseOver="document.getElementById('ghlink-process-menu-idm575').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-menu-idm575').style.visibility = 'hidden';">
+<div class="title-name">Process Menu</div>
+<div class="title-anchors"><span id="ghlink-process-menu-idm575" class="ghlink-after"><a href="#process-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L715" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <dl>
@@ -917,7 +966,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-options-menu-idm635').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-options-menu-idm635').style.visibility = 'hidden';"><a class="title_link" name="options-menu">Options Menu</a><span id="ghlink-options-menu-idm635" class="ghlink-after"><a href="#options-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L779" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="options-menu" class="title-link" onMouseOver="document.getElementById('ghlink-options-menu-idm635').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-options-menu-idm635').style.visibility = 'hidden';">
+<div class="title-name">Options Menu</div>
+<div class="title-anchors"><span id="ghlink-options-menu-idm635" class="ghlink-after"><a href="#options-menu" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L779" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <dl>
@@ -942,7 +994,10 @@ c_break(Bindings) -&gt;
       </dl>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-break,-windows,-and-help-menus-idm656').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-break,-windows,-and-help-menus-idm656').style.visibility = 'hidden';"><a class="title_link" name="break,-windows,-and-help-menus">Break, Windows, and Help Menus</a><span id="ghlink-break,-windows,-and-help-menus-idm656" class="ghlink-after"><a href="#break,-windows,-and-help-menus" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L804" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="break,-windows,-and-help-menus" class="title-link" onMouseOver="document.getElementById('ghlink-break,-windows,-and-help-menus-idm656').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-break,-windows,-and-help-menus-idm656').style.visibility = 'hidden';">
+<div class="title-name">Break, Windows, and Help Menus</div>
+<div class="title-anchors"><span id="ghlink-break,-windows,-and-help-menus-idm656" class="ghlink-after"><a href="#break,-windows,-and-help-menus" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L804" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>The <strong>Break</strong>, <strong>Windows</strong>, and <strong>Help</strong> menus
@@ -953,9 +1008,10 @@ c_break(Bindings) -&gt;
     
   
 
-  <h3>
-<a name="view"></a><span onMouseOver="document.getElementById('ghlink-view-module-window-idm664').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-view-module-window-idm664').style.visibility = 'hidden';"><a class="title_link" name="view-module-window">2.7 
-          View Module Window</a><span id="ghlink-view-module-window-idm664" class="ghlink-after"><a href="#view-module-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L815" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <a name="view"></a><h3 id="view-module-window" class="title-link" onMouseOver="document.getElementById('ghlink-view-module-window-idm664').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-view-module-window-idm664').style.visibility = 'hidden';">
+<div class="title-name">2.7 
+        View Module Window</div>
+<div class="title-anchors"><span id="ghlink-view-module-window-idm664" class="ghlink-after"><a href="#view-module-window" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L815" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -982,13 +1038,19 @@ c_break(Bindings) -&gt;
 
     <p>Breakpoints are marked with a stop symbol.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-file-and-edit-menus-idm674').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-and-edit-menus-idm674').style.visibility = 'hidden';"><a class="title_link" name="file-and-edit-menus">File and Edit Menus</a><span id="ghlink-file-and-edit-menus-idm674" class="ghlink-after"><a href="#file-and-edit-menus" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L837" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="file-and-edit-menus" class="title-link" onMouseOver="document.getElementById('ghlink-file-and-edit-menus-idm674').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-and-edit-menus-idm674').style.visibility = 'hidden';">
+<div class="title-name">File and Edit Menus</div>
+<div class="title-anchors"><span id="ghlink-file-and-edit-menus-idm674" class="ghlink-after"><a href="#file-and-edit-menus" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L837" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
       <p>The <strong>File</strong> and <strong>Edit</strong> menus are the same as in the
       <span class="bold_code bc-17"><a href="#attach">Attach Process Window</a></span>.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-break,-windows,-and-help-menus-idm680').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-break,-windows,-and-help-menus-idm680').style.visibility = 'hidden';"><a class="title_link" name="break,-windows,-and-help-menus">Break, Windows, and Help Menus</a><span id="ghlink-break,-windows,-and-help-menus-idm680" class="ghlink-after"><a href="#break,-windows,-and-help-menus" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L843" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4 id="break,-windows,-and-help-menus" class="title-link" onMouseOver="document.getElementById('ghlink-break,-windows,-and-help-menus-idm680').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-break,-windows,-and-help-menus-idm680').style.visibility = 'hidden';">
+<div class="title-name">Break, Windows, and Help Menus</div>
+<div class="title-anchors"><span id="ghlink-break,-windows,-and-help-menus-idm680" class="ghlink-after"><a href="#break,-windows,-and-help-menus" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L843" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h4>
       
 
       <p>The <strong>Break</strong>, <strong>Windows</strong>, and <strong>Help</strong> menus
@@ -998,8 +1060,11 @@ c_break(Bindings) -&gt;
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-performance-idm688').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-performance-idm688').style.visibility = 'hidden';"><a class="title_link" name="performance">2.8 
-          Performance</a><span id="ghlink-performance-idm688" class="ghlink-after"><a href="#performance" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L853" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="performance" class="title-link" onMouseOver="document.getElementById('ghlink-performance-idm688').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-performance-idm688').style.visibility = 'hidden';">
+<div class="title-name">2.8 
+        Performance</div>
+<div class="title-anchors"><span id="ghlink-performance-idm688" class="ghlink-after"><a href="#performance" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L853" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Execution of interpreted code is naturally slower than for
@@ -1014,8 +1079,11 @@ c_break(Bindings) -&gt;
       continue execution as normal.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-code-loading-mechanism-idm692').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-loading-mechanism-idm692').style.visibility = 'hidden';"><a class="title_link" name="code-loading-mechanism">2.9 
-          Code Loading Mechanism</a><span id="ghlink-code-loading-mechanism-idm692" class="ghlink-after"><a href="#code-loading-mechanism" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L868" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="code-loading-mechanism" class="title-link" onMouseOver="document.getElementById('ghlink-code-loading-mechanism-idm692').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-loading-mechanism-idm692').style.visibility = 'hidden';">
+<div class="title-name">2.9 
+        Code Loading Mechanism</div>
+<div class="title-anchors"><span id="ghlink-code-loading-mechanism-idm692" class="ghlink-after"><a href="#code-loading-mechanism" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L868" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>Code loading works almost as usual, except that interpreted
@@ -1027,8 +1095,11 @@ c_break(Bindings) -&gt;
       Erlang does not work for debugged processes.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-debugging-remote-nodes-idm695').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debugging-remote-nodes-idm695').style.visibility = 'hidden';"><a class="title_link" name="debugging-remote-nodes">2.10 
-          Debugging Remote Nodes</a><span id="ghlink-debugging-remote-nodes-idm695" class="ghlink-after"><a href="#debugging-remote-nodes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L880" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="debugging-remote-nodes" class="title-link" onMouseOver="document.getElementById('ghlink-debugging-remote-nodes-idm695').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-debugging-remote-nodes-idm695').style.visibility = 'hidden';">
+<div class="title-name">2.10 
+        Debugging Remote Nodes</div>
+<div class="title-anchors"><span id="ghlink-debugging-remote-nodes-idm695" class="ghlink-after"><a href="#debugging-remote-nodes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/debugger/doc/src/debugger_chapter.xml#L880" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>By using

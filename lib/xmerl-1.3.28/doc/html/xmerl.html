@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- xmerl</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,15 +32,20 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="xmerl">xmerl</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">xmerl</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 1.3.28</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/xmerl-1.3.28.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -60,7 +53,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li id="no" title="xmerl_scan " expanded="false">xmerl_scan<ul>
 <li><a href="xmerl_scan.html">
@@ -158,35 +151,45 @@
     <li title="Module:EventFun-3"><a href="xmerl_sax_parser.html#Module:EventFun-3">Module:EventFun/3</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>xmerl</h1></center></div>
 
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm553').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm553').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm553" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm553').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm553').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm553" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">xmerl</div>
 </div>
 <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm554').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm554').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm554" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm554').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm554').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm554" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">Functions for exporting XML data to an external format.</div>
 </div>
-<div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm555').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm555').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm555" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm555').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm555').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm555" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
 <p>Functions for exporting XML data to an external format.
  </p></p></div>
-</div>
-<div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm557').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm557').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm557" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+</div></section>
+<div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm557').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm557').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm557" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-callbacks-1-idm559').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callbacks-1-idm559').style.visibility = 'hidden';"><span id="ghlink-callbacks-1-idm559" class="ghlink-before"><a href="#callbacks-1" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="callbacks-1">callbacks(Module) -&gt; Result</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+<article class="func"><div class="bold_code func-head"><h4 id="callbacks-1" class="title-link" onMouseOver="document.getElementById('ghlink-callbacks-1-idm559').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-callbacks-1-idm559').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-callbacks-1-idm559" class="ghlink-before"><a href="#callbacks-1" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">callbacks(Module) -&gt; Result</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Module = atom()</span><br>
 </div>
@@ -194,25 +197,25 @@
 <span class="bold_code fun-param-type">Result = [atom()]</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p><a name="callbacks-1"></a>
+<div class="REFBODY rb-7">
+<a name="callbacks-1"></a>
 
 <p>Find the list of inherited callback modules for a given module.</p>
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export-2-idm568').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-2-idm568').style.visibility = 'hidden';"><span id="ghlink-export-2-idm568" class="ghlink-before"><a href="#export-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export-2">export(Content, Callback) -&gt; ExportedFormat</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="export-2"></a>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="export-2" class="title-link" onMouseOver="document.getElementById('ghlink-export-2-idm568').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-2-idm568').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export-2-idm568" class="ghlink-before"><a href="#export-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export(Content, Callback) -&gt; ExportedFormat</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="export-2"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#export-3">export(Data, Callback, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export-3-idm575').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-3-idm575').style.visibility = 'hidden';"><span id="ghlink-export-3-idm575" class="ghlink-before"><a href="#export-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export-3">export(Content, Callback, RootAttributes) -&gt; ExportedFormat</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="export-3" class="title-link" onMouseOver="document.getElementById('ghlink-export-3-idm575').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-3-idm575').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export-3-idm575" class="ghlink-before"><a href="#export-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export(Content, Callback, RootAttributes) -&gt; ExportedFormat</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Content = [Element]</span><br>
 </div>
@@ -223,11 +226,13 @@
 <span class="bold_code fun-param-type">RootAttributes = [XmlAttributes]</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p><a name="export-3"></a>
+<div class="REFBODY rb-7">
+<a name="export-3"></a>
 
 <p>Exports normal, well-formed XML content, using the specified
   callback-module.
-  </p><p><span class="code">Element</span> is any of:</p>
+  </p>
+<p><span class="code">Element</span> is any of:</p>
   <ul>
   	<li><p><span class="code">#xmlText{}</span></p></li>
  	<li><p><span class="code">#xmlElement{}</span></p></li>
@@ -270,15 +275,14 @@
   [ModuleName::atom()]</span>.</p>
  
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#export-2">export/2</a></span>, <span class="bold_code bc-17"><a href="#export_simple-3">export_simple/3</a></span>.</p>
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export_content-2-idm638').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_content-2-idm638').style.visibility = 'hidden';"><span id="ghlink-export_content-2-idm638" class="ghlink-before"><a href="#export_content-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export_content-2">export_content(Es::Content, Callbacks) -&gt; term()</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="export_content-2" class="title-link" onMouseOver="document.getElementById('ghlink-export_content-2-idm638').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_content-2-idm638').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export_content-2-idm638" class="ghlink-before"><a href="#export_content-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export_content(Es::Content, Callbacks) -&gt; term()</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Content = [Element]</span><br>
 </div>
@@ -286,43 +290,43 @@
 <span class="bold_code fun-param-type">Callback = [atom()]</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p><a name="export_content-2"></a>
+<div class="REFBODY rb-7">
+<a name="export_content-2"></a>
 
 <p>Exports normal XML content directly, without further context.</p>
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export_element-2-idm647').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_element-2-idm647').style.visibility = 'hidden';"><span id="ghlink-export_element-2-idm647" class="ghlink-before"><a href="#export_element-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export_element-2">export_element(E, CB) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="export_element-2"></a>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="export_element-2" class="title-link" onMouseOver="document.getElementById('ghlink-export_element-2-idm647').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_element-2-idm647').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export_element-2-idm647" class="ghlink-before"><a href="#export_element-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export_element(E, CB) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="export_element-2"></a>
 
 <p>Exports a normal XML element directly, without further context.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export_element-3-idm653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_element-3-idm653').style.visibility = 'hidden';"><span id="ghlink-export_element-3-idm653" class="ghlink-before"><a href="#export_element-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export_element-3">export_element(E, CallbackModule, CallbackState) -&gt; ExportedFormat</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="export_element-3"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="export_element-3" class="title-link" onMouseOver="document.getElementById('ghlink-export_element-3-idm653').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_element-3-idm653').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export_element-3-idm653" class="ghlink-before"><a href="#export_element-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export_element(E, CallbackModule, CallbackState) -&gt; ExportedFormat</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="export_element-3"></a>
 
 <p>For on-the-fly exporting during parsing (SAX style) of the XML
   document.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export_simple-2-idm659').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_simple-2-idm659').style.visibility = 'hidden';"><span id="ghlink-export_simple-2-idm659" class="ghlink-before"><a href="#export_simple-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export_simple-2">export_simple(Content, Callback) -&gt; ExportedFormat</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="export_simple-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="export_simple-2" class="title-link" onMouseOver="document.getElementById('ghlink-export_simple-2-idm659').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_simple-2-idm659').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export_simple-2-idm659" class="ghlink-before"><a href="#export_simple-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export_simple(Content, Callback) -&gt; ExportedFormat</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="export_simple-2"></a>
 <p>Equivalent to <span class="bold_code bc-17"><a href="#export_simple-3">export_simple(Content, Callback, [])</a></span>.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export_simple-3-idm666').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_simple-3-idm666').style.visibility = 'hidden';"><span id="ghlink-export_simple-3-idm666" class="ghlink-before"><a href="#export_simple-3" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export_simple-3">export_simple(Content, Callback, RootAttrs::RootAttributes) -&gt; ExportedFormat</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="export_simple-3" class="title-link" onMouseOver="document.getElementById('ghlink-export_simple-3-idm666').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_simple-3-idm666').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export_simple-3-idm666" class="ghlink-before"><a href="#export_simple-3" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export_simple(Content, Callback, RootAttrs::RootAttributes) -&gt; ExportedFormat</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
 <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Content = [Element]</span><br>
 </div>
@@ -333,11 +337,13 @@
 <span class="bold_code fun-param-type">RootAttributes = [XmlAttributes]</span><br>
 </div>
 </div>
-<div class="REFBODY rb-7"><p><a name="export_simple-3"></a>
+<div class="REFBODY rb-7">
+<a name="export_simple-3"></a>
 
 <p>Exports "simple-form" XML content, using the specified
   callback-module.
-  </p><p><span class="code">Element</span> is any of:</p>
+  </p>
+<p><span class="code">Element</span> is any of:</p>
   <ul>
  	<li><p><span class="code">{Tag, Attributes, Content}</span></p></li>
  	<li><p><span class="code">{Tag, Content}</span></p></li>
@@ -371,26 +377,26 @@
   before being passed to the callback module.</p>
  
 <p><strong>See also:</strong> <span class="bold_code bc-17"><a href="#export-3">export/3</a></span>, <span class="bold_code bc-17"><a href="#export_simple-2">export_simple/2</a></span>.</p>
-</p></div>
 </div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export_simple_content-2-idm734').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_simple_content-2-idm734').style.visibility = 'hidden';"><span id="ghlink-export_simple_content-2-idm734" class="ghlink-before"><a href="#export_simple_content-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export_simple_content-2">export_simple_content(Content, Callback) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="export_simple_content-2"></a>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="export_simple_content-2" class="title-link" onMouseOver="document.getElementById('ghlink-export_simple_content-2-idm734').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_simple_content-2-idm734').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export_simple_content-2-idm734" class="ghlink-before"><a href="#export_simple_content-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export_simple_content(Content, Callback) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="export_simple_content-2"></a>
 
 <p>Exports simple XML content directly, without further context.</p>
-</p></div></div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-export_simple_element-2-idm740').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_simple_element-2-idm740').style.visibility = 'hidden';"><span id="ghlink-export_simple_element-2-idm740" class="ghlink-before"><a href="#export_simple_element-2" title="Link to this place!"><span class="paperclip-before"></span></a></span><a class="title_link" name="export_simple_element-2">export_simple_element(Content, Callback) -&gt; term()
-</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
-<div class="exports-tube"><div class="REFBODY rb-7"><p><a name="export_simple_element-2"></a>
+</div></div></article><article class="func"><div class="bold_code func-head"><h4 id="export_simple_element-2" class="title-link" onMouseOver="document.getElementById('ghlink-export_simple_element-2-idm740').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export_simple_element-2-idm740').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-export_simple_element-2-idm740" class="ghlink-before"><a href="#export_simple_element-2" title="Link to this place!"><span class="paperclip-before"></span></a></span></div>
+<div class="title-name">export_simple_element(Content, Callback) -&gt; term()
+</div>
+</h4></div>
+<div class="exports-tube"><div class="REFBODY rb-7">
+<a name="export_simple_element-2"></a>
 
 <p>Exports a simple XML element directly, without further context.</p>
-</p></div></div>
+</div></div></article>
 </div>
 
 

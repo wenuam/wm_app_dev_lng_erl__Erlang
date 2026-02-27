@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../otp_doc.css" type="text/css">
 <title>Erlang -- Drivers</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,21 +32,27 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="Drivers">10 
+                Drivers</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.1.5</p>
+<p class="section-version">Version 12.2</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.1.5.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.2.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Chapters</h3>
+<h3 id="chapters">Chapters</h3>
 <ul class="flipMenu" imagepath="../js/flipmenu">
 <li id="no" title="Introduction" expanded="false">Introduction<ul>
 <li><a href="introduction.html">
@@ -202,19 +196,20 @@
 <li title='Myth: List subtraction ("--" operator) is slow'><a href="retired_myths.html#myth--list-subtraction-------operator--is-slow">Myth: List subtraction ("--" operator) is slow</a></li>
 </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube">
-<h1>10 Drivers</h1>
+<h1 id="Drivers">10 Drivers</h1>
   
 
   <p>This section provides a brief overview on how to write efficient
   drivers.</p>
   <p>It is assumed that you have a good understanding of drivers.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-drivers-and-concurrency-idm1396').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-drivers-and-concurrency-idm1396').style.visibility = 'hidden';"><a class="title_link" name="drivers-and-concurrency">10.1 
-          Drivers and Concurrency</a><span id="ghlink-drivers-and-concurrency-idm1396" class="ghlink-after"><a href="#drivers-and-concurrency" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="drivers-and-concurrency" class="title-link" onMouseOver="document.getElementById('ghlink-drivers-and-concurrency-idm1396').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-drivers-and-concurrency-idm1396').style.visibility = 'hidden';">
+<div class="title-name">10.1 
+        Drivers and Concurrency</div>
+<div class="title-anchors"><span id="ghlink-drivers-and-concurrency-idm1396" class="ghlink-after"><a href="#drivers-and-concurrency" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>The runtime system always takes a lock before running
@@ -246,8 +241,11 @@ client_port() -&gt;
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-avoiding-copying-binaries-when-calling-a-driver-idm1404').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-avoiding-copying-binaries-when-calling-a-driver-idm1404').style.visibility = 'hidden';"><a class="title_link" name="avoiding-copying-binaries-when-calling-a-driver">10.2 
-          Avoiding Copying Binaries When Calling a Driver</a><span id="ghlink-avoiding-copying-binaries-when-calling-a-driver-idm1404" class="ghlink-after"><a href="#avoiding-copying-binaries-when-calling-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L69" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="avoiding-copying-binaries-when-calling-a-driver" class="title-link" onMouseOver="document.getElementById('ghlink-avoiding-copying-binaries-when-calling-a-driver-idm1404').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-avoiding-copying-binaries-when-calling-a-driver-idm1404').style.visibility = 'hidden';">
+<div class="title-name">10.2 
+        Avoiding Copying Binaries When Calling a Driver</div>
+<div class="title-anchors"><span id="ghlink-avoiding-copying-binaries-when-calling-a-driver-idm1404" class="ghlink-after"><a href="#avoiding-copying-binaries-when-calling-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L69" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>There are basically two ways to avoid copying a binary that is
@@ -279,8 +277,11 @@ client_port() -&gt;
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-returning-small-binaries-from-a-driver-idm1422').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-returning-small-binaries-from-a-driver-idm1422').style.visibility = 'hidden';"><a class="title_link" name="returning-small-binaries-from-a-driver">10.3 
-          Returning Small Binaries from a Driver</a><span id="ghlink-returning-small-binaries-from-a-driver-idm1422" class="ghlink-after"><a href="#returning-small-binaries-from-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="returning-small-binaries-from-a-driver" class="title-link" onMouseOver="document.getElementById('ghlink-returning-small-binaries-from-a-driver-idm1422').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-returning-small-binaries-from-a-driver-idm1422').style.visibility = 'hidden';">
+<div class="title-name">10.3 
+        Returning Small Binaries from a Driver</div>
+<div class="title-anchors"><span id="ghlink-returning-small-binaries-from-a-driver-idm1422" class="ghlink-after"><a href="#returning-small-binaries-from-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>The runtime system can represent binaries up to 64 bytes as
@@ -299,8 +300,11 @@ client_port() -&gt;
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-returning-large-binaries-without-copying-from-a-driver-idm1429').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-returning-large-binaries-without-copying-from-a-driver-idm1429').style.visibility = 'hidden';"><a class="title_link" name="returning-large-binaries-without-copying-from-a-driver">10.4 
-          Returning Large Binaries without Copying from a Driver</a><span id="ghlink-returning-large-binaries-without-copying-from-a-driver-idm1429" class="ghlink-after"><a href="#returning-large-binaries-without-copying-from-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L118" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3 id="returning-large-binaries-without-copying-from-a-driver" class="title-link" onMouseOver="document.getElementById('ghlink-returning-large-binaries-without-copying-from-a-driver-idm1429').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-returning-large-binaries-without-copying-from-a-driver-idm1429').style.visibility = 'hidden';">
+<div class="title-name">10.4 
+        Returning Large Binaries without Copying from a Driver</div>
+<div class="title-anchors"><span id="ghlink-returning-large-binaries-without-copying-from-a-driver-idm1429" class="ghlink-after"><a href="#returning-large-binaries-without-copying-from-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L118" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
     
 
     <p>To avoid copying data when a large binary is sent or returned from

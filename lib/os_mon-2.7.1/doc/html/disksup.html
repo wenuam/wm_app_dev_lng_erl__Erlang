@@ -2,32 +2,20 @@
 <html xmlns:erl="http://erlang.org" xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
 <link rel="stylesheet" href="../../../../doc/otp_doc.css" type="text/css">
 <title>Erlang -- disksup</title>
 </head>
 <body>
 <div id="container">
-<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script language="JavaScript" type="text/javascript">
+<script id="js" type="text/javascript" language="JavaScript" src="../../../../doc/js/flipmenu/flipmenu.js"></script><script id="js2" type="text/javascript" src="../../../../doc/js/erlresolvelinks.js"></script><script id="js3" type="text/javascript" src="../../../../doc/js/topbar.js"></script><script language="JavaScript" type="text/javascript">
             <!--
-              function getWinHeight() {
-                var myHeight = 0;
-                if( typeof( window.innerHeight ) == 'number' ) {
-                  //Non-IE
-                  myHeight = window.innerHeight;
-                } else if( document.documentElement && ( document.documentElement.clientWidth ||
-                                                         document.documentElement.clientHeight ) ) {
-                  //IE 6+ in 'standards compliant mode'
-                  myHeight = document.documentElement.clientHeight;
-                } else if( document.body && ( document.body.clientWidth || document.body.clientHeight ) ) {
-                  //IE 4 compatible
-                  myHeight = document.body.clientHeight;
-                }
-                return myHeight;
-              }
-
               function setscrollpos() {
-                var objf=document.getElementById('loadscrollpos');
-                 document.getElementById("leftnav").scrollTop = objf.offsetTop - getWinHeight()/2;
+                var objf = document.getElementById('loadscrollpos');
+                if (objf) {
+                  document.getElementById("leftnav").firstChild.scrollTop = objf.offsetTop - 10;
+                }
               }
 
               function addEvent(obj, evType, fn){
@@ -44,14 +32,19 @@
 
              addEvent(window, 'load', setscrollpos);
 
-             //--></script><div id="leftnav"><div class="leftnav-tube">
-<div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
+             //-->
+</script><div class="topbar">
+<div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
+<div class="topbar-title"><h1 id="disksup">disksup</h1></div>
+<div class="search-expand "></div>
+</div>
+<aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../../../../doc/index.html"><img alt="Erlang Logo" src="../../../../doc/erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OS_Mon</p>
 <p class="section-subtitle">Reference Manual</p>
 <p class="section-version">Version 2.7.1</p>
 <ul class="panel-sections">
 <li><a href="index.html">Reference Manual</a></li>
-<li><a href="release_notes.html">Release Notes</a></li>
+<li><a href="notes.html">Release Notes</a></li>
 <li><a href="../pdf/os_mon-2.7.1.pdf">PDF</a></li>
 <li><a href="../../../../doc/index.html">Top</a></li>
 </ul>
@@ -59,7 +52,7 @@
 <li><a href="javascript:openAllFlips()">Expand All</a></li>
 <li><a href="javascript:closeAllFlips()">Contract All</a></li>
 </ul>
-<h3>Table of Contents</h3>
+<h3 id="toc">Table of Contents</h3>
 <ul class="flipMenu">
 <li title="os_mon (App)"><a href="os_mon_app.html">os_mon (App)
                 </a></li>
@@ -122,22 +115,29 @@
     <li title="stop-0"><a href="nteventlog.html#stop-0">stop/0</a></li>
     </ul>
 </li>
-</ul>
-</div></div>
-<div id="content">
+</ul></nav></aside><div id="content">
 <div class="innertube"></div>
 <!-- refpage --><div class="innertube"><center><h1>disksup</h1></center></div>
   
   <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-idm323').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm323').style.visibility = 'hidden';"><a class="title_link" name="module">Module</a><span id="ghlink-module-idm323" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module" class="title-link" onMouseOver="document.getElementById('ghlink-module-idm323').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-idm323').style.visibility = 'hidden';">
+<div class="title-name">Module</div>
+<div class="title-anchors"><span id="ghlink-module-idm323" class="ghlink-after"><a href="#module" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-body">disksup</div>
 </div>
   <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-module-summary-idm324').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm324').style.visibility = 'hidden';"><a class="title_link" name="module-summary">Module Summary</a><span id="ghlink-module-summary-idm324" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3>
+<h3 id="module-summary" class="title-link" onMouseOver="document.getElementById('ghlink-module-summary-idm324').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-module-summary-idm324').style.visibility = 'hidden';">
+<div class="title-name">Module Summary</div>
+<div class="title-anchors"><span id="ghlink-module-summary-idm324" class="ghlink-after"><a href="#module-summary" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3>
 <div class="REFBODY module-summary-body">A Disk Supervisor Process</div>
 </div>
-  <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-description-idm325').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm325').style.visibility = 'hidden';"><a class="title_link" name="description">Description</a><span id="ghlink-description-idm325" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <section class="description"><div class="innertube">
+<h3 id="description" class="title-link" onMouseOver="document.getElementById('ghlink-description-idm325').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-description-idm325').style.visibility = 'hidden';">
+<div class="title-name">Description</div>
+<div class="title-anchors"><span id="ghlink-description-idm325" class="ghlink-after"><a href="#description" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY description-body"><p>
     <p><span class="code">disksup</span> is a process which supervises the available disk
       space in the system. It is part of the OS_Mon application, see
@@ -164,11 +164,11 @@
     <p>The alarms are cleared automatically when the alarm cause is no
       longer valid.</p>
   </p></div>
-</div>
+</div></section>
 
-  <div class="innertube">
-<h3>
-<a name="config"></a><span onMouseOver="document.getElementById('ghlink-configuration-idm343').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-configuration-idm343').style.visibility = 'hidden';"><a class="title_link" name="configuration">Configuration</a><span id="ghlink-configuration-idm343" class="ghlink-after"><a href="#configuration" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L60" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+  <section class="innertube"><a name="config"></a><h3 id="configuration" class="title-link" onMouseOver="document.getElementById('ghlink-configuration-idm343').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-configuration-idm343').style.visibility = 'hidden';">
+<div class="title-name">Configuration</div>
+<div class="title-anchors"><span id="ghlink-configuration-idm343" class="ghlink-after"><a href="#configuration" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L60" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
 <div class="REFBODY rb-3">
     
@@ -202,17 +202,19 @@
     <p>See <span class="bold_code bc-18"><a href="javascript:erlhref('../../../../doc/../','kernel','config.html');">config(4)</a></span> for
       information about how to change the value of configuration
       parameters.</p>
-  </div>
-</div>
-  <div class="innertube"><h3><span onMouseOver="document.getElementById('ghlink-exports-idm369').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exports-idm369').style.visibility = 'hidden';"><a class="title_link" name="exports">Exports</a><span id="ghlink-exports-idm369" class="ghlink-after"><a href="#exports" title="Link to this place!"><span class="paperclip-after"></span></a></span></span></h3></div>
+  </div></section>
+  <div class="innertube"><h3 id="export" class="title-link" onMouseOver="document.getElementById('ghlink-export-idm369').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-export-idm369').style.visibility = 'hidden';">
+<div class="title-name">Exports</div>
+<div class="title-anchors"><span id="ghlink-export-idm369" class="ghlink-after"><a href="#export" title="Link to this place!"><span class="paperclip-after"></span></a></span></div>
+</h3></div>
 <div class="exports-body">
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_disk_data-0-idm371').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_disk_data-0-idm371').style.visibility = 'hidden';"><span id="ghlink-get_disk_data-0-idm371" class="ghlink-before"><a href="#get_disk_data-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L94" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="get_disk_data-0">get_disk_data() -&gt; [DiskData]</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+<article class="func"><div class="bold_code func-head"><h4 id="get_disk_data-0" class="title-link" onMouseOver="document.getElementById('ghlink-get_disk_data-0-idm371').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_disk_data-0-idm371').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_disk_data-0-idm371" class="ghlink-before"><a href="#get_disk_data-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L94" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">get_disk_data() -&gt; [DiskData]</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">DiskData = {Id, KByte, Capacity}</span><br>
 </div>
@@ -226,7 +228,7 @@
 <span class="bold_code fun-param-type"> Capacity = int()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Returns the result of the latest disk check. <span class="code">Id</span> is a
           string that identifies the disk or partition. <span class="code">KByte</span> is
           the total size of the disk or partition in kbytes.
@@ -235,89 +237,86 @@
           invoke a disk check, but returns the latest available value.</p>
         <p>Returns <span class="code">[{"none",0,0}]</span> if <span class="code">disksup</span> is not
           available.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_check_interval-0-idm388').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_check_interval-0-idm388').style.visibility = 'hidden';"><span id="ghlink-get_check_interval-0-idm388" class="ghlink-before"><a href="#get_check_interval-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L114" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="get_check_interval-0">get_check_interval() -&gt; MS</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="get_check_interval-0" class="title-link" onMouseOver="document.getElementById('ghlink-get_check_interval-0-idm388').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_check_interval-0-idm388').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_check_interval-0-idm388" class="ghlink-before"><a href="#get_check_interval-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L114" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">get_check_interval() -&gt; MS</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">MS = int()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Returns the time interval, in milliseconds, for the periodic
           disk space check.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-set_check_interval-1-idm395').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_check_interval-1-idm395').style.visibility = 'hidden';"><span id="ghlink-set_check_interval-1-idm395" class="ghlink-before"><a href="#set_check_interval-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L125" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="set_check_interval-1">set_check_interval(Minutes) -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="set_check_interval-1" class="title-link" onMouseOver="document.getElementById('ghlink-set_check_interval-1-idm395').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_check_interval-1-idm395').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-set_check_interval-1-idm395" class="ghlink-before"><a href="#set_check_interval-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L125" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">set_check_interval(Minutes) -&gt; ok</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Minutes = int()&gt;=1</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Changes the time interval, given in minutes, for the periodic
           disk space check.</p>
         <p>The change will take effect after the next disk space check
           and is non-persist. That is, in case of a process restart,
           this value is forgotten and the default value will be used.
           See <span class="bold_code bc-17"><a href="#config">Configuration</a></span> above.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-get_almost_full_threshold-0-idm404').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_almost_full_threshold-0-idm404').style.visibility = 'hidden';"><span id="ghlink-get_almost_full_threshold-0-idm404" class="ghlink-before"><a href="#get_almost_full_threshold-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L140" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="get_almost_full_threshold-0">get_almost_full_threshold() -&gt; Percent</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="get_almost_full_threshold-0" class="title-link" onMouseOver="document.getElementById('ghlink-get_almost_full_threshold-0-idm404').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-get_almost_full_threshold-0-idm404').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-get_almost_full_threshold-0-idm404" class="ghlink-before"><a href="#get_almost_full_threshold-0" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L140" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">get_almost_full_threshold() -&gt; Percent</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Percent = int()</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Returns the threshold, in percent, for disk space utilization.</p>
-      </p></div>
-</div>
-<table class="func-table"><tr class="func-tr">
-<td class="func-td"><div class="bold_code fun-type"><span onMouseOver="document.getElementById('ghlink-set_almost_full_threshold-1-idm411').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_almost_full_threshold-1-idm411').style.visibility = 'hidden';"><span id="ghlink-set_almost_full_threshold-1-idm411" class="ghlink-before"><a href="#set_almost_full_threshold-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L150" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span><a class="title_link" name="set_almost_full_threshold-1">set_almost_full_threshold(Float) -&gt; ok</a></span></div></td>
-<td class="func-since-td"></td>
-</tr></table>
+      </div>
+</div></article><article class="func"><div class="bold_code func-head"><h4 id="set_almost_full_threshold-1" class="title-link" onMouseOver="document.getElementById('ghlink-set_almost_full_threshold-1-idm411').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-set_almost_full_threshold-1-idm411').style.visibility = 'hidden';">
+<div class="title-anchors"><span id="ghlink-set_almost_full_threshold-1-idm411" class="ghlink-before"><a href="#set_almost_full_threshold-1" title="Link to this place!"><span class="paperclip-before"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L150" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-before"></span></a></span></div>
+<div class="title-name">set_almost_full_threshold(Float) -&gt; ok</div>
+</h4></div>
 <div class="exports-tube">
 <div class="REFBODY rb-5">
-<h3 class="func-types-title">Types</h3>
+<h3 id="types" class="func-types-title">Types</h3>
         <div class="REFTYPES rt-4">
 <span class="bold_code fun-param-type">Float = float(), 0=&lt;Float=&lt;1</span><br>
 </div>
       </div>
-<div class="REFBODY rb-7"><p>
+<div class="REFBODY rb-7">
         <p>Changes the threshold, given as a float, for disk space
           utilization.</p>
         <p>The change will take effect during the next disk space check
           and is non-persist. That is, in case of a process restart,
           this value is forgotten and the default value will be used.
           See <span class="bold_code bc-17"><a href="#config">Configuration</a></span> above.</p>
-      </p></div>
-</div>
+      </div>
+</div></article>
 </div>
 
-  <div class="innertube">
-<h3><span onMouseOver="document.getElementById('ghlink-see-also-idm419').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-see-also-idm419').style.visibility = 'hidden';"><a class="title_link" name="see-also">See Also</a><span id="ghlink-see-also-idm419" class="ghlink-after"><a href="#see-also" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L167" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <section class="innertube"><h3 id="see-also" class="title-link" onMouseOver="document.getElementById('ghlink-see-also-idm419').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-see-also-idm419').style.visibility = 'hidden';">
+<div class="title-name">See Also</div>
+<div class="title-anchors"><span id="ghlink-see-also-idm419" class="ghlink-after"><a href="#see-also" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/lib/os_mon/doc/src/disksup.xml#L167" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+</h3>
 <div class="REFBODY rb-3">
     
     <p><span class="bold_code bc-18"><a href="javascript:erlhref('../../../../doc/../','sasl','alarm_handler.html');">alarm_handler(3)</a></span>,
       <span class="bold_code bc-19"><a href="os_mon_app.html">os_mon(3)</a></span></p>
-  </div>
-</div>
+  </div></section>
 <div class="footer">
 <hr>
 <p>Copyright © 1997-2021 Ericsson AB. All Rights Reserved.</p>
