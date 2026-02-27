@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.2.2</p>
+<p class="section-version">Version 12.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -199,13 +199,11 @@
     <p>An Erlang process is lightweight compared to threads and
     processes in operating systems.</p>
 
-    <p>A newly spawned Erlang process uses 309 words of memory
-    in the non-SMP emulator without HiPE support. (SMP support
-    and HiPE support both add to this size.) The size can
+    <p>A newly spawned Erlang process uses 326 words of memory. The size can
     be found as follows:</p>
 
     <div class="example"><pre>
-Erlang (BEAM) emulator version 5.6 [async-threads:0] [kernel-poll:false]
+Erlang/OTP 24 [erts-12.0] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1] [jit]
 
 Eshell V5.6  (abort with ^G)
 1&gt; <span class="bold_code bc-12">Fun = fun() -&gt; receive after infinity -&gt; ok end end.</span>
@@ -251,7 +249,7 @@ Eshell V5.6  (abort with ^G)
             loop()
     end.</pre></div>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-initial-heap-size-idm813').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-initial-heap-size-idm813').style.visibility = 'hidden';"><a class="title_link" name="initial-heap-size">Initial Heap Size</a><span id="ghlink-initial-heap-size-idm813" class="ghlink-after"><a href="#initial-heap-size" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L93" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-initial-heap-size-idm813').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-initial-heap-size-idm813').style.visibility = 'hidden';"><a class="title_link" name="initial-heap-size">Initial Heap Size</a><span id="ghlink-initial-heap-size-idm813" class="ghlink-after"><a href="#initial-heap-size" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L91" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
 
       <p>The default initial heap size of 233 words is quite conservative
@@ -295,7 +293,7 @@ Eshell V5.6  (abort with ^G)
   
 
   <h3><span onMouseOver="document.getElementById('ghlink-process-messages-idm830').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-process-messages-idm830').style.visibility = 'hidden';"><a class="title_link" name="process-messages">8.2 
-          Process Messages</a><span id="ghlink-process-messages-idm830" class="ghlink-after"><a href="#process-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L133" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+          Process Messages</a><span id="ghlink-process-messages-idm830" class="ghlink-after"><a href="#process-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L131" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p>All data in messages between Erlang processes is copied,
@@ -308,7 +306,133 @@ Eshell V5.6  (abort with ^G)
       being sent through a TCP/IP socket. The receiving Erlang node decodes
       the message and distributes it to the correct process.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-constant-pool-idm835').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-constant-pool-idm835').style.visibility = 'hidden';"><a class="title_link" name="constant-pool">Constant Pool</a><span id="ghlink-constant-pool-idm835" class="ghlink-after"><a href="#constant-pool" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L146" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4>
+<a name="receiving-messages"></a><span onMouseOver="document.getElementById('ghlink-receiving-messages-idm835').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-receiving-messages-idm835').style.visibility = 'hidden';"><a class="title_link" name="receiving-messages">Receiving messages</a><span id="ghlink-receiving-messages-idm835" class="ghlink-after"><a href="#receiving-messages" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L144" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+</h4>
+      
+      
+
+      <p>The cost of receiving messages depends on how complicated the
+        <span class="code">receive</span> expression is. Simple expressions that match any
+        message are very cheap:</p>
+
+      <p><strong>DO</strong></p>
+      <div class="example example-erl"><pre>    receive
+        Message -&gt; handle_msg(Message)
+    end.</pre></div>
+
+      <p>This is not always convenient however: we can receive a message that
+        we do not know how to handle at this point, so it's rather common to
+        only match the messages we expect:</p>
+
+      <div class="example example-erl"><pre>    receive
+        {Tag, Message} -&gt; handle_msg(Message)
+    end.</pre></div>
+
+      <p>While this is convenient it means that the entire message queue must
+        be searched until it finds a matching message. This is very expensive
+        for processes with long message queues, so we have added an
+        optimization for the common case of sending a request and waiting for a
+        response shortly after:</p>
+
+      <p><strong>DO</strong></p>
+      <div class="example example-erl"><pre>    MRef = monitor(process, Process),
+    Process ! {self(), MRef, Request},
+    receive
+        {MRef, Reply} -&gt;
+            erlang:demonitor(MRef, [flush]),
+            handle_reply(Reply);
+        {'DOWN', MRef, _, _, Reason} -&gt;
+            handle_error(Reason)
+    end.</pre></div>
+
+      <p>Since the compiler knows that the reference created by <span class="code">monitor/2</span>
+        cannot exist before the call (since it is a globally unique identifier),
+        and that the <span class="code">receive</span> only matches messages that contain said
+        reference, it will tell the emulator to search only the messages that
+        arrived after the call to <span class="code">monitor/2</span>.</p>
+
+      <p>The above is a simple example where one is but guaranteed that the
+        optimization will take, but what about more complicated code?</p>
+
+      <h5>
+<a name="recv_opt_info"></a>Option recv_opt_info</h5>
+        
+        
+
+        <p>Use the <span class="code">recv_opt_info</span> option to have the compiler print
+          information about receive optimizations. It can be given either to
+          the compiler or <span class="code">erlc</span>:</p>
+
+        <div class="example example-erl"><pre>erlc +recv_opt_info Mod.erl</pre></div>
+
+        <p>or passed through an environment variable:</p>
+
+        <div class="example example-erl"><pre>export ERL_COMPILER_OPTIONS=recv_opt_info</pre></div>
+
+        <p>Notice that <span class="code">recv_opt_info</span> is not meant to be a permanent
+          option added to your <span class="code">Makefile</span>s, because all messages that it
+          generates cannot be eliminated. Therefore, passing the option through
+          the environment is in most cases the most practical approach.</p>
+
+        <p>The warnings look as follows:</p>
+
+        <div class="example example-erl"><pre>efficiency_guide.erl:194: Warning: INFO: receive matches any message, this is always fast
+efficiency_guide.erl:200: Warning: NOT OPTIMIZED: all clauses do not match a suitable reference
+efficiency_guide.erl:206: Warning: OPTIMIZED: reference used to mark a message queue position
+efficiency_guide.erl:208: Warning: OPTIMIZED: all clauses match reference created by monitor/2 at efficiency_guide.erl:206
+efficiency_guide.erl:219: Warning: INFO: passing reference created by make_ref/0 at efficiency_guide.erl:218
+efficiency_guide.erl:222: Warning: OPTIMIZED: all clauses match reference in function parameter 1</pre></div>
+
+        <p>To make it clearer exactly what code the warnings refer to, the
+          warnings in the following examples are inserted as comments
+          after the clause they refer to, for example:</p>
+
+        <div class="example example-erl"><pre>%% DO
+simple_receive() -&gt;
+    %% efficiency_guide.erl:194: Warning: INFO: not a selective receive, this is always fast
+    receive
+        Message -&gt; handle_msg(Message)
+    end.
+
+%% DO NOT, unless Tag is known to be a suitable reference: see
+%% cross_function_receive/0 further down.
+selective_receive(Tag, Message) -&gt;
+    %% efficiency_guide.erl:200: Warning: NOT OPTIMIZED: all clauses do not match a suitable reference
+    receive
+        {Tag, Message} -&gt; handle_msg(Message)
+    end.
+
+%% DO
+optimized_receive(Process, Request) -&gt;
+    %% efficiency_guide.erl:206: Warning: OPTIMIZED: reference used to mark a message queue position
+    MRef = monitor(process, Process),
+    Process ! {self(), MRef, Request},
+    %% efficiency_guide.erl:208: Warning: OPTIMIZED: matches reference created by monitor/2 at efficiency_guide.erl:206
+    receive
+        {MRef, Reply} -&gt;
+            erlang:demonitor(MRef, [flush]),
+            handle_reply(Reply);
+        {'DOWN', MRef, _, _, Reason} -&gt;
+            handle_error(Reason)
+    end.
+
+%% DO
+cross_function_receive() -&gt;
+    %% efficiency_guide.erl:218: Warning: OPTIMIZED: reference used to mark a message queue position
+    Ref = make_ref(),
+    %% efficiency_guide.erl:219: Warning: INFO: passing reference created by make_ref/0 at efficiency_guide.erl:218
+    cross_function_receive(Ref).
+
+cross_function_receive(Ref) -&gt;
+    %% efficiency_guide.erl:222: Warning: OPTIMIZED: all clauses match reference in function parameter 1
+    receive
+        {Ref, Message} -&gt; handle_msg(Message)
+    end.</pre></div>
+      
+    
+
+    <h4><span onMouseOver="document.getElementById('ghlink-constant-pool-idm870').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-constant-pool-idm870').style.visibility = 'hidden';"><a class="title_link" name="constant-pool">Constant Pool</a><span id="ghlink-constant-pool-idm870" class="ghlink-after"><a href="#constant-pool" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L274" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
 
       <p>Constant Erlang terms (also called <strong>literals</strong>) are
@@ -332,7 +456,7 @@ Eshell V5.6  (abort with ^G)
       Erlang/OTP release.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-loss-of-sharing-idm844').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-loss-of-sharing-idm844').style.visibility = 'hidden';"><a class="title_link" name="loss-of-sharing">Loss of Sharing</a><span id="ghlink-loss-of-sharing-idm844" class="ghlink-after"><a href="#loss-of-sharing" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L171" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-loss-of-sharing-idm879').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-loss-of-sharing-idm879').style.visibility = 'hidden';"><a class="title_link" name="loss-of-sharing">Loss of Sharing</a><span id="ghlink-loss-of-sharing-idm879" class="ghlink-after"><a href="#loss-of-sharing" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L299" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
 
       <p>Shared subterms are <strong>not</strong> preserved in the following
@@ -402,22 +526,18 @@ true
     
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-smp-emulator-idm879').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-smp-emulator-idm879').style.visibility = 'hidden';"><a class="title_link" name="smp-emulator">8.3 
-          SMP Emulator</a><span id="ghlink-smp-emulator-idm879" class="ghlink-after"><a href="#smp-emulator" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L242" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-smp-emulator-idm914').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-smp-emulator-idm914').style.visibility = 'hidden';"><a class="title_link" name="smp-emulator">8.3 
+          SMP Emulator</a><span id="ghlink-smp-emulator-idm914" class="ghlink-after"><a href="#smp-emulator" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/processes.xml#L370" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
-    <p>The SMP emulator (introduced in R11B) takes advantage of a
-    multi-core or multi-CPU computer by running several Erlang scheduler
-    threads (typically, the same as the number of cores). Each scheduler
-    thread schedules Erlang processes in the same way as the Erlang scheduler
-    in the non-SMP emulator.</p>
+    <p>The emulator takes advantage of a multi-core or multi-CPU
+    computer by running several Erlang scheduler
+    threads (typically, the same as the number of cores).</p>
 
-    <p>To gain performance by using the SMP emulator, your application
+    <p>To gain performance from a multi-core computer, your application
     <strong>must have more than one runnable Erlang process</strong> most of the time.
     Otherwise, the Erlang emulator can still only run one Erlang process
-    at the time, but you must still pay the overhead for locking. Although
-    Erlang/OTP tries to reduce the locking overhead as much as possible,
-    it will never become exactly zero.</p>
+    at the time.</p>
 
     <p>Benchmarks that appear to be concurrent are often sequential.
     The estone benchmark, for example, is entirely sequential. So is

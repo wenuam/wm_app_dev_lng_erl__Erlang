@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Installation Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.2.2</p>
+<p class="section-version">Version 12.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -119,7 +119,7 @@
 <h1>4 How to Build Erlang/OTP on Windows</h1>
 
 <p><strong>Table of Contents</strong></p>
-  <ul>
+  <ol>
 <li>
       <span class="bold_code bc-17"><a href="#Introduction">Introduction</a></span>
     </li>
@@ -141,11 +141,11 @@
 <li>
       <span class="bold_code bc-17"><a href="#Frequently-Asked-Questions">Frequently Asked Questions</a></span>
   </li>
-</ul>
+</ol>
 
 <h3>
-<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-idm1462').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm1462').style.visibility = 'hidden';"><a class="title_link" name="introduction">4.1 
-          Introduction</a><span id="ghlink-introduction-idm1462" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Introduction"></a><span onMouseOver="document.getElementById('ghlink-introduction-idm1428').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm1428').style.visibility = 'hidden';"><a class="title_link" name="introduction">4.1 
+          Introduction</a><span id="ghlink-introduction-idm1428" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -176,14 +176,14 @@ These instructions apply for both 32-bit and 64-bit Windows. Note that
 even if you build a 64-bit version of Erlang, most of the directories
 and files involved are still named win32. Some occurrences of the name
 win64 are however present. The installation file for a 64-bit Windows
-version of Erlang, for example, is <span class="code">otp_win64_23.exe</span>.
+version of Erlang, for example, is <span class="code">otp_win64_24.exe</span>.
 </p>
 
 <p>
 If you feel comfortable with the environment and build
 system, and have all the necessary tools, you have a great opportunity
 to make the Erlang/OTP distribution for Windows better. Please submit
-any suggestions to our <span class="bold_code bc-20"><a href="http://bugs.erlang.org">JIRA</a></span> and patches to our <span class="bold_code bc-20"><a href="https://github.com/erlang/otp">git project</a></span> to let
+any suggestions or patches to our <span class="bold_code bc-20"><a href="https://github.com/erlang/otp">git project</a></span> to let
 them find their way into the next version of Erlang. If making changes
 to the build system (like makefiles etc) please bear in mind that the
 same makefiles are used on Unix/VxWorks, so that your changes
@@ -196,8 +196,8 @@ specific code resides in the <span class="code">$ERL_TOP/erts/emulator/sys/win32
 
 
 <h3>
-<a name="Short-Version"></a><span onMouseOver="document.getElementById('ghlink-short-version-idm1476').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-short-version-idm1476').style.visibility = 'hidden';"><a class="title_link" name="short-version">4.2 
-          Short Version</a><span id="ghlink-short-version-idm1476" class="ghlink-after"><a href="#short-version" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Short-Version"></a><span onMouseOver="document.getElementById('ghlink-short-version-idm1441').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-short-version-idm1441').style.visibility = 'hidden';"><a class="title_link" name="short-version">4.2 
+          Short Version</a><span id="ghlink-short-version-idm1441" class="ghlink-after"><a href="#short-version" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -255,7 +255,7 @@ to the windows disk for example to: /mnt/c/src/
 
 </li>
 <li>
-<p>Install mingw-gcc, make and autoconf: <span class="code">sudo apt install gcc-mingw-w64 make autoconf</span>
+<p>Install mingw-gcc, make and autoconf: <span class="code">sudo apt install g++-mingw-w64 gcc-mingw-w64 make autoconf</span>
 </p>
 
 </li>
@@ -268,7 +268,7 @@ to the windows disk for example to: /mnt/c/src/
 <p>Modify PATH and other environment variables so that all these tools
 are runnable from a bash shell. Still standing in <span class="code">$ERL_TOP</span>, issue
 the following commands (for 32-bit Windows, remove the x64 from the
-first row and change <span class="code">otp_win64_23</span> to <span class="code">otp_win32_23</span> on
+first row and change <span class="code">otp_win64_24</span> to <span class="code">otp_win32_24</span> on
 the last row):
 </p>
 
@@ -278,18 +278,18 @@ $ ./otp_build configure
 $ ./otp_build boot -a
 $ ./otp_build release -a
 $ ./otp_build installer_win32
-$ release/win32/otp_win64_23 /S</pre></div>
+$ release/win32/otp_win64_24 /S</pre></div>
 </li>
 </ul>
-<p>Voila! <span class="code">Start-&gt;Programs-&gt;Erlang OTP 23-&gt;Erlang</span> starts the Erlang
+<p>Voila! <span class="code">Start-&gt;Programs-&gt;Erlang OTP 24-&gt;Erlang</span> starts the Erlang
 Windows shell.
 </p>
 </li></ul>
 
 
 <h3>
-<a name="Tools-you-Need-and-Their-Environment"></a><span onMouseOver="document.getElementById('ghlink-tools-you-need-and-their-environment-idm1513').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-you-need-and-their-environment-idm1513').style.visibility = 'hidden';"><a class="title_link" name="tools-you-need-and-their-environment">4.3 
-          Tools you Need and Their Environment</a><span id="ghlink-tools-you-need-and-their-environment-idm1513" class="ghlink-after"><a href="#tools-you-need-and-their-environment" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Tools-you-Need-and-Their-Environment"></a><span onMouseOver="document.getElementById('ghlink-tools-you-need-and-their-environment-idm1478').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-tools-you-need-and-their-environment-idm1478').style.visibility = 'hidden';"><a class="title_link" name="tools-you-need-and-their-environment">4.3 
+          Tools you Need and Their Environment</a><span id="ghlink-tools-you-need-and-their-environment-idm1478" class="ghlink-after"><a href="#tools-you-need-and-their-environment" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -309,7 +309,7 @@ the different tools:
 </p>
 
 <p>We have used and tested with WSL-1, WSL-2 was not available and may
-not be prefered when building Erlang/OTP since access to the windows
+not be preferred when building Erlang/OTP since access to the windows
 disk is (currently) slower WSL-2.
 </p>
 
@@ -382,18 +382,40 @@ URL: <span class="bold_code bc-20"><a href="http://wiki.openssl.org/index.php/Bi
 You need this to build wx and use gui's in debugger and observer.
 </p>
 
-<p>We recommend v3.1.3 or later.
-Unpack into <span class="code">c:/opt/local64/pgm/wxWidgets-3.1.3</span>
+<p>We recommend v3.1.4 or later.
+Unpack into <span class="code">c:/opt/local64/pgm/wxWidgets-3.1.4</span>
 </p>
 
-<p>If the <span class="code">wxUSE_POSTSCRIPT</span> isn't enabled in  <span class="code">c:/opt/local64/pgm/wxWidgets-3.1.3/include/wx/msw/setup.h</span>,
+<p>If the <span class="code">wxUSE_POSTSCRIPT</span> isn't enabled in  <span class="code">c:/opt/local64/pgm/wxWidgets-3.1.4/include/wx/msw/setup.h</span>,
 enable it.
 </p>
 
+<p>We recommend to enable for wxWebView wxUSE<strong>WEBVIEW</strong>EDGE.
+</p>
+<ul>
+<li>
+Download the nuget package 'Microsoft.Web.WebView2' (Version 0.9.488 or newer)
+
+</li>
+<li>
+Extract the package (it's a zip archive) to wxWidgets/3rdparty/webview2 (you should have 3rdparty/webview2/build/native/include/WebView2.h file after unpacking it)
+
+</li>
+<li>
+Enable wxUSE<strong>WEBVIEW</strong>EDGE in <span class="code">c:/opt/local64/pgm/wxWidgets-3.1.4/include/wx/msw/setup.h</span>
+
+</li>
+<li>
+After <span class="code">otp_build release -a</span> copy WebView2Loader.dll from the subdirectory corresponding to the architecture used (x86 or x64) of wxWidgets/3rdparty/webview2/build/ to your $ERL<strong>TOP/release/win32/erts-</strong>/bin/ directory
+<span class="code">cp /mnt/c/opt/local64/pgm/wxWidgets-3.1.4/3rdparty/webview2/runtimes/win-x64/native/WebView2Loader.dll $ERL_TOP/release/win32/erts-11.1.7/bin/</span>
+
+
+</li>
+</ul>
 <p>Build with:
 </p>
 
-<div class="example example-none"><pre>C:\...\&gt; cd c:\opt\local64\pgm\wxWidgets-3.1.3\build\msw
+<div class="example example-none"><pre>C:\...\&gt; cd c:\opt\local64\pgm\wxWidgets-3.1.4\build\msw
 C:\...\&gt; nmake TARGET_CPU=amd64 BUILD=release SHARED=0 DIR_SUFFIX_CPU= -f makefile.vc</pre></div>
 <p>Remove the <span class="code">TARGET_CPU=amd64</span> for 32bit build.
 </p>
@@ -402,7 +424,7 @@ C:\...\&gt; nmake TARGET_CPU=amd64 BUILD=release SHARED=0 DIR_SUFFIX_CPU= -f mak
 <li>
 <p>Get the Erlang source distribution (from <span class="bold_code bc-20"><a href="http://www.erlang.org/download.html">http://www.erlang.org/download.html</a></span>).
 The same as for Unix platforms. Preferably use tar to
-unpack the source tar.gz (<span class="code">tar zxf otp_src_23.tar.gz</span>) to somewhere
+unpack the source tar.gz (<span class="code">tar zxf otp_src_24.tar.gz</span>) to somewhere
 on the windows disk, <span class="code">/mnt/c/path/to/otp_src</span>
 </p>
 
@@ -411,18 +433,18 @@ on the windows disk, <span class="code">/mnt/c/path/to/otp_src</span>
 
 <p>Set the environment <span class="code">ERL_TOP</span> to point to the root directory of the
 source distribution. Let's say I stood in <span class="code">/mnt/c/src</span> and unpacked
-<span class="code">otp_src_23.tar.gz</span>, I then add the following to <span class="code">.profile</span>:
+<span class="code">otp_src_24.tar.gz</span>, I then add the following to <span class="code">.profile</span>:
 </p>
 
-<div class="example example-none"><pre>ERL_TOP=/mnt/c/src/otp_src_23
+<div class="example example-none"><pre>ERL_TOP=/mnt/c/src/otp_src_24
 export ERL_TOP</pre></div>
 </li>
 </ul>
 
 
 <h3>
-<a name="The-Shell-Environment"></a><span onMouseOver="document.getElementById('ghlink-the-shell-environment-idm1573').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-shell-environment-idm1573').style.visibility = 'hidden';"><a class="title_link" name="the-shell-environment">4.4 
-          The Shell Environment</a><span id="ghlink-the-shell-environment-idm1573" class="ghlink-after"><a href="#the-shell-environment" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="The-Shell-Environment"></a><span onMouseOver="document.getElementById('ghlink-the-shell-environment-idm1550').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-shell-environment-idm1550').style.visibility = 'hidden';"><a class="title_link" name="the-shell-environment">4.4 
+          The Shell Environment</a><span id="ghlink-the-shell-environment-idm1550" class="ghlink-after"><a href="#the-shell-environment" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -472,8 +494,8 @@ to that file.
 
 
 <h3>
-<a name="Building-and-Installing"></a><span onMouseOver="document.getElementById('ghlink-building-and-installing-idm1598').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-and-installing-idm1598').style.visibility = 'hidden';"><a class="title_link" name="building-and-installing">4.5 
-          Building and Installing</a><span id="ghlink-building-and-installing-idm1598" class="ghlink-after"><a href="#building-and-installing" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Building-and-Installing"></a><span onMouseOver="document.getElementById('ghlink-building-and-installing-idm1575').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-building-and-installing-idm1575').style.visibility = 'hidden';"><a class="title_link" name="building-and-installing">4.5 
+          Building and Installing</a><span id="ghlink-building-and-installing-idm1575" class="ghlink-after"><a href="#building-and-installing" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -488,7 +510,7 @@ $ ./otp_build boot -a
 $ ./otp_build release -a &lt;installation directory&gt;
 $ ./otp_build installer_win32 &lt;installation directory&gt; # optional</pre></div>
 <p>
-Now you will have a file called <span class="code">otp_win32_23.exe</span> or <span class="code">otp_win64_23.exe</span>
+Now you will have a file called <span class="code">otp_win32_24.exe</span> or <span class="code">otp_win64_24.exe</span>
 in the <span class="code">&lt;installation directory&gt;</span>, i.e. <span class="code">$ERL_TOP/release/win32</span>.
 </p>
 
@@ -496,7 +518,7 @@ in the <span class="code">&lt;installation directory&gt;</span>, i.e. <span clas
 Lets get into more detail:
 </p>
 
-<ul>
+<ol>
 <li>
 <p><span class="code">$ ./otp_build autoconf</span> - This step rebuilds the configure scripts
 to work correctly in your environment. In an ideal world, this
@@ -539,7 +561,7 @@ matter if you're going to build a self extracting installer too.
 </li>
 <li>
 <p><span class="code">$ ./otp_build installer_win32</span> - Creates the self extracting installer executable.
-The executable <span class="code">otp_win32_23.exe</span> or <span class="code">otp_win64_23.exe</span> will be placed
+The executable <span class="code">otp_win32_24.exe</span> or <span class="code">otp_win64_24.exe</span> will be placed
 in the top directory of the release created in the previous step. If
 no release directory is specified, the release is expected to have
 been built to <span class="code">$ERL_TOP/release/win32</span>, which also will be the place
@@ -556,24 +578,24 @@ with the parameter <span class="code">/S</span> (capital S) like in:
 </p>
 
 <div class="example example-none"><pre>$ cd $ERL_TOP
-$ release/win32/otp_win32_23 /S
+$ release/win32/otp_win32_24 /S
 ...</pre></div>
 <p>or
 </p>
 
 <div class="example example-none"><pre>$ cd $ERL_TOP
-$ release/win32/otp_win64_23 /S
+$ release/win32/otp_win64_24 /S
 ...</pre></div>
-<p>and after a while Erlang/OTP-23 will have been installed in
-<span class="code">C:\Program Files\erl11.2.2\</span>, with shortcuts in the menu etc.
+<p>and after a while Erlang/OTP-24 will have been installed in
+<span class="code">C:\Program Files\erl12.0\</span>, with shortcuts in the menu etc.
 </p>
 </li>
-</ul>
+</ol>
 
 
 <h3>
-<a name="Development"></a><span onMouseOver="document.getElementById('ghlink-development-idm1643').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-development-idm1643').style.visibility = 'hidden';"><a class="title_link" name="development">4.6 
-          Development</a><span id="ghlink-development-idm1643" class="ghlink-after"><a href="#development" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Development"></a><span onMouseOver="document.getElementById('ghlink-development-idm1620').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-development-idm1620').style.visibility = 'hidden';"><a class="title_link" name="development">4.6 
+          Development</a><span id="ghlink-development-idm1620" class="ghlink-after"><a href="#development" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -648,7 +670,7 @@ or even in the source directory...
 $ make opt</pre></div>
 <p>
 Note that you're expected to have a fresh Erlang in your path when
-doing this, preferably the plain 23 you have built in the previous
+doing this, preferably the plain 24 you have built in the previous
 steps. You could also add <span class="code">$ERL_TOP/bootstrap/bin</span> to your <span class="code">PATH</span> before
 rebuilding specific libraries. That would give you a good enough
 Erlang system to compile any OTP erlang code.  Setting up the path
@@ -704,8 +726,8 @@ That's basically all you need to get going.
 
 
 <h3>
-<a name="Frequently-Asked-Questions"></a><span onMouseOver="document.getElementById('ghlink-frequently-asked-questions-idm1697').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-frequently-asked-questions-idm1697').style.visibility = 'hidden';"><a class="title_link" name="frequently-asked-questions">4.7 
-          Frequently Asked Questions</a><span id="ghlink-frequently-asked-questions-idm1697" class="ghlink-after"><a href="#frequently-asked-questions" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
+<a name="Frequently-Asked-Questions"></a><span onMouseOver="document.getElementById('ghlink-frequently-asked-questions-idm1674').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-frequently-asked-questions-idm1674').style.visibility = 'hidden';"><a class="title_link" name="frequently-asked-questions">4.7 
+          Frequently Asked Questions</a><span id="ghlink-frequently-asked-questions-idm1674" class="ghlink-after"><a href="#frequently-asked-questions" title="Link to this place!"><span class="paperclip-after"></span></a></span></span>
 </h3>
 
 
@@ -815,7 +837,7 @@ the Erlang source under WSL.
 </p>
 
 <p>A:  We use WSL 1 with Ubuntu 18.04.
-The GCC we used for 23 was version 7.3-win32.
+The GCC we used for 24 was version 7.3-win32.
 We used Visual studio 2019, Sun's JDK 1.8.0_241,
 NSIS 3.05, Win32 OpenSSL 1.1.1d and wxWidgets-3.1.3.
 </p>

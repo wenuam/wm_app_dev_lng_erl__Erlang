@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.2.2</p>
+<p class="section-version">Version 12.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -139,6 +139,7 @@
 <li title="Supervisor Flags"><a href="sup_princ.html#supervisor-flags">Supervisor Flags</a></li>
 <li title="Restart Strategy"><a href="sup_princ.html#restart-strategy">Restart Strategy</a></li>
 <li title="Maximum Restart Intensity"><a href="sup_princ.html#maximum-restart-intensity">Maximum Restart Intensity</a></li>
+<li title="Automatic Shutdown"><a href="sup_princ.html#automatic-shutdown">Automatic Shutdown</a></li>
 <li title="Child Specification"><a href="sup_princ.html#child-specification">Child Specification</a></li>
 <li title="Starting a Supervisor"><a href="sup_princ.html#starting-a-supervisor">Starting a Supervisor</a></li>
 <li title="Adding a Child Process"><a href="sup_princ.html#adding-a-child-process">Adding a Child Process</a></li>
@@ -247,8 +248,8 @@
   
   <a name="distributed%20appl"></a>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-introduction-idm2506').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm2506').style.visibility = 'hidden';"><a class="title_link" name="introduction">9.1 
-          Introduction</a><span id="ghlink-introduction-idm2506" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-introduction-idm2605').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-introduction-idm2605').style.visibility = 'hidden';"><a class="title_link" name="introduction">9.1 
+          Introduction</a><span id="ghlink-introduction-idm2605" class="ghlink-after"><a href="#introduction" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>In a distributed system with several Erlang nodes, it can be
       necessary to control applications in a distributed manner. If
@@ -266,8 +267,8 @@
       can be used for this purpose.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-specifying-distributed-applications-idm2514').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-distributed-applications-idm2514').style.visibility = 'hidden';"><a class="title_link" name="specifying-distributed-applications">9.2 
-          Specifying Distributed Applications</a><span id="ghlink-specifying-distributed-applications-idm2514" class="ghlink-after"><a href="#specifying-distributed-applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-specifying-distributed-applications-idm2613').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-specifying-distributed-applications-idm2613').style.visibility = 'hidden';"><a class="title_link" name="specifying-distributed-applications">9.2 
+          Specifying Distributed Applications</a><span id="ghlink-specifying-distributed-applications-idm2613" class="ghlink-after"><a href="#specifying-distributed-applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L52" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>Distributed applications are controlled by both the application
     controller and a distributed application controller process,
@@ -341,8 +342,8 @@
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-distributed-applications-idm2564').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-distributed-applications-idm2564').style.visibility = 'hidden';"><a class="title_link" name="starting-and-stopping-distributed-applications">9.3 
-          Starting and Stopping Distributed Applications</a><span id="ghlink-starting-and-stopping-distributed-applications-idm2564" class="ghlink-after"><a href="#starting-and-stopping-distributed-applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-starting-and-stopping-distributed-applications-idm2663').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-starting-and-stopping-distributed-applications-idm2663').style.visibility = 'hidden';"><a class="title_link" name="starting-and-stopping-distributed-applications">9.3 
+          Starting and Stopping Distributed Applications</a><span id="ghlink-starting-and-stopping-distributed-applications-idm2663" class="ghlink-after"><a href="#starting-and-stopping-distributed-applications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>When all involved (mandatory) nodes have been started,
       the distributed application can be started by calling
@@ -380,8 +381,8 @@
       <span class="code">application:stop(Application)</span> at all involved nodes.</p>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-failover-idm2589').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-failover-idm2589').style.visibility = 'hidden';"><a class="title_link" name="failover">9.4 
-          Failover</a><span id="ghlink-failover-idm2589" class="ghlink-after"><a href="#failover" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-failover-idm2688').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-failover-idm2688').style.visibility = 'hidden';"><a class="title_link" name="failover">9.4 
+          Failover</a><span id="ghlink-failover-idm2688" class="ghlink-after"><a href="#failover" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L154" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>If the node where the application is running goes down,
       the application is restarted (after the specified time-out) at
@@ -425,8 +426,8 @@
     </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-takeover-idm2624').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takeover-idm2624').style.visibility = 'hidden';"><a class="title_link" name="takeover">9.5 
-          Takeover</a><span id="ghlink-takeover-idm2624" class="ghlink-after"><a href="#takeover" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-takeover-idm2723').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-takeover-idm2723').style.visibility = 'hidden';"><a class="title_link" name="takeover">9.5 
+          Takeover</a><span id="ghlink-takeover-idm2723" class="ghlink-after"><a href="#takeover" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/distributed_applications.xml#L192" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>If a node is started, which has higher priority according
       to <span class="code">distributed</span> than the node where a distributed

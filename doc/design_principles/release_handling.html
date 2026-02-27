@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">OTP Design Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.2.2</p>
+<p class="section-version">Version 12.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -139,6 +139,7 @@
 <li title="Supervisor Flags"><a href="sup_princ.html#supervisor-flags">Supervisor Flags</a></li>
 <li title="Restart Strategy"><a href="sup_princ.html#restart-strategy">Restart Strategy</a></li>
 <li title="Maximum Restart Intensity"><a href="sup_princ.html#maximum-restart-intensity">Maximum Restart Intensity</a></li>
+<li title="Automatic Shutdown"><a href="sup_princ.html#automatic-shutdown">Automatic Shutdown</a></li>
 <li title="Child Specification"><a href="sup_princ.html#child-specification">Child Specification</a></li>
 <li title="Starting a Supervisor"><a href="sup_princ.html#starting-a-supervisor">Starting a Supervisor</a></li>
 <li title="Adding a Child Process"><a href="sup_princ.html#adding-a-child-process">Adding a Child Process</a></li>
@@ -247,8 +248,8 @@
   
   <a name="release%20handling"></a>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-release-handling-principles-idm2845').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-principles-idm2845').style.visibility = 'hidden';"><a class="title_link" name="release-handling-principles">11.1 
-          Release Handling Principles</a><span id="ghlink-release-handling-principles-idm2845" class="ghlink-after"><a href="#release-handling-principles" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-release-handling-principles-idm2944').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-principles-idm2944').style.visibility = 'hidden';"><a class="title_link" name="release-handling-principles">11.1 
+          Release Handling Principles</a><span id="ghlink-release-handling-principles-idm2944" class="ghlink-after"><a href="#release-handling-principles" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L34" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>An important feature of the Erlang programming language is
       the ability to change module code in runtime,
@@ -269,7 +270,7 @@
     thus consists of the Kernel, STDLIB, and SASL
     applications.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-release-handling-workflow-idm2858').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-workflow-idm2858').style.visibility = 'hidden';"><a class="title_link" name="release-handling-workflow">Release Handling Workflow</a><span id="ghlink-release-handling-workflow-idm2858" class="ghlink-after"><a href="#release-handling-workflow" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L55" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-release-handling-workflow-idm2957').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-workflow-idm2957').style.visibility = 'hidden';"><a class="title_link" name="release-handling-workflow">Release Handling Workflow</a><span id="ghlink-release-handling-workflow-idm2957" class="ghlink-after"><a href="#release-handling-workflow" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L55" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p><strong>Step 1</strong>) A release is created as described in
         <span class="bold_code bc-19"><a href="release_structure.html">Releases</a></span>.</p>
@@ -310,7 +311,7 @@
       </ul>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-release-handling-aspects-idm2891').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-aspects-idm2891').style.visibility = 'hidden';"><a class="title_link" name="release-handling-aspects">Release Handling Aspects</a><span id="ghlink-release-handling-aspects-idm2891" class="ghlink-after"><a href="#release-handling-aspects" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L96" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-release-handling-aspects-idm2990').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-aspects-idm2990').style.visibility = 'hidden';"><a class="title_link" name="release-handling-aspects">Release Handling Aspects</a><span id="ghlink-release-handling-aspects-idm2990" class="ghlink-after"><a href="#release-handling-aspects" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L96" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p><span class="bold_code bc-19"><a href="appup_cookbook.html">Appup Cookbook</a></span>,
         contains examples of <span class="code">.appup</span> files
@@ -343,8 +344,8 @@
   
 
   <h3>
-<a name="req"></a><span onMouseOver="document.getElementById('ghlink-requirements-idm2906').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-requirements-idm2906').style.visibility = 'hidden';"><a class="title_link" name="requirements">11.2 
-          Requirements</a><span id="ghlink-requirements-idm2906" class="ghlink-after"><a href="#requirements" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L128" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="req"></a><span onMouseOver="document.getElementById('ghlink-requirements-idm3005').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-requirements-idm3005').style.visibility = 'hidden';"><a class="title_link" name="requirements">11.2 
+          Requirements</a><span id="ghlink-requirements-idm3005" class="ghlink-after"><a href="#requirements" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L128" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -383,8 +384,8 @@
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-distributed-systems-idm2928').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distributed-systems-idm2928').style.visibility = 'hidden';"><a class="title_link" name="distributed-systems">11.3 
-          Distributed Systems</a><span id="ghlink-distributed-systems-idm2928" class="ghlink-after"><a href="#distributed-systems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L166" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-distributed-systems-idm3027').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-distributed-systems-idm3027').style.visibility = 'hidden';"><a class="title_link" name="distributed-systems">11.3 
+          Distributed Systems</a><span id="ghlink-distributed-systems-idm3027" class="ghlink-after"><a href="#distributed-systems" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L166" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>If the system consists of several Erlang nodes, each node can use
       its own version of the release. The release handler is a locally
@@ -396,8 +397,8 @@
   
 
   <h3>
-<a name="instr"></a><span onMouseOver="document.getElementById('ghlink-release-handling-instructions-idm2933').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-instructions-idm2933').style.visibility = 'hidden';"><a class="title_link" name="release-handling-instructions">11.4 
-          Release Handling Instructions</a><span id="ghlink-release-handling-instructions-idm2933" class="ghlink-after"><a href="#release-handling-instructions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L177" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="instr"></a><span onMouseOver="document.getElementById('ghlink-release-handling-instructions-idm3032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-handling-instructions-idm3032').style.visibility = 'hidden';"><a class="title_link" name="release-handling-instructions">11.4 
+          Release Handling Instructions</a><span id="ghlink-release-handling-instructions-idm3032" class="ghlink-after"><a href="#release-handling-instructions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L177" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -425,7 +426,7 @@
     module is the residence module for that process.
     The callback module is a functional module.</p>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-load_module-idm2951').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-load_module-idm2951').style.visibility = 'hidden';"><a class="title_link" name="load_module">load_module</a><span id="ghlink-load_module-idm2951" class="ghlink-after"><a href="#load_module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L202" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-load_module-idm3050').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-load_module-idm3050').style.visibility = 'hidden';"><a class="title_link" name="load_module">load_module</a><span id="ghlink-load_module-idm3050" class="ghlink-after"><a href="#load_module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L202" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p>If a simple extension has been made to a functional module, it
         is sufficient to load the new version of the module into
@@ -435,7 +436,7 @@
       <div class="example example-none"><pre>{load_module, Module}</pre></div>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-update-idm2956').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-update-idm2956').style.visibility = 'hidden';"><a class="title_link" name="update">update</a><span id="ghlink-update-idm2956" class="ghlink-after"><a href="#update" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-update-idm3055').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-update-idm3055').style.visibility = 'hidden';"><a class="title_link" name="update">update</a><span id="ghlink-update-idm3055" class="ghlink-after"><a href="#update" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p>If a more complex change has been made, for example, a change
         to the format of the internal state of a <span class="code">gen_server</span>, simple
@@ -481,7 +482,7 @@
         <span class="code">sys:resume/1,2</span>, respectively.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-add_module-and-delete_module-idm2990').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-add_module-and-delete_module-idm2990').style.visibility = 'hidden';"><a class="title_link" name="add_module-and-delete_module">add_module and delete_module</a><span id="ghlink-add_module-and-delete_module-idm2990" class="ghlink-after"><a href="#add_module-and-delete_module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L261" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-add_module-and-delete_module-idm3089').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-add_module-and-delete_module-idm3089').style.visibility = 'hidden';"><a class="title_link" name="add_module-and-delete_module">add_module and delete_module</a><span id="ghlink-add_module-and-delete_module-idm3089" class="ghlink-after"><a href="#add_module-and-delete_module" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L261" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p>If a new module is introduced, the following instruction is
         used:</p>
@@ -501,7 +502,7 @@
         a situation with failing supervisor restarts.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-application-instructions-idm3001').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-instructions-idm3001').style.visibility = 'hidden';"><a class="title_link" name="application-instructions">Application Instructions</a><span id="ghlink-application-instructions-idm3001" class="ghlink-after"><a href="#application-instructions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L283" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-application-instructions-idm3100').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-instructions-idm3100').style.visibility = 'hidden';"><a class="title_link" name="application-instructions">Application Instructions</a><span id="ghlink-application-instructions-idm3100" class="ghlink-after"><a href="#application-instructions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L283" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p>The following is the instruction for adding an application:</p>
       <div class="example example-none"><pre>{add_application, Application}</pre></div>
@@ -523,7 +524,7 @@
         sequence.</p>
     
 
-    <h4><span onMouseOver="document.getElementById('ghlink-apply--low-level--idm3018').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-apply--low-level--idm3018').style.visibility = 'hidden';"><a class="title_link" name="apply--low-level-">apply (Low-Level)</a><span id="ghlink-apply--low-level--idm3018" class="ghlink-after"><a href="#apply--low-level-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L308" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-apply--low-level--idm3117').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-apply--low-level--idm3117').style.visibility = 'hidden';"><a class="title_link" name="apply--low-level-">apply (Low-Level)</a><span id="ghlink-apply--low-level--idm3117" class="ghlink-after"><a href="#apply--low-level-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L308" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
       <p>To call an arbitrary function from the release handler,
         the following instruction is used:</p>
@@ -532,7 +533,7 @@
     
 
     <h4>
-<a name="restart_new_emulator_instr"></a><span onMouseOver="document.getElementById('ghlink-restart_new_emulator--low-level--idm3024').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restart_new_emulator--low-level--idm3024').style.visibility = 'hidden';"><a class="title_link" name="restart_new_emulator--low-level-">restart_new_emulator (Low-Level)</a><span id="ghlink-restart_new_emulator--low-level--idm3024" class="ghlink-after"><a href="#restart_new_emulator--low-level-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L317" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="restart_new_emulator_instr"></a><span onMouseOver="document.getElementById('ghlink-restart_new_emulator--low-level--idm3123').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restart_new_emulator--low-level--idm3123').style.visibility = 'hidden';"><a class="title_link" name="restart_new_emulator--low-level-">restart_new_emulator (Low-Level)</a><span id="ghlink-restart_new_emulator--low-level--idm3123" class="ghlink-after"><a href="#restart_new_emulator--low-level-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L317" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h4>
       
       
@@ -591,7 +592,7 @@
     
 
     <h4>
-<a name="restart_emulator_instr"></a><span onMouseOver="document.getElementById('ghlink-restart_emulator--low-level--idm3051').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restart_emulator--low-level--idm3051').style.visibility = 'hidden';"><a class="title_link" name="restart_emulator--low-level-">restart_emulator (Low-Level)</a><span id="ghlink-restart_emulator--low-level--idm3051" class="ghlink-after"><a href="#restart_emulator--low-level-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L371" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="restart_emulator_instr"></a><span onMouseOver="document.getElementById('ghlink-restart_emulator--low-level--idm3150').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-restart_emulator--low-level--idm3150').style.visibility = 'hidden';"><a class="title_link" name="restart_emulator--low-level-">restart_emulator (Low-Level)</a><span id="ghlink-restart_emulator--low-level--idm3150" class="ghlink-after"><a href="#restart_emulator--low-level-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L371" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h4>
       
       
@@ -614,8 +615,8 @@
   
 
   <h3>
-<a name="appup"></a><span onMouseOver="document.getElementById('ghlink-application-upgrade-file-idm3062').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-upgrade-file-idm3062').style.visibility = 'hidden';"><a class="title_link" name="application-upgrade-file">11.5 
-          Application Upgrade File</a><span id="ghlink-application-upgrade-file-idm3062" class="ghlink-after"><a href="#application-upgrade-file" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L392" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="appup"></a><span onMouseOver="document.getElementById('ghlink-application-upgrade-file-idm3161').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-application-upgrade-file-idm3161').style.visibility = 'hidden';"><a class="title_link" name="application-upgrade-file">11.5 
+          Application Upgrade File</a><span id="ghlink-application-upgrade-file-idm3161" class="ghlink-after"><a href="#application-upgrade-file" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L392" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -709,8 +710,8 @@ handle_cast({free, Ch}, Chs) -&gt;
   
 
   <h3>
-<a name="relup"></a><span onMouseOver="document.getElementById('ghlink-release-upgrade-file-idm3107').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-upgrade-file-idm3107').style.visibility = 'hidden';"><a class="title_link" name="release-upgrade-file">11.6 
-          Release Upgrade File</a><span id="ghlink-release-upgrade-file-idm3107" class="ghlink-after"><a href="#release-upgrade-file" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L487" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="relup"></a><span onMouseOver="document.getElementById('ghlink-release-upgrade-file-idm3206').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-release-upgrade-file-idm3206').style.visibility = 'hidden';"><a class="title_link" name="release-upgrade-file">11.6 
+          Release Upgrade File</a><span id="ghlink-release-upgrade-file-idm3206" class="ghlink-after"><a href="#release-upgrade-file" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L487" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -761,8 +762,8 @@ ok</pre></div>
   
 
   <h3>
-<a name="rel_handler"></a><span onMouseOver="document.getElementById('ghlink-installing-a-release-idm3146').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-installing-a-release-idm3146').style.visibility = 'hidden';"><a class="title_link" name="installing-a-release">11.7 
-          Installing a Release</a><span id="ghlink-installing-a-release-idm3146" class="ghlink-after"><a href="#installing-a-release" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L537" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="rel_handler"></a><span onMouseOver="document.getElementById('ghlink-installing-a-release-idm3245').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-installing-a-release-idm3245').style.visibility = 'hidden';"><a class="title_link" name="installing-a-release">11.7 
+          Installing a Release</a><span id="ghlink-installing-a-release-idm3245" class="ghlink-after"><a href="#installing-a-release" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L537" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     
@@ -822,7 +823,7 @@ ok</pre></div>
       the <span class="code">$ROOT/releases/Vsn</span> directory, are removed.</p>
     <div class="example example-none"><pre>release_handler:remove_release(Vsn) =&gt; ok</pre></div>
 
-    <h4><span onMouseOver="document.getElementById('ghlink-example--continued-from-the-previous-sections--idm3196').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example--continued-from-the-previous-sections--idm3196').style.visibility = 'hidden';"><a class="title_link" name="example--continued-from-the-previous-sections-">Example (continued from the previous sections)</a><span id="ghlink-example--continued-from-the-previous-sections--idm3196" class="ghlink-after"><a href="#example--continued-from-the-previous-sections-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L599" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
+    <h4><span onMouseOver="document.getElementById('ghlink-example--continued-from-the-previous-sections--idm3295').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-example--continued-from-the-previous-sections--idm3295').style.visibility = 'hidden';"><a class="title_link" name="example--continued-from-the-previous-sections-">Example (continued from the previous sections)</a><span id="ghlink-example--continued-from-the-previous-sections--idm3295" class="ghlink-after"><a href="#example--continued-from-the-previous-sections-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L599" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h4>
       
     <p><strong>Step 1)</strong> Create a target system as described in
       System Principles of the first version <span class="code">"A"</span>
@@ -916,8 +917,8 @@ ok</pre></div>
   
 
   <h3>
-<a name="sys"></a><span onMouseOver="document.getElementById('ghlink-updating-application-specifications-idm3270').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-application-specifications-idm3270').style.visibility = 'hidden';"><a class="title_link" name="updating-application-specifications">11.8 
-          Updating Application Specifications</a><span id="ghlink-updating-application-specifications-idm3270" class="ghlink-after"><a href="#updating-application-specifications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L694" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
+<a name="sys"></a><span onMouseOver="document.getElementById('ghlink-updating-application-specifications-idm3369').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-updating-application-specifications-idm3369').style.visibility = 'hidden';"><a class="title_link" name="updating-application-specifications">11.8 
+          Updating Application Specifications</a><span id="ghlink-updating-application-specifications-idm3369" class="ghlink-after"><a href="#updating-application-specifications" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/design_principles/release_handling.xml#L694" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span>
 </h3>
     
     

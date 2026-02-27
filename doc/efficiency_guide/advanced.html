@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.2.2</p>
+<p class="section-version">Version 12.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -192,8 +192,8 @@
 <h1>10 Advanced</h1>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-memory-idm964').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-idm964').style.visibility = 'hidden';"><a class="title_link" name="memory">10.1 
-          Memory</a><span id="ghlink-memory-idm964" class="ghlink-after"><a href="#memory" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/advanced.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-memory-idm999').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-idm999').style.visibility = 'hidden';"><a class="title_link" name="memory">10.1 
+          Memory</a><span id="ghlink-memory-idm999" class="ghlink-after"><a href="#memory" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/advanced.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>A good start when programming efficiently is to know
       how much memory different data types and operations require. It is
@@ -265,27 +265,29 @@
       </tr>
 <tr>
         <td align="left" valign="middle">Pid</td>
-        <td align="left" valign="middle">1 word for a process identifier from the current local node
-	+ 5 words for a process identifier from another node.<br>
+        <td align="left" valign="middle">1 word for a process identifier from the current local node.<br>
+	On 32-bit: 6 words for a process identifier from another node.<br>
+	On 64-bit: 5 words for a process identifier from another node.<br>
 	A process identifier refers into a process table and a node table,
 	which also consumes memory.</td>
       </tr>
 <tr>
         <td align="left" valign="middle">Port</td>
-        <td align="left" valign="middle">1 word for a port identifier from the current local node
-	+ 5 words for a port identifier from another node.<br>
+        <td align="left" valign="middle">1 word for a port identifier from the current local node.<br>
+	5 words for a port identifier from another node.<br>
 	A port identifier refers into a port table and a node table,
 	which also consumes memory.</td>
       </tr>
 <tr>
         <td align="left" valign="middle">Reference</td>
-        <td align="left" valign="middle">On 32-bit architectures: 5 words for a reference from the
-	current local node + 7 words for a reference from another
+        <td align="left" valign="middle">On 32-bit architectures: 4-7 words for a reference from the
+	current local node, and 7-9 words for a reference from another
 	node.<br>
-	On 64-bit architectures: 4 words for a reference from the current
-	local node + 6 words for a reference from another node.<br>
-	A reference refers into a node table, which also consumes
-	memory.</td>
+	On 64-bit architectures: 4-6 words for a reference from the current
+	local node, and 6-7 words for a reference from another node.<br>
+	A reference also refers into more or less emulator internal data
+	structures which also consumes memory. At a minimum it
+	refers into the node tables.</td>
       </tr>
 <tr>
         <td align="left" valign="middle">Fun</td>
@@ -309,8 +311,8 @@
 </div>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-system-limits-idm1040').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-limits-idm1040').style.visibility = 'hidden';"><a class="title_link" name="system-limits">10.2 
-          System Limits</a><span id="ghlink-system-limits-idm1040" class="ghlink-after"><a href="#system-limits" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/advanced.xml#L143" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-system-limits-idm1078').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-system-limits-idm1078').style.visibility = 'hidden';"><a class="title_link" name="system-limits">10.2 
+          System Limits</a><span id="ghlink-system-limits-idm1078" class="ghlink-after"><a href="#system-limits" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/advanced.xml#L145" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
     <p>The Erlang language specification puts no limits on the number of
     processes, length of atoms, and so on. However, for performance and

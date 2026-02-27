@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.2.2</p>
+<p class="section-version">Version 12.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -196,8 +196,8 @@
   drivers.</p>
   <p>It is assumed that you have a good understanding of drivers.</p>
 
-  <h3><span onMouseOver="document.getElementById('ghlink-drivers-and-concurrency-idm901').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-drivers-and-concurrency-idm901').style.visibility = 'hidden';"><a class="title_link" name="drivers-and-concurrency">9.1 
-          Drivers and Concurrency</a><span id="ghlink-drivers-and-concurrency-idm901" class="ghlink-after"><a href="#drivers-and-concurrency" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-drivers-and-concurrency-idm936').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-drivers-and-concurrency-idm936').style.visibility = 'hidden';"><a class="title_link" name="drivers-and-concurrency">9.1 
+          Drivers and Concurrency</a><span id="ghlink-drivers-and-concurrency-idm936" class="ghlink-after"><a href="#drivers-and-concurrency" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L36" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p>The runtime system always takes a lock before running
@@ -229,8 +229,8 @@ client_port() -&gt;
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-avoiding-copying-binaries-when-calling-a-driver-idm909').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-avoiding-copying-binaries-when-calling-a-driver-idm909').style.visibility = 'hidden';"><a class="title_link" name="avoiding-copying-binaries-when-calling-a-driver">9.2 
-          Avoiding Copying Binaries When Calling a Driver</a><span id="ghlink-avoiding-copying-binaries-when-calling-a-driver-idm909" class="ghlink-after"><a href="#avoiding-copying-binaries-when-calling-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L69" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-avoiding-copying-binaries-when-calling-a-driver-idm944').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-avoiding-copying-binaries-when-calling-a-driver-idm944').style.visibility = 'hidden';"><a class="title_link" name="avoiding-copying-binaries-when-calling-a-driver">9.2 
+          Avoiding Copying Binaries When Calling a Driver</a><span id="ghlink-avoiding-copying-binaries-when-calling-a-driver-idm944" class="ghlink-after"><a href="#avoiding-copying-binaries-when-calling-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L69" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p>There are basically two ways to avoid copying a binary that is
@@ -262,8 +262,8 @@ client_port() -&gt;
     </ul>
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-returning-small-binaries-from-a-driver-idm927').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-returning-small-binaries-from-a-driver-idm927').style.visibility = 'hidden';"><a class="title_link" name="returning-small-binaries-from-a-driver">9.3 
-          Returning Small Binaries from a Driver</a><span id="ghlink-returning-small-binaries-from-a-driver-idm927" class="ghlink-after"><a href="#returning-small-binaries-from-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-returning-small-binaries-from-a-driver-idm962').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-returning-small-binaries-from-a-driver-idm962').style.visibility = 'hidden';"><a class="title_link" name="returning-small-binaries-from-a-driver">9.3 
+          Returning Small Binaries from a Driver</a><span id="ghlink-returning-small-binaries-from-a-driver-idm962" class="ghlink-after"><a href="#returning-small-binaries-from-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L99" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p>The runtime system can represent binaries up to 64 bytes as
@@ -282,8 +282,8 @@ client_port() -&gt;
 
   
 
-  <h3><span onMouseOver="document.getElementById('ghlink-returning-large-binaries-without-copying-from-a-driver-idm934').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-returning-large-binaries-without-copying-from-a-driver-idm934').style.visibility = 'hidden';"><a class="title_link" name="returning-large-binaries-without-copying-from-a-driver">9.4 
-          Returning Large Binaries without Copying from a Driver</a><span id="ghlink-returning-large-binaries-without-copying-from-a-driver-idm934" class="ghlink-after"><a href="#returning-large-binaries-without-copying-from-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L118" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
+  <h3><span onMouseOver="document.getElementById('ghlink-returning-large-binaries-without-copying-from-a-driver-idm969').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-returning-large-binaries-without-copying-from-a-driver-idm969').style.visibility = 'hidden';"><a class="title_link" name="returning-large-binaries-without-copying-from-a-driver">9.4 
+          Returning Large Binaries without Copying from a Driver</a><span id="ghlink-returning-large-binaries-without-copying-from-a-driver-idm969" class="ghlink-after"><a href="#returning-large-binaries-without-copying-from-a-driver" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/drivers.xml#L118" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></span></h3>
     
 
     <p>To avoid copying data when a large binary is sent or returned from

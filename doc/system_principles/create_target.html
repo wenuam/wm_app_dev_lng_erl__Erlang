@@ -48,10 +48,10 @@
 <div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">System Principles</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 11.2.2</p>
+<p class="section-version">Version 12.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-11.2.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-12.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -204,7 +204,7 @@ os&gt; <span class="bold_code bc-12">erl -pa /home/user/target_system/myapps/pea
 1&gt; <span class="bold_code bc-12">target_system:create("mysystem").</span></pre></div>
     <p>The function <span class="code">target_system:create/1</span> performs the
       following:</p>
-    <ul>
+    <ol>
       <li>Reads the file <span class="code">mysystem.rel</span> and creates a new file
       <span class="code">plain.rel</span> that is identical to the former, except that it
        only lists the Kernel and STDLIB applications.</li>
@@ -259,7 +259,7 @@ lib/pea-1.0/</pre></div>
        file to the <span class="code">start_erl</span> script.</li>
       <li>Recreates the file <span class="code">mysystem.tar.gz</span> from the directories
        in the directory <span class="code">tmp</span> and removes <span class="code">tmp</span>.</li>
-    </ul>
+    </ol>
   
 
   <h3><span onMouseOver="document.getElementById('ghlink-installing-a-target-system-idm382').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-installing-a-target-system-idm382').style.visibility = 'hidden';"><a class="title_link" name="installing-a-target-system">3.2 
@@ -271,7 +271,7 @@ lib/pea-1.0/</pre></div>
 2&gt; <span class="bold_code bc-12">target_system:install("mysystem", "/usr/local/erl-target").</span></pre></div>
     <p>The function <span class="code">target_system:install/2</span> performs the following:
       </p>
-    <ul>
+    <ol>
       <li>Extracts the tar file <span class="code">mysystem.tar.gz</span> into the target
        directory <span class="code">/usr/local/erl-target</span>.</li>
       <li>In the target directory reads the file
@@ -286,7 +286,7 @@ lib/pea-1.0/</pre></div>
        directory.</li>
       <li>Finally the target <span class="code">releases/RELEASES</span> file is created
        from data in the file <span class="code">releases/mysystem.rel</span>.</li>
-    </ul>
+    </ol>
   
 
   <h3>
@@ -302,14 +302,14 @@ os&gt; <span class="bold_code bc-12">/usr/local/erl-target/bin/erl</span></pre><
     <p>Here only the Kernel and STDLIB applications are
       started, that is, the system is started as an ordinary development
       system. Only two files are needed for all this to work:</p>
-      <ul>
+      <ol>
 	<li>
 <span class="code">bin/erl</span> (obtained from
 	<span class="code">erts-5.10.4/bin/erl.src</span>)</li>
 	<li>
 <span class="code">bin/start.boot</span> (a copy of
 	<span class="code">plain.boot</span>)</li>
-      </ul>
+      </ol>
     <p>We can also start a distributed system (requires <span class="code">bin/epmd</span>).</p>
     <p>To start all applications specified in the original
       <span class="code">mysystem.rel</span> file, use flag <span class="code">-boot</span> as follows:</p>
@@ -331,16 +331,16 @@ os&gt; <span class="bold_code bc-12">/usr/local/erl-target/bin/erl -boot /usr/lo
       the runtime system to file. It also provides a simple mechanism
       for attaching to the Erlang shell (<span class="code">to_erl</span>).</p>
     <p><span class="code">start_erl</span> requires:</p>
-     <ul>
+     <ol>
 	<li>The root directory (<span class="code">"/usr/local/erl-target"</span>)</li>
 	<li>The releases directory
 	(<span class="code">"/usr/local/erl-target/releases"</span>
 </li>
 	<li>The location of the file <span class="code">start_erl.data</span>
 </li>
-     </ul>
+     </ol>
      <p>It performs the following:</p>
-     <ul>
+     <ol>
 	<li>Reads the runtime system version (<span class="code">"5.10.4"</span>) and
 	release version (<span class="code">"FIRST"</span>) from the file
 	<span class="code">start_erl.data</span>.</li>
@@ -348,7 +348,7 @@ os&gt; <span class="bold_code bc-12">/usr/local/erl-target/bin/erl -boot /usr/lo
 	<li>Provides the flag <span class="code">-boot</span> specifying the boot
 	file of the release version found
 	(<span class="code">"releases/FIRST/start.boot"</span>).</li>
-     </ul>
+     </ol>
     <p><span class="code">start_erl</span> also assumes that there is <span class="code">sys.config</span>
       in the release version directory (<span class="code">"releases/FIRST/sys.config"</span>).
       That is the topic of the next section.</p>
