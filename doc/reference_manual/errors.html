@@ -35,17 +35,17 @@
              //-->
 </script><div class="topbar">
 <div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
-<div class="topbar-title"><h1 id="Errors and Error Handling">11 
+<div class="topbar-title"><h1 id="Errors and Error Handling">12 
                 Errors and Error Handling</h1></div>
 <div class="search-expand "></div>
 </div>
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.3.2</p>
+<p class="section-version">Version 13.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.3.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-13.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -133,6 +133,13 @@
 <li title="Specifications for Functions"><a href="typespec.html#specifications-for-functions">Specifications for Functions</a></li>
 </ul>
 </li>
+<li id="no" title="Opaques" expanded="false">Opaques<ul>
+<li><a href="opaques.html">
+              Top of chapter
+            </a></li>
+<li title="Opaque Type Aliases"><a href="opaques.html#opaque-type-aliases">Opaque Type Aliases</a></li>
+</ul>
+</li>
 <li id="no" title="Expressions" expanded="false">Expressions<ul>
 <li><a href="expressions.html">
               Top of chapter
@@ -145,6 +152,7 @@
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
+<li title="Maybe"><a href="expressions.html#maybe">Maybe</a></li>
 <li title="Send"><a href="expressions.html#send">Send</a></li>
 <li title="Receive"><a href="expressions.html#receive">Receive</a></li>
 <li title="Term Comparisons"><a href="expressions.html#term-comparisons">Term Comparisons</a></li>
@@ -203,6 +211,17 @@
 <li title="Exit Reasons"><a href="errors.html#exit-reasons">Exit Reasons</a></li>
 </ul>
 </li>
+<li id="no" title="Features" expanded="false">Features<ul>
+<li><a href="features.html">
+              Top of chapter
+            </a></li>
+<li title="Life cycle of features"><a href="features.html#life-cycle-of-features">Life cycle of features</a></li>
+<li title="Enabling and Disabling Features"><a href="features.html#enabling-and-disabling-features">Enabling and Disabling Features</a></li>
+<li title="Preprocessor Additions"><a href="features.html#preprocessor-additions">Preprocessor Additions</a></li>
+<li title="Information about Existing Features"><a href="features.html#information-about-existing-features">Information about Existing Features</a></li>
+<li title="Existing Features"><a href="features.html#existing-features">Existing Features</a></li>
+</ul>
+</li>
 <li id="no" title="Processes" expanded="false">Processes<ul>
 <li><a href="processes.html">
               Top of chapter
@@ -257,13 +276,13 @@
 </li>
 </ul></nav></aside><div id="content">
 <div class="innertube">
-<h1 id="Errors and Error Handling">11 Errors and Error Handling</h1>
+<h1 id="Errors and Error Handling">12 Errors and Error Handling</h1>
   
 
-  <h3 id="terminology" class="title-link" onMouseOver="document.getElementById('ghlink-terminology-idm2874').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terminology-idm2874').style.visibility = 'hidden';">
-<div class="title-name">11.1 
+  <h3 id="terminology" class="title-link" onMouseOver="document.getElementById('ghlink-terminology-idm3071').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-terminology-idm3071').style.visibility = 'hidden';">
+<div class="title-name">12.1 
         Terminology</div>
-<div class="title-anchors"><span id="ghlink-terminology-idm2874" class="ghlink-after"><a href="#terminology" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-terminology-idm3071" class="ghlink-after"><a href="#terminology" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Errors can roughly be divided into four different types:</p>
@@ -301,10 +320,10 @@
       on termination.</p>
   
 
-  <h3 id="exceptions" class="title-link" onMouseOver="document.getElementById('ghlink-exceptions-idm2907').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exceptions-idm2907').style.visibility = 'hidden';">
-<div class="title-name">11.2 
+  <h3 id="exceptions" class="title-link" onMouseOver="document.getElementById('ghlink-exceptions-idm3104').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exceptions-idm3104').style.visibility = 'hidden';">
+<div class="title-name">12.2 
         Exceptions</div>
-<div class="title-anchors"><span id="ghlink-exceptions-idm2907" class="ghlink-after"><a href="#exceptions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-exceptions-idm3104" class="ghlink-after"><a href="#exceptions" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L70" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Exceptions are <span class="bold_code bc-17"><a href="#run-time-errors">run-time errors</a></span> or
@@ -340,7 +359,7 @@
       </tr>
 </table>
 <p class="doc-table-caption">Table
-        11.1:
+        12.1:
          
         Exception Classes.</p>
 </div>
@@ -362,9 +381,9 @@
 [{shell,apply_fun,3,[]},
  {erl_eval,do_apply,6,[]},
  ...]</pre></div>
-      <a name="stacktrace"></a><h4 id="the-call-stack-back-trace--stacktrace-" class="title-link" onMouseOver="document.getElementById('ghlink-the-call-stack-back-trace--stacktrace--idm2951').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-call-stack-back-trace--stacktrace--idm2951').style.visibility = 'hidden';">
+      <a name="stacktrace"></a><h4 id="the-call-stack-back-trace--stacktrace-" class="title-link" onMouseOver="document.getElementById('ghlink-the-call-stack-back-trace--stacktrace--idm3148').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-the-call-stack-back-trace--stacktrace--idm3148').style.visibility = 'hidden';">
 <div class="title-name">The call-stack back trace (stacktrace)</div>
-<div class="title-anchors"><span id="ghlink-the-call-stack-back-trace--stacktrace--idm2951" class="ghlink-after"><a href="#the-call-stack-back-trace--stacktrace-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-the-call-stack-back-trace--stacktrace--idm3148" class="ghlink-after"><a href="#the-call-stack-back-trace--stacktrace-" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L119" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
 	
 	
@@ -421,16 +440,16 @@
   
 
 
-  <h3 id="handling-of-run-time-errors-in-erlang" class="title-link" onMouseOver="document.getElementById('ghlink-handling-of-run-time-errors-in-erlang-idm2985').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-of-run-time-errors-in-erlang-idm2985').style.visibility = 'hidden';">
-<div class="title-name">11.3 
+  <h3 id="handling-of-run-time-errors-in-erlang" class="title-link" onMouseOver="document.getElementById('ghlink-handling-of-run-time-errors-in-erlang-idm3182').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-handling-of-run-time-errors-in-erlang-idm3182').style.visibility = 'hidden';">
+<div class="title-name">12.3 
         Handling of Run-time Errors in Erlang</div>
-<div class="title-anchors"><span id="ghlink-handling-of-run-time-errors-in-erlang-idm2985" class="ghlink-after"><a href="#handling-of-run-time-errors-in-erlang" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-handling-of-run-time-errors-in-erlang-idm3182" class="ghlink-after"><a href="#handling-of-run-time-errors-in-erlang" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L172" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
 
-    <h4 id="error-handling-within-processes" class="title-link" onMouseOver="document.getElementById('ghlink-error-handling-within-processes-idm2987').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-within-processes-idm2987').style.visibility = 'hidden';">
+    <h4 id="error-handling-within-processes" class="title-link" onMouseOver="document.getElementById('ghlink-error-handling-within-processes-idm3184').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-within-processes-idm3184').style.visibility = 'hidden';">
 <div class="title-name">Error Handling Within Processes</div>
-<div class="title-anchors"><span id="ghlink-error-handling-within-processes-idm2987" class="ghlink-after"><a href="#error-handling-within-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L175" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-error-handling-within-processes-idm3184" class="ghlink-after"><a href="#error-handling-within-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L175" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p>It is possible to prevent run-time errors and other
@@ -441,9 +460,9 @@
         and <span class="bold_code bc-15"><a href="expressions.html#try">try</a></span>.</p>
     
 
-    <h4 id="error-handling-between-processes" class="title-link" onMouseOver="document.getElementById('ghlink-error-handling-between-processes-idm2995').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-between-processes-idm2995').style.visibility = 'hidden';">
+    <h4 id="error-handling-between-processes" class="title-link" onMouseOver="document.getElementById('ghlink-error-handling-between-processes-idm3192').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-error-handling-between-processes-idm3192').style.visibility = 'hidden';">
 <div class="title-name">Error Handling Between Processes</div>
-<div class="title-anchors"><span id="ghlink-error-handling-between-processes-idm2995" class="ghlink-after"><a href="#error-handling-between-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-error-handling-between-processes-idm3192" class="ghlink-after"><a href="#error-handling-between-processes" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L185" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
       
       <p>Processes can monitor other processes and detect process
@@ -452,10 +471,10 @@
     
   
 
-  <a name="exit_reasons"></a><h3 id="exit-reasons" class="title-link" onMouseOver="document.getElementById('ghlink-exit-reasons-idm2999').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exit-reasons-idm2999').style.visibility = 'hidden';">
-<div class="title-name">11.4 
+  <a name="exit_reasons"></a><h3 id="exit-reasons" class="title-link" onMouseOver="document.getElementById('ghlink-exit-reasons-idm3196').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-exit-reasons-idm3196').style.visibility = 'hidden';">
+<div class="title-name">12.4 
         Exit Reasons</div>
-<div class="title-anchors"><span id="ghlink-exit-reasons-idm2999" class="ghlink-after"><a href="#exit-reasons" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L193" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-exit-reasons-idm3196" class="ghlink-after"><a href="#exit-reasons" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/errors.xml#L193" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -533,7 +552,7 @@
       </tr>
 </table>
 <p class="doc-table-caption">Table
-        11.2:
+        12.2:
          
         Exit Reasons</p>
 </div>

@@ -35,17 +35,17 @@
              //-->
 </script><div class="topbar">
 <div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
-<div class="topbar-title"><h1 id="Preprocessor">9 
+<div class="topbar-title"><h1 id="Preprocessor">10 
                 Preprocessor</h1></div>
 <div class="search-expand "></div>
 </div>
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.3.2</p>
+<p class="section-version">Version 13.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.3.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-13.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -133,6 +133,13 @@
 <li title="Specifications for Functions"><a href="typespec.html#specifications-for-functions">Specifications for Functions</a></li>
 </ul>
 </li>
+<li id="no" title="Opaques" expanded="false">Opaques<ul>
+<li><a href="opaques.html">
+              Top of chapter
+            </a></li>
+<li title="Opaque Type Aliases"><a href="opaques.html#opaque-type-aliases">Opaque Type Aliases</a></li>
+</ul>
+</li>
 <li id="no" title="Expressions" expanded="false">Expressions<ul>
 <li><a href="expressions.html">
               Top of chapter
@@ -145,6 +152,7 @@
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
+<li title="Maybe"><a href="expressions.html#maybe">Maybe</a></li>
 <li title="Send"><a href="expressions.html#send">Send</a></li>
 <li title="Receive"><a href="expressions.html#receive">Receive</a></li>
 <li title="Term Comparisons"><a href="expressions.html#term-comparisons">Term Comparisons</a></li>
@@ -203,6 +211,17 @@
 <li title="Exit Reasons"><a href="errors.html#exit-reasons">Exit Reasons</a></li>
 </ul>
 </li>
+<li id="no" title="Features" expanded="false">Features<ul>
+<li><a href="features.html">
+              Top of chapter
+            </a></li>
+<li title="Life cycle of features"><a href="features.html#life-cycle-of-features">Life cycle of features</a></li>
+<li title="Enabling and Disabling Features"><a href="features.html#enabling-and-disabling-features">Enabling and Disabling Features</a></li>
+<li title="Preprocessor Additions"><a href="features.html#preprocessor-additions">Preprocessor Additions</a></li>
+<li title="Information about Existing Features"><a href="features.html#information-about-existing-features">Information about Existing Features</a></li>
+<li title="Existing Features"><a href="features.html#existing-features">Existing Features</a></li>
+</ul>
+</li>
 <li id="no" title="Processes" expanded="false">Processes<ul>
 <li><a href="processes.html">
               Top of chapter
@@ -257,13 +276,13 @@
 </li>
 </ul></nav></aside><div id="content">
 <div class="innertube">
-<h1 id="Preprocessor">9 Preprocessor</h1>
+<h1 id="Preprocessor">10 Preprocessor</h1>
   
 
-    <h3 id="file-inclusion" class="title-link" onMouseOver="document.getElementById('ghlink-file-inclusion-idm2546').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-inclusion-idm2546').style.visibility = 'hidden';">
-<div class="title-name">9.1 
+    <h3 id="file-inclusion" class="title-link" onMouseOver="document.getElementById('ghlink-file-inclusion-idm2731').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-file-inclusion-idm2731').style.visibility = 'hidden';">
+<div class="title-name">10.1 
         File Inclusion</div>
-<div class="title-anchors"><span id="ghlink-file-inclusion-idm2546" class="ghlink-after"><a href="#file-inclusion" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-file-inclusion-idm2731" class="ghlink-after"><a href="#file-inclusion" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L33" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
       
       <p>A file can be included as follows:</p>
@@ -315,10 +334,10 @@
         <span class="code">file.hrl</span>.</p>
     
 
-  <h3 id="defining-and-using-macros" class="title-link" onMouseOver="document.getElementById('ghlink-defining-and-using-macros-idm2587').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defining-and-using-macros-idm2587').style.visibility = 'hidden';">
-<div class="title-name">9.2 
+  <h3 id="defining-and-using-macros" class="title-link" onMouseOver="document.getElementById('ghlink-defining-and-using-macros-idm2772').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-defining-and-using-macros-idm2772').style.visibility = 'hidden';">
+<div class="title-name">10.2 
         Defining and Using Macros</div>
-<div class="title-anchors"><span id="ghlink-defining-and-using-macros-idm2587" class="ghlink-after"><a href="#defining-and-using-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L84" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-defining-and-using-macros-idm2772" class="ghlink-after"><a href="#defining-and-using-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L84" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>A macro is defined as follows:</p>
@@ -364,13 +383,14 @@ bar(X) -&gt;
       and parse transforms, in the file <span class="code">File.P</span>.</p>
   
 
-  <h3 id="predefined-macros" class="title-link" onMouseOver="document.getElementById('ghlink-predefined-macros-idm2618').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-predefined-macros-idm2618').style.visibility = 'hidden';">
-<div class="title-name">9.3 
+  <h3 id="predefined-macros" class="title-link" onMouseOver="document.getElementById('ghlink-predefined-macros-idm2803').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-predefined-macros-idm2803').style.visibility = 'hidden';">
+<div class="title-name">10.3 
         Predefined Macros</div>
-<div class="title-anchors"><span id="ghlink-predefined-macros-idm2618" class="ghlink-after"><a href="#predefined-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L135" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-predefined-macros-idm2803" class="ghlink-after"><a href="#predefined-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L135" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
-    <p>The following macros are predefined:</p>
+    <p>
+       The following macros are predefined:</p>
     <dl>
       <dt><strong><span class="code">?MODULE</span></strong></dt>
       <dd>The name of the current module.</dd>
@@ -391,13 +411,22 @@ bar(X) -&gt;
         application is part of, as an integer. For details, see
         <span class="bold_code bc-13"><a href="javascript:erlhref('../../','erts','erlang.html#system_info-1');"><span class="code">erlang:system_info(otp_release)</span></a></span>.
         This macro was introduced in OTP release 21.</dd>
+        <dt><strong><span class="code">?FEATURE_AVAILABLE(Feature)</span></strong></dt>
+        <dd>Expands to <span class="code">true</span> if the <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/reference_manual','features.html#features');">feature</a></span>
+        <span class="code">Feature</span> is available.  The feature might or might not
+        be enabled.  This macro was introduced with OTP release
+        25.</dd>
+        <dt><strong><span class="code">?FEATURE_ENABLED(Feature)</span></strong></dt>
+        <dd>Expands to <span class="code">true</span> if the <span class="bold_code bc-13"><a href="javascript:erlhref('../../','doc/reference_manual','features.html#features');">feature</a></span>
+        <span class="code">Feature</span> is enabled.  This macro was introduced with OTP
+        release 25.</dd>
     </dl>
   
 
-  <h3 id="macros-overloading" class="title-link" onMouseOver="document.getElementById('ghlink-macros-overloading-idm2649').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-overloading-idm2649').style.visibility = 'hidden';">
-<div class="title-name">9.4 
+  <h3 id="macros-overloading" class="title-link" onMouseOver="document.getElementById('ghlink-macros-overloading-idm2846').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-macros-overloading-idm2846').style.visibility = 'hidden';">
+<div class="title-name">10.4 
         Macros Overloading</div>
-<div class="title-anchors"><span id="ghlink-macros-overloading-idm2649" class="ghlink-after"><a href="#macros-overloading" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L161" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-macros-overloading-idm2846" class="ghlink-after"><a href="#macros-overloading" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L173" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>It is possible to overload macros, except for predefined
@@ -426,10 +455,10 @@ f1(A) -&gt;
     m:f().</pre></div>
   
 
-  <h3 id="flow-control-in-macros" class="title-link" onMouseOver="document.getElementById('ghlink-flow-control-in-macros-idm2664').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-flow-control-in-macros-idm2664').style.visibility = 'hidden';">
-<div class="title-name">9.5 
+  <h3 id="flow-control-in-macros" class="title-link" onMouseOver="document.getElementById('ghlink-flow-control-in-macros-idm2861').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-flow-control-in-macros-idm2861').style.visibility = 'hidden';">
+<div class="title-name">10.5 
         Flow Control in Macros</div>
-<div class="title-anchors"><span id="ghlink-flow-control-in-macros-idm2664" class="ghlink-after"><a href="#flow-control-in-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L193" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-flow-control-in-macros-idm2861" class="ghlink-after"><a href="#flow-control-in-macros" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L205" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>The following macro directives are supplied:</p>
@@ -505,10 +534,10 @@ or
     select code depending on release.</p>
   
 
-  <h3 id="-error---and--warning---directives" class="title-link" onMouseOver="document.getElementById('ghlink--error---and--warning---directives-idm2724').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--error---and--warning---directives-idm2724').style.visibility = 'hidden';">
-<div class="title-name">9.6 
+  <h3 id="-error---and--warning---directives" class="title-link" onMouseOver="document.getElementById('ghlink--error---and--warning---directives-idm2921').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink--error---and--warning---directives-idm2921').style.visibility = 'hidden';">
+<div class="title-name">10.6 
         -error() and -warning() directives</div>
-<div class="title-anchors"><span id="ghlink--error---and--warning---directives-idm2724" class="ghlink-after"><a href="#-error---and--warning---directives" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L267" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink--error---and--warning---directives-idm2921" class="ghlink-after"><a href="#-error---and--warning---directives" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L279" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
 
@@ -554,10 +583,10 @@ t.erl:5: Warning: -warning("Macro VERSION not defined -- using default version."
 
   
 
-  <h3 id="stringifying-macro-arguments" class="title-link" onMouseOver="document.getElementById('ghlink-stringifying-macro-arguments-idm2745').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stringifying-macro-arguments-idm2745').style.visibility = 'hidden';">
-<div class="title-name">9.7 
+  <h3 id="stringifying-macro-arguments" class="title-link" onMouseOver="document.getElementById('ghlink-stringifying-macro-arguments-idm2942').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-stringifying-macro-arguments-idm2942').style.visibility = 'hidden';">
+<div class="title-name">10.7 
         Stringifying Macro Arguments</div>
-<div class="title-anchors"><span id="ghlink-stringifying-macro-arguments-idm2745" class="ghlink-after"><a href="#stringifying-macro-arguments" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L314" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-stringifying-macro-arguments-idm2942" class="ghlink-after"><a href="#stringifying-macro-arguments" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/macros.xml#L326" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>The construction <span class="code">??Arg</span>, where <span class="code">Arg</span> is a macro

@@ -35,17 +35,17 @@
              //-->
 </script><div class="topbar">
 <div class="topbar-expand "><button onclick="toggleDisplay();"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" id="Capa_1" viewBox="0 0 54 54" width="24" height="24"><g><path style="fill:#000000;" d="M27,54c-0.552,0-1-0.448-1-1V8c0-0.552,0.448-1,1-1s1,0.448,1,1v45C28,53.552,27.552,54,27,54z"></path><path style="fill:#000000;" d="M11,25c-0.256,0-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414l16-16                                      c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414l-16,16C11.512,24.902,11.256,25,11,25z"></path><path style="fill:#000000;" d="M43,25c-0.256,0-0.512-0.098-0.707-0.293l-16-16c-0.391-0.391-0.391-1.023,0-1.414                                      s1.023-0.391,1.414,0l16,16c0.391,0.391,0.391,1.023,0,1.414C43.512,24.902,43.256,25,43,25z"></path><path style="fill:#000000;" d="M43,2H11c-0.552,0-1-0.448-1-1s0.448-1,1-1h32c0.552,0,1,0.448,1,1S43.552,2,43,2z"></path></g></svg></button></div>
-<div class="topbar-title"><h1 id="Compilation and Code Loading">14 
+<div class="topbar-title"><h1 id="Compilation and Code Loading">16 
                 Compilation and Code Loading</h1></div>
 <div class="search-expand "></div>
 </div>
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Erlang Reference Manual</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.3.2</p>
+<p class="section-version">Version 13.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.3.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-13.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -133,6 +133,13 @@
 <li title="Specifications for Functions"><a href="typespec.html#specifications-for-functions">Specifications for Functions</a></li>
 </ul>
 </li>
+<li id="no" title="Opaques" expanded="false">Opaques<ul>
+<li><a href="opaques.html">
+              Top of chapter
+            </a></li>
+<li title="Opaque Type Aliases"><a href="opaques.html#opaque-type-aliases">Opaque Type Aliases</a></li>
+</ul>
+</li>
 <li id="no" title="Expressions" expanded="false">Expressions<ul>
 <li><a href="expressions.html">
               Top of chapter
@@ -145,6 +152,7 @@
 <li title="Function Calls"><a href="expressions.html#function-calls">Function Calls</a></li>
 <li title="If"><a href="expressions.html#if">If</a></li>
 <li title="Case"><a href="expressions.html#case">Case</a></li>
+<li title="Maybe"><a href="expressions.html#maybe">Maybe</a></li>
 <li title="Send"><a href="expressions.html#send">Send</a></li>
 <li title="Receive"><a href="expressions.html#receive">Receive</a></li>
 <li title="Term Comparisons"><a href="expressions.html#term-comparisons">Term Comparisons</a></li>
@@ -203,6 +211,17 @@
 <li title="Exit Reasons"><a href="errors.html#exit-reasons">Exit Reasons</a></li>
 </ul>
 </li>
+<li id="no" title="Features" expanded="false">Features<ul>
+<li><a href="features.html">
+              Top of chapter
+            </a></li>
+<li title="Life cycle of features"><a href="features.html#life-cycle-of-features">Life cycle of features</a></li>
+<li title="Enabling and Disabling Features"><a href="features.html#enabling-and-disabling-features">Enabling and Disabling Features</a></li>
+<li title="Preprocessor Additions"><a href="features.html#preprocessor-additions">Preprocessor Additions</a></li>
+<li title="Information about Existing Features"><a href="features.html#information-about-existing-features">Information about Existing Features</a></li>
+<li title="Existing Features"><a href="features.html#existing-features">Existing Features</a></li>
+</ul>
+</li>
 <li id="no" title="Processes" expanded="false">Processes<ul>
 <li><a href="processes.html">
               Top of chapter
@@ -257,17 +276,17 @@
 </li>
 </ul></nav></aside><div id="content">
 <div class="innertube">
-<h1 id="Compilation and Code Loading">14 Compilation and Code Loading</h1>
+<h1 id="Compilation and Code Loading">16 Compilation and Code Loading</h1>
   
   <p>How code is compiled and loaded is not a language issue, but
     is system-dependent. This section describes compilation and
     code loading in Erlang/OTP with references to relevant parts of
     the documentation.</p>
 
-  <h3 id="compilation" class="title-link" onMouseOver="document.getElementById('ghlink-compilation-idm4068').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compilation-idm4068').style.visibility = 'hidden';">
-<div class="title-name">14.1 
+  <h3 id="compilation" class="title-link" onMouseOver="document.getElementById('ghlink-compilation-idm4396').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-compilation-idm4396').style.visibility = 'hidden';">
+<div class="title-name">16.1 
         Compilation</div>
-<div class="title-anchors"><span id="ghlink-compilation-idm4068" class="ghlink-after"><a href="#compilation" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/code_loading.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-compilation-idm4396" class="ghlink-after"><a href="#compilation" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/code_loading.xml#L37" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Erlang programs must be <strong>compiled</strong> to object code.
@@ -303,10 +322,10 @@ compile:file(Module, Options)</pre></div>
 % erlc <span class="bold_code bc-12">&lt;flags&gt;</span> <span class="bold_code bc-12">File1.erl</span>...<span class="bold_code bc-12">FileN.erl</span></pre></div>
   
 
-  <a name="loading"></a><h3 id="code-loading" class="title-link" onMouseOver="document.getElementById('ghlink-code-loading-idm4095').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-loading-idm4095').style.visibility = 'hidden';">
-<div class="title-name">14.2 
+  <a name="loading"></a><h3 id="code-loading" class="title-link" onMouseOver="document.getElementById('ghlink-code-loading-idm4423').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-loading-idm4423').style.visibility = 'hidden';">
+<div class="title-name">16.2 
         Code Loading</div>
-<div class="title-anchors"><span id="ghlink-code-loading-idm4095" class="ghlink-after"><a href="#code-loading" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/code_loading.xml#L72" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-code-loading-idm4423" class="ghlink-after"><a href="#code-loading" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/code_loading.xml#L72" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     
@@ -324,10 +343,10 @@ compile:file(Module, Options)</pre></div>
       System Principles </a></span>.</p>
   
 
-  <h3 id="code-replacement" class="title-link" onMouseOver="document.getElementById('ghlink-code-replacement-idm4108').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-replacement-idm4108').style.visibility = 'hidden';">
-<div class="title-name">14.3 
+  <h3 id="code-replacement" class="title-link" onMouseOver="document.getElementById('ghlink-code-replacement-idm4436').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-code-replacement-idm4436').style.visibility = 'hidden';">
+<div class="title-name">16.3 
         Code Replacement</div>
-<div class="title-anchors"><span id="ghlink-code-replacement-idm4108" class="ghlink-after"><a href="#code-replacement" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/code_loading.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-code-replacement-idm4436" class="ghlink-after"><a href="#code-replacement" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/code_loading.xml#L89" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Erlang supports change of code in a running system. Code
@@ -368,10 +387,10 @@ loop() -&gt;
       <span class="code">fun Module:FunctionName/Arity</span>.</p>
   
 
-  <a name="on_load"></a><h3 id="running-a-function-when-a-module-is-loaded" class="title-link" onMouseOver="document.getElementById('ghlink-running-a-function-when-a-module-is-loaded-idm4126').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-a-function-when-a-module-is-loaded-idm4126').style.visibility = 'hidden';">
-<div class="title-name">14.4 
+  <a name="on_load"></a><h3 id="running-a-function-when-a-module-is-loaded" class="title-link" onMouseOver="document.getElementById('ghlink-running-a-function-when-a-module-is-loaded-idm4454').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-running-a-function-when-a-module-is-loaded-idm4454').style.visibility = 'hidden';">
+<div class="title-name">16.4 
         Running a Function When a Module is Loaded</div>
-<div class="title-anchors"><span id="ghlink-running-a-function-when-a-module-is-loaded-idm4126" class="ghlink-after"><a href="#running-a-function-when-a-module-is-loaded" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/code_loading.xml#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-running-a-function-when-a-module-is-loaded-idm4454" class="ghlink-after"><a href="#running-a-function-when-a-module-is-loaded" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/reference_manual/code_loading.xml#L129" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     

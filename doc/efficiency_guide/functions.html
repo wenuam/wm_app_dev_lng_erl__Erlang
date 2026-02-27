@@ -42,10 +42,10 @@
 <aside class="hide-mobile" id="leftnav"><nav class="leftnav-tube"><div class="erlang-logo-wrapper"><a href="../index.html"><img alt="Erlang Logo" src="../erlang-logo.png" class="erlang-logo"></a></div>
 <p class="section-title">Efficiency Guide</p>
 <p class="section-subtitle">User's Guide</p>
-<p class="section-version">Version 12.3.2</p>
+<p class="section-version">Version 13.0</p>
 <ul class="panel-sections">
 <li><a href="users_guide.html">User's Guide</a></li>
-<li><a href="../pdf/otp-system-documentation-12.3.2.pdf">PDF</a></li>
+<li><a href="../pdf/otp-system-documentation-13.0.pdf">PDF</a></li>
 <li><a href="../index.html">Top</a></li>
 </ul>
 <ul class="expand-collapse-items">
@@ -201,10 +201,10 @@
 <h1 id="Functions">7 Functions</h1>
   
 
-  <h3 id="pattern-matching" class="title-link" onMouseOver="document.getElementById('ghlink-pattern-matching-idm976').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pattern-matching-idm976').style.visibility = 'hidden';">
+  <h3 id="pattern-matching" class="title-link" onMouseOver="document.getElementById('ghlink-pattern-matching-idm977').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-pattern-matching-idm977').style.visibility = 'hidden';">
 <div class="title-name">7.1 
         Pattern Matching</div>
-<div class="title-anchors"><span id="ghlink-pattern-matching-idm976" class="ghlink-after"><a href="#pattern-matching" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-pattern-matching-idm977" class="ghlink-after"><a href="#pattern-matching" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L32" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>Pattern matching in function head as well as in <span class="code">case</span> and
@@ -325,34 +325,35 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
     for the <span class="code">Xs</span> variable.)</p>
   
 
-  <h3 id="function-calls" class="title-link" onMouseOver="document.getElementById('ghlink-function-calls-idm1032').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-calls-idm1032').style.visibility = 'hidden';">
+  <h3 id="function-calls" class="title-link" onMouseOver="document.getElementById('ghlink-function-calls-idm1033').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-function-calls-idm1033').style.visibility = 'hidden';">
 <div class="title-name">7.2 
         Function Calls</div>
-<div class="title-anchors"><span id="ghlink-function-calls-idm1032" class="ghlink-after"><a href="#function-calls" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-function-calls-idm1033" class="ghlink-after"><a href="#function-calls" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L158" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
 
-    <p>This is an intentionally rough guide to the relative costs of
-    different calls. It is based on benchmark figures run on
-    Solaris/Sparc:</p>
+    <p>This is a rough hierarchy of the performance of the
+    different types of function calls:</p>
 
     <ul>
     <li>Calls to local or external functions (<span class="code">foo()</span>, <span class="code">m:foo()</span>)
     are the fastest calls.</li>
 
     <li>Calling or applying a fun (<span class="code">Fun()</span>, <span class="code">apply(Fun, [])</span>)
-    is about <strong>three times</strong> as expensive as calling a local
-    function.</li>
+    is just a little slower than external calls.</li>
 
     <li>Applying an exported function (<span class="code">Mod:Name()</span>,
-    <span class="code">apply(Mod, Name, [])</span>) is about twice as expensive as calling
-    a fun or about <strong>six times</strong> as expensive as calling a local
-    function.</li>
+    <span class="code">apply(Mod, Name, [])</span>) where the number of arguments is known
+    at compile time is next.</li>
+
+    <li>Applying an exported function (<span class="code">apply(Mod, Name, Args)</span>)
+    where the number of arguments is not known at compile time is the
+    least efficient.</li>
     </ul>
 
-    <h4 id="notes-and-implementation-details" class="title-link" onMouseOver="document.getElementById('ghlink-notes-and-implementation-details-idm1047').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-notes-and-implementation-details-idm1047').style.visibility = 'hidden';">
+    <h4 id="notes-and-implementation-details" class="title-link" onMouseOver="document.getElementById('ghlink-notes-and-implementation-details-idm1048').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-notes-and-implementation-details-idm1048').style.visibility = 'hidden';">
 <div class="title-name">Notes and Implementation Details</div>
-<div class="title-anchors"><span id="ghlink-notes-and-implementation-details-idm1047" class="ghlink-after"><a href="#notes-and-implementation-details" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L179" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-notes-and-implementation-details-idm1048" class="ghlink-after"><a href="#notes-and-implementation-details" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L180" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h4>
        
 
@@ -364,30 +365,16 @@ map_pairs2(Map, [X|Xs], [Y|Ys]) -&gt;
        in a hash table. It is therefore always slower than a
        direct call or a fun call.</p>
 
-       <p>It no longer matters (from a performance point of view)
-       whether you write:</p>
-
-       <div class="example example-erl"><pre>Module:Function(Arg1, Arg2)</pre></div>
-
-       <p>or:</p>
-
-       <div class="example example-erl"><pre>apply(Module, Function, [Arg1,Arg2])</pre></div>
-
-       <p>The compiler internally rewrites the latter code into the
-       former.</p>
-
-       <p>The following code is slightly slower because the shape of the
-       list of arguments is unknown at compile time.</p>
-
-       <div class="example example-erl"><pre>apply(Module, Function, Arguments)</pre></div>
+       <p>Caching callback functions into funs may be more efficient
+       in the long run than apply calls for frequently-used callbacks.</p>
 
     
   
 
-  <h3 id="memory-usage-in-recursion" class="title-link" onMouseOver="document.getElementById('ghlink-memory-usage-in-recursion-idm1059').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-usage-in-recursion-idm1059').style.visibility = 'hidden';">
+  <h3 id="memory-usage-in-recursion" class="title-link" onMouseOver="document.getElementById('ghlink-memory-usage-in-recursion-idm1054').style.visibility = 'visible';" onMouseOut="document.getElementById('ghlink-memory-usage-in-recursion-idm1054').style.visibility = 'hidden';">
 <div class="title-name">7.3 
         Memory Usage in Recursion</div>
-<div class="title-anchors"><span id="ghlink-memory-usage-in-recursion-idm1059" class="ghlink-after"><a href="#memory-usage-in-recursion" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L213" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
+<div class="title-anchors"><span id="ghlink-memory-usage-in-recursion-idm1054" class="ghlink-after"><a href="#memory-usage-in-recursion" title="Link to this place!"><span class="paperclip-after"></span></a><a href="https://github.com/erlang/otp/edit/maint/system/doc/efficiency_guide/functions.xml#L197" title="Found an issue with the documentation? Fix it by clicking here!"><span class="pencil-after"></span></a></span></div>
 </h3>
     
     <p>When writing recursive functions, it is preferable to make them
